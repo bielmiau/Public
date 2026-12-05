@@ -250,15 +250,29 @@ section.block .sub{color:var(--ink-2);max-width:620px;margin:10px 0 0}
 .side .mini-tools .ic{width:32px;height:32px;border-radius:3px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;flex:none}
 .thumbs{display:none;margin-top:18px}
 .thumbs.show{display:block}
-.thumbs h3{font-size:.95rem;margin-bottom:6px}
-.thumbs p{color:var(--ink-2);font-size:.86rem;margin:0 0 12px}
-.thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-.thumb{position:relative;border:2px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface-2);padding:0;min-height:44px}
-.thumb canvas{width:100%;display:block}
-.thumb .pg{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:.7rem;font-weight:700;border-radius:3px;padding:2px 7px;font-family:"IBM Plex Mono",monospace}
+.thumbs h3{font-size:1.05rem;margin-bottom:6px}
+.thumbs p{color:var(--ink-2);font-size:.9rem;margin:0 0 12px}
+.thumbs-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:6px}
+.thumbs-size{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.thumbs-size>span{font-size:.84rem;font-weight:700;color:var(--ink-2)}
+.thumbs-size button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:4px;padding:8px 14px;font-weight:700;min-height:40px;font-size:.88rem}
+.thumbs-size button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.thumbs-count{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--ink-2)}
+.thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(248px,100%),1fr));gap:16px}
+.thumb-grid.sz-medium{grid-template-columns:repeat(auto-fill,minmax(min(176px,100%),1fr));gap:12px}
+.thumb-grid.sz-small{grid-template-columns:repeat(auto-fill,minmax(min(122px,100%),1fr));gap:10px}
+.thumb{position:relative;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;padding:0;min-height:44px;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.thumb:hover{border-color:var(--ink)}
+.thumb:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.thumb canvas{width:100%;height:auto;display:block;background:#fff}
+.thumb .pg{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font-size:.78rem;font-weight:700;border-radius:3px;padding:4px 9px;font-family:"IBM Plex Mono",monospace}
+.thumb .zoom-btn{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:4px;border:1.5px solid var(--ink);background:#fff;color:#101613;display:grid;place-items:center;font-size:1.05rem;line-height:1;box-shadow:2px 2px 0 rgba(16,22,19,.85);z-index:2}
+.thumb .zoom-btn:hover{background:var(--yellow)}
 .thumb.removed{border-color:var(--brand)}
 .thumb.removed canvas{opacity:.25;filter:grayscale(1)}
-.thumb.removed::after{content:"REMOVER";position:absolute;inset:auto 6px 26px auto;background:var(--brand);color:#fff;font-size:.62rem;font-weight:800;border-radius:3px;padding:3px 7px}
+.thumb.removed::after{content:"REMOVER";position:absolute;inset:auto 8px 34px auto;background:var(--brand);color:#fff;font-size:.68rem;font-weight:800;border-radius:3px;padding:4px 8px;letter-spacing:.04em}
+.page-preview-img{width:100%;height:auto;display:block;border:1.5px solid var(--line);border-radius:4px;background:#fff}
+@media (max-width:640px){.thumb-grid{grid-template-columns:repeat(auto-fill,minmax(min(168px,100%),1fr));gap:12px}.thumb-grid.sz-medium{grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr))}.thumb-grid.sz-small{grid-template-columns:repeat(auto-fill,minmax(min(110px,100%),1fr))}}
 .textout{display:none;margin-top:16px}
 .textout.show{display:block}
 .textout textarea{width:100%;min-height:220px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:4px;color:var(--ink);font:inherit;font-size:.9rem;padding:12px}
@@ -457,7 +471,16 @@ footer.site{margin-top:70px;background:#101613;color:#D7DCD4;border-top:4px soli
 
         <div class="thumbs" id="thumbs">
           <h3>Páginas do documento</h3>
-          <p>Toque nas páginas que deseja <strong>remover</strong>. As demais serão mantidas, na mesma ordem.</p>
+          <p>Toque numa página para marcar para <strong>remover</strong> — toque de novo para desmarcar. Use o botão de lupa no canto da página para ver ampliada antes de decidir. As páginas não marcadas serão mantidas, na mesma ordem.</p>
+          <div class="thumbs-toolbar">
+            <div class="thumbs-size" role="group" aria-label="Tamanho das páginas">
+              <span>Tamanho da visão:</span>
+              <button type="button" data-thumb-size="large" aria-pressed="true">Grande</button>
+              <button type="button" data-thumb-size="medium" aria-pressed="false">Médio</button>
+              <button type="button" data-thumb-size="small" aria-pressed="false">Pequeno</button>
+            </div>
+            <span class="thumbs-count" id="thumbs-count" aria-live="polite"></span>
+          </div>
           <div class="thumb-grid" id="thumb-grid"></div>
         </div>
 
@@ -630,6 +653,19 @@ footer.site{margin-top:70px;background:#101613;color:#D7DCD4;border-top:4px soli
       <li>Publicidade personalizada do Google: adssettings.google.com</li>
       <li>Cookies do navegador: configurações de privacidade do seu navegador</li>
     </ul>
+  </div>
+</div>
+
+<div class="modal" id="modal-page-preview" role="dialog" aria-modal="true" aria-labelledby="page-preview-t">
+  <div class="modal-card" style="max-width:880px">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="page-preview-t">Página</h2>
+    <p id="page-preview-hint" style="margin:0 0 14px">Confira o conteúdo em tamanho grande. Feche para voltar e marcar ou desmarcar a página.</p>
+    <img class="page-preview-img" id="page-preview-img" alt="Página ampliada do PDF" />
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <button class="btn btn-brand" id="btn-preview-toggle" type="button">Marcar para remover</button>
+      <button class="btn btn-ghost" data-close type="button">Fechar</button>
+    </div>
   </div>
 </div>
 
@@ -898,29 +934,58 @@ function val(id){ var el = document.getElementById(id); return el ? el.value : "
 function numVal(id, def){ var v = parseFloat(val(id)); return isNaN(v) ? def : v; }
 
 /* ---------- Miniaturas (excluir páginas) ---------- */
+var thumbTotalPages = 0;
+var previewPageNum = null;
+var previewThumbEl = null;
+function updateThumbsCount(){
+  var el = $("#thumbs-count"); if (!el) return;
+  if (!thumbTotalPages) { el.textContent = ""; return; }
+  var marked = Object.keys(state.removedPages).length;
+  el.textContent = thumbTotalPages + " página(s)" + (marked ? " · " + marked + " marcada(s) para remover" : " · nenhuma marcada para remover");
+}
+function openPagePreview(pageNum, thumbEl, canvasEl){
+  previewPageNum = pageNum; previewThumbEl = thumbEl;
+  $("#page-preview-t").textContent = "Página " + pageNum + " de " + thumbTotalPages;
+  var img = $("#page-preview-img");
+  try { img.src = canvasEl.toDataURL("image/png"); } catch(e) { return; }
+  img.alt = "Página " + pageNum + " ampliada do PDF";
+  var btn = $("#btn-preview-toggle");
+  btn.textContent = state.removedPages[pageNum] ? "Desmarcar — manter esta página" : "Marcar para remover esta página";
+  $("#modal-page-preview").classList.add("open");
+}
 function buildThumbs(){
   if (!window.pdfjsLib) { toast("A prévia das páginas não pôde ser carregada. Verifique sua conexão.", true); return; }
-  var grid = $("#thumb-grid"); grid.innerHTML = ""; state.removedPages = {};
+  var grid = $("#thumb-grid"); grid.innerHTML = ""; state.removedPages = {}; thumbTotalPages = 0; updateThumbsCount();
   $("#thumbs").classList.add("show");
   var file = state.files[0];
   file.arrayBuffer().then(function(buf){
     return pdfjsLib.getDocument({ data: buf }).promise;
   }).then(function(pdf){
+    thumbTotalPages = pdf.numPages; updateThumbsCount();
     var chain = Promise.resolve();
     for (var p = 1; p <= pdf.numPages; p++) {
       (function(pageNum){
         chain = chain.then(function(){
           return pdf.getPage(pageNum).then(function(page){
-            var vp = page.getViewport({ scale: 0.55 });
-            var cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
-            return page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise.then(function(){
+            var baseVp = page.getViewport({ scale: 1 });
+            var targetW = 640;
+            var scale = Math.max(0.9, targetW / baseVp.width);
+            var vp = page.getViewport({ scale: scale });
+            var cv = document.createElement("canvas"); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+            var ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+            return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){
               var b = document.createElement("button"); b.type = "button"; b.className = "thumb";
               b.setAttribute("aria-label", "Página " + pageNum + " — tocar para marcar remoção");
+              b.setAttribute("aria-pressed", "false");
               b.appendChild(cv);
+              var zoom = document.createElement("span"); zoom.className = "zoom-btn"; zoom.setAttribute("role", "button"); zoom.setAttribute("aria-label", "Ampliar página " + pageNum); zoom.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>'; zoom.title = "Ver página ampliada";
+              zoom.addEventListener("click", function(ev){ ev.stopPropagation(); openPagePreview(pageNum, b, cv); });
+              b.appendChild(zoom);
               var tag = document.createElement("span"); tag.className = "pg"; tag.textContent = "Pág. " + pageNum; b.appendChild(tag);
               b.addEventListener("click", function(){
-                if (state.removedPages[pageNum]) { delete state.removedPages[pageNum]; b.classList.remove("removed"); }
-                else { state.removedPages[pageNum] = true; b.classList.add("removed"); }
+                if (state.removedPages[pageNum]) { delete state.removedPages[pageNum]; b.classList.remove("removed"); b.setAttribute("aria-pressed", "false"); }
+                else { state.removedPages[pageNum] = true; b.classList.add("removed"); b.setAttribute("aria-pressed", "true"); }
+                updateThumbsCount();
               });
               grid.appendChild(b);
             });
@@ -1420,9 +1485,28 @@ document.addEventListener("DOMContentLoaded", function(){
   });
   $("#btn-again").addEventListener("click", function(){
     state.files = []; state.removedPages = {};
+    try { thumbTotalPages = 0; updateThumbsCount(); } catch(e) {}
     renderFiles(); resetResult(); hideProgress();
     $("#thumbs").classList.remove("show");
     window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* Tamanho das miniaturas (excluir páginas) */
+  document.querySelectorAll("[data-thumb-size]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("[data-thumb-size]").forEach(function(x){ x.setAttribute("aria-pressed", x === btn ? "true" : "false"); });
+      var grid = $("#thumb-grid");
+      grid.classList.remove("sz-medium", "sz-small");
+      if (btn.dataset.thumbSize === "medium") grid.classList.add("sz-medium");
+      if (btn.dataset.thumbSize === "small") grid.classList.add("sz-small");
+    });
+  });
+  var previewToggle = $("#btn-preview-toggle");
+  if (previewToggle) previewToggle.addEventListener("click", function(){
+    if (previewPageNum == null || !previewThumbEl) return;
+    if (state.removedPages[previewPageNum]) { delete state.removedPages[previewPageNum]; previewThumbEl.classList.remove("removed"); previewThumbEl.setAttribute("aria-pressed", "false"); previewToggle.textContent = "Marcar para remover esta página"; }
+    else { state.removedPages[previewPageNum] = true; previewThumbEl.classList.add("removed"); previewThumbEl.setAttribute("aria-pressed", "true"); previewToggle.textContent = "Desmarcar — manter esta página"; }
+    updateThumbsCount();
   });
 
   /* Modais legais */
@@ -1433,8 +1517,9 @@ document.addEventListener("DOMContentLoaded", function(){
   });
   document.querySelectorAll(".modal").forEach(function(m){
     m.addEventListener("click", function(e){ if (e.target === m) m.classList.remove("open"); });
-    var c = m.querySelector("[data-close]");
-    if (c) c.addEventListener("click", function(){ m.classList.remove("open"); });
+    m.querySelectorAll("[data-close]").forEach(function(c){
+      c.addEventListener("click", function(){ m.classList.remove("open"); });
+    });
   });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach(function(m){ m.classList.remove("open"); });
