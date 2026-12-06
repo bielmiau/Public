@@ -2953,7 +2953,7 @@ Object.assign(processors, {
     var a = numVal("pct-a", NaN), b = numVal("pct-b", NaN);
     if (isNaN(a) || isNaN(b)) { toast("Informe os dois valores para calcular.", true); hideProgress(); return Promise.resolve(); }
     setProgress(50, "Calculando…");
-    var lines = ["Calculadora de porcentagem — Pronto PDF", ""], res;
+    var lines = ["Calculadora de porcentagem — Pronto PDF", ""], res, resumo = null;
     if (mode === "de") {
       res = a / 100 * b;
       lines.push(fmtNum(a, 2) + "% de " + fmtNum(b, 2) + " = " + fmtNum(res, 2));
@@ -2970,13 +2970,14 @@ Object.assign(processors, {
       lines.push((tipo === "desconto" ? "Desconto" : "Aumento") + " de " + fmtNum(a, 2) + "% sobre " + fmtNum(b, 2) + ":");
       lines.push("Valor do " + (tipo === "desconto" ? "desconto" : "aumento") + ": " + fmtNum(delta, 2));
       lines.push("Valor final: " + fmtNum(res, 2));
+      resumo = (tipo === "desconto" ? "Desconto" : "Aumento") + " de " + fmtNum(a, 2) + "% sobre " + fmtNum(b, 2) + ": " + (tipo === "desconto" ? "desconto" : "aumento") + " de " + fmtNum(delta, 2) + " · valor final " + fmtNum(res, 2);
     } else {
       if (!a) { toast("O valor inicial não pode ser zero.", true); hideProgress(); return Promise.resolve(); }
       res = (b - a) / a * 100;
       lines.push("De " + fmtNum(a, 2) + " para " + fmtNum(b, 2) + ": variação de " + fmtNum(res, 2) + "% (" + (res >= 0 ? "aumento" : "queda") + " de " + fmtNum(Math.abs(b - a), 2) + ")");
       lines.push("Conta: (" + fmtNum(b, 2) + " − " + fmtNum(a, 2) + ") ÷ " + fmtNum(a, 2) + " × 100 = " + fmtNum(res, 2) + "%");
     }
-    utilDeliver(lines.join("\n"), "calculo-porcentagem.txt", lines[2] || lines[1]);
+    utilDeliver(lines.join("\n"), "calculo-porcentagem.txt", resumo || lines[2] || lines[1]);
     return Promise.resolve();
   },
   imccalc: function(){
