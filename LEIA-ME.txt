@@ -22,20 +22,16 @@ O QUE VEM NESTE ZIP:
 - assets/logo.svg (logo profissional do Pronto PDF)
 - assets/i18n-long.js (tradução completa do conteúdo longo para EN, ES, FR, DE e IT)
 - assets/guias/ — 6 guias em páginas separadas
-- assets/ferramentas/ — 179 ferramentas, cada uma em sua própria página
-  (159 anteriores + 20 novas: dividir PDF a cada N páginas (com ZIP),
-  extrair últimas páginas do PDF, carimbo APROVADO/CONFIDENCIAL/
-  personalizado no PDF, assinar PDF com texto digitado, ajustar brilho/
-  contraste/saturação da imagem ao vivo, juntar imagens lado a lado,
-  dividir imagem em grade, foto preto e branco com limiar, remover fundo
-  branco da imagem com transparência, juntar áudios, aumentar volume do
-  áudio até 3x, gerador de tons de 20 Hz a 20 kHz, nota do ENEM com pesos
-  do curso, juros de atraso com multa e mora, conversor de temperatura,
-  frequência de palavras, validador de cartão por Luhn, gerador de código
-  de barras (CODE128/EAN-13/CODE39/UPC), velocidade média com pace e
-  inverter texto)
-- Novidades desta versão: 179 ferramentas; tradução do conteúdo longo
-  ampliada (332 textos novos nos 6 idiomas); sitemap com 186 URLs;
+- assets/ferramentas/ — 200 ferramentas, cada uma em sua própria página
+  (179 anteriores + 21 novas: sobrepor PDF, espelhar páginas do PDF,
+  extrair links do PDF, adicionar sumário ao PDF, criar campos de
+  formulário no PDF, WebP para PNG, PNG para JPG, adicionar texto na
+  imagem, desfocar partes da imagem, criar vídeo com fotos, inverter
+  áudio, conversor de áudio, ruído branco, Imposto de Renda 2026, FGTS,
+  Décimo Terceiro, gerador de recibo, calculadora de áreas, contagem
+  regressiva, contador de linhas e sorteador de times)
+- Novidades desta versão: 200 ferramentas; tradução do conteúdo longo
+  ampliada (414 textos novos nos 6 idiomas); sitemap com 207 URLs;
   .nojekyll na raiz.
 
 AdSense já configurado em todas as páginas:
