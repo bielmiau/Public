@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pronto PDF">
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#E8490F"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="none" stroke="#101613" stroke-opacity=".18" stroke-width="3"/>
+  <path d="M21 7h14.2L46 17.8V53a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4z" fill="#FFFFFF"/>
+  <path d="M35.2 7v10.8H46z" fill="#FFC531"/>
+  <rect x="22.5" y="27" width="19" height="3.6" rx="1.8" fill="#101613"/>
+  <rect x="22.5" y="33.4" width="13.5" height="3.6" rx="1.8" fill="#101613" opacity=".45"/>
+  <path d="M23.5 45.5l4.6 4.6L38 40.4" fill="none" stroke="#E8490F" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
