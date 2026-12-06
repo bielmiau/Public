@@ -22,19 +22,20 @@ O QUE VEM NESTE ZIP:
 - assets/logo.svg (logo profissional do Pronto PDF)
 - assets/i18n-long.js (tradução completa do conteúdo longo para EN, ES, FR, DE e IT)
 - assets/guias/ — 6 guias em páginas separadas
-- assets/ferramentas/ — 159 ferramentas, cada uma em sua própria página
-  (131 anteriores + 28 novas: capa com imagem no PDF, juntar PDF
-  alternando páginas frente/verso, remover páginas duplicadas do PDF,
-  extrair páginas por palavra-chave, preencher formulário PDF, marca
-  d'água com logo no PDF, gerador de memes, foto em desenho a lápis,
-  imagem para ASCII art, comparador antes/depois, remover dados EXIF,
-  gravador de voz, cortar áudio, metrônomo, QR Code Pix (BR Code),
-  letras para Instagram, código Morse, somar dias a uma data, fuso
-  horário, regra de três composta, medidas de cozinha, calculadora de
-  festa, idade do cachorro, teste de digitação, gerador de UUID, URL
-  encode/decode, gerador de gradiente CSS e decodificador JWT)
-- Novidades desta versão: 159 ferramentas; tradução do conteúdo longo
-  ampliada (672 textos novos nos 6 idiomas); sitemap com 166 URLs;
+- assets/ferramentas/ — 179 ferramentas, cada uma em sua própria página
+  (159 anteriores + 20 novas: dividir PDF a cada N páginas (com ZIP),
+  extrair últimas páginas do PDF, carimbo APROVADO/CONFIDENCIAL/
+  personalizado no PDF, assinar PDF com texto digitado, ajustar brilho/
+  contraste/saturação da imagem ao vivo, juntar imagens lado a lado,
+  dividir imagem em grade, foto preto e branco com limiar, remover fundo
+  branco da imagem com transparência, juntar áudios, aumentar volume do
+  áudio até 3x, gerador de tons de 20 Hz a 20 kHz, nota do ENEM com pesos
+  do curso, juros de atraso com multa e mora, conversor de temperatura,
+  frequência de palavras, validador de cartão por Luhn, gerador de código
+  de barras (CODE128/EAN-13/CODE39/UPC), velocidade média com pace e
+  inverter texto)
+- Novidades desta versão: 179 ferramentas; tradução do conteúdo longo
+  ampliada (332 textos novos nos 6 idiomas); sitemap com 186 URLs;
   .nojekyll na raiz.
 
 AdSense já configurado em todas as páginas:
