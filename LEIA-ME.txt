@@ -22,19 +22,20 @@ O QUE VEM NESTE ZIP:
 - assets/logo.svg (logo profissional do Pronto PDF)
 - assets/i18n-long.js (tradução completa do conteúdo longo para EN, ES, FR, DE e IT)
 - assets/guias/ — 6 guias em páginas separadas
-- assets/ferramentas/ — 131 ferramentas, cada uma em sua própria página
-  (107 anteriores + 24 novas: páginas ímpares e pares do PDF, duplicar
-  páginas, remover metadados do PDF, contar palavras do PDF, PDF para
-  Markdown, adicionar margens ao PDF, foto 3x4 com folha A4, pixelizar
-  e borrar imagem, borda em imagem, SVG para PNG, paleta de cores da
-  imagem, ajustar imagem para redes sociais, calculadora de rescisão
-  CLT, calculadora de horas extras, calculadora de juros simples,
-  calculadora de média ponderada, valor-hora freelancer, calculadora
-  de tinta, calculadora de piso, calculadora de calorias (TMB),
-  sorteador de bingo, texto para binário, gerador de assinatura de
-  e-mail, validador de placa)
-- Novidades desta versão: 131 ferramentas; tradução do conteúdo longo
-  ampliada (cerca de 3.056 textos); sitemap com 138 URLs; .nojekyll na raiz.
+- assets/ferramentas/ — 159 ferramentas, cada uma em sua própria página
+  (131 anteriores + 28 novas: capa com imagem no PDF, juntar PDF
+  alternando páginas frente/verso, remover páginas duplicadas do PDF,
+  extrair páginas por palavra-chave, preencher formulário PDF, marca
+  d'água com logo no PDF, gerador de memes, foto em desenho a lápis,
+  imagem para ASCII art, comparador antes/depois, remover dados EXIF,
+  gravador de voz, cortar áudio, metrônomo, QR Code Pix (BR Code),
+  letras para Instagram, código Morse, somar dias a uma data, fuso
+  horário, regra de três composta, medidas de cozinha, calculadora de
+  festa, idade do cachorro, teste de digitação, gerador de UUID, URL
+  encode/decode, gerador de gradiente CSS e decodificador JWT)
+- Novidades desta versão: 159 ferramentas; tradução do conteúdo longo
+  ampliada (672 textos novos nos 6 idiomas); sitemap com 166 URLs;
+  .nojekyll na raiz.
 
 AdSense já configurado em todas as páginas:
 editor ca-pub-8490650242575358, slot In-feed 4601975317 (página inicial)
