@@ -3376,5 +3376,21 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 
 </script>
+<script>
+function goHome(){ window.location.href = "../../index.html#ferramentas"; }
+document.addEventListener("DOMContentLoaded", function(){
+  openTool("wordcount");
+  var mini = document.getElementById("mini-tools");
+  if (mini) {
+    mini.innerHTML = "";
+    TOOLS.filter(function(x){ return x.id !== "wordcount"; }).slice(0, 8).forEach(function(x){
+      var a = document.createElement("a");
+      a.href = TOOL_PAGES[x.id];
+      a.innerHTML = '<span class="ic">' + ICONS[x.icon] + '</span>' + x.name;
+      mini.appendChild(a);
+    });
+  }
+});
+</script>
 </body>
 </html>
