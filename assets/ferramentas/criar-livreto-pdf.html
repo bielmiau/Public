@@ -36,8 +36,9 @@
 <link rel="icon" type="image/svg+xml" href="../logo.svg" />
 <link rel="apple-touch-icon" href="../logo.svg" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8490650242575358" crossorigin="anonymous"></script>
+<script>/* Anúncios personalizados só com aceite no aviso de cookies: sem aceite guardado, o AdSense trabalha em modo não personalizado. */(function(){var v=null;try{var m=document.cookie.match(/(?:^|; )prontopdf_cookie_consent=([^;]*)/);if(m)v=decodeURIComponent(m[1]);}catch(e){}if(!v){try{v=window.localStorage.getItem("prontopdf_cookie_consent");}catch(e){}}(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=(v==="accepted")?0:1;})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Criar livreto (booklet) — Pronto PDF", "url": "https://prontopdf.com.br/assets/ferramentas/criar-livreto-pdf.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "description": "Transforme um PDF comum em livreto pronto para imprimir frente e verso, dobrar e grampear: as páginas são reordenadas e colocadas duas por folha. Grátis e sem upload."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como configuro a impressora?", "acceptedAnswer": {"@type": "Answer", "text": "Escolha frente e verso (duplex) com virada pela borda curta — em folhas em paisagem, é a opção “virar na borda curta”. Sem duplex, imprima primeiro as folhas ímpares, recoloque a pilha e imprima as pares."}}, {"@type": "Question", "name": "Por que entraram páginas em branco no fim?", "acceptedAnswer": {"@type": "Answer", "text": "Um livreto é feito de cadernos de 4 páginas (uma folha dobrada). Quando o documento não é múltiplo de 4, as páginas que faltam ficam em branco no fim — elas caem nas últimas páginas do livreto."}}, {"@type": "Question", "name": "Posso fazer um livreto de um PDF com páginas de tamanhos diferentes?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Cada página é reduzida ou ampliada proporcionalmente para caber na sua metade da folha, sem distorcer."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como configuro a impressora?", "acceptedAnswer": {"@type": "Answer", "text": "Escolha frente e verso (duplex) com virada pela borda curta — em folhas em paisagem, é a opção “virar na borda curta”. Sem duplex, imprima primeiro as folhas ímpares, recoloque a pilha e imprima as pares."}}, {"@type": "Question", "name": "Por que entraram páginas em branco no fim?", "acceptedAnswer": {"@type": "Answer", "text": "Um livreto é feito de cadernos de 4 páginas (uma folha dobrada). Quando o documento não é múltiplo de 4, as páginas que faltam ficam em branco no fim — elas caem nas últimas páginas do livreto."}}, {"@type": "Question", "name": "Posso fazer um livreto de um PDF com páginas de tamanhos diferentes?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Cada página é reduzida ou ampliada proporcionalmente para caber na sua metade da folha, sem distorcer."}}, {"@type": "Question", "name": "O que Criar livreto (booklet) entrega quando termina?", "acceptedAnswer": {"@type": "Answer", "text": "Ao terminar, você tem em mãos um novo PDF pronto para baixar — o arquivo original não é alterado."}}, {"@type": "Question", "name": "Criar livreto (booklet) tem algum limite?", "acceptedAnswer": {"@type": "Answer", "text": "O limite prático é a memória do seu aparelho, porque o processamento é local e sem upload. Arquivos enormes ou com centenas de páginas podem demorar em celulares simples; PDFs com senha de abertura precisam ser desbloqueados antes."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://prontopdf.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://prontopdf.com.br/#ferramentas"}, {"@type": "ListItem", "position": 3, "name": "Criar livreto (booklet)", "item": "https://prontopdf.com.br/assets/ferramentas/criar-livreto-pdf.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -242,8 +243,80 @@ table{max-width:100%}
   .cookie{max-height:calc(100dvh - 20px);overflow-y:auto}
 }
 </style>
+<style>/* Banner de cookies compacto no celular: texto e botões menores, sem cobrir as ferramentas */
+@media (max-width:640px){.cookie{padding:12px}.cookie p{font-size:.84rem;line-height:1.45;margin:0 0 8px}.cookie .row{gap:8px;flex-wrap:nowrap}.cookie .row .btn{flex:1 1 0;min-height:48px;padding:8px 6px;font-size:.78rem;line-height:1.25}}</style>
+<style id="pp-layout-css">
+/* ===== Layout próprio desta página — variante exclusiva do Pronto PDF ===== */
+body.lv-w1 .wrap{max-width:1000px}
+body.lv-w2 .wrap{max-width:1320px}
+/* Cabeçalho da ferramenta — família A */
+body.lv-h1 .hero-tool{text-align:center}
+body.lv-h1 .hero-tool .lead{margin-left:auto;margin-right:auto}
+body.lv-h2 .hero-tool{background:var(--accent-soft);border:2px solid var(--ink);border-radius:var(--radius);padding:24px 22px;margin-top:16px;box-shadow:var(--shadow)}
+body.lv-h3 .hero-tool{position:relative;padding-top:36px}
+body.lv-h3 .hero-tool::before{content:"N\00BA  " attr(data-num);position:absolute;top:6px;left:0;background:var(--yellow);color:#101613;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.78rem;padding:5px 10px;border:2px solid var(--ink);border-radius:4px;transform:rotate(-2deg)}
+body.lv-h3 .hero-tool h1{text-transform:uppercase}
+body.lv-h4 .hero-tool{display:grid;grid-template-columns:1.15fr .85fr;gap:6px 28px;align-items:end}
+body.lv-h4 .hero-tool .lead{margin-top:0}
+@media(max-width:760px){body.lv-h4 .hero-tool{grid-template-columns:1fr}}
+body.lv-h5 .hero-tool h1{border-bottom:5px solid var(--brand);padding-bottom:12px;text-transform:uppercase;letter-spacing:0}
+body.lv-h5 .hero-tool .lead{max-width:600px}
+/* Painel da área de trabalho — família A */
+body.lv-c1 .tool-card{box-shadow:-6px 6px 0 rgba(16,22,19,.9)}
+@media (prefers-color-scheme:dark){body.lv-c1 .tool-card{box-shadow:-6px 6px 0 rgba(0,0,0,.55)}}
+body.lv-c2 .tool-card{box-shadow:none;border:1.5px solid var(--line);border-radius:16px}
+body.lv-c3 .tool-card{border-radius:0;border-top:7px solid var(--brand)}
+/* Passos (Como usar) — família A */
+body.lv-s1 section.lv-steps .steps{grid-template-columns:1fr}
+body.lv-s1 section.lv-steps .step{display:grid;grid-template-columns:118px 1fr;column-gap:14px}
+body.lv-s1 section.lv-steps .step .num{grid-row:span 2;font-size:1.02rem}
+@media(max-width:640px){body.lv-s1 section.lv-steps .step{grid-template-columns:1fr}body.lv-s1 section.lv-steps .step .num{grid-row:auto}}
+body.lv-s2 section.lv-steps .step{background:var(--accent-soft);border-color:var(--ink)}
+body.lv-s2 section.lv-steps .step .num{background:var(--ink);color:var(--bg);display:inline-block;padding:3px 9px;border-radius:3px}
+/* Sobre — família A */
+@media(min-width:920px){body.lv-a1 section.lv-about{columns:2;column-gap:32px}body.lv-a1 section.lv-about h2{column-span:all}}
+/* FAQ — família A */
+body.lv-f1 section.lv-faq details{background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:12px 2px}
+body.lv-f2 section.lv-faq{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+body.lv-f2 section.lv-faq h2{grid-column:1/-1}
+@media(max-width:760px){body.lv-f2 section.lv-faq{grid-template-columns:1fr}}
+/* Relacionadas — família A */
+body.lv-r1 section.lv-rel .rel{grid-template-columns:1fr}
+body.lv-r1 section.lv-rel .rel a{background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:12px 2px;display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+body.lv-r1 section.lv-rel .rel a h3{flex:none}
+body.lv-r1 section.lv-rel .rel a p{text-align:right}
+body.lv-r2 section.lv-rel .rel a{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.lv-r2 section.lv-rel .rel a p{color:var(--ink-3)}
+body.lv-r2 section.lv-rel .rel a:hover{border-color:var(--brand)}
+/* Títulos de seção — as duas famílias */
+body.lv-g1 section.block h2,body.lv-g1 .tool-about h2,body.lv-g1 .tool-faq h2{border-left:6px solid var(--brand);padding-left:12px}
+body.lv-g2 section.block h2,body.lv-g2 .tool-about h2,body.lv-g2 .tool-faq h2{font-family:"IBM Plex Mono",monospace;font-size:1.04rem;text-transform:uppercase;letter-spacing:.07em;border-bottom:2px solid var(--line);padding-bottom:9px}
+/* Trilho lateral (relacionadas ao lado do conteúdo) — família A */
+.lv-cols{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:26px;align-items:start}
+.lv-col-side{position:sticky;top:92px}
+.lv-col-side section.block{padding-top:26px}
+.lv-col-side .rel{grid-template-columns:1fr}
+@media(max-width:920px){.lv-cols{grid-template-columns:1fr}.lv-col-side{position:static}}
+/* Cabeçalho da ferramenta — família B */
+body.lv-bh1 .tool-head{flex-direction:column;align-items:center;text-align:center}
+body.lv-bh1 .tool-head p{margin-left:auto;margin-right:auto}
+body.lv-bh2 .tool-head{flex-direction:row-reverse;justify-content:space-between}
+body.lv-bh3 .tool-head{background:var(--accent-soft);border:2px solid var(--ink);border-radius:6px;padding:18px;margin-top:14px}
+body.lv-bi1 .tool-head .ic{background:var(--brand);color:#fff}
+/* Barra lateral à esquerda — família B */
+@media(min-width:1024px){
+body.lv-side1 .workspace{grid-template-columns:320px 1fr}
+body.lv-side1 .workspace>.panel{grid-column:2;grid-row:1}
+body.lv-side1 .workspace>aside.side{grid-column:1;grid-row:1}
+}
+/* Painéis — família B */
+body.lv-bp1 .panel{border-radius:14px}
+body.lv-bp2 .panel{border-top:6px solid var(--brand)}
+body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
+</style>
+<style id="pp-palette">/* Paleta exclusiva desta página: mostarda */:root{--brand:#A66E00;--brand-dark:#8A5C00;--brand-soft:#F7ECD2;--accent:#6B4226;--accent-soft:#EFE6DA;--ok:#6B4226;--ok-soft:#EFE6DA}@media (prefers-color-scheme:dark){:root{--brand:#E3A81C;--brand-dark:#E3A81C;--brand-soft:#38300F;--accent:#C89B6A;--accent-soft:#2E2115;--ok:#C89B6A;--ok-soft:#2E2115}}</style>
 </head>
-<body>
+<body class="lv-p2 lv-h3 lv-c3 lv-w1 lv-s1 lv-a1 lv-f1 lv-r1 lv-g1 lv-o2 lv-rail0">
 <header class="site"><div class="wrap header-in">
 <a class="brand" href="../../index.html" aria-label="Pronto PDF — página inicial"><span class="mark">P!</span><span>Pronto<em>PDF</em></span></a>
 <nav class="main" aria-label="Navegação principal">
@@ -257,7 +330,7 @@ table{max-width:100%}
 </div></header>
 <main class="wrap">
 <nav class="crumb" aria-label="Trilha de navegação"><a href="../../index.html">Início</a> › <a href="../../index.html#ferramentas">Ferramentas</a> › <span aria-current="page">Criar livreto (booklet)</span></nav>
-<div class="hero-tool"><h1>Criar livreto (booklet)</h1><p class="lead">Reordene as páginas do PDF no formato de livreto: imprima frente e verso, dobre no meio e grampeie — a leitura fica na ordem certa.</p></div>
+<div class="hero-tool" data-num="79"><h1>Criar livreto (booklet)</h1><p class="lead">Reordene as páginas do PDF no formato de livreto: imprima frente e verso, dobre no meio e grampeie — a leitura fica na ordem certa.</p></div>
 <div class="tool-card">
 <div class="dz" id="dz">
 <h3>Arraste seu PDF aqui</h3>
@@ -286,10 +359,16 @@ table{max-width:100%}
 </div>
 </div>
 <div class="ad-slot" aria-hidden="true"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8490650242575358" data-ad-slot="1975811974" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
-<section class="block"><h2>Como usar</h2><div class="steps"><div class="step"><span class="num">PASSO 1</span><h3>Selecione o PDF</h3><p>O documento na ordem normal de leitura: apostila, cartilha, revista, TCC ou manual.</p></div><div class="step"><span class="num">PASSO 2</span><h3>Escolha a folha</h3><p>A4 é o padrão das impressoras caseiras; A3 gera um livreto de tamanho A4 ao dobrar.</p></div><div class="step"><span class="num">PASSO 3</span><h3>Imprima, dobre e grampeie</h3><p>Frente e verso virando pela borda curta, dobre a pilha no meio e grampeie na lombada.</p></div></div></section>
-<section class="block"><h2>Sobre esta ferramenta</h2><p>Imprimir um livreto não é só “duas páginas por folha”: para a leitura ficar certa depois da dobra, as páginas precisam ser reordenadas — a última folha impressa carrega a primeira e a última página do documento, e assim por diante. Essa reorganização se chama imposição, e é o que esta ferramenta faz automaticamente, colocando duas páginas por folha em paisagem, com margem para a dobra e o grampo.</p><p>O resultado serve para apostilas, cartilhas de igreja e de escola, revistas independentes, cardápios e manuais internos. Se o total de páginas não for múltiplo de 4, folhas em branco completam o caderno no fim do livreto — é assim mesmo que as gráficas trabalham. Todo o processamento acontece no seu navegador.</p></section>
-<section class="block faq"><h2>Perguntas frequentes</h2><details><summary>Como configuro a impressora?</summary><p>Escolha frente e verso (duplex) com virada pela borda curta — em folhas em paisagem, é a opção “virar na borda curta”. Sem duplex, imprima primeiro as folhas ímpares, recoloque a pilha e imprima as pares.</p></details><details><summary>Por que entraram páginas em branco no fim?</summary><p>Um livreto é feito de cadernos de 4 páginas (uma folha dobrada). Quando o documento não é múltiplo de 4, as páginas que faltam ficam em branco no fim — elas caem nas últimas páginas do livreto.</p></details><details><summary>Posso fazer um livreto de um PDF com páginas de tamanhos diferentes?</summary><p>Pode. Cada página é reduzida ou ampliada proporcionalmente para caber na sua metade da folha, sem distorcer.</p></details></section>
-<section class="block"><h2>Ferramentas relacionadas</h2><div class="rel"><a href="paginas-por-folha-pdf.html"><h3>Páginas por folha (N-up)</h3><p>Coloque 2, 4 ou 6 páginas do PDF em cada folha A4 e economize papel.</p></a><a href="separar-paginas-duplas.html"><h3>Separar páginas duplas do PDF</h3><p>Divida folhas digitalizadas com duas páginas em páginas individuais.</p></a><a href="inverter-ordem-pdf.html"><h3>Inverter ordem das páginas</h3><p>Vire o documento de trás para frente com um clique.</p></a><a href="redimensionar-paginas-pdf.html"><h3>Redimensionar páginas do PDF</h3><p>Padronize as folhas em A4, A5, Carta ou Ofício.</p></a></div></section>
+<section class="block lv-steps"><h2>Como usar</h2><div class="steps"><div class="step"><span class="num">PASSO 1</span><h3>Selecione o PDF</h3><p>O documento na ordem normal de leitura: apostila, cartilha, revista, TCC ou manual.</p></div><div class="step"><span class="num">PASSO 2</span><h3>Escolha a folha</h3><p>A4 é o padrão das impressoras caseiras; A3 gera um livreto de tamanho A4 ao dobrar.</p></div><div class="step"><span class="num">PASSO 3</span><h3>Imprima, dobre e grampeie</h3><p>Frente e verso virando pela borda curta, dobre a pilha no meio e grampeie na lombada.</p></div></div></section>
+<section class="block faq lv-faq"><h2>Perguntas frequentes</h2><details><summary>Como configuro a impressora?</summary><p>Escolha frente e verso (duplex) com virada pela borda curta — em folhas em paisagem, é a opção “virar na borda curta”. Sem duplex, imprima primeiro as folhas ímpares, recoloque a pilha e imprima as pares.</p></details><details><summary>Por que entraram páginas em branco no fim?</summary><p>Um livreto é feito de cadernos de 4 páginas (uma folha dobrada). Quando o documento não é múltiplo de 4, as páginas que faltam ficam em branco no fim — elas caem nas últimas páginas do livreto.</p></details><details><summary>Posso fazer um livreto de um PDF com páginas de tamanhos diferentes?</summary><p>Pode. Cada página é reduzida ou ampliada proporcionalmente para caber na sua metade da folha, sem distorcer.</p></details><details><summary>O que Criar livreto (booklet) entrega quando termina?</summary><p>Ao terminar, você tem em mãos um novo PDF pronto para baixar — o arquivo original não é alterado.</p></details><details><summary>Criar livreto (booklet) tem algum limite?</summary><p>O limite prático é a memória do seu aparelho, porque o processamento é local e sem upload. Arquivos enormes ou com centenas de páginas podem demorar em celulares simples; PDFs com senha de abertura precisam ser desbloqueados antes.</p></details></section>
+<section class="block lv-about"><h2>Sobre esta ferramenta</h2><p>Imprimir um livreto não é só “duas páginas por folha”: para a leitura ficar certa depois da dobra, as páginas precisam ser reordenadas — a última folha impressa carrega a primeira e a última página do documento, e assim por diante. Essa reorganização se chama imposição, e é o que esta ferramenta faz automaticamente, colocando duas páginas por folha em paisagem, com margem para a dobra e o grampo.</p><p>O resultado serve para apostilas, cartilhas de igreja e de escola, revistas independentes, cardápios e manuais internos. Se o total de páginas não for múltiplo de 4, folhas em branco completam o caderno no fim do livreto — é assim mesmo que as gráficas trabalham. Todo o processamento acontece no seu navegador.</p><h3>Entradas e saídas</h3>
+<p>O que você fornece: um arquivo PDF selecionado do seu aparelho. O que você recebe de volta: um novo PDF pronto para baixar — o arquivo original não é alterado. Como tudo roda no navegador, nada passa pela internet.</p>
+<h3>Limites e cuidados</h3>
+<p>Como não há servidor envolvido, quem define o limite é o seu aparelho: arquivos muito grandes consomem a memória do navegador e podem travar em dispositivos com pouca RAM. Se o PDF tiver senha de abertura, desbloqueie-o antes nesta mesma plataforma. O original fica intacto — você sempre baixa uma cópia nova.</p>
+<h3>Exemplo prático</h3>
+<p>Na prática: você selecione o PDF, escolha a folha e imprima, dobre e grampeie. O resultado é um novo PDF pronto para baixar — o arquivo original não é alterado.</p>
+</section>
+<section class="block lv-rel"><h2>Ferramentas relacionadas</h2><div class="rel"><a href="paginas-por-folha-pdf.html"><h3>Páginas por folha (N-up)</h3><p>Coloque 2, 4 ou 6 páginas do PDF em cada folha A4 e economize papel.</p></a><a href="separar-paginas-duplas.html"><h3>Separar páginas duplas do PDF</h3><p>Divida folhas digitalizadas com duas páginas em páginas individuais.</p></a><a href="inverter-ordem-pdf.html"><h3>Inverter ordem das páginas</h3><p>Vire o documento de trás para frente com um clique.</p></a><a href="redimensionar-paginas-pdf.html"><h3>Redimensionar páginas do PDF</h3><p>Padronize as folhas em A4, A5, Carta ou Ofício.</p></a></div></section>
 <div class="ad-slot" aria-hidden="true"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8490650242575358" data-ad-slot="1975811974" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </main>
 <footer class="site"><div class="wrap">
@@ -309,6 +388,8 @@ table{max-width:100%}
 </ul></div>
 <div><h4>Legal</h4><ul>
 <li><button class="linklike" data-modal="modal-privacidade" type="button">Política de Privacidade</button></li>
+<li><a href="../politica-de-privacidade.html">Política de Privacidade — página completa</a></li>
+<li><button class="linklike" id="cookie-settings" data-cookie-settings type="button">Configurações de cookies</button></li>
 <li><button class="linklike" data-modal="modal-termos" type="button">Termos de Uso</button></li>
 <li><button class="linklike" data-modal="modal-cookies" type="button">Política de Cookies</button></li>
 <li><button class="linklike" data-modal="modal-contato" type="button">Contato</button></li>
@@ -320,9 +401,8 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="sobre-t">Sobre nós</h2>
-    <p>O Pronto PDF nasceu com uma ideia simples: oferecer as ferramentas de PDF mais usadas do dia a dia de forma gratuita, rápida e respeitosa com a privacidade.</p>
-    <p>Diferente de serviços que exigem cadastro e enviam seus documentos para servidores, aqui todo o processamento acontece no seu próprio navegador. Isso significa documentos mais seguros, resultados mais rápidos e nenhum custo de servidor repassado para você.</p>
-    <p>O site é mantido por publicidade discreta, exibida em espaços próprios e sinalizados, sem pop-ups e sem interferir nas ferramentas.</p>
+    <p>O Pronto PDF oferece as ferramentas de PDF e as utilidades mais usadas do dia a dia de forma gratuita, rápida e respeitosa com a privacidade: todo o processamento acontece no seu próprio navegador, sem cadastro e sem envio de documentos para servidores.</p>
+    <p>O site é mantido por publicidade discreta, exibida em espaços próprios e sinalizados, sem pop-ups e sem interferir nas ferramentas. Conheça todas as ferramentas na <a href="../../index.html#ferramentas">página inicial</a>.</p>
   </div>
 </div>
 
@@ -330,9 +410,7 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="contato-t">Contato</h2>
-    <p>Dúvidas, sugestões de novas ferramentas ou assuntos comerciais e de publicidade:</p>
-    <p><a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a></p>
-    <p>Para parcerias e mídia, escreva para <a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a>.</p>
+    <p>Dúvidas, sugestões de novas ferramentas ou assuntos comerciais e de publicidade: <a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a></p>
     <p>Respondemos em dias úteis. Como não coletamos dados dos seus arquivos, não conseguimos recuperar documentos processados — eles nunca chegam até nós.</p>
   </div>
 </div>
@@ -341,19 +419,9 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="priv-t">Política de Privacidade</h2>
-    <p>Última atualização: 4 de dezembro de 2026.</p>
-    <h3>1. Seus arquivos</h3>
-    <p>Todos os arquivos que você processa neste site são manipulados exclusivamente no seu navegador, na memória do seu dispositivo. Nenhum arquivo, página ou conteúdo de documento é enviado, transmitido ou armazenado em servidores nossos ou de terceiros.</p>
-    <h3>2. Dados que não coletamos</h3>
-    <p>Não exigimos cadastro e não coletamos nome, e-mail, documentos de identidade ou o conteúdo dos seus arquivos para o uso das ferramentas.</p>
-    <h3>3. Publicidade e cookies de terceiros</h3>
-    <p>Este site exibe anúncios fornecidos pelo Google AdSense. O Google e seus parceiros podem usar cookies para exibir anúncios com base nas suas visitas a este e a outros sites. Você pode desativar a publicidade personalizada nas Configurações de Anúncios do Google (adssettings.google.com) e saber mais em policies.google.com/technologies/ads.</p>
-    <h3>4. Medição de audiência</h3>
-    <p>Podemos usar ferramentas de análise de audiência de forma agregada e anônima (páginas visitadas, tipo de dispositivo) apenas para melhorar o serviço.</p>
-    <h3>5. Seus direitos (LGPD)</h3>
-    <p>Nos termos da Lei nº 13.709/2018 (LGPD), você tem direito a confirmar a existência de tratamento de dados, acessar e eliminar dados pessoais. Como não mantemos banco de dados de usuários das ferramentas, em geral não há dados pessoais seus sob nossa guarda. Para qualquer solicitação, use a página de Contato.</p>
-    <h3>6. Alterações</h3>
-    <p>Esta política pode ser atualizada; a versão vigente estará sempre disponível nesta página.</p>
+    <p><strong>Resumo:</strong> seus arquivos são processados só no seu navegador — nada é enviado ou guardado em servidores, não exigimos cadastro e não coletamos o conteúdo dos seus documentos. A política completa está na <a href="../politica-de-privacidade.html">página de Política de Privacidade</a>.</p>
+    <p><strong>Publicidade:</strong> fornecedores terceiros, incluindo o Google (AdSense), usam cookies para exibir anúncios com base nas suas visitas a este e a outros sites. Anúncios personalizados só aparecem com o seu aceite no aviso de cookies; você pode mudar ou revogar a escolha em “Configurações de cookies”, no rodapé, desativar a personalização nas <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configurações de Anúncios do Google</a> ou em <a href="https://www.aboutads.info" target="_blank" rel="noopener">www.aboutads.info</a>, e ver <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">como o Google usa informações de sites parceiros</a>.</p>
+    <p><strong>Audiência e direitos:</strong> a medição de audiência (Google Analytics) é agregada e só acontece com o seu consentimento. Seus direitos seguem a LGPD (Lei nº 13.709/2018). Última atualização: 6 de dezembro de 2026.</p>
   </div>
 </div>
 
@@ -361,17 +429,8 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="termos-t">Termos de Uso</h2>
-    <p>Última atualização: 4 de dezembro de 2026.</p>
-    <h3>1. O serviço</h3>
-    <p>O Pronto PDF (prontopdf.com.br) oferece ferramentas gratuitas de manipulação de arquivos PDF e imagens, executadas no navegador do usuário, sem necessidade de cadastro.</p>
-    <h3>2. Uso permitido</h3>
-    <p>Você pode usar as ferramentas para fins pessoais e profissionais, sobre arquivos dos quais tenha direitos ou autorização. É vedado o uso para fins ilícitos.</p>
-    <h3>3. Responsabilidade pelos arquivos</h3>
-    <p>Como o processamento é local, você é o único responsável pelos arquivos utilizados e pelos resultados gerados. Recomendamos manter cópias dos arquivos originais.</p>
-    <h3>4. Disponibilidade e garantias</h3>
-    <p>O serviço é fornecido “como está”, sem garantia de disponibilidade contínua. Podemos alterar, suspender ou encerrar ferramentas a qualquer momento.</p>
-    <h3>5. Propriedade intelectual</h3>
-    <p>A marca, o layout e o conteúdo deste site são protegidos. Os arquivos que você processa continuam sendo exclusivamente seus.</p>
+    <p><strong>Resumo:</strong> o Pronto PDF oferece ferramentas gratuitas executadas no seu navegador, sem cadastro, para fins pessoais e profissionais, sobre arquivos seus ou que você tenha autorização para usar — é vedado o uso para fins ilícitos.</p>
+    <p>Como o processamento é local, você é o responsável pelos arquivos e pelos resultados: mantenha cópias dos originais. O serviço é fornecido “como está”, sem garantia de disponibilidade contínua, e ferramentas podem mudar ou ser encerradas. A marca, o layout e o conteúdo do site são protegidos; os arquivos que você processa continuam exclusivamente seus. Última atualização: 4 de dezembro de 2026.</p>
   </div>
 </div>
 
@@ -379,24 +438,17 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="cookies-t">Política de Cookies</h2>
-    <p>Última atualização: 4 de dezembro de 2026.</p>
-    <h3>Cookies essenciais</h3>
-    <p>As ferramentas em si não dependem de cookies para funcionar e não gravam seus arquivos em cookies ou armazenamento do navegador.</p>
-    <h3>Cookies de publicidade</h3>
-    <p>Fornecedores terceirizados, incluindo o Google, usam cookies para veicular anúncios com base em visitas anteriores a este ou a outros sites. O uso de cookies de publicidade pelo Google permite que ele e seus parceiros exibam anúncios com base nas suas visitas.</p>
-    <p>Você pode recusar os cookies não essenciais no aviso exibido ao acessar o site. Sua escolha (aceitar ou recusar) fica guardada por 12 meses neste navegador, em um cookie próprio de consentimento, e o aviso não volta a aparecer nesse período — ele só reaparece se você limpar os cookies do navegador. Você também pode gerenciar cookies a qualquer momento nas configurações do seu navegador.</p>
-    <h3>Como desativar</h3>
-    <ul>
-      <li>Publicidade personalizada do Google: adssettings.google.com</li>
-      <li>Cookies do navegador: configurações de privacidade do seu navegador</li>
-    </ul>
+    <p><strong>Resumo:</strong> as ferramentas não dependem de cookies e não gravam seus arquivos em cookies nem no armazenamento do navegador. Detalhes completos na <a href="../politica-de-privacidade.html">Política de Privacidade</a>.</p>
+    <p><strong>Publicidade:</strong> o Google e fornecedores terceiros usam cookies para veicular anúncios com base nas suas visitas a este e a outros sites. No aviso do site, você escolhe entre anúncios personalizados, apenas não personalizados ou recusar os cookies não essenciais; a escolha fica guardada por 12 meses neste navegador e pode ser mudada ou revogada a qualquer momento em “Configurações de cookies”, no rodapé.</p>
+    <p><strong>Como desativar:</strong> a personalização do Google em <a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a>, a de fornecedores terceiros em <a href="https://www.aboutads.info" target="_blank" rel="noopener">www.aboutads.info</a>, ou nas configurações de privacidade do seu navegador. Última atualização: 6 de dezembro de 2026.</p>
   </div>
 </div>
 
 <div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies">
-  <p>Usamos cookies de publicidade (Google AdSense) para manter o site gratuito. As ferramentas de PDF não usam cookies e seus arquivos nunca saem do seu aparelho. Veja a <button class="linklike" data-modal="modal-cookies" type="button" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0;min-height:36px;cursor:pointer;font:inherit">Política de Cookies</button>.</p>
+  <p>O Google e fornecedores terceiros usam cookies de publicidade (Google AdSense) para manter o site gratuito. Anúncios personalizados só com o seu aceite; sem ele, são não personalizados. Veja a <a href="../politica-de-privacidade.html" style="color:var(--brand);font-weight:700">Política de Privacidade</a> e a <button class="linklike" data-modal="modal-cookies" type="button" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0;min-height:36px;cursor:pointer;font:inherit">Política de Cookies</button>.</p>
   <div class="row">
-    <button class="btn" id="cookie-accept" type="button">Aceitar cookies</button>
+    <button class="btn" id="cookie-accept" type="button">Aceitar anúncios personalizados</button>
+    <button class="btn ghost" id="cookie-nonpersonalized" type="button">Só anúncios não personalizados</button>
     <button class="btn ghost" id="cookie-decline" type="button">Recusar</button>
   </div>
 </div>
@@ -545,9 +597,11 @@ $("#btn-process").addEventListener("click",function(){
     return (t && t[lang]) ? t[lang] : pt;
   }
   if (banner && !getConsent()) { setTimeout(function(){ banner.classList.add("show"); }, 1200); }
-  var ca = document.getElementById("cookie-accept"), cd = document.getElementById("cookie-decline");
+  var ca = document.getElementById("cookie-accept"), cd = document.getElementById("cookie-decline"), cnp = document.getElementById("cookie-nonpersonalized");
   if (ca) ca.addEventListener("click", function(){ setConsent("accepted"); banner.classList.remove("show"); if (typeof toast === "function") toast(trMsg("Preferência registrada. Obrigado!")); });
   if (cd) cd.addEventListener("click", function(){ setConsent("declined"); banner.classList.remove("show"); if (typeof toast === "function") toast(trMsg("Cookies não essenciais recusados.")); });
+  if (cnp) cnp.addEventListener("click", function(){ setConsent("nonpersonalized"); banner.classList.remove("show"); if (typeof toast === "function") toast(trMsg("Anúncios não personalizados ativados.")); });
+  document.addEventListener("click", function(e){ var st = e.target && e.target.closest ? e.target.closest("#cookie-settings") : null; if (st && banner) banner.classList.add("show"); });
 
   /* ===== Idiomas — seletor no cabeçalho + detecção automática.
      O conteúdo longo é traduzido pelo motor de ../i18n-long.js (__longApply);
@@ -588,6 +642,7 @@ $("#btn-process").addEventListener("click",function(){
   if (det !== "pt") applyLang(det);
 })();
 </script>
+<script src="../analytics.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
 </body>
 </html>
