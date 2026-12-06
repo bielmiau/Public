@@ -968,7 +968,7 @@ input[type="range"].rng{width:100%;min-height:36px}
     <p>As ferramentas em si não dependem de cookies para funcionar e não gravam seus arquivos em cookies ou armazenamento do navegador.</p>
     <h3>Cookies de publicidade</h3>
     <p>Fornecedores terceirizados, incluindo o Google, usam cookies para veicular anúncios com base em visitas anteriores a este ou a outros sites. O uso de cookies de publicidade pelo Google permite que ele e seus parceiros exibam anúncios com base nas suas visitas.</p>
-    <p>Você pode recusar os cookies não essenciais no aviso exibido ao acessar o site e pode gerenciar cookies a qualquer momento nas configurações do seu navegador.</p>
+    <p>Você pode recusar os cookies não essenciais no aviso exibido ao acessar o site. Sua escolha (aceitar ou recusar) fica guardada por 12 meses neste navegador, em um cookie próprio de consentimento, e o aviso não volta a aparecer nesse período — ele só reaparece se você limpar os cookies do navegador. Você também pode gerenciar cookies a qualquer momento nas configurações do seu navegador.</p>
     <h3>Como desativar</h3>
     <ul>
       <li>Publicidade personalizada do Google: adssettings.google.com</li>
@@ -1878,11 +1878,20 @@ document.addEventListener("DOMContentLoaded", function(){
     if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach(function(m){ m.classList.remove("open"); });
   });
 
-  /* Cookies (consentimento apenas em memória, durante a sessão) */
+  /* Cookies — a escolha fica guardada por 12 meses neste navegador (cookie de consentimento com path=/, válido para todo o site), para o aviso não voltar a cada visita */
   var banner = $("#cookie-banner");
-  setTimeout(function(){ banner.classList.add("show"); }, 1200);
-  $("#cookie-accept").addEventListener("click", function(){ banner.classList.remove("show"); toast("Preferência registrada. Obrigado!"); });
-  $("#cookie-decline").addEventListener("click", function(){ banner.classList.remove("show"); toast("Cookies não essenciais recusados."); });
+  var CONSENT_KEY = "prontopdf_cookie_consent";
+  function getConsent(){
+    try { var m = document.cookie.match(new RegExp("(?:^|; )" + CONSENT_KEY + "=([^;]*)")); if (m) return decodeURIComponent(m[1]); } catch(e){}
+    try { return window.localStorage.getItem(CONSENT_KEY); } catch(e){ return null; }
+  }
+  function setConsent(v){
+    try { var exp = new Date(); exp.setFullYear(exp.getFullYear() + 1); document.cookie = CONSENT_KEY + "=" + encodeURIComponent(v) + "; expires=" + exp.toUTCString() + "; path=/; SameSite=Lax"; } catch(e){}
+    try { window.localStorage.setItem(CONSENT_KEY, v); } catch(e){}
+  }
+  if (!getConsent()) { setTimeout(function(){ banner.classList.add("show"); }, 1200); }
+  $("#cookie-accept").addEventListener("click", function(){ setConsent("accepted"); banner.classList.remove("show"); toast("Preferência registrada. Obrigado!"); });
+  $("#cookie-decline").addEventListener("click", function(){ setConsent("declined"); banner.classList.remove("show"); toast("Cookies não essenciais recusados."); });
 });
 </script>
 <script>
