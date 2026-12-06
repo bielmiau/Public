@@ -22,17 +22,19 @@ O QUE VEM NESTE ZIP:
 - assets/logo.svg (logo profissional do Pronto PDF)
 - assets/i18n-long.js (tradução completa do conteúdo longo para EN, ES, FR, DE e IT)
 - assets/guias/ — 6 guias em páginas separadas
-- assets/ferramentas/ — 69 ferramentas, cada uma em sua própria página
-  (55 anteriores + 14 novas: calculadora de dias úteis, calculadora
-  MMC/MDC, conversor de bases, cronômetro, gerador de link do WhatsApp,
-  gerador de números aleatórios, número por extenso, páginas por folha
-  em PDF, PDF para CSV, regra de três, remover anotações do PDF,
-  remover páginas em branco, separar páginas duplas, simulador de
-  financiamento)
-- Novidades desta versão: correção do banner de cookies e rodapé de
-  Privacidade nas 26 páginas anteriores; tradução do conteúdo longo
-  ampliada (dicionário de 1.027 para 1.993 textos); sitemap com 76 URLs;
-  .nojekyll na raiz.
+- assets/ferramentas/ — 91 ferramentas, cada uma em sua própria página
+  (69 anteriores + 22 novas: assinar PDF com imagem, calculadora
+  científica, calculadora de combustível, calculadora de desconto,
+  calculadora de energia elétrica, calculadora de ovulação, calculadora
+  de pace, comparar textos, comprimir imagem, contador de caracteres,
+  contador de páginas PDF, converter imagem, criar livreto PDF, dividir
+  PDF por tamanho, extrair imagens do PDF, gerador de currículo, gerador
+  de hash, girar e espelhar imagem, imagem para Base64, inserir páginas
+  no PDF, redimensionar imagem, texto para voz)
+- Novidades desta versão: banner de consentimento de cookies e rodapé
+  de Privacidade em todas as 91 páginas de ferramentas; tradução do
+  conteúdo longo ampliada (dicionário de 1.993 para 2.564 textos);
+  sitemap com 98 URLs; .nojekyll na raiz.
 
 AdSense já configurado em todas as páginas:
 editor ca-pub-8490650242575358, slot In-feed 4601975317 (página inicial)
