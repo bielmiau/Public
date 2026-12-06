@@ -150,6 +150,98 @@ footer.site .fine{border-top:1px solid #2B332D;margin-top:22px;padding-top:14px;
 footer.site button.linklike{background:none;border:0;color:#C9D1C9;font:inherit;font-weight:600;padding:6px 0;cursor:pointer;min-height:36px;text-align:left}
 footer.site button.linklike:hover{color:var(--yellow)}
 </style>
+<style>
+/* ===== RESPONSIVO TOTAL — todas as larguras, todos os aparelhos ===== */
+/* Guardas globais: nada vaza da tela, mídia nunca estoura o contêiner */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+img,video,iframe,canvas,svg{max-width:100%}
+table{max-width:100%}
+.workspace>*,.hero>*,.foot-grid>*,.header-in>*,.grid>*,.guide-grid>*,.know-grid>*,.feat>*{min-width:0}
+.status,.big-result{overflow-wrap:anywhere}
+.ad-slot{max-width:100%;overflow:hidden}
+.ad-slot ins.adsbygoogle{max-width:100%}
+/* Áreas seguras (celulares com notch) */
+.cookie{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+/* Caixas de seleção e opções: linha inteira tocável, alvo grande */
+.check{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:9px 0;cursor:pointer;font-size:.94rem;font-weight:600;color:var(--ink-2);line-height:1.45}
+.check input[type="checkbox"],.check input[type="radio"]{width:22px;height:22px;min-width:22px;min-height:22px;margin:1px 0 0;accent-color:var(--brand);cursor:pointer}
+/* Cabeçalho: o menu nunca some — vira a segunda linha do cabeçalho */
+@media (max-width:900px){
+  .header-in{flex-wrap:wrap;row-gap:2px;padding-top:8px;padding-bottom:10px;min-height:0}
+  nav.main{display:flex;order:10;flex:1 1 100%;margin-left:0;flex-wrap:wrap;gap:2px}
+  nav.main a{flex:1 1 auto;justify-content:center;padding:10px 8px;font-size:.87rem;white-space:nowrap}
+}
+/* Sem zoom automático do iOS ao tocar num campo: fonte de 16px nos campos */
+@media (max-width:900px){
+  .field input[type="text"],.field input[type="number"],.field input[type="date"],.field input[type="password"],.field input[type="email"],.field input[type="tel"],.field input[type="url"],.field select,.field textarea,.searchbox input,.textout textarea{font-size:16px}
+}
+/* Alvos de toque confortáveis (44px ou mais) em telas de toque */
+@media (pointer:coarse){
+  .iconbtn{width:44px;height:44px;min-height:44px}
+  .chip{min-height:44px;padding-top:11px;padding-bottom:11px}
+  .seg button{min-height:44px;padding-top:11px;padding-bottom:11px}
+  .thumbs-size button{min-height:44px}
+  .header-in .lang-select{min-height:44px}
+  .header-in .theme-btn{width:44px;height:44px;min-height:44px}
+  .foot-grid a,.foot-grid button.linklike{min-height:44px}
+  .side .mini-tools button,.side .mini-tools a{min-height:48px}
+  .faq summary,.tool-details summary,.tool-faq summary{min-height:48px}
+  .field input[type="range"],input[type="range"].rng{min-height:44px}
+  .thumb .zoom-btn{width:44px;height:44px}
+}
+/* Tablets e telas médias: respiro lateral menor, painéis mais compactos */
+@media (max-width:1020px){
+  .privacy-panel{padding:32px 26px 24px}
+}
+/* Celulares: botões principais em largura total, modal e painéis compactos */
+@media (max-width:640px){
+  .actions .btn{width:100%}
+  .hero-ctas .btn-hero{flex:1 1 100%;justify-content:center}
+  .modal{padding:14px 8px}
+  .modal-card{padding:24px 18px}
+  .fileitem .iconbtn{width:40px;height:40px;min-height:40px}
+  /* Tabela comparativa vira cartões empilhados, sem corte e sem rolagem lateral */
+  .cmp-table{display:block;background:transparent;border:0;border-radius:0;overflow:visible}
+  .cmp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cmp-table tbody{display:block}
+  .cmp-table tr{display:block;background:var(--surface);border:2px solid var(--ink);border-radius:6px;margin-bottom:12px;padding:4px 0 8px}
+  .cmp-table th,.cmp-table td{display:block;border-bottom:0;padding:7px 14px;text-align:left}
+  .cmp-table tbody th{font-size:1rem;background:var(--surface-2);padding:10px 14px;margin-bottom:5px}
+  .cmp-table td::before{content:attr(data-th);display:block;font-family:"Archivo",sans-serif;font-weight:800;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+}
+/* Celulares pequenos (até 400px): tudo encaixa sem apertar */
+@media (max-width:400px){
+  .wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .foot-grid{grid-template-columns:1fr}
+  .panel{padding:18px 14px}
+  .dropzone{padding:28px 14px}
+  .tool-head{gap:12px}
+  .tool-head .ic{width:48px;height:48px}
+  .hero-visual{min-height:280px}
+  .header-in{gap:8px}
+  .header-in .lang-select{max-width:94px;font-size:.74rem;padding:8px 4px}
+  .brand{font-size:.92rem;gap:8px}
+  .brand .logo-img,.brand .mark{width:32px;height:32px}
+  .cookie{left:10px;right:10px;padding:14px}
+  .cookie .row .btn{flex:1 1 auto}
+  .util-stat .n{font-size:1.55rem}
+  .thumbs-toolbar{padding:10px}
+}
+/* Telas largas: aproveita o espaço sem esticar demais a leitura */
+@media (min-width:1600px){
+  .wrap{max-width:1380px}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .guide-grid{grid-template-columns:repeat(4,1fr)}
+  .glossary{grid-template-columns:repeat(4,1fr)}
+}
+/* Celular deitado (altura curta): banner de cookies rola por dentro */
+@media (max-height:480px) and (orientation:landscape){
+  .hero{padding-top:26px}
+  .cookie{max-height:calc(100dvh - 20px);overflow-y:auto}
+}
+</style>
 </head>
 <body>
 <header class="site"><div class="wrap header-in">
