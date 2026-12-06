@@ -2414,36 +2414,6 @@ Object.assign(processors, {
     }
     return next();
   },
-  pdf2word: function(){
-    var file = state.files[0];
-    setProgress(20, "Extraindo o texto do PDF…");
-    return pdfPageLines(file).then(function(pages){
-      var mode = state.segValues["word-mode"] || "pages";
-      var body = "";
-      var any = false;
-      pages.forEach(function(lines, i){
-        var paras = lines.filter(function(l){ return l.trim(); });
-        if (paras.length) any = true;
-        if (mode === "pages") {
-          body += '<div style="page-break-after:always"><p style="color:#888;font-size:10pt">— Página ' + (i + 1) + ' —</p>' + paras.map(function(l){ return "<p>" + escapeHtml(l) + "</p>"; }).join("") + "</div>";
-        } else {
-          body += '<p style="color:#888;font-size:10pt">— Página ' + (i + 1) + ' —</p>' + paras.map(function(l){ return "<p>" + escapeHtml(l) + "</p>"; }).join("");
-        }
-      });
-      if (!any) { toast("Nenhum texto encontrado — este PDF parece ser digitalizado. Use a ferramenta OCR primeiro.", true); hideProgress(); return null; }
-      var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + escapeHtml(baseName(file.name)) + '</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt;line-height:1.5}p{margin:0 0 8pt}</style></head><body>' + body + "<script>
-function goHome(){ window.location.href = "../../index.html#ferramentas"; }
-document.addEventListener("DOMContentLoaded", function(){
-  openTool("lottery");
-  var mini = document.getElementById("mini-tools");
-  if (mini) { mini.innerHTML = ""; TOOLS.filter(function(x){ return x.id !== "lottery"; }).slice(0, 8).forEach(function(x){ var a = document.createElement("a"); a.href = TOOL_PAGES[x.id]; a.innerHTML = '<span class="ic">' + ICONS[x.icon] + '</span>' + x.name; mini.appendChild(a); }); }
-});
-</script>
-</body></html>";
-      var blob = new Blob(["\ufeff" + html], { type: "application/msword" });
-      deliver(blob, baseName(file.name) + "-word.doc", "Documento Word editável gerado a partir de " + pages.length + " página(s) · " + fmtSize(blob.size));
-    });
-  },
   word2pdf: function(){
     var file = state.files[0];
     if (!window.JSZip) { toast("A biblioteca de leitura do Word ainda está carregando.", true); return Promise.resolve(); }
