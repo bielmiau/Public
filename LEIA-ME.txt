@@ -22,13 +22,21 @@ O QUE VEM NESTE ZIP:
 - assets/logo.svg (logo profissional do Pronto PDF)
 - assets/i18n-long.js (tradução completa do conteúdo longo para EN, ES, FR, DE e IT)
 - assets/guias/ — 6 guias em páginas separadas
-- assets/ferramentas/ — 29 ferramentas, cada uma em sua própria página
-  (19 de PDF + 10 utilidades: QR Code, gerador de senha, contador de
-  palavras, calculadoras de porcentagem/IMC/idade, sorteador de loteria,
-  conversor de texto, conversor de unidades, validador CPF/CNPJ)
-- Novidades desta versão: tradução completa do conteúdo longo em 5 idiomas,
-  PDF para Word gerando .docx nativo, SEO forte (hreflang, JSON-LD,
-  FAQ com 28 perguntas, sitemap com 36 URLs) e página 404.
+- assets/ferramentas/ — 55 ferramentas, cada uma em sua própria página
+  (29 anteriores + 26 novas: achatar PDF, adicionar páginas em branco,
+  Base64, calculadora de férias, calculadora de horas, calculadora de
+  juros compostos, calculadora de média, comparar PDF, dias entre datas,
+  editar metadados de PDF, extrair páginas de PDF, formatador JSON,
+  gerador de CPF/CNPJ, gerador de Lorem Ipsum, girar páginas selecionadas,
+  inverter ordem do PDF, números romanos, PDF em escala de cinza,
+  PDF para HTML, recortar PDF, redimensionar páginas de PDF, remover
+  linhas duplicadas, reordenar páginas, reparar PDF, sorteador de nomes,
+  tabuada)
+- Novidades desta versão: 26 ferramentas novas com página própria, título
+  e descrição únicos, texto explicativo, FAQ próprio, dados estruturados
+  e hreflang nos 6 idiomas; SEO forte (FAQ com 28 perguntas, sitemap
+  com 62 URLs); tradução completa do conteúdo longo em 5 idiomas;
+  PDF para Word gerando .docx nativo; página 404.
 
 AdSense já configurado em todas as páginas:
 editor ca-pub-8490650242575358, slot In-feed 4601975317 (página inicial)
