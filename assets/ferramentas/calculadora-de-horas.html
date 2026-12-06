@@ -121,7 +121,7 @@ section.block p{color:var(--ink-2);max-width:820px}
 .rel a:hover{border-color:var(--brand)}
 .rel a h3{font-size:1rem;margin-bottom:4px}.rel a p{font-size:.88rem;color:var(--ink-2);margin:0}
 footer.site{background:#101613;color:#C9D1C9;margin-top:44px;padding:34px 0 26px;border-top:3px solid var(--brand)}
-footer.site a{color:#C9D1C9}footer.site .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}
+footer.site a{color:#C9D1C9}footer.site .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:22px}
 @media(max-width:760px){footer.site .cols{grid-template-columns:1fr}}
 footer.site h4{color:#F2F3EE;font-family:"Archivo",sans-serif;margin:0 0 10px;font-size:.95rem}
 footer.site ul{list-style:none;margin:0;padding:0}footer.site li{margin:6px 0}
@@ -129,6 +129,26 @@ footer.site .fine{border-top:1px solid #2B332D;margin-top:22px;padding-top:14px;
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:6px;font-weight:600;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}.toast.err{background:#B3261E;color:#fff}
 .kbd-note{font-size:.88rem;color:var(--ink-3)}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lang-select{background:#171D19;color:#F2F3EE;border:2px solid #2E3831;border-radius:4px;font:inherit;font-weight:600;font-size:.86rem;min-height:42px;padding:8px 10px;cursor:pointer}
+.lang-select:hover{border-color:var(--yellow)}
+@media (max-width:640px){.lang-select{max-width:104px;font-size:.78rem;padding:8px 6px}.header-in{gap:10px}}
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;background:rgba(8,10,9,.6);padding:22px 14px;overflow-y:auto}
+.modal.open{display:flex}
+.modal-card{background:var(--surface);color:var(--ink);border-radius:8px;border:2px solid var(--ink);box-shadow:var(--shadow);max-width:760px;width:100%;padding:30px;margin:auto;position:relative}
+.modal-card h2{font-size:1.35rem;margin-bottom:6px;padding-right:40px;font-weight:900}
+.modal-card h3{font-size:1rem;margin:20px 0 6px}
+.modal-card p,.modal-card li{color:var(--ink-2);font-size:.93rem}
+.modal-card ul{padding-left:20px}
+.modal-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:4px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-size:1.15rem;cursor:pointer}
+.cookie{position:fixed;left:14px;right:14px;bottom:14px;z-index:80;max-width:680px;margin:0 auto;background:var(--surface);border:2px solid var(--ink);border-radius:6px;box-shadow:var(--shadow);padding:18px;display:none}
+.cookie.show{display:block}
+.cookie p{margin:0 0 12px;font-size:.9rem;color:var(--ink-2)}
+.cookie .row{display:flex;gap:10px;flex-wrap:wrap}
+.cookie .btn{min-height:44px;padding:9px 18px;font-size:.88rem;box-shadow:none}
+footer.site button.linklike{background:none;border:0;color:#C9D1C9;font:inherit;font-weight:600;padding:6px 0;cursor:pointer;min-height:36px;text-align:left}
+footer.site button.linklike:hover{color:var(--yellow)}
 </style>
 </head>
 <body>
@@ -140,6 +160,7 @@ footer.site .fine{border-top:1px solid #2B332D;margin-top:22px;padding-top:14px;
 <a href="../../index.html#faq">Perguntas frequentes</a>
 <a href="../../index.html#sobre">Sobre</a>
 </nav>
+<label class="lang-wrap"><span class="sr-only">Idioma / Language</span><select id="lang-select" class="lang-select" aria-label="Idioma / Language"><option value="pt">PT — Português</option><option value="en">EN — English</option><option value="es">ES — Español</option><option value="fr">FR — Français</option><option value="de">DE — Deutsch</option><option value="it">IT — Italiano</option></select></label>
 <span class="badge-free">100% grátis</span>
 </div></header>
 <main class="wrap">
@@ -182,9 +203,99 @@ footer.site .fine{border-top:1px solid #2B332D;margin-top:22px;padding-top:14px;
 <li><a href="../../index.html#sobre">Sobre o Pronto PDF</a></li>
 <li><a href="mailto:contato@prontopdf.com.br">contato@prontopdf.com.br</a></li>
 </ul></div>
+<div><h4>Legal</h4><ul>
+<li><button class="linklike" data-modal="modal-privacidade" type="button">Política de Privacidade</button></li>
+<li><button class="linklike" data-modal="modal-termos" type="button">Termos de Uso</button></li>
+<li><button class="linklike" data-modal="modal-cookies" type="button">Política de Cookies</button></li>
+<li><button class="linklike" data-modal="modal-contato" type="button">Contato</button></li>
+</ul></div>
 </div>
 <p class="fine">© 2026 Pronto PDF — prontopdf.com.br · Ferramentas gratuitas, sem cadastro e sem envio de arquivos.</p>
 </div></footer>
+<div class="modal" id="modal-sobre" role="dialog" aria-modal="true" aria-labelledby="sobre-t">
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="sobre-t">Sobre nós</h2>
+    <p>O Pronto PDF nasceu com uma ideia simples: oferecer as ferramentas de PDF mais usadas do dia a dia de forma gratuita, rápida e respeitosa com a privacidade.</p>
+    <p>Diferente de serviços que exigem cadastro e enviam seus documentos para servidores, aqui todo o processamento acontece no seu próprio navegador. Isso significa documentos mais seguros, resultados mais rápidos e nenhum custo de servidor repassado para você.</p>
+    <p>O site é mantido por publicidade discreta, exibida em espaços próprios e sinalizados, sem pop-ups e sem interferir nas ferramentas.</p>
+  </div>
+</div>
+
+<div class="modal" id="modal-contato" role="dialog" aria-modal="true" aria-labelledby="contato-t">
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="contato-t">Contato</h2>
+    <p>Dúvidas, sugestões de novas ferramentas ou assuntos comerciais e de publicidade:</p>
+    <p><a href="mailto:contato@prontopdf.com.br">contato@prontopdf.com.br</a></p>
+    <p>Para parcerias e mídia, escreva para <a href="mailto:comercial@prontopdf.com.br">comercial@prontopdf.com.br</a>.</p>
+    <p>Respondemos em dias úteis. Como não coletamos dados dos seus arquivos, não conseguimos recuperar documentos processados — eles nunca chegam até nós.</p>
+  </div>
+</div>
+
+<div class="modal" id="modal-privacidade" role="dialog" aria-modal="true" aria-labelledby="priv-t">
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="priv-t">Política de Privacidade</h2>
+    <p>Última atualização: 4 de dezembro de 2026.</p>
+    <h3>1. Seus arquivos</h3>
+    <p>Todos os arquivos que você processa neste site são manipulados exclusivamente no seu navegador, na memória do seu dispositivo. Nenhum arquivo, página ou conteúdo de documento é enviado, transmitido ou armazenado em servidores nossos ou de terceiros.</p>
+    <h3>2. Dados que não coletamos</h3>
+    <p>Não exigimos cadastro e não coletamos nome, e-mail, documentos de identidade ou o conteúdo dos seus arquivos para o uso das ferramentas.</p>
+    <h3>3. Publicidade e cookies de terceiros</h3>
+    <p>Este site exibe anúncios fornecidos pelo Google AdSense. O Google e seus parceiros podem usar cookies para exibir anúncios com base nas suas visitas a este e a outros sites. Você pode desativar a publicidade personalizada nas Configurações de Anúncios do Google (adssettings.google.com) e saber mais em policies.google.com/technologies/ads.</p>
+    <h3>4. Medição de audiência</h3>
+    <p>Podemos usar ferramentas de análise de audiência de forma agregada e anônima (páginas visitadas, tipo de dispositivo) apenas para melhorar o serviço.</p>
+    <h3>5. Seus direitos (LGPD)</h3>
+    <p>Nos termos da Lei nº 13.709/2018 (LGPD), você tem direito a confirmar a existência de tratamento de dados, acessar e eliminar dados pessoais. Como não mantemos banco de dados de usuários das ferramentas, em geral não há dados pessoais seus sob nossa guarda. Para qualquer solicitação, use a página de Contato.</p>
+    <h3>6. Alterações</h3>
+    <p>Esta política pode ser atualizada; a versão vigente estará sempre disponível nesta página.</p>
+  </div>
+</div>
+
+<div class="modal" id="modal-termos" role="dialog" aria-modal="true" aria-labelledby="termos-t">
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="termos-t">Termos de Uso</h2>
+    <p>Última atualização: 4 de dezembro de 2026.</p>
+    <h3>1. O serviço</h3>
+    <p>O Pronto PDF (prontopdf.com.br) oferece ferramentas gratuitas de manipulação de arquivos PDF e imagens, executadas no navegador do usuário, sem necessidade de cadastro.</p>
+    <h3>2. Uso permitido</h3>
+    <p>Você pode usar as ferramentas para fins pessoais e profissionais, sobre arquivos dos quais tenha direitos ou autorização. É vedado o uso para fins ilícitos.</p>
+    <h3>3. Responsabilidade pelos arquivos</h3>
+    <p>Como o processamento é local, você é o único responsável pelos arquivos utilizados e pelos resultados gerados. Recomendamos manter cópias dos arquivos originais.</p>
+    <h3>4. Disponibilidade e garantias</h3>
+    <p>O serviço é fornecido “como está”, sem garantia de disponibilidade contínua. Podemos alterar, suspender ou encerrar ferramentas a qualquer momento.</p>
+    <h3>5. Propriedade intelectual</h3>
+    <p>A marca, o layout e o conteúdo deste site são protegidos. Os arquivos que você processa continuam sendo exclusivamente seus.</p>
+  </div>
+</div>
+
+<div class="modal" id="modal-cookies" role="dialog" aria-modal="true" aria-labelledby="cookies-t">
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="cookies-t">Política de Cookies</h2>
+    <p>Última atualização: 4 de dezembro de 2026.</p>
+    <h3>Cookies essenciais</h3>
+    <p>As ferramentas em si não dependem de cookies para funcionar e não gravam seus arquivos em cookies ou armazenamento do navegador.</p>
+    <h3>Cookies de publicidade</h3>
+    <p>Fornecedores terceirizados, incluindo o Google, usam cookies para veicular anúncios com base em visitas anteriores a este ou a outros sites. O uso de cookies de publicidade pelo Google permite que ele e seus parceiros exibam anúncios com base nas suas visitas.</p>
+    <p>Você pode recusar os cookies não essenciais no aviso exibido ao acessar o site. Sua escolha (aceitar ou recusar) fica guardada por 12 meses neste navegador, em um cookie próprio de consentimento, e o aviso não volta a aparecer nesse período — ele só reaparece se você limpar os cookies do navegador. Você também pode gerenciar cookies a qualquer momento nas configurações do seu navegador.</p>
+    <h3>Como desativar</h3>
+    <ul>
+      <li>Publicidade personalizada do Google: adssettings.google.com</li>
+      <li>Cookies do navegador: configurações de privacidade do seu navegador</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies">
+  <p>Usamos cookies de publicidade (Google AdSense) para manter o site gratuito. As ferramentas de PDF não usam cookies e seus arquivos nunca saem do seu aparelho. Veja a <button class="linklike" data-modal="modal-cookies" type="button" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0;min-height:36px;cursor:pointer;font:inherit">Política de Cookies</button>.</p>
+  <div class="row">
+    <button class="btn" id="cookie-accept" type="button">Aceitar cookies</button>
+    <button class="btn ghost" id="cookie-decline" type="button">Recusar</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="alert"></div>
 <script>
 var $=function(s){return document.querySelector(s)};
@@ -254,6 +365,87 @@ $("#h-dec").addEventListener("input",function(){
   $("#h-dec-out").value=(neg?"−":"")+hh+"h"+(mm<10?"0":"")+mm+"min";
 });
 
+</script>
+
+<script src="../i18n-long.js"></script>
+<script>
+(function(){
+  /* ===== Modais legais (Privacidade, Termos, Cookies, Contato, Sobre) ===== */
+  window.openModal = function(id){ var m = document.getElementById(id); if (m) m.classList.add("open"); };
+  document.querySelectorAll("[data-modal]").forEach(function(el){
+    el.addEventListener("click", function(){ window.openModal(el.getAttribute("data-modal")); });
+  });
+  document.querySelectorAll(".modal").forEach(function(m){
+    m.addEventListener("click", function(e){ if (e.target === m) m.classList.remove("open"); });
+    m.querySelectorAll("[data-close]").forEach(function(c){
+      c.addEventListener("click", function(){ m.classList.remove("open"); });
+    });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach(function(m){ m.classList.remove("open"); });
+  });
+
+  /* ===== Cookies — a escolha fica guardada por 12 meses neste navegador
+     (cookie de consentimento com path=/, válido para todo o site) ===== */
+  var banner = document.getElementById("cookie-banner");
+  var CONSENT_KEY = "prontopdf_cookie_consent";
+  function getConsent(){
+    try { var m = document.cookie.match(new RegExp("(?:^|; )" + CONSENT_KEY + "=([^;]*)")); if (m) return decodeURIComponent(m[1]); } catch(e){}
+    try { return window.localStorage.getItem(CONSENT_KEY); } catch(e){ return null; }
+  }
+  function setConsent(v){
+    try { var exp = new Date(); exp.setFullYear(exp.getFullYear() + 1); document.cookie = CONSENT_KEY + "=" + encodeURIComponent(v) + "; expires=" + exp.toUTCString() + "; path=/; SameSite=Lax"; } catch(e){}
+    try { window.localStorage.setItem(CONSENT_KEY, v); } catch(e){}
+  }
+  function trMsg(pt){
+    var lang = window.__ppLang || "pt";
+    if (lang === "pt" || !window.LONG_I18N) return pt;
+    var t = window.LONG_I18N[pt];
+    return (t && t[lang]) ? t[lang] : pt;
+  }
+  if (banner && !getConsent()) { setTimeout(function(){ banner.classList.add("show"); }, 1200); }
+  var ca = document.getElementById("cookie-accept"), cd = document.getElementById("cookie-decline");
+  if (ca) ca.addEventListener("click", function(){ setConsent("accepted"); banner.classList.remove("show"); if (typeof toast === "function") toast(trMsg("Preferência registrada. Obrigado!")); });
+  if (cd) cd.addEventListener("click", function(){ setConsent("declined"); banner.classList.remove("show"); if (typeof toast === "function") toast(trMsg("Cookies não essenciais recusados.")); });
+
+  /* ===== Idiomas — seletor no cabeçalho + detecção automática.
+     O conteúdo longo é traduzido pelo motor de ../i18n-long.js (__longApply);
+     aqui traduzimos navegação, botões e migalhas pelo mesmo dicionário. ===== */
+  var LANGS = ["pt", "en", "es", "fr", "de", "it"];
+  var store = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
+  var plain = [];
+  function getO(el){ if (store) return store.get(el); for (var i = 0; i < plain.length; i++) if (plain[i][0] === el) return plain[i][1]; return undefined; }
+  function setO(el, v){ if (store) { store.set(el, v); return; } plain.push([el, v]); }
+  function norm(t){ return (t || "").replace(/\s+/g, " ").trim(); }
+  var EXTRA = "nav.main a, .badge-free, .btn, .crumb a, .crumb span, footer.site button.linklike, .ad-label";
+  function applyExtra(lang){
+    document.querySelectorAll(EXTRA).forEach(function(el){
+      if (getO(el) === undefined) setO(el, el.textContent);
+      var orig = getO(el);
+      if (lang === "pt") { if (el.textContent !== orig) el.textContent = orig; return; }
+      var tr = window.LONG_I18N && window.LONG_I18N[norm(orig)];
+      if (tr && tr[lang]) el.textContent = tr[lang];
+    });
+  }
+  function applyLang(lang){
+    if (LANGS.indexOf(lang) === -1) lang = "pt";
+    window.__ppLang = lang;
+    document.documentElement.lang = (lang === "pt") ? "pt-BR" : lang;
+    var sel = document.getElementById("lang-select");
+    if (sel) sel.value = lang;
+    applyExtra(lang);
+    if (window.__longApply) window.__longApply(lang);
+  }
+  window.__ppApplyLang = applyLang;
+  var sel0 = document.getElementById("lang-select");
+  var nav = ((navigator.language || "pt-BR") + "").toLowerCase().slice(0, 2);
+  var det = LANGS.indexOf(nav) !== -1 ? nav : "pt";
+  if (sel0) {
+    sel0.value = det;
+    sel0.addEventListener("change", function(){ applyLang(sel0.value); });
+  }
+  if (det !== "pt") applyLang(det);
+})();
 </script>
 </body>
 </html>
