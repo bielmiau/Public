@@ -481,7 +481,8 @@ $("#btn-process").addEventListener("click",function(){
     +sec("Formação",lines("cv-edu"),false)
     +(skills.length?'<h2>Habilidades</h2><p>'+skills.map(esc2).join(" · ")+"</p>":"")
     +"</main>";
-  var html="<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><title>Currículo — "+esc2(name)+"</title><style>"+css+"</style></head><body>"+body+"</body></html>";
+  var html="<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><title>Currículo — "+esc2(name)+"</title><style>"+css+"</style></head><body>"+body+"<script src="../adblock-aviso.js" defer></script>
+</body></html>";
   var blob=new Blob([html],{type:"text/html"});
   showResult(blob,"curriculo-"+name.toLowerCase().replace(/[^a-z0-9]+/gi,"-")+".html","Abra o arquivo e use Imprimir → Salvar como PDF para ter o currículo em PDF.");
 });
