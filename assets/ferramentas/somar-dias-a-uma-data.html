@@ -36,8 +36,9 @@
 <link rel="icon" type="image/svg+xml" href="../logo.svg" />
 <link rel="apple-touch-icon" href="../logo.svg" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8490650242575358" crossorigin="anonymous"></script>
+<script>/* Anúncios personalizados só com aceite no aviso de cookies: sem aceite guardado, o AdSense trabalha em modo não personalizado. */(function(){var v=null;try{var m=document.cookie.match(/(?:^|; )prontopdf_cookie_consent=([^;]*)/);if(m)v=decodeURIComponent(m[1]);}catch(e){}if(!v){try{v=window.localStorage.getItem("prontopdf_cookie_consent");}catch(e){}}(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=(v==="accepted")?0:1;})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Somar dias a uma data — Pronto PDF", "url": "https://prontopdf.com.br/assets/ferramentas/somar-dias-a-uma-data.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "description": "Some ou subtraia dias, semanas, meses ou anos de qualquer data e descubra o dia final, com dia da semana. Opção de contar só dias úteis. Grátis e sem cadastro."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A calculadora considera feriados nos dias úteis?", "acceptedAnswer": {"@type": "Answer", "text": "Não: ela pula apenas sábados e domingos. Feriados variam por país, estado e município, então para prazos oficiais confira também o calendário do órgão responsável."}}, {"@type": "Question", "name": "Somar meses funciona em meses com menos dias?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Somar 1 mês a 31 de janeiro resulta em 28 ou 29 de fevereiro, seguindo a regra padrão de calendário usada no Brasil."}}, {"@type": "Question", "name": "Posso calcular uma data no passado?", "acceptedAnswer": {"@type": "Answer", "text": "Pode: troque a operação para Subtrair e a ferramenta volta no tempo a partir da data inicial, com as mesmas regras."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A calculadora considera feriados nos dias úteis?", "acceptedAnswer": {"@type": "Answer", "text": "Não: ela pula apenas sábados e domingos. Feriados variam por país, estado e município, então para prazos oficiais confira também o calendário do órgão responsável."}}, {"@type": "Question", "name": "Somar meses funciona em meses com menos dias?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Somar 1 mês a 31 de janeiro resulta em 28 ou 29 de fevereiro, seguindo a regra padrão de calendário usada no Brasil."}}, {"@type": "Question", "name": "Posso calcular uma data no passado?", "acceptedAnswer": {"@type": "Answer", "text": "Pode: troque a operação para Subtrair e a ferramenta volta no tempo a partir da data inicial, com as mesmas regras."}}, {"@type": "Question", "name": "O que Somar dias a uma data entrega quando termina?", "acceptedAnswer": {"@type": "Answer", "text": "Ao terminar, você tem em mãos o resultado na tela, calculado na hora — nada é baixado nem guardado."}}, {"@type": "Question", "name": "Somar dias a uma data tem algum limite?", "acceptedAnswer": {"@type": "Answer", "text": "Não há limite de uso: o cuidado é digitar os valores certos, porque a conta usa exatamente os números que você informa."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://prontopdf.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://prontopdf.com.br/#ferramentas"}, {"@type": "ListItem", "position": 3, "name": "Somar dias a uma data", "item": "https://prontopdf.com.br/assets/ferramentas/somar-dias-a-uma-data.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -242,8 +243,80 @@ table{max-width:100%}
   .cookie{max-height:calc(100dvh - 20px);overflow-y:auto}
 }
 </style>
+<style>/* Banner de cookies compacto no celular: texto e botões menores, sem cobrir as ferramentas */
+@media (max-width:640px){.cookie{padding:12px}.cookie p{font-size:.84rem;line-height:1.45;margin:0 0 8px}.cookie .row{gap:8px;flex-wrap:nowrap}.cookie .row .btn{flex:1 1 0;min-height:48px;padding:8px 6px;font-size:.78rem;line-height:1.25}}</style>
+<style id="pp-layout-css">
+/* ===== Layout próprio desta página — variante exclusiva do Pronto PDF ===== */
+body.lv-w1 .wrap{max-width:1000px}
+body.lv-w2 .wrap{max-width:1320px}
+/* Cabeçalho da ferramenta — família A */
+body.lv-h1 .hero-tool{text-align:center}
+body.lv-h1 .hero-tool .lead{margin-left:auto;margin-right:auto}
+body.lv-h2 .hero-tool{background:var(--accent-soft);border:2px solid var(--ink);border-radius:var(--radius);padding:24px 22px;margin-top:16px;box-shadow:var(--shadow)}
+body.lv-h3 .hero-tool{position:relative;padding-top:36px}
+body.lv-h3 .hero-tool::before{content:"N\00BA  " attr(data-num);position:absolute;top:6px;left:0;background:var(--yellow);color:#101613;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.78rem;padding:5px 10px;border:2px solid var(--ink);border-radius:4px;transform:rotate(-2deg)}
+body.lv-h3 .hero-tool h1{text-transform:uppercase}
+body.lv-h4 .hero-tool{display:grid;grid-template-columns:1.15fr .85fr;gap:6px 28px;align-items:end}
+body.lv-h4 .hero-tool .lead{margin-top:0}
+@media(max-width:760px){body.lv-h4 .hero-tool{grid-template-columns:1fr}}
+body.lv-h5 .hero-tool h1{border-bottom:5px solid var(--brand);padding-bottom:12px;text-transform:uppercase;letter-spacing:0}
+body.lv-h5 .hero-tool .lead{max-width:600px}
+/* Painel da área de trabalho — família A */
+body.lv-c1 .tool-card{box-shadow:-6px 6px 0 rgba(16,22,19,.9)}
+@media (prefers-color-scheme:dark){body.lv-c1 .tool-card{box-shadow:-6px 6px 0 rgba(0,0,0,.55)}}
+body.lv-c2 .tool-card{box-shadow:none;border:1.5px solid var(--line);border-radius:16px}
+body.lv-c3 .tool-card{border-radius:0;border-top:7px solid var(--brand)}
+/* Passos (Como usar) — família A */
+body.lv-s1 section.lv-steps .steps{grid-template-columns:1fr}
+body.lv-s1 section.lv-steps .step{display:grid;grid-template-columns:118px 1fr;column-gap:14px}
+body.lv-s1 section.lv-steps .step .num{grid-row:span 2;font-size:1.02rem}
+@media(max-width:640px){body.lv-s1 section.lv-steps .step{grid-template-columns:1fr}body.lv-s1 section.lv-steps .step .num{grid-row:auto}}
+body.lv-s2 section.lv-steps .step{background:var(--accent-soft);border-color:var(--ink)}
+body.lv-s2 section.lv-steps .step .num{background:var(--ink);color:var(--bg);display:inline-block;padding:3px 9px;border-radius:3px}
+/* Sobre — família A */
+@media(min-width:920px){body.lv-a1 section.lv-about{columns:2;column-gap:32px}body.lv-a1 section.lv-about h2{column-span:all}}
+/* FAQ — família A */
+body.lv-f1 section.lv-faq details{background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:12px 2px}
+body.lv-f2 section.lv-faq{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+body.lv-f2 section.lv-faq h2{grid-column:1/-1}
+@media(max-width:760px){body.lv-f2 section.lv-faq{grid-template-columns:1fr}}
+/* Relacionadas — família A */
+body.lv-r1 section.lv-rel .rel{grid-template-columns:1fr}
+body.lv-r1 section.lv-rel .rel a{background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:12px 2px;display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+body.lv-r1 section.lv-rel .rel a h3{flex:none}
+body.lv-r1 section.lv-rel .rel a p{text-align:right}
+body.lv-r2 section.lv-rel .rel a{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.lv-r2 section.lv-rel .rel a p{color:var(--ink-3)}
+body.lv-r2 section.lv-rel .rel a:hover{border-color:var(--brand)}
+/* Títulos de seção — as duas famílias */
+body.lv-g1 section.block h2,body.lv-g1 .tool-about h2,body.lv-g1 .tool-faq h2{border-left:6px solid var(--brand);padding-left:12px}
+body.lv-g2 section.block h2,body.lv-g2 .tool-about h2,body.lv-g2 .tool-faq h2{font-family:"IBM Plex Mono",monospace;font-size:1.04rem;text-transform:uppercase;letter-spacing:.07em;border-bottom:2px solid var(--line);padding-bottom:9px}
+/* Trilho lateral (relacionadas ao lado do conteúdo) — família A */
+.lv-cols{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:26px;align-items:start}
+.lv-col-side{position:sticky;top:92px}
+.lv-col-side section.block{padding-top:26px}
+.lv-col-side .rel{grid-template-columns:1fr}
+@media(max-width:920px){.lv-cols{grid-template-columns:1fr}.lv-col-side{position:static}}
+/* Cabeçalho da ferramenta — família B */
+body.lv-bh1 .tool-head{flex-direction:column;align-items:center;text-align:center}
+body.lv-bh1 .tool-head p{margin-left:auto;margin-right:auto}
+body.lv-bh2 .tool-head{flex-direction:row-reverse;justify-content:space-between}
+body.lv-bh3 .tool-head{background:var(--accent-soft);border:2px solid var(--ink);border-radius:6px;padding:18px;margin-top:14px}
+body.lv-bi1 .tool-head .ic{background:var(--brand);color:#fff}
+/* Barra lateral à esquerda — família B */
+@media(min-width:1024px){
+body.lv-side1 .workspace{grid-template-columns:320px 1fr}
+body.lv-side1 .workspace>.panel{grid-column:2;grid-row:1}
+body.lv-side1 .workspace>aside.side{grid-column:1;grid-row:1}
+}
+/* Painéis — família B */
+body.lv-bp1 .panel{border-radius:14px}
+body.lv-bp2 .panel{border-top:6px solid var(--brand)}
+body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
+</style>
+<style id="pp-palette">/* Paleta exclusiva desta página: original */:root{--brand:#E8490F;--brand-dark:#C53D0B;--brand-soft:#FDECE3;--accent:#0C5B4C;--accent-soft:#DDEEE7;--ok:#0C5B4C;--ok-soft:#DDEEE7}@media (prefers-color-scheme:dark){:root{--brand:#FF6A35;--brand-dark:#FF6A35;--brand-soft:#38200F;--accent:#35B98F;--accent-soft:#143227;--ok:#35B98F;--ok-soft:#143227}}</style>
 </head>
-<body>
+<body class="lv-p0 lv-h2 lv-c1 lv-w2 lv-s2 lv-a1 lv-f2 lv-r0 lv-g2 lv-o2 lv-rail1">
 <header class="site"><div class="wrap header-in">
 <a class="brand" href="../../index.html" aria-label="Pronto PDF — página inicial"><span class="mark">P!</span><span>Pronto<em>PDF</em></span></a>
 <nav class="main" aria-label="Navegação principal">
@@ -257,7 +330,7 @@ table{max-width:100%}
 </div></header>
 <main class="wrap">
 <nav class="crumb" aria-label="Trilha de navegação"><a href="../../index.html">Início</a> › <a href="../../index.html#ferramentas">Ferramentas</a> › <span aria-current="page">Somar dias a uma data</span></nav>
-<div class="hero-tool"><h1>Somar dias a uma data</h1><p class="lead">Daqui a 45 dias cai em que dia? E 90 dias antes do vencimento? Some ou subtraia períodos de qualquer data e veja o resultado com o dia da semana.</p></div>
+<div class="hero-tool" data-num="181"><h1>Somar dias a uma data</h1><p class="lead">Daqui a 45 dias cai em que dia? E 90 dias antes do vencimento? Some ou subtraia períodos de qualquer data e veja o resultado com o dia da semana.</p></div>
 <div class="tool-card">
 <div class="grid3">
 <div class="field"><label>Data inicial</label><input type="date" id="d-date" /></div>
@@ -283,10 +356,19 @@ table{max-width:100%}
 <p class="status" id="status" role="status"></p>
 </div>
 <div class="ad-slot" aria-hidden="true"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8490650242575358" data-ad-slot="1975811974" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
-<section class="block"><h2>Como usar</h2><div class="steps"><div class="step"><span class="num">PASSO 1</span><h3>Escolha a data inicial</h3><p>O ponto de partida: hoje, o vencimento, a assinatura do contrato.</p></div><div class="step"><span class="num">PASSO 2</span><h3>Defina o período</h3><p>Quantos dias, semanas, meses ou anos somar — ou subtrair.</p></div><div class="step"><span class="num">PASSO 3</span><h3>Veja a data final</h3><p>O resultado com dia da semana e a distância em dias corridos.</p></div></div></section>
-<section class="block"><h2>Sobre esta ferramenta</h2><p>Prazos aparecem em todo lugar: 30 dias para pagar, 45 dias de experiência, 90 dias de garantia, 180 dias para recorrer. Contar no calendário, mês a mês, é lento e cheio de erro — principalmente quando entram meses de 28, 30 e 31 dias e anos bissextos. Esta calculadora faz a conta exata e ainda mostra o dia da semana do resultado.</p><p>Para prazos de trabalho e de processos, a opção de dias úteis pula sábados e domingos na contagem (feriados dependem da sua cidade e do órgão, então confira o calendário oficial para prazos judiciais e bancários). Os botões rápidos cobrem os prazos mais comuns com um clique.</p></section>
-<section class="block faq"><h2>Perguntas frequentes</h2><details><summary>A calculadora considera feriados nos dias úteis?</summary><p>Não: ela pula apenas sábados e domingos. Feriados variam por país, estado e município, então para prazos oficiais confira também o calendário do órgão responsável.</p></details><details><summary>Somar meses funciona em meses com menos dias?</summary><p>Sim. Somar 1 mês a 31 de janeiro resulta em 28 ou 29 de fevereiro, seguindo a regra padrão de calendário usada no Brasil.</p></details><details><summary>Posso calcular uma data no passado?</summary><p>Pode: troque a operação para Subtrair e a ferramenta volta no tempo a partir da data inicial, com as mesmas regras.</p></details></section>
-<section class="block"><h2>Ferramentas relacionadas</h2><div class="rel"><a href="dias-entre-datas.html"><h3>Dias entre datas</h3><p>Quantos dias separam duas datas — corridos e úteis, com o detalhamento.</p></a><a href="calculadora-dias-uteis.html"><h3>Calculadora de dias úteis</h3><p>Some e subtraia dias úteis de uma data, pulando fins de semana.</p></a><a href="calculadora-de-idade.html"><h3>Calculadora de idade</h3><p>Descubra sua idade exata em anos, meses e dias, o total de dias e o próximo aniversário.</p></a><a href="calculadora-de-gestacao.html"><h3>Calculadora de gestação</h3><p>Idade gestacional em semanas, data provável do parto e trimestre atual.</p></a></div></section>
+<div class="lv-cols"><div class="lv-col-main">
+<section class="block lv-steps"><h2>Como usar</h2><div class="steps"><div class="step"><span class="num">PASSO 1</span><h3>Escolha a data inicial</h3><p>O ponto de partida: hoje, o vencimento, a assinatura do contrato.</p></div><div class="step"><span class="num">PASSO 2</span><h3>Defina o período</h3><p>Quantos dias, semanas, meses ou anos somar — ou subtrair.</p></div><div class="step"><span class="num">PASSO 3</span><h3>Veja a data final</h3><p>O resultado com dia da semana e a distância em dias corridos.</p></div></div></section>
+<section class="block faq lv-faq"><h2>Perguntas frequentes</h2><details><summary>A calculadora considera feriados nos dias úteis?</summary><p>Não: ela pula apenas sábados e domingos. Feriados variam por país, estado e município, então para prazos oficiais confira também o calendário do órgão responsável.</p></details><details><summary>Somar meses funciona em meses com menos dias?</summary><p>Sim. Somar 1 mês a 31 de janeiro resulta em 28 ou 29 de fevereiro, seguindo a regra padrão de calendário usada no Brasil.</p></details><details><summary>Posso calcular uma data no passado?</summary><p>Pode: troque a operação para Subtrair e a ferramenta volta no tempo a partir da data inicial, com as mesmas regras.</p></details><details><summary>O que Somar dias a uma data entrega quando termina?</summary><p>Ao terminar, você tem em mãos o resultado na tela, calculado na hora — nada é baixado nem guardado.</p></details><details><summary>Somar dias a uma data tem algum limite?</summary><p>Não há limite de uso: o cuidado é digitar os valores certos, porque a conta usa exatamente os números que você informa.</p></details></section>
+<section class="block lv-about"><h2>Sobre esta ferramenta</h2><p>Prazos aparecem em todo lugar: 30 dias para pagar, 45 dias de experiência, 90 dias de garantia, 180 dias para recorrer. Contar no calendário, mês a mês, é lento e cheio de erro — principalmente quando entram meses de 28, 30 e 31 dias e anos bissextos. Esta calculadora faz a conta exata e ainda mostra o dia da semana do resultado.</p><p>Para prazos de trabalho e de processos, a opção de dias úteis pula sábados e domingos na contagem (feriados dependem da sua cidade e do órgão, então confira o calendário oficial para prazos judiciais e bancários). Os botões rápidos cobrem os prazos mais comuns com um clique.</p><h3>Entradas e saídas</h3>
+<p>O que você fornece: os dados preenchidos nos campos da tela — como “Data inicial”, “Quantidade”, “Período”. O que você recebe de volta: o resultado na tela, calculado na hora — nada é baixado nem guardado. Como tudo roda no navegador, nada passa pela internet.</p>
+<h3>Limites e cuidados</h3>
+<p>A conta é feita na hora, com exatamente os valores que você digita: confira os dados de entrada se o resultado parecer estranho, porque um zero a mais ou a menos muda tudo. Nada do que você calcula fica guardado — fechou a página, acabou.</p>
+<h3>Exemplo prático</h3>
+<p>Exemplo prático: você escolha a data inicial, defina o período e veja a data final — e fica com o resultado na tela, calculado na hora — nada é baixado nem guardado, sem instalar nada.</p>
+</section>
+</div><div class="lv-col-side">
+<section class="block lv-rel"><h2>Ferramentas relacionadas</h2><div class="rel"><a href="dias-entre-datas.html"><h3>Dias entre datas</h3><p>Quantos dias separam duas datas — corridos e úteis, com o detalhamento.</p></a><a href="calculadora-dias-uteis.html"><h3>Calculadora de dias úteis</h3><p>Some e subtraia dias úteis de uma data, pulando fins de semana.</p></a><a href="calculadora-de-idade.html"><h3>Calculadora de idade</h3><p>Descubra sua idade exata em anos, meses e dias, o total de dias e o próximo aniversário.</p></a><a href="calculadora-de-gestacao.html"><h3>Calculadora de gestação</h3><p>Idade gestacional em semanas, data provável do parto e trimestre atual.</p></a></div></section>
+</div></div>
 <div class="ad-slot" aria-hidden="true"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8490650242575358" data-ad-slot="1975811974" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </main>
 <footer class="site"><div class="wrap">
@@ -306,6 +388,8 @@ table{max-width:100%}
 </ul></div>
 <div><h4>Legal</h4><ul>
 <li><button class="linklike" data-modal="modal-privacidade" type="button">Política de Privacidade</button></li>
+<li><a href="../politica-de-privacidade.html">Política de Privacidade — página completa</a></li>
+<li><button class="linklike" id="cookie-settings" data-cookie-settings type="button">Configurações de cookies</button></li>
 <li><button class="linklike" data-modal="modal-termos" type="button">Termos de Uso</button></li>
 <li><button class="linklike" data-modal="modal-cookies" type="button">Política de Cookies</button></li>
 <li><button class="linklike" data-modal="modal-contato" type="button">Contato</button></li>
@@ -317,9 +401,8 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="sobre-t">Sobre nós</h2>
-    <p>O Pronto PDF nasceu com uma ideia simples: oferecer as ferramentas de PDF mais usadas do dia a dia de forma gratuita, rápida e respeitosa com a privacidade.</p>
-    <p>Diferente de serviços que exigem cadastro e enviam seus documentos para servidores, aqui todo o processamento acontece no seu próprio navegador. Isso significa documentos mais seguros, resultados mais rápidos e nenhum custo de servidor repassado para você.</p>
-    <p>O site é mantido por publicidade discreta, exibida em espaços próprios e sinalizados, sem pop-ups e sem interferir nas ferramentas.</p>
+    <p>O Pronto PDF oferece as ferramentas de PDF e as utilidades mais usadas do dia a dia de forma gratuita, rápida e respeitosa com a privacidade: todo o processamento acontece no seu próprio navegador, sem cadastro e sem envio de documentos para servidores.</p>
+    <p>O site é mantido por publicidade discreta, exibida em espaços próprios e sinalizados, sem pop-ups e sem interferir nas ferramentas. Conheça todas as ferramentas na <a href="../../index.html#ferramentas">página inicial</a>.</p>
   </div>
 </div>
 
@@ -327,9 +410,7 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="contato-t">Contato</h2>
-    <p>Dúvidas, sugestões de novas ferramentas ou assuntos comerciais e de publicidade:</p>
-    <p><a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a></p>
-    <p>Para parcerias e mídia, escreva para <a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a>.</p>
+    <p>Dúvidas, sugestões de novas ferramentas ou assuntos comerciais e de publicidade: <a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a></p>
     <p>Respondemos em dias úteis. Como não coletamos dados dos seus arquivos, não conseguimos recuperar documentos processados — eles nunca chegam até nós.</p>
   </div>
 </div>
@@ -338,19 +419,9 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="priv-t">Política de Privacidade</h2>
-    <p>Última atualização: 4 de dezembro de 2026.</p>
-    <h3>1. Seus arquivos</h3>
-    <p>Todos os arquivos que você processa neste site são manipulados exclusivamente no seu navegador, na memória do seu dispositivo. Nenhum arquivo, página ou conteúdo de documento é enviado, transmitido ou armazenado em servidores nossos ou de terceiros.</p>
-    <h3>2. Dados que não coletamos</h3>
-    <p>Não exigimos cadastro e não coletamos nome, e-mail, documentos de identidade ou o conteúdo dos seus arquivos para o uso das ferramentas.</p>
-    <h3>3. Publicidade e cookies de terceiros</h3>
-    <p>Este site exibe anúncios fornecidos pelo Google AdSense. O Google e seus parceiros podem usar cookies para exibir anúncios com base nas suas visitas a este e a outros sites. Você pode desativar a publicidade personalizada nas Configurações de Anúncios do Google (adssettings.google.com) e saber mais em policies.google.com/technologies/ads.</p>
-    <h3>4. Medição de audiência</h3>
-    <p>Podemos usar ferramentas de análise de audiência de forma agregada e anônima (páginas visitadas, tipo de dispositivo) apenas para melhorar o serviço.</p>
-    <h3>5. Seus direitos (LGPD)</h3>
-    <p>Nos termos da Lei nº 13.709/2018 (LGPD), você tem direito a confirmar a existência de tratamento de dados, acessar e eliminar dados pessoais. Como não mantemos banco de dados de usuários das ferramentas, em geral não há dados pessoais seus sob nossa guarda. Para qualquer solicitação, use a página de Contato.</p>
-    <h3>6. Alterações</h3>
-    <p>Esta política pode ser atualizada; a versão vigente estará sempre disponível nesta página.</p>
+    <p><strong>Resumo:</strong> seus arquivos são processados só no seu navegador — nada é enviado ou guardado em servidores, não exigimos cadastro e não coletamos o conteúdo dos seus documentos. A política completa está na <a href="../politica-de-privacidade.html">página de Política de Privacidade</a>.</p>
+    <p><strong>Publicidade:</strong> fornecedores terceiros, incluindo o Google (AdSense), usam cookies para exibir anúncios com base nas suas visitas a este e a outros sites. Anúncios personalizados só aparecem com o seu aceite no aviso de cookies; você pode mudar ou revogar a escolha em “Configurações de cookies”, no rodapé, desativar a personalização nas <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configurações de Anúncios do Google</a> ou em <a href="https://www.aboutads.info" target="_blank" rel="noopener">www.aboutads.info</a>, e ver <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">como o Google usa informações de sites parceiros</a>.</p>
+    <p><strong>Audiência e direitos:</strong> a medição de audiência (Google Analytics) é agregada e só acontece com o seu consentimento. Seus direitos seguem a LGPD (Lei nº 13.709/2018). Última atualização: 6 de dezembro de 2026.</p>
   </div>
 </div>
 
@@ -358,17 +429,8 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="termos-t">Termos de Uso</h2>
-    <p>Última atualização: 4 de dezembro de 2026.</p>
-    <h3>1. O serviço</h3>
-    <p>O Pronto PDF (prontopdf.com.br) oferece ferramentas gratuitas de manipulação de arquivos PDF e imagens, executadas no navegador do usuário, sem necessidade de cadastro.</p>
-    <h3>2. Uso permitido</h3>
-    <p>Você pode usar as ferramentas para fins pessoais e profissionais, sobre arquivos dos quais tenha direitos ou autorização. É vedado o uso para fins ilícitos.</p>
-    <h3>3. Responsabilidade pelos arquivos</h3>
-    <p>Como o processamento é local, você é o único responsável pelos arquivos utilizados e pelos resultados gerados. Recomendamos manter cópias dos arquivos originais.</p>
-    <h3>4. Disponibilidade e garantias</h3>
-    <p>O serviço é fornecido “como está”, sem garantia de disponibilidade contínua. Podemos alterar, suspender ou encerrar ferramentas a qualquer momento.</p>
-    <h3>5. Propriedade intelectual</h3>
-    <p>A marca, o layout e o conteúdo deste site são protegidos. Os arquivos que você processa continuam sendo exclusivamente seus.</p>
+    <p><strong>Resumo:</strong> o Pronto PDF oferece ferramentas gratuitas executadas no seu navegador, sem cadastro, para fins pessoais e profissionais, sobre arquivos seus ou que você tenha autorização para usar — é vedado o uso para fins ilícitos.</p>
+    <p>Como o processamento é local, você é o responsável pelos arquivos e pelos resultados: mantenha cópias dos originais. O serviço é fornecido “como está”, sem garantia de disponibilidade contínua, e ferramentas podem mudar ou ser encerradas. A marca, o layout e o conteúdo do site são protegidos; os arquivos que você processa continuam exclusivamente seus. Última atualização: 4 de dezembro de 2026.</p>
   </div>
 </div>
 
@@ -376,24 +438,17 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="cookies-t">Política de Cookies</h2>
-    <p>Última atualização: 4 de dezembro de 2026.</p>
-    <h3>Cookies essenciais</h3>
-    <p>As ferramentas em si não dependem de cookies para funcionar e não gravam seus arquivos em cookies ou armazenamento do navegador.</p>
-    <h3>Cookies de publicidade</h3>
-    <p>Fornecedores terceirizados, incluindo o Google, usam cookies para veicular anúncios com base em visitas anteriores a este ou a outros sites. O uso de cookies de publicidade pelo Google permite que ele e seus parceiros exibam anúncios com base nas suas visitas.</p>
-    <p>Você pode recusar os cookies não essenciais no aviso exibido ao acessar o site. Sua escolha (aceitar ou recusar) fica guardada por 12 meses neste navegador, em um cookie próprio de consentimento, e o aviso não volta a aparecer nesse período — ele só reaparece se você limpar os cookies do navegador. Você também pode gerenciar cookies a qualquer momento nas configurações do seu navegador.</p>
-    <h3>Como desativar</h3>
-    <ul>
-      <li>Publicidade personalizada do Google: adssettings.google.com</li>
-      <li>Cookies do navegador: configurações de privacidade do seu navegador</li>
-    </ul>
+    <p><strong>Resumo:</strong> as ferramentas não dependem de cookies e não gravam seus arquivos em cookies nem no armazenamento do navegador. Detalhes completos na <a href="../politica-de-privacidade.html">Política de Privacidade</a>.</p>
+    <p><strong>Publicidade:</strong> o Google e fornecedores terceiros usam cookies para veicular anúncios com base nas suas visitas a este e a outros sites. No aviso do site, você escolhe entre anúncios personalizados, apenas não personalizados ou recusar os cookies não essenciais; a escolha fica guardada por 12 meses neste navegador e pode ser mudada ou revogada a qualquer momento em “Configurações de cookies”, no rodapé.</p>
+    <p><strong>Como desativar:</strong> a personalização do Google em <a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a>, a de fornecedores terceiros em <a href="https://www.aboutads.info" target="_blank" rel="noopener">www.aboutads.info</a>, ou nas configurações de privacidade do seu navegador. Última atualização: 6 de dezembro de 2026.</p>
   </div>
 </div>
 
 <div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies">
-  <p>Usamos cookies de publicidade (Google AdSense) para manter o site gratuito. As ferramentas de PDF não usam cookies e seus arquivos nunca saem do seu aparelho. Veja a <button class="linklike" data-modal="modal-cookies" type="button" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0;min-height:36px;cursor:pointer;font:inherit">Política de Cookies</button>.</p>
+  <p>O Google e fornecedores terceiros usam cookies de publicidade (Google AdSense) para manter o site gratuito. Anúncios personalizados só com o seu aceite; sem ele, são não personalizados. Veja a <a href="../politica-de-privacidade.html" style="color:var(--brand);font-weight:700">Política de Privacidade</a> e a <button class="linklike" data-modal="modal-cookies" type="button" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0;min-height:36px;cursor:pointer;font:inherit">Política de Cookies</button>.</p>
   <div class="row">
-    <button class="btn" id="cookie-accept" type="button">Aceitar cookies</button>
+    <button class="btn" id="cookie-accept" type="button">Aceitar anúncios personalizados</button>
+    <button class="btn ghost" id="cookie-nonpersonalized" type="button">Só anúncios não personalizados</button>
     <button class="btn ghost" id="cookie-decline" type="button">Recusar</button>
   </div>
 </div>
@@ -508,9 +563,11 @@ document.querySelectorAll("[data-quick]").forEach(function(b){
     return (t && t[lang]) ? t[lang] : pt;
   }
   if (banner && !getConsent()) { setTimeout(function(){ banner.classList.add("show"); }, 1200); }
-  var ca = document.getElementById("cookie-accept"), cd = document.getElementById("cookie-decline");
+  var ca = document.getElementById("cookie-accept"), cd = document.getElementById("cookie-decline"), cnp = document.getElementById("cookie-nonpersonalized");
   if (ca) ca.addEventListener("click", function(){ setConsent("accepted"); banner.classList.remove("show"); if (typeof toast === "function") toast(trMsg("Preferência registrada. Obrigado!")); });
   if (cd) cd.addEventListener("click", function(){ setConsent("declined"); banner.classList.remove("show"); if (typeof toast === "function") toast(trMsg("Cookies não essenciais recusados.")); });
+  if (cnp) cnp.addEventListener("click", function(){ setConsent("nonpersonalized"); banner.classList.remove("show"); if (typeof toast === "function") toast(trMsg("Anúncios não personalizados ativados.")); });
+  document.addEventListener("click", function(e){ var st = e.target && e.target.closest ? e.target.closest("#cookie-settings") : null; if (st && banner) banner.classList.add("show"); });
 
   /* ===== Idiomas — seletor no cabeçalho + detecção automática.
      O conteúdo longo é traduzido pelo motor de ../i18n-long.js (__longApply);
@@ -551,6 +608,7 @@ document.querySelectorAll("[data-quick]").forEach(function(b){
   if (det !== "pt") applyLang(det);
 })();
 </script>
+<script src="../analytics.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
 </body>
 </html>
