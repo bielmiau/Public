@@ -26,10 +26,11 @@ O QUE VEM NESTE ZIP:
 - assets/guias/ — 6 guias em páginas separadas
 - assets/ferramentas/ — 200 ferramentas, cada uma em sua própria página
 - Novidades desta versão: arquivo de verificação do Google Search Console
-  na raiz do site; remoção do código morto pdf2word das 10 páginas de
-  utilidades (QR Code, gerador de senha, contador de palavras, porcentagem,
-  IMC, idade, sorteador de loteria, conversor de texto, conversor de
-  unidades, validador CPF/CNPJ) — sem mudar o funcionamento das páginas;
+  na raiz do site; correção das 10 páginas de utilidades (QR Code,
+  gerador de senha, contador de palavras, porcentagem, IMC, idade,
+  sorteador de loteria, conversor de texto, conversor de unidades,
+  validador CPF/CNPJ): restaurado o bloco final de inicialização, sem o
+  qual a ferramenta não montava e a página mostrava só a grade inicial;
   site 100% responsivo em qualquer plataforma — bloco de responsividade
   aplicado às 208 páginas HTML (index, 404, 200 ferramentas e 6 guias):
   nada vaza da tela, menu vira segunda linha no celular, botões em largura
