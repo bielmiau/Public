@@ -588,6 +588,7 @@ $("#btn-process").addEventListener("click",function(){
   if (det !== "pt") applyLang(det);
 })();
 </script>
+<script src="../adblock-aviso.js" defer></script>
 </body></html>';
     showResult(new Blob([docHtml],{type:"text/html"}),"documento.html",n+" página(s) convertida(s) em HTML.");
   }).catch(function(){hideP();toast("Não foi possível converter este PDF.",true)});
