@@ -480,6 +480,98 @@ input[type="range"].rng{width:100%;min-height:36px}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de porcentagem — Pronto PDF", "url": "https://prontopdf.com.br/assets/ferramentas/calculadora-de-porcentagem.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "description": "Calcule desconto, aumento, quanto é X% de um valor e a variação percentual entre dois valores, com o memorial da conta. Grátis e sem cadastro."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular 20% de desconto em um produto?", "acceptedAnswer": {"@type": "Answer", "text": "Escolha o modo “Aplicar desconto ou aumento”, informe a porcentagem 20, o preço no segundo campo e o tipo Desconto. A ferramenta mostra o valor do desconto e o preço final."}}, {"@type": "Question", "name": "Como saber a variação percentual entre dois preços?", "acceptedAnswer": {"@type": "Answer", "text": "Use o modo “Variação %”: primeiro valor é o antigo, segundo é o novo. Resultado positivo é aumento; negativo, queda."}}, {"@type": "Question", "name": "Qual a diferença entre porcentagem e ponto percentual?", "acceptedAnswer": {"@type": "Answer", "text": "Porcentagem é relativa ao valor base; ponto percentual é a diferença aritmética entre duas porcentagens. Se algo sobe de 10% para 12%, subiu 2 pontos percentuais — ou 20% em termos relativos."}}]}</script>
 <style>#view-tool{display:block}.guide-crumb{margin-top:18px}</style>
+<style>
+/* ===== RESPONSIVO TOTAL — todas as larguras, todos os aparelhos ===== */
+/* Guardas globais: nada vaza da tela, mídia nunca estoura o contêiner */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+img,video,iframe,canvas,svg{max-width:100%}
+table{max-width:100%}
+.workspace>*,.hero>*,.foot-grid>*,.header-in>*,.grid>*,.guide-grid>*,.know-grid>*,.feat>*{min-width:0}
+.status,.big-result{overflow-wrap:anywhere}
+.ad-slot{max-width:100%;overflow:hidden}
+.ad-slot ins.adsbygoogle{max-width:100%}
+/* Áreas seguras (celulares com notch) */
+.cookie{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+/* Caixas de seleção e opções: linha inteira tocável, alvo grande */
+.check{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:9px 0;cursor:pointer;font-size:.94rem;font-weight:600;color:var(--ink-2);line-height:1.45}
+.check input[type="checkbox"],.check input[type="radio"]{width:22px;height:22px;min-width:22px;min-height:22px;margin:1px 0 0;accent-color:var(--brand);cursor:pointer}
+/* Cabeçalho: o menu nunca some — vira a segunda linha do cabeçalho */
+@media (max-width:900px){
+  .header-in{flex-wrap:wrap;row-gap:2px;padding-top:8px;padding-bottom:10px;min-height:0}
+  nav.main{display:flex;order:10;flex:1 1 100%;margin-left:0;flex-wrap:wrap;gap:2px}
+  nav.main a{flex:1 1 auto;justify-content:center;padding:10px 8px;font-size:.87rem;white-space:nowrap}
+}
+/* Sem zoom automático do iOS ao tocar num campo: fonte de 16px nos campos */
+@media (max-width:900px){
+  .field input[type="text"],.field input[type="number"],.field input[type="date"],.field input[type="password"],.field input[type="email"],.field input[type="tel"],.field input[type="url"],.field select,.field textarea,.searchbox input,.textout textarea{font-size:16px}
+}
+/* Alvos de toque confortáveis (44px ou mais) em telas de toque */
+@media (pointer:coarse){
+  .iconbtn{width:44px;height:44px;min-height:44px}
+  .chip{min-height:44px;padding-top:11px;padding-bottom:11px}
+  .seg button{min-height:44px;padding-top:11px;padding-bottom:11px}
+  .thumbs-size button{min-height:44px}
+  .header-in .lang-select{min-height:44px}
+  .header-in .theme-btn{width:44px;height:44px;min-height:44px}
+  .foot-grid a,.foot-grid button.linklike{min-height:44px}
+  .side .mini-tools button,.side .mini-tools a{min-height:48px}
+  .faq summary,.tool-details summary,.tool-faq summary{min-height:48px}
+  .field input[type="range"],input[type="range"].rng{min-height:44px}
+  .thumb .zoom-btn{width:44px;height:44px}
+}
+/* Tablets e telas médias: respiro lateral menor, painéis mais compactos */
+@media (max-width:1020px){
+  .privacy-panel{padding:32px 26px 24px}
+}
+/* Celulares: botões principais em largura total, modal e painéis compactos */
+@media (max-width:640px){
+  .actions .btn{width:100%}
+  .hero-ctas .btn-hero{flex:1 1 100%;justify-content:center}
+  .modal{padding:14px 8px}
+  .modal-card{padding:24px 18px}
+  .fileitem .iconbtn{width:40px;height:40px;min-height:40px}
+  /* Tabela comparativa vira cartões empilhados, sem corte e sem rolagem lateral */
+  .cmp-table{display:block;background:transparent;border:0;border-radius:0;overflow:visible}
+  .cmp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cmp-table tbody{display:block}
+  .cmp-table tr{display:block;background:var(--surface);border:2px solid var(--ink);border-radius:6px;margin-bottom:12px;padding:4px 0 8px}
+  .cmp-table th,.cmp-table td{display:block;border-bottom:0;padding:7px 14px;text-align:left}
+  .cmp-table tbody th{font-size:1rem;background:var(--surface-2);padding:10px 14px;margin-bottom:5px}
+  .cmp-table td::before{content:attr(data-th);display:block;font-family:"Archivo",sans-serif;font-weight:800;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+}
+/* Celulares pequenos (até 400px): tudo encaixa sem apertar */
+@media (max-width:400px){
+  .wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .foot-grid{grid-template-columns:1fr}
+  .panel{padding:18px 14px}
+  .dropzone{padding:28px 14px}
+  .tool-head{gap:12px}
+  .tool-head .ic{width:48px;height:48px}
+  .hero-visual{min-height:280px}
+  .header-in{gap:8px}
+  .header-in .lang-select{max-width:94px;font-size:.74rem;padding:8px 4px}
+  .brand{font-size:.92rem;gap:8px}
+  .brand .logo-img,.brand .mark{width:32px;height:32px}
+  .cookie{left:10px;right:10px;padding:14px}
+  .cookie .row .btn{flex:1 1 auto}
+  .util-stat .n{font-size:1.55rem}
+  .thumbs-toolbar{padding:10px}
+}
+/* Telas largas: aproveita o espaço sem esticar demais a leitura */
+@media (min-width:1600px){
+  .wrap{max-width:1380px}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .guide-grid{grid-template-columns:repeat(4,1fr)}
+  .glossary{grid-template-columns:repeat(4,1fr)}
+}
+/* Celular deitado (altura curta): banner de cookies rola por dentro */
+@media (max-height:480px) and (orientation:landscape){
+  .hero{padding-top:26px}
+  .cookie{max-height:calc(100dvh - 20px);overflow-y:auto}
+}
+</style>
 </head>
 <body>
 
@@ -738,12 +830,12 @@ input[type="range"].rng{width:100%;min-height:36px}
       <table class="cmp-table">
         <thead><tr><th scope="col">Critério</th><th scope="col">Pronto PDF (no navegador)</th><th scope="col">Conversores online comuns</th><th scope="col">Programas instalados</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Para onde vai o arquivo</th><td>Fica no seu aparelho; o processamento é local</td><td>É enviado ao servidor da empresa e fica armazenado por um período</td><td>Fica no seu aparelho</td></tr>
-          <tr><th scope="row">Cadastro</th><td>Não pede</td><td>Muitos pedem e-mail ou conta para baixar o resultado</td><td>Exige instalação e, às vezes, licença paga</td></tr>
-          <tr><th scope="row">Custo</th><td>Gratuito, mantido por publicidade sinalizada</td><td>Grátis com limites; planos pagos para uso completo</td><td>Versões completas costumam ser pagas</td></tr>
-          <tr><th scope="row">Funciona no celular</th><td>Sim, direto no navegador</td><td>Sim, com upload mais lento em arquivos grandes</td><td>Depende de aplicativo separado</td></tr>
-          <tr><th scope="row">Limite prático</th><td>A memória do seu aparelho; arquivos de dezenas de MB funcionam bem</td><td>O limite do plano e da fila do servidor</td><td>Arquivos muito grandes, sem problema</td></tr>
-          <tr><th scope="row">Ponto fraco honesto</th><td>Não faz OCR nem edita o texto interno do PDF</td><td>Privacidade: seus documentos passam por servidores de terceiros</td><td>Ocupa espaço, pede atualizações e nem sempre existe para o seu sistema</td></tr>
+          <tr><th scope="row">Para onde vai o arquivo</th><td data-th="Pronto PDF (no navegador)">Fica no seu aparelho; o processamento é local</td><td data-th="Conversores online comuns">É enviado ao servidor da empresa e fica armazenado por um período</td><td data-th="Programas instalados">Fica no seu aparelho</td></tr>
+          <tr><th scope="row">Cadastro</th><td data-th="Pronto PDF (no navegador)">Não pede</td><td data-th="Conversores online comuns">Muitos pedem e-mail ou conta para baixar o resultado</td><td data-th="Programas instalados">Exige instalação e, às vezes, licença paga</td></tr>
+          <tr><th scope="row">Custo</th><td data-th="Pronto PDF (no navegador)">Gratuito, mantido por publicidade sinalizada</td><td data-th="Conversores online comuns">Grátis com limites; planos pagos para uso completo</td><td data-th="Programas instalados">Versões completas costumam ser pagas</td></tr>
+          <tr><th scope="row">Funciona no celular</th><td data-th="Pronto PDF (no navegador)">Sim, direto no navegador</td><td data-th="Conversores online comuns">Sim, com upload mais lento em arquivos grandes</td><td data-th="Programas instalados">Depende de aplicativo separado</td></tr>
+          <tr><th scope="row">Limite prático</th><td data-th="Pronto PDF (no navegador)">A memória do seu aparelho; arquivos de dezenas de MB funcionam bem</td><td data-th="Conversores online comuns">O limite do plano e da fila do servidor</td><td data-th="Programas instalados">Arquivos muito grandes, sem problema</td></tr>
+          <tr><th scope="row">Ponto fraco honesto</th><td data-th="Pronto PDF (no navegador)">Não faz OCR nem edita o texto interno do PDF</td><td data-th="Conversores online comuns">Privacidade: seus documentos passam por servidores de terceiros</td><td data-th="Programas instalados">Ocupa espaço, pede atualizações e nem sempre existe para o seu sistema</td></tr>
         </tbody>
       </table>
     </section>
