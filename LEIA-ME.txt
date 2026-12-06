@@ -23,16 +23,13 @@ O QUE VEM NESTE ZIP:
 - assets/i18n-long.js (tradução completa do conteúdo longo para EN, ES, FR, DE e IT)
 - assets/guias/ — 6 guias em páginas separadas
 - assets/ferramentas/ — 200 ferramentas, cada uma em sua própria página
-  (179 anteriores + 21 novas: sobrepor PDF, espelhar páginas do PDF,
-  extrair links do PDF, adicionar sumário ao PDF, criar campos de
-  formulário no PDF, WebP para PNG, PNG para JPG, adicionar texto na
-  imagem, desfocar partes da imagem, criar vídeo com fotos, inverter
-  áudio, conversor de áudio, ruído branco, Imposto de Renda 2026, FGTS,
-  Décimo Terceiro, gerador de recibo, calculadora de áreas, contagem
-  regressiva, contador de linhas e sorteador de times)
-- Novidades desta versão: 200 ferramentas; tradução do conteúdo longo
-  ampliada (414 textos novos nos 6 idiomas); sitemap com 207 URLs;
-  .nojekyll na raiz.
+- Novidades desta versão: site 100% responsivo em qualquer plataforma —
+  bloco de responsividade aplicado às 208 páginas HTML (index, 404,
+  200 ferramentas e 6 guias): nada vaza da tela, menu vira segunda linha
+  no celular, botões em largura total, alvos de toque de 44px, áreas
+  seguras de notch, sem zoom automático do iOS nos campos; 200
+  ferramentas; tradução do conteúdo longo nos 6 idiomas; sitemap com
+  207 URLs; .nojekyll na raiz.
 
 AdSense já configurado em todas as páginas:
 editor ca-pub-8490650242575358, slot In-feed 4601975317 (página inicial)
