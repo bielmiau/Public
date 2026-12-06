@@ -4,7 +4,8 @@ PRONTO PDF — pacote completo para o GitHub Pages
 COMO SUBIR (tudo de uma vez):
 1. Extraia este ZIP. Os arquivos devem ficar soltos numa pasta, sem
    uma pasta extra dentro (a raiz da pasta extraída deve ter index.html,
-   404.html, .nojekyll, ads.txt, sitemap.xml, robots.txt e CNAME, mais
+   404.html, .nojekyll, ads.txt, sitemap.xml, robots.txt, CNAME e o
+   arquivo de verificação do Google (googlec5eca0bd15eb3378.html), mais
    a pasta assets/).
 2. No GitHub, abra o repositório "bielmiau/Public" e clique em
    "Add file" > "Upload files".
@@ -19,17 +20,22 @@ O QUE VEM NESTE ZIP:
 - index.html (página inicial, ferramentas no topo)
 - 404.html (página de erro útil) e .nojekyll (publicação estática sem Jekyll)
 - ads.txt, sitemap.xml, robots.txt, CNAME (na raiz, como o AdSense e o Google pedem)
+- googlec5eca0bd15eb3378.html (arquivo de verificação do Google Search Console, na raiz)
 - assets/logo.svg (logo profissional do Pronto PDF)
 - assets/i18n-long.js (tradução completa do conteúdo longo para EN, ES, FR, DE e IT)
 - assets/guias/ — 6 guias em páginas separadas
 - assets/ferramentas/ — 200 ferramentas, cada uma em sua própria página
-- Novidades desta versão: site 100% responsivo em qualquer plataforma —
-  bloco de responsividade aplicado às 208 páginas HTML (index, 404,
-  200 ferramentas e 6 guias): nada vaza da tela, menu vira segunda linha
-  no celular, botões em largura total, alvos de toque de 44px, áreas
-  seguras de notch, sem zoom automático do iOS nos campos; 200
-  ferramentas; tradução do conteúdo longo nos 6 idiomas; sitemap com
-  207 URLs; .nojekyll na raiz.
+- Novidades desta versão: arquivo de verificação do Google Search Console
+  na raiz do site; remoção do código morto pdf2word das 10 páginas de
+  utilidades (QR Code, gerador de senha, contador de palavras, porcentagem,
+  IMC, idade, sorteador de loteria, conversor de texto, conversor de
+  unidades, validador CPF/CNPJ) — sem mudar o funcionamento das páginas;
+  site 100% responsivo em qualquer plataforma — bloco de responsividade
+  aplicado às 208 páginas HTML (index, 404, 200 ferramentas e 6 guias):
+  nada vaza da tela, menu vira segunda linha no celular, botões em largura
+  total, alvos de toque de 44px, áreas seguras de notch, sem zoom automático
+  do iOS nos campos; 200 ferramentas; tradução do conteúdo longo nos 6
+  idiomas; sitemap com 207 URLs; .nojekyll na raiz.
 
 AdSense já configurado em todas as páginas:
 editor ca-pub-8490650242575358, slot In-feed 4601975317 (página inicial)
