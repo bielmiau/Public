@@ -559,7 +559,13 @@ $("#btn-process").addEventListener("click",function(){
     sections.forEach(function(s){
       body+="<section><h2>Página "+s.pn+"</h2>"+s.lines.map(function(l){return "<p>"+esc(l)+"</p>"}).join("")+"</section>";
     });
-    var docHtml='<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><style>body{font-family:Georgia,serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.7;color:#1a1a1a}h1{font-family:Arial,sans-serif}h2{font-family:Arial,sans-serif;color:#666;font-size:1rem;text-transform:uppercase;letter-spacing:.08em;margin-top:2.2em}</style></head><body><h1>'+title+'</h1>'+body+'
+    var docHtml='<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><style>body{font-family:Georgia,serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.7;color:#1a1a1a}h1{font-family:Arial,sans-serif}h2{font-family:Arial,sans-serif;color:#666;font-size:1rem;text-transform:uppercase;letter-spacing:.08em;margin-top:2.2em}</style></head><body><h1>'+title+'</h1>'+body+'</body></html>';
+    showResult(new Blob([docHtml],{type:"text/html"}),"documento.html",n+" página(s) convertida(s) em HTML.");
+  }).catch(function(){hideP();toast("Não foi possível converter este PDF.",true)});
+});
+function baseTitle(){return pdfFile?pdfFile.name.replace(/\.pdf$/i,""):"documento"}
+
+</script>
 <script src="../i18n-long.js"></script>
 <script>
 (function(){
@@ -644,12 +650,5 @@ $("#btn-process").addEventListener("click",function(){
 </script>
 <script src="../analytics.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
-</body></html>';
-    showResult(new Blob([docHtml],{type:"text/html"}),"documento.html",n+" página(s) convertida(s) em HTML.");
-  }).catch(function(){hideP();toast("Não foi possível converter este PDF.",true)});
-});
-function baseTitle(){return pdfFile?pdfFile.name.replace(/\.pdf$/i,""):"documento"}
-
-</script>
 </body>
 </html>
