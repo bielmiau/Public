@@ -26,7 +26,7 @@ O QUE VEM NESTE ZIP:
 - assets/qrcode.min.js (biblioteca de QR Code embutida no site, sem depender de CDN)
 - assets/guias/ — 6 guias em páginas separadas
 - assets/ferramentas/ — 200 ferramentas, cada uma em sua própria página
-- Novidades desta versão: calculadora de porcentagem corrigida — o modo
+- Novidades desta versão: troca de todos os e-mails do site para trabalhogabrielpires@gmail.com (substituindo os endereços antigos do domínio prontopdf.com.br); calculadora de porcentagem corrigida — o modo
   "Aplicar desconto ou aumento" agora mostra o resultado completo (valor
   do desconto/aumento e preço final); gerador de QR Code corrigido — a
   biblioteca de QR Code agora é o arquivo local assets/qrcode.min.js (o
