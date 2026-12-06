@@ -53,7 +53,7 @@ O QUE VEM NESTE ZIP:
 
 AdSense já configurado em todas as páginas:
 editor ca-pub-8490650242575358, slot In-feed 4601975317 (página inicial)
-e slots Display 1975811974 nas demais páginas.
+e slots Display 1252069467 (retângulo 300x250, barra lateral) e 7627061072 (leaderboard responsivo) nas demais páginas.
 
 Não há nenhuma opção de baixar o site dentro do site — este ZIP é
 só para você subir no GitHub.
