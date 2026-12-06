@@ -23,20 +23,28 @@ O QUE VEM NESTE ZIP:
 - googlec5eca0bd15eb3378.html (arquivo de verificação do Google Search Console, na raiz)
 - assets/logo.svg (logo profissional do Pronto PDF)
 - assets/i18n-long.js (tradução completa do conteúdo longo para EN, ES, FR, DE e IT)
+- assets/qrcode.min.js (biblioteca de QR Code embutida no site, sem depender de CDN)
 - assets/guias/ — 6 guias em páginas separadas
 - assets/ferramentas/ — 200 ferramentas, cada uma em sua própria página
-- Novidades desta versão: arquivo de verificação do Google Search Console
-  na raiz do site; correção das 10 páginas de utilidades (QR Code,
-  gerador de senha, contador de palavras, porcentagem, IMC, idade,
-  sorteador de loteria, conversor de texto, conversor de unidades,
-  validador CPF/CNPJ): restaurado o bloco final de inicialização, sem o
-  qual a ferramenta não montava e a página mostrava só a grade inicial;
-  site 100% responsivo em qualquer plataforma — bloco de responsividade
-  aplicado às 208 páginas HTML (index, 404, 200 ferramentas e 6 guias):
-  nada vaza da tela, menu vira segunda linha no celular, botões em largura
-  total, alvos de toque de 44px, áreas seguras de notch, sem zoom automático
-  do iOS nos campos; 200 ferramentas; tradução do conteúdo longo nos 6
-  idiomas; sitemap com 207 URLs; .nojekyll na raiz.
+- Novidades desta versão: calculadora de porcentagem corrigida — o modo
+  "Aplicar desconto ou aumento" agora mostra o resultado completo (valor
+  do desconto/aumento e preço final); gerador de QR Code corrigido — a
+  biblioteca de QR Code agora é o arquivo local assets/qrcode.min.js (o
+  endereço do CDN retornava 404 e o QR nunca carregava), usado pelas
+  páginas do QR Code, do QR Code Pix, do gerador de senha e da página
+  inicial; gerador de senha com botão novo "Copiar senhas" na área de
+  resultado; arquivo de verificação do Google Search Console na raiz do
+  site; correção das 10 páginas de utilidades (QR Code, gerador de senha,
+  contador de palavras, porcentagem, IMC, idade, sorteador de loteria,
+  conversor de texto, conversor de unidades, validador CPF/CNPJ):
+  restaurado o bloco final de inicialização, sem o qual a ferramenta não
+  montava e a página mostrava só a grade inicial; site 100% responsivo em
+  qualquer plataforma — bloco de responsividade aplicado às 208 páginas
+  HTML (index, 404, 200 ferramentas e 6 guias): nada vaza da tela, menu
+  vira segunda linha no celular, botões em largura total, alvos de toque
+  de 44px, áreas seguras de notch, sem zoom automático do iOS nos campos;
+  200 ferramentas; tradução do conteúdo longo nos 6 idiomas; sitemap com
+  207 URLs; .nojekyll na raiz.
 
 AdSense já configurado em todas as páginas:
 editor ca-pub-8490650242575358, slot In-feed 4601975317 (página inicial)
