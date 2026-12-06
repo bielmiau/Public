@@ -1,0 +1,2321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>Texto para PDF grátis online — Pronto PDF</title>
+<meta name="description" content="Digite ou cole um texto e gere um PDF formatado na hora. Grátis, sem cadastro e 100% no seu navegador: seus arquivos nunca saem do seu dispositivo." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Pronto PDF" />
+<meta name="theme-color" content="#101613" />
+<link rel="canonical" href="https://prontopdf.com.br/assets/ferramentas/texto-para-pdf.html" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content="Pronto PDF" />
+<meta property="og:url" content="https://prontopdf.com.br/assets/ferramentas/texto-para-pdf.html" />
+<meta property="og:title" content="Texto para PDF grátis online — Pronto PDF" />
+<meta property="og:description" content="Digite ou cole um texto e gere um PDF formatado na hora. Grátis, sem cadastro e 100% no seu navegador." />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/svg+xml" href="../logo.svg" />
+<link rel="apple-touch-icon" href="../logo.svg" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8490650242575358" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Texto para PDF — Pronto PDF", "url": "https://prontopdf.com.br/assets/ferramentas/texto-para-pdf.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "description": "Digite ou cole um texto e gere um PDF formatado na hora."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O PDF gerado tem texto selecionável?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. É um PDF de verdade, com texto pesquisável — não uma foto do texto."}}, {"@type": "Question", "name": "Posso colocar título no documento?", "acceptedAnswer": {"@type": "Answer", "text": "Pode: o campo de título é opcional e aparece em destaque na primeira página."}}, {"@type": "Question", "name": "As quebras de linha são respeitadas?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, e parágrafos longos são quebrados automaticamente nas margens da folha A4."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#EFF0EB; --surface:#ffffff; --surface-2:#E7EAE1; --ink:#101613; --ink-2:#45514A; --ink-3:#6E7B72;
+  --line:#D3D8CC; --brand:#E8490F; --brand-dark:#C53D0B; --brand-soft:#FDECE3;
+  --accent:#0C5B4C; --accent-soft:#DDEEE7; --yellow:#FFC531;
+  --ok:#0C5B4C; --ok-soft:#DDEEE7; --warn-soft:#FFF3D6;
+  --dark:#101613; --dark-2:#171D19;
+  --radius:6px; --shadow:6px 6px 0 rgba(16,22,19,.9);
+  --ad-bg:#E7EAE1;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0D110F; --surface:#161B18; --surface-2:#1D2320; --ink:#F2F3EE; --ink-2:#C4CCC5; --ink-3:#93A198;
+    --line:#2B332D; --brand:#FF6A35; --brand-dark:#FF6A35; --brand-soft:#38200F;
+    --accent:#35B98F; --accent-soft:#143227; --yellow:#FFC531;
+    --ok:#4ADE9E; --ok-soft:#143227; --warn-soft:#33290F; --ad-bg:#1D2320;
+    --shadow:6px 6px 0 rgba(0,0,0,.55);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.08;margin:0;text-transform:none}
+a{color:var(--brand)}
+button{font-family:inherit;cursor:pointer}
+img,canvas{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* ---------- Header (barra escura) ---------- */
+header.site{position:sticky;top:0;z-index:50;background:#101613;color:#F2F3EE;border-bottom:3px solid var(--brand)}
+.header-in{display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#F2F3EE;font-family:"Archivo",sans-serif;font-weight:900;font-size:1.12rem;letter-spacing:.01em;text-transform:uppercase;padding:8px 0;min-height:44px}
+.brand .mark{width:38px;height:38px;border-radius:4px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:.68rem;font-weight:900;flex:none;transform:rotate(-3deg);box-shadow:3px 3px 0 rgba(255,255,255,.25);font-family:"IBM Plex Mono",monospace}
+.brand em{font-style:normal;color:var(--yellow)}
+footer .brand{color:#F2F3EE}
+nav.main{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+nav.main a{color:#C9D1C9;text-decoration:none;font-weight:600;font-size:.9rem;padding:10px 12px;border-radius:4px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a:hover{background:#1E2621;color:#fff}
+.badge-free{background:var(--yellow);color:#101613;font-weight:700;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:8px 12px;border-radius:4px;white-space:nowrap;transform:rotate(1deg)}
+
+/* ---------- Hero (duas colunas, editorial) ---------- */
+.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center;padding:54px 0 34px;text-align:left}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero-kicker::before{content:"";width:34px;height:3px;background:var(--brand);display:inline-block}
+.hero h1,.hero h2{font-size:clamp(2.3rem,5.4vw,3.9rem);font-weight:900;letter-spacing:-.025em;line-height:.98;margin-top:16px;text-transform:uppercase}
+.hero h1 .hl,.hero h2 .hl{background:var(--yellow);color:#101613;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero h1 .ul,.hero h2 .ul{color:var(--brand)}
+.hero p{color:var(--ink-2);font-size:clamp(1rem,1.6vw,1.13rem);max-width:540px;margin:20px 0 0}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn-hero{display:inline-flex;align-items:center;gap:9px;background:var(--brand);color:#fff;text-decoration:none;font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.9rem;padding:14px 22px;border-radius:4px;min-height:50px;box-shadow:5px 5px 0 rgba(16,22,19,.9)}
+.btn-hero:hover{background:var(--brand-dark)}
+.btn-hero.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+.hero-points{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:28px;max-width:520px}
+.hero-points span{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--ink-2)}
+.hero-points svg{flex:none;background:var(--accent);border-radius:50%;padding:2px}
+.hero-visual{position:relative;min-height:380px;background:var(--accent);border-radius:8px;border:2px solid var(--ink);box-shadow:var(--shadow);overflow:hidden;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.2px);background-size:18px 18px}
+.paper{position:absolute;background:#fff;color:#101613;border-radius:3px;box-shadow:0 18px 34px rgba(0,0,0,.28)}
+.paper-back{width:62%;height:64%;left:12%;top:14%;transform:rotate(-5deg);background:#E9E7DE}
+.paper-main{width:66%;height:70%;left:20%;top:10%;transform:rotate(2deg);padding:20px 20px 16px}
+.paper-head{display:flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;color:#45514A;border-bottom:2px solid #101613;padding-bottom:10px}
+.paper-dot{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:none}
+.paper-lines{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.paper-lines i{display:block;height:8px;background:#D9DCD2;border-radius:2px}
+.paper-lines i:nth-child(1){width:92%}.paper-lines i:nth-child(2){width:100%}.paper-lines i:nth-child(3){width:84%}.paper-lines i:nth-child(4){width:96%}.paper-lines i:nth-child(5){width:64%;background:var(--yellow)}
+.paper-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.paper-tools span{font-family:"IBM Plex Mono",monospace;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border:1.5px solid #101613;border-radius:3px;padding:4px 8px}
+.paper-tools span:first-child{background:#101613;color:#fff}
+.stamp{position:absolute;right:6%;bottom:8%;transform:rotate(-9deg);border:3.5px solid var(--brand);color:var(--brand);background:rgba(255,255,255,.92);font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:1.28rem;line-height:1;padding:10px 14px 8px;border-radius:4px;text-align:center}
+.stamp small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.6rem;font-weight:700;letter-spacing:.18em;margin-top:4px}
+.hero-tag{position:absolute;left:6%;bottom:9%;background:var(--yellow);color:#101613;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;padding:8px 11px;border-radius:3px;transform:rotate(2deg);box-shadow:3px 3px 0 rgba(0,0,0,.3)}
+
+/* ---------- Ticker ---------- */
+.ticker{background:var(--brand);color:#fff;overflow:hidden;margin:8px 0 4px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.ticker-in{display:flex;gap:0;flex-wrap:wrap;justify-content:center;padding:9px 10px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.ticker-in span{padding:2px 12px;white-space:nowrap}
+.ticker-in b{color:var(--yellow);font-weight:700}
+
+/* ---------- Ad slots ---------- */
+.ad-slot{margin:0 auto;background:transparent;border:0;border-radius:6px;min-height:0;display:block;text-align:center;padding:0;max-width:970px}
+.ad-slot .ad-label{display:none;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:700;font-family:"IBM Plex Mono",monospace}
+.ad-slot .ad-size{display:none!important}
+.ad-slot.is-filled{margin:26px auto}
+.ad-slot.is-filled .ad-label{display:block;margin-bottom:6px}
+.ad-slot.leaderboard,.ad-slot.infeed{min-height:0}
+.ad-slot.rect{min-height:0;margin:0}
+.ad-slot.rect.is-filled{margin:0}
+.ad-slot ins.adsbygoogle{display:block;width:100%}
+.ad-slot ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+.side .ad-slot:not(.is-filled){display:none}
+
+/* ---------- Tools ---------- */
+.tools-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;scroll-margin-top:86px}
+.sec-label{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sec-label::after{content:"";width:44px;height:2px;background:var(--brand)}
+.tools-head h1,.tools-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.tools-head p{color:var(--ink-2);margin:8px 0 0}
+.searchbox{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--ink);border-radius:4px;padding:0 12px;min-height:48px;min-width:min(320px,100%);box-shadow:4px 4px 0 rgba(16,22,19,.85)}
+.searchbox input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:.95rem;width:100%;min-height:44px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 22px}
+.chip{border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-weight:700;font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:9px 15px;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:tool}
+.tool-card{background:var(--surface);border:2px solid var(--ink);border-radius:6px;padding:22px 20px 18px;text-align:left;display:flex;flex-direction:column;gap:9px;min-height:186px;transition:transform .15s,box-shadow .15s;width:100%;color:var(--ink);position:relative;counter-increment:tool}
+.tool-card::after{content:counter(tool,decimal-leading-zero);position:absolute;top:16px;right:18px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:700;color:var(--ink-3)}
+a.tool-card{text-decoration:none;cursor:pointer}
+.tool-card:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow);border-color:var(--ink)}
+.tool-card .ic{width:48px;height:48px;border-radius:4px;background:var(--ink);color:var(--yellow);display:grid;place-items:center}
+.tool-card:nth-child(3n+2) .ic{background:var(--brand);color:#fff}
+.tool-card:nth-child(3n) .ic{background:var(--accent);color:#fff}
+.tool-card h3{font-size:1.06rem;font-weight:800;letter-spacing:-.01em}
+.tool-card p{margin:0;color:var(--ink-2);font-size:.89rem;flex:1}
+.tool-card .go{color:var(--brand);font-weight:700;font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.no-results{display:none;background:var(--surface);border:2px dashed var(--line);border-radius:6px;padding:28px;text-align:center;color:var(--ink-2)}
+
+/* ---------- Sections ---------- */
+section.block{padding:56px 0 6px}
+section.block h2{font-size:clamp(1.55rem,3vw,2.05rem);font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+section.block .sub{color:var(--ink-2);max-width:620px;margin:10px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:32px;border-top:3px solid var(--ink)}
+.step{padding:24px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}
+.step:last-child{border-right:0;margin-right:0}
+.step .num{font-family:"IBM Plex Mono",monospace;font-size:2rem;font-weight:700;color:var(--brand);line-height:1;margin-bottom:12px}
+.step h3{font-size:1.04rem;font-weight:800;margin-bottom:6px}
+.step p{margin:0;color:var(--ink-2);font-size:.93rem}
+.privacy-panel{background:var(--dark);color:#EEF1EA;border-radius:8px;border:2px solid var(--ink);box-shadow:var(--shadow);padding:38px 36px 30px;margin-top:8px}
+.privacy-panel h2{color:#fff}
+.privacy-panel .sub{color:#B9C2B9}
+.privacy-panel .sec-label{color:var(--yellow)}
+.privacy-panel .sec-label::after{background:var(--yellow)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:30px}
+.feat .f{border-top:2px solid #2E3831;padding-top:18px}
+.feat .f .ic{width:44px;height:44px;border-radius:4px;background:var(--brand);color:#fff;display:grid;place-items:center;margin-bottom:12px}
+.feat h3{font-size:1rem;margin-bottom:6px;color:#fff}
+.feat p{margin:0;color:#B9C2B9;font-size:.92rem}
+.faq{max-width:860px;margin:26px 0 0;display:flex;flex-direction:column}
+.faq details{border-bottom:2px solid var(--line);padding:2px 2px}
+.faq details:first-child{border-top:2px solid var(--line)}
+.faq summary{font-weight:700;font-family:"Archivo",sans-serif;padding:15px 0;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:1rem}
+.faq details p{color:var(--ink-2);margin:0 0 16px;font-size:.94rem}
+
+/* ---------- Guias e conteúdo editorial ---------- */
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.guide-card{background:var(--surface);border:2px solid var(--ink);border-radius:6px;padding:22px 20px 18px;display:flex;flex-direction:column;gap:9px;text-align:left;color:var(--ink);width:100%}
+.guide-card:hover{box-shadow:var(--shadow)}
+.guide-card .g-tag{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.guide-card h3{font-size:1.05rem;font-weight:800;line-height:1.25}
+.guide-card p{margin:0;color:var(--ink-2);font-size:.9rem;flex:1}
+.guide-card .go{color:var(--brand);font-weight:700;font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.article-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px}
+.article-cols h3{font-size:1.02rem;font-weight:800;margin:0 0 8px}
+.article-cols p{color:var(--ink-2);font-size:.94rem;margin:0 0 14px}
+.modal-card .article-body p,.modal-card .article-body li{color:var(--ink-2);font-size:.94rem}
+.modal-card .article-body ol,.modal-card .article-body ul{padding-left:20px}
+.modal-card .article-body li{margin-bottom:6px}
+
+/* ---------- Central de conhecimento e conteúdo editorial ---------- */
+.know-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+.know-card{background:var(--surface);border:2px solid var(--ink);border-radius:6px;padding:24px 22px 20px}
+.know-card .k-tag{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.know-card h3{font-size:1.12rem;font-weight:800;line-height:1.25;margin:8px 0 10px}
+.know-card p{color:var(--ink-2);font-size:.93rem;margin:0 0 12px}
+.know-card p:last-child{margin-bottom:0}
+.know-card ul{color:var(--ink-2);font-size:.93rem;margin:0 0 12px;padding-left:20px}
+.know-card li{margin-bottom:5px}
+.tool-details{max-width:920px;margin:26px 0 0;display:flex;flex-direction:column}
+.tool-details details{border-bottom:2px solid var(--line);padding:2px}
+.tool-details details:first-child{border-top:2px solid var(--line)}
+.tool-details summary{font-weight:700;font-family:"Archivo",sans-serif;padding:15px 0;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:1rem;gap:10px}
+.tool-details summary .td-num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:700;color:var(--brand)}
+.tool-details .td-body{padding:0 0 18px}
+.tool-details .td-body p{color:var(--ink-2);margin:0 0 10px;font-size:.94rem}
+.tool-details .td-body p:last-child{margin-bottom:0}
+.tool-details .td-use{display:inline-flex;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.8rem;border-radius:3px;padding:5px 10px;margin-bottom:10px}
+.cmp-table{width:100%;border-collapse:collapse;margin-top:26px;background:var(--surface);border:2px solid var(--ink);border-radius:6px;overflow:hidden;font-size:.93rem}
+.cmp-table th,.cmp-table td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp-table thead th{font-family:"Archivo",sans-serif;font-weight:800;background:var(--surface-2)}
+.cmp-table tbody th{font-weight:700;color:var(--ink)}
+.cmp-table td{color:var(--ink-2)}
+.cmp-table tr:last-child th,.cmp-table tr:last-child td{border-bottom:0}
+.about-panel{background:var(--surface);border:2px solid var(--ink);border-radius:8px;box-shadow:var(--shadow);padding:36px 34px 28px;margin-top:8px}
+.about-panel p{color:var(--ink-2);font-size:.96rem;margin:0 0 14px;max-width:820px}
+.about-panel p:last-child{margin-bottom:0}
+.glossary{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.glossary .g-item{border-top:3px solid var(--brand);padding-top:14px}
+.glossary .g-item h3{font-size:.98rem;font-weight:800;margin:0 0 6px}
+.glossary .g-item p{margin:0;color:var(--ink-2);font-size:.9rem}
+@media (max-width:1020px){.guide-grid{grid-template-columns:repeat(2,1fr)}.glossary{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.guide-grid,.article-cols,.know-grid,.glossary{grid-template-columns:1fr}.cmp-table th,.cmp-table td{padding:10px 12px;font-size:.88rem}.about-panel{padding:26px 20px 20px}}
+
+
+/* ---------- Páginas individuais dos guias ---------- */
+a.guide-card{text-decoration:none;cursor:pointer}
+#view-guide{display:none}
+.guide-crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--ink-3)}
+.guide-crumb a{color:var(--ink-2);text-decoration:none}
+.guide-crumb a:hover{color:var(--brand)}
+.guide-article{max-width:860px;margin:28px auto 0}
+.guide-article h1{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:900;letter-spacing:-.025em;line-height:1.02;text-transform:none;margin-top:14px}
+.guide-lead{color:var(--ink-2);font-size:clamp(1.02rem,1.7vw,1.18rem);line-height:1.6;margin:18px 0 0}
+.guide-meta{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:20px;padding:14px 0;border-top:2px solid var(--line);border-bottom:2px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.guide-body{margin-top:8px}
+.guide-body h2{font-size:1.45rem;font-weight:900;letter-spacing:-.015em;margin:34px 0 10px;text-transform:none}
+.guide-body h3{font-size:1.08rem;font-weight:800;margin:24px 0 8px}
+.guide-body p{color:var(--ink-2);font-size:.99rem;line-height:1.7;margin:0 0 14px}
+.guide-body ul,.guide-body ol{color:var(--ink-2);font-size:.99rem;line-height:1.65;padding-left:22px;margin:0 0 16px}
+.guide-body li{margin-bottom:7px}
+.guide-body strong{color:var(--ink)}
+.guide-body .note{background:var(--warn-soft);border:2px solid var(--ink);border-radius:6px;padding:16px 18px;margin:20px 0}
+.guide-body .note p{margin:0;color:var(--ink)}
+.guide-cta{background:var(--dark);color:#EEF1EA;border:2px solid var(--ink);border-radius:8px;box-shadow:var(--shadow);padding:28px 26px;margin-top:36px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.guide-cta h3{color:#fff;font-size:1.25rem;font-weight:900;margin:0 0 6px}
+.guide-cta p{color:#B9C2B9;margin:0;max-width:520px;font-size:.95rem}
+.guide-address{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--ink-3);margin-top:14px;word-break:break-all}
+@media (max-width:640px){.guide-cta{padding:22px 18px}.guide-cta .btn{width:100%}}
+
+/* ---------- Tool workspace ---------- */
+#view-tool{display:none}
+.tool-top{padding:28px 0 0}
+.backbtn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--ink);color:var(--ink);font-weight:700;font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:10px 16px;min-height:44px}
+.backbtn:hover{box-shadow:4px 4px 0 rgba(16,22,19,.85)}
+.tool-head{display:flex;gap:16px;align-items:flex-start;margin-top:20px}
+.tool-head .ic{width:58px;height:58px;border-radius:4px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;flex:none}
+.tool-head h1{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.tool-head p{color:var(--ink-2);margin:6px 0 0;max-width:640px}
+.workspace{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:26px;align-items:start}
+.panel{background:var(--surface);border:2px solid var(--ink);border-radius:6px;padding:22px}
+.dropzone{border:2.5px dashed var(--brand);border-radius:6px;padding:38px 20px;text-align:center;background:var(--brand-soft);transition:border-color .15s,background .15s}
+.dropzone.drag{border-color:var(--accent);background:var(--accent-soft)}
+.dropzone .big-ic{width:60px;height:60px;margin:0 auto 12px;border-radius:4px;background:var(--brand);color:#fff;display:grid;place-items:center;transform:rotate(-3deg)}
+.dropzone h3{font-size:1.1rem;font-weight:800;margin-bottom:5px}
+.dropzone p{color:var(--ink-2);margin:0 0 16px;font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:4px;font-weight:800;font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:.9rem;padding:12px 22px;min-height:48px;border:2px solid transparent;text-decoration:none}
+.btn-brand{background:var(--brand);color:#fff;border-color:var(--ink);box-shadow:4px 4px 0 rgba(16,22,19,.9)}
+.btn-brand:hover{background:var(--brand-dark)}
+.btn-brand:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-ghost{background:var(--surface);border-color:var(--ink);color:var(--ink)}
+.btn-block{width:100%}
+.filelist{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.fileitem{display:flex;align-items:center;gap:11px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:4px;padding:10px 12px}
+.fileitem .fi-ic{width:36px;height:36px;border-radius:3px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;flex:none;font-size:.62rem;font-weight:800;font-family:"IBM Plex Mono",monospace}
+.fileitem .fi-meta{flex:1;min-width:0}
+.fileitem .fi-name{font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fileitem .fi-size{color:var(--ink-3);font-size:.78rem;font-family:"IBM Plex Mono",monospace}
+.iconbtn{width:38px;height:38px;min-height:38px;border-radius:4px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);display:grid;place-items:center;flex:none;font-size:1rem}
+.iconbtn:hover{color:var(--brand);border-color:var(--brand)}
+.options{margin-top:20px;border-top:2px solid var(--line);padding-top:18px;display:none}
+.options.show{display:block}
+.options h3{font-size:.98rem;margin-bottom:12px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.84rem;font-weight:700;color:var(--ink-2)}
+.field input[type="text"],.field input[type="number"],.field select,.field textarea{background:var(--surface-2);border:1.5px solid var(--line);border-radius:4px;color:var(--ink);font:inherit;font-size:.94rem;padding:10px 12px;min-height:46px;width:100%}
+.field textarea{min-height:110px;resize:vertical}
+.field input[type="range"]{min-height:36px;width:100%}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:4px;padding:9px 14px;font-weight:700;min-height:42px;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.actions{margin-top:20px;display:none}
+.actions.show{display:block}
+.progress{height:12px;background:var(--surface-2);border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;display:none;margin-top:16px}
+.progress.show{display:block}
+.progress i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+.status{margin-top:12px;font-size:.9rem;color:var(--ink-2);display:none;font-family:"IBM Plex Mono",monospace}
+.status.show{display:block}
+.result{display:none;margin-top:18px;background:var(--ok-soft);border:2px solid var(--ok);border-radius:6px;padding:18px;text-align:center}
+.result.show{display:block}
+.result h3{color:var(--ok);font-size:1.05rem;margin-bottom:6px}
+.result p{margin:0 0 14px;color:var(--ink-2);font-size:.9rem}
+.side{display:flex;flex-direction:column;gap:16px}
+.side .panel{border-width:1.5px;border-color:var(--line);box-shadow:none}
+.side .panel h3{font-size:.92rem;margin-bottom:10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.side .panel ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:.9rem;display:flex;flex-direction:column;gap:6px}
+.side .mini-tools{display:flex;flex-direction:column;gap:4px}
+.side .mini-tools button{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--ink);font-weight:600;font-size:.92rem;padding:10px 8px;border-radius:4px;text-align:left;min-height:44px;width:100%}
+.side .mini-tools button:hover{background:var(--surface-2)}
+.side .mini-tools .ic{width:32px;height:32px;border-radius:3px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;flex:none}
+.thumbs{display:none;margin-top:18px}
+.thumbs.show{display:block}
+.thumbs h3{font-size:1.05rem;margin-bottom:6px}
+.thumbs p{color:var(--ink-2);font-size:.9rem;margin:0 0 12px}
+.thumbs-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:6px}
+.thumbs-size{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.thumbs-size>span{font-size:.84rem;font-weight:700;color:var(--ink-2)}
+.thumbs-size button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:4px;padding:8px 14px;font-weight:700;min-height:40px;font-size:.88rem}
+.thumbs-size button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.thumbs-count{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--ink-2)}
+.thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(248px,100%),1fr));gap:16px}
+.thumb-grid.sz-medium{grid-template-columns:repeat(auto-fill,minmax(min(176px,100%),1fr));gap:12px}
+.thumb-grid.sz-small{grid-template-columns:repeat(auto-fill,minmax(min(122px,100%),1fr));gap:10px}
+.thumb{position:relative;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;padding:0;min-height:44px;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.thumb:hover{border-color:var(--ink)}
+.thumb:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.thumb canvas{width:100%;height:auto;display:block;background:#fff}
+.thumb .pg{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font-size:.78rem;font-weight:700;border-radius:3px;padding:4px 9px;font-family:"IBM Plex Mono",monospace}
+.thumb .zoom-btn{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:4px;border:1.5px solid var(--ink);background:#fff;color:#101613;display:grid;place-items:center;font-size:1.05rem;line-height:1;box-shadow:2px 2px 0 rgba(16,22,19,.85);z-index:2}
+.thumb .zoom-btn:hover{background:var(--yellow)}
+.thumb.removed{border-color:var(--brand)}
+.thumb.removed canvas{opacity:.25;filter:grayscale(1)}
+.thumb.removed::after{content:"REMOVER";position:absolute;inset:auto 8px 34px auto;background:var(--brand);color:#fff;font-size:.68rem;font-weight:800;border-radius:3px;padding:4px 8px;letter-spacing:.04em}
+.page-preview-img{width:100%;height:auto;display:block;border:1.5px solid var(--line);border-radius:4px;background:#fff}
+@media (max-width:640px){.thumb-grid{grid-template-columns:repeat(auto-fill,minmax(min(168px,100%),1fr));gap:12px}.thumb-grid.sz-medium{grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr))}.thumb-grid.sz-small{grid-template-columns:repeat(auto-fill,minmax(min(110px,100%),1fr))}}
+.textout{display:none;margin-top:16px}
+.textout.show{display:block}
+.textout textarea{width:100%;min-height:220px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:4px;color:var(--ink);font:inherit;font-size:.9rem;padding:12px}
+
+/* ---------- Footer (escuro, marca gigante) ---------- */
+footer.site{margin-top:70px;background:#101613;color:#D7DCD4;border-top:4px solid var(--brand);padding:44px 0 26px;overflow:hidden}
+.foot-grid{display:grid;grid-template-columns:1.6fr .9fr .9fr 1.15fr .8fr;gap:26px}
+.foot-grid h4{font-family:"Archivo",sans-serif;font-size:.86rem;margin:0 0 12px;color:#fff;text-transform:uppercase;letter-spacing:.06em}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.foot-grid a,.foot-grid button.linklike{color:#B9C2B9;text-decoration:none;font-size:.9rem;background:none;border:0;padding:8px 0;text-align:left;min-height:36px;display:inline-flex;align-items:center;font-weight:600}
+.foot-grid a:hover,.foot-grid button.linklike:hover{color:var(--yellow)}
+.foot-brand p{color:#B9C2B9;font-size:.9rem;max-width:320px}
+.foot-word{font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;font-size:clamp(3rem,11.5vw,8.2rem);color:rgba(255,255,255,.07);white-space:nowrap;margin:34px 0 -6px;user-select:none}
+.foot-word em{font-style:normal;color:rgba(232,73,15,.28)}
+.foot-bottom{border-top:1px solid #2A332C;margin-top:22px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8B968C;font-size:.84rem}
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;background:rgba(8,10,9,.6);padding:22px 14px;overflow-y:auto}
+.modal.open{display:flex}
+.modal-card{background:var(--surface);color:var(--ink);border-radius:8px;border:2px solid var(--ink);box-shadow:var(--shadow);max-width:760px;width:100%;padding:30px;margin:auto}
+.modal-card h2{font-size:1.35rem;margin-bottom:6px;padding-right:40px;font-weight:900}
+.modal-card h3{font-size:1rem;margin:20px 0 6px}
+.modal-card p,.modal-card li{color:var(--ink-2);font-size:.93rem}
+.modal-card ul{padding-left:20px}
+.modal-close{position:sticky;float:right;top:0;width:42px;height:42px;border-radius:4px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-size:1.15rem}
+.cookie{position:fixed;left:14px;right:14px;bottom:14px;z-index:80;max-width:680px;margin:0 auto;background:var(--surface);border:2px solid var(--ink);border-radius:6px;box-shadow:var(--shadow);padding:18px;display:none;gap:12px}
+.cookie.show{display:block}
+.cookie p{margin:0 0 12px;font-size:.9rem;color:var(--ink-2)}
+.cookie .row{display:flex;gap:10px;flex-wrap:wrap}
+.cookie .btn{min-height:44px;padding:9px 18px;font-size:.88rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:22px;z-index:120;background:#101613;color:#fff;padding:13px 20px;border-radius:4px;border:1.5px solid var(--yellow);font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:#B3261E;border-color:#B3261E}
+
+@media (max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}.side{flex-direction:column}.hero{grid-template-columns:1fr;gap:30px}.hero-visual{min-height:320px}}
+@media (max-width:760px){
+  .steps,.feat{grid-template-columns:1fr}
+  .step{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  nav.main{display:none}
+  .opt-grid{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+  .privacy-panel{padding:28px 22px 22px}
+  .hero-points{grid-template-columns:1fr}
+}
+@media (max-width:640px){.badge-free{display:none}.brand{font-size:.98rem}}
+@media (max-width:460px){.grid{grid-template-columns:1fr}.tool-card{min-height:0}.stamp{font-size:1.05rem}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Tema manual (modo escuro / claro) ---------- */
+:root[data-theme="dark"]{--bg:#0D110F;--surface:#161B18;--surface-2:#1D2320;--ink:#F2F3EE;--ink-2:#C4CCC5;--ink-3:#93A198;--line:#2B332D;--brand:#FF6A35;--brand-dark:#FF6A35;--brand-soft:#38200F;--accent:#35B98F;--accent-soft:#143227;--ok:#4ADE9E;--ok-soft:#143227;--warn-soft:#33290F;--ad-bg:#1D2320;--shadow:6px 6px 0 rgba(0,0,0,.55)}
+:root[data-theme="light"]{--bg:#EFF0EB;--surface:#ffffff;--surface-2:#E7EAE1;--ink:#101613;--ink-2:#45514A;--ink-3:#6E7B72;--line:#D3D8CC;--brand:#E8490F;--brand-dark:#C53D0B;--brand-soft:#FDECE3;--accent:#0C5B4C;--accent-soft:#DDEEE7;--ok:#0C5B4C;--ok-soft:#DDEEE7;--warn-soft:#FFF3D6;--ad-bg:#E7EAE1;--shadow:6px 6px 0 rgba(16,22,19,.9)}
+.theme-btn{margin-left:auto;width:42px;height:42px;min-height:42px;border-radius:4px;border:2px solid #2E3831;background:#171D19;color:#FFC531;display:grid;place-items:center;flex:none}
+.theme-btn:hover{border-color:var(--yellow)}
+.theme-btn + .badge-free{margin-left:0}
+nav.main{margin-left:14px}
+/* ---------- Recentes (sessão) ---------- */
+.recent-panel{background:var(--surface);border:2px solid var(--ink);border-radius:6px;padding:20px 22px;margin-top:26px}
+.recent-panel h3{font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px}
+.recent-panel p{color:var(--ink-2);font-size:.88rem;margin:0 0 12px}
+.recent-list{display:flex;flex-direction:column;gap:8px}
+.recent-item{display:flex;gap:10px;align-items:center;background:var(--surface-2);border:1.5px solid var(--line);border-radius:4px;padding:9px 12px;font-size:.88rem}
+.recent-item .r-name{font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-item .r-meta{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--ink-3);white-space:nowrap}
+/* ---------- Assinatura ---------- */
+.sign-pad-wrap{grid-column:1/-1}
+#sign-pad{width:100%;height:170px;background:#fff;border:2px dashed var(--ink-3);border-radius:6px;touch-action:none;cursor:crosshair;display:block}
+.sign-preview-wrap{margin-top:16px;display:none}
+.sign-preview-wrap.show{display:block}
+.sign-preview-wrap h4{font-size:.92rem;margin:0 0 8px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+#sign-preview{width:100%;height:auto;border:1.5px solid var(--line);border-radius:4px;background:#fff}
+input[type="range"].rng{width:100%;min-height:36px}
+/* ---------- Prévia do resultado ---------- */
+#preview-canvas{width:100%;height:auto;display:block;border:1.5px solid var(--line);border-radius:4px;background:#fff}
+#preview-img{width:100%;height:auto;display:none;border:1.5px solid var(--line);border-radius:4px;background:#fff}
+.side .mini-tools a{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:.92rem;padding:10px 8px;border-radius:4px;text-decoration:none;min-height:44px}
+.side .mini-tools a:hover{background:var(--surface-2)}
+.side .mini-tools a .ic{width:32px;height:32px;border-radius:3px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;flex:none}
+.fileitem[draggable="true"]{cursor:grab}
+.fileitem.drag-over{outline:2px dashed var(--brand);outline-offset:-2px}
+.tool-about{max-width:920px}
+.tool-about .td-use{display:inline-flex;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.84rem;border-radius:3px;padding:6px 11px;margin-bottom:12px}
+.tool-about p{color:var(--ink-2);font-size:.97rem;line-height:1.7;margin:0 0 12px}
+.tool-faq{max-width:920px;margin-top:8px}
+.tool-faq details{border-bottom:2px solid var(--line);padding:2px}
+.tool-faq details:first-of-type{border-top:2px solid var(--line)}
+.tool-faq summary{font-weight:700;font-family:"Archivo",sans-serif;padding:14px 0;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.tool-faq details p{color:var(--ink-2);margin:0 0 15px;font-size:.94rem}
+
+.brand .logo-img{width:38px;height:38px;border-radius:9px;flex:none;transform:rotate(-3deg);box-shadow:3px 3px 0 rgba(255,255,255,.25)}
+.lang-wrap{margin-left:auto;display:inline-flex;align-items:center}
+.lang-select{background:#171D19;color:#F2F3EE;border:2px solid #2E3831;border-radius:4px;font:inherit;font-weight:600;font-size:.86rem;min-height:42px;padding:8px 10px;cursor:pointer}
+.lang-select:hover{border-color:var(--yellow)}
+.theme-btn{margin-left:10px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){.lang-select{max-width:106px;font-size:.78rem;padding:8px 6px}.header-in{gap:10px}.theme-btn{margin-left:6px}}
+</style>
+<style>
+#view-tool{display:block}
+.guide-crumb{margin-top:18px}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="../../index.html#" id="brand-home"><img class="logo-img" src="../logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="../../index.html#ferramentas">Ferramentas</a>
+      <a href="../../index.html#como-funciona">Como funciona</a>
+      <a href="../../index.html#guias">Guias</a>
+      <a href="../../index.html#faq">Perguntas frequentes</a>
+      <a href="../../index.html#conhecimento">Central de conhecimento</a>
+      <a href="../../index.html#sobre">Sobre</a>
+    </nav>
+    <label class="lang-wrap"><span class="sr-only">Idioma / Language</span><select id="lang-select" class="lang-select" aria-label="Idioma / Language"><option value="pt">PT — Português</option><option value="en">EN — English</option><option value="es">ES — Español</option><option value="fr">FR — Français</option><option value="de">DE — Deutsch</option><option value="it">IT — Italiano</option></select></label>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Alternar modo escuro" title="Alternar modo escuro"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+    <span class="badge-free">Grátis · sem cadastro</span>
+  </div>
+</header>
+<main id="view-home" style="display:none" aria-hidden="true"><div class="filters" id="filters"></div><div class="grid" id="tools-grid"></div><div class="no-results" id="no-results"></div><input type="search" id="tool-search" tabindex="-1" /></main>
+<main id="view-tool">
+  <div class="wrap">
+    <nav class="guide-crumb" aria-label="Você está aqui"><a href="../../index.html">Início</a><span aria-hidden="true">›</span><a href="../../index.html#ferramentas">Ferramentas</a><span aria-hidden="true">›</span><span aria-current="page">Texto para PDF</span></nav><div class="tool-top">
+      <button class="backbtn" id="btn-back" type="button">← Todas as ferramentas</button>
+      <div class="tool-head">
+        <div class="ic" id="tool-icon"></div>
+        <div>
+          <h1 id="tool-title">Texto para PDF</h1>
+          <p id="tool-desc">Digite ou cole um texto e gere um PDF formatado na hora.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div class="panel">
+        <div class="dropzone" id="dropzone">
+          <div class="big-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg></div>
+          <h3 id="dz-title">Arraste seus arquivos aqui</h3>
+          <p id="dz-sub">ou selecione do seu dispositivo. Nada é enviado para a internet.</p>
+          <button class="btn btn-brand" id="btn-pick" type="button">Selecionar arquivos</button>
+          <input type="file" id="file-input" hidden />
+        </div>
+
+        <div class="filelist" id="filelist"></div>
+
+        <div class="thumbs" id="thumbs">
+          <h3>Páginas do documento</h3>
+          <p>Toque numa página para marcar para <strong>remover</strong> — toque de novo para desmarcar. Use o botão de lupa no canto da página para ver ampliada antes de decidir. As páginas não marcadas serão mantidas, na mesma ordem.</p>
+          <div class="thumbs-toolbar">
+            <div class="thumbs-size" role="group" aria-label="Tamanho das páginas">
+              <span>Tamanho da visão:</span>
+              <button type="button" data-thumb-size="large" aria-pressed="true">Grande</button>
+              <button type="button" data-thumb-size="medium" aria-pressed="false">Médio</button>
+              <button type="button" data-thumb-size="small" aria-pressed="false">Pequeno</button>
+            </div>
+            <span class="thumbs-count" id="thumbs-count" aria-live="polite"></span>
+          </div>
+          <div class="thumb-grid" id="thumb-grid"></div>
+        </div>
+
+        <div class="options" id="options"></div>
+
+        <div class="textout" id="textout-wrap">
+          <div class="field"><label for="textout">Texto extraído</label>
+          <textarea id="textout" readonly></textarea></div>
+        </div>
+
+        <div class="actions" id="actions">
+          <button class="btn btn-brand btn-block" id="btn-process" type="button">Processar</button>
+          <div class="progress" id="progress"><i id="progress-bar"></i></div>
+          <div class="status" id="status"></div>
+        </div>
+
+        <div class="result" id="result">
+          <h3>Pronto! Seu arquivo foi gerado</h3>
+          <p id="result-info"></p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <a class="btn btn-brand" id="btn-download" href="#" download>Baixar arquivo</a>
+            <button class="btn btn-ghost" id="btn-preview" type="button" style="display:none">Pré-visualizar</button>
+            <a class="btn btn-ghost" id="btn-open" href="#" target="_blank" rel="noopener" style="display:none">Abrir arquivo</a>
+            <button class="btn btn-ghost" id="btn-share" type="button" style="display:none">Compartilhar / salvar</button>
+            <button class="btn btn-ghost" id="btn-again" type="button">Processar outro arquivo</button>
+          </div>
+          <p style="margin:12px 0 0;font-size:.84rem">Se o download não começar, toque em <strong>Abrir arquivo</strong> e salve pelo visualizador — ou use <strong>Compartilhar / salvar</strong> no celular para guardar em Arquivos, Drive ou WhatsApp.</p>
+        </div>
+      </div>
+
+      <aside class="side">
+        <!-- AdSense: Retângulo na barra lateral da ferramenta (fixo, longe do botão de ação) -->
+        <div class="ad-slot rect" role="complementary" aria-label="Publicidade">
+          <span class="ad-label">Publicidade</span>
+          <span class="ad-size">Espaço reservado para anúncio 300×250</span>
+        <ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8490650242575358" data-ad-slot="1975811974" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+        <div class="panel">
+          <h3>Boa saber</h3>
+          <ul id="tool-tips"></ul>
+        </div>
+        <div class="panel">
+          <h3>Outras ferramentas</h3>
+          <div class="mini-tools" id="mini-tools"></div>
+        </div>
+      <div class="panel"><h3>Recentes nesta sessão</h3><div class="recent-list" id="recent-list-side"><div class="recent-item"><span class="r-meta">Nada processado ainda nesta sessão.</span></div></div></div></aside>
+    </div>
+
+    <!-- AdSense: Leaderboard abaixo da área de trabalho -->
+    <div class="ad-slot leaderboard" role="complementary" aria-label="Publicidade">
+      <span class="ad-label">Publicidade</span>
+      <span class="ad-size">Espaço reservado para anúncio responsivo</span>
+    <ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8490650242575358" data-ad-slot="1975811974" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+  </div>
+
+    <section class="block tool-about" aria-labelledby="about-tool-t" style="padding-top:44px">
+      <span class="sec-label">Sobre esta ferramenta</span>
+      <h2 id="about-tool-t" style="margin-bottom:14px">Texto para PDF — como funciona</h2>
+      <span class="td-use">Use quando: precisa transformar um texto simples em documento formal, pronto para enviar ou imprimir</span>
+      <p>Digite ou cole o texto, dê um título opcional e escolha o tamanho da fonte: a ferramenta gera um PDF paginado em folha A4, com margens e quebras de linha respeitadas.</p>
+      <p>O arquivo gerado já nasce com texto selecionável e pesquisável, porque é um PDF de verdade — não uma foto do texto.</p>
+      
+    </section>
+    <section class="tool-faq" aria-label="Perguntas frequentes sobre Texto para PDF">
+      <h2 style="font-size:1.35rem;font-weight:900;margin:26px 0 6px">Perguntas frequentes</h2>
+      <details><summary>O PDF gerado tem texto selecionável?</summary><p>Sim. É um PDF de verdade, com texto pesquisável — não uma foto do texto.</p></details><details><summary>Posso colocar título no documento?</summary><p>Pode: o campo de título é opcional e aparece em destaque na primeira página.</p></details><details><summary>As quebras de linha são respeitadas?</summary><p>Sim, e parágrafos longos são quebrados automaticamente nas margens da folha A4.</p></details>
+    </section>
+    <div class="ad-slot leaderboard" role="complementary" aria-label="Publicidade"><span class="ad-label">Publicidade</span><span class="ad-size">Espaço reservado para anúncio responsivo</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8490650242575358" data-ad-slot="1975811974" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../../index.html"><img class="logo-img" src="../logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a>
+        <p>O Pronto PDF (prontopdf.com.br) oferece ferramentas de PDF gratuitas que rodam 100% no seu navegador. Sem cadastro, sem servidor, sem enviar seus documentos para ninguém.</p>
+      </div>
+      <div><h4>Ferramentas</h4><ul><li><a href="juntar-pdf.html">Juntar PDF</a></li><li><a href="dividir-pdf.html">Dividir PDF</a></li><li><a href="excluir-paginas.html">Excluir páginas</a></li><li><a href="comprimir-pdf.html">Comprimir PDF</a></li><li><a href="pdf-para-imagem.html">PDF para imagem</a></li><li><a href="imagem-para-pdf.html">Imagem para PDF</a></li><li><a href="extrair-texto-do-pdf.html">Extrair texto do PDF</a></li><li><a href="texto-para-pdf.html">Texto para PDF</a></li><li><a href="girar-pdf.html">Girar PDF</a></li><li><a href="numeros-de-pagina.html">Números de página</a></li></ul></div>
+      <div><h4>Mais ferramentas</h4><ul><li><a href="marca-dagua-pdf.html">Marca d'água</a></li><li><a href="informacoes-do-pdf.html">Informações do PDF</a></li><li><a href="pdf-para-word.html">PDF para Word</a></li><li><a href="word-para-pdf.html">Word para PDF</a></li><li><a href="proteger-pdf.html">Proteger PDF com senha</a></li><li><a href="desbloquear-pdf.html">Desbloquear PDF</a></li><li><a href="assinar-pdf.html">Assinar PDF</a></li><li><a href="pdf-para-excel.html">PDF para Excel</a></li><li><a href="ocr-pdf.html">OCR — PDF escaneado para texto</a></li></ul></div>
+      <div><h4>Guias em páginas separadas</h4><ul><li><a href="../guias/como-juntar-pdf.html">Como juntar PDF</a></li><li><a href="../guias/como-comprimir-pdf.html">Como comprimir PDF</a></li><li><a href="../guias/pdf-para-imagem-e-imagem-para-pdf.html">PDF para imagem e imagem para PDF</a></li><li><a href="../guias/como-dividir-e-excluir-paginas.html">Dividir e excluir páginas</a></li><li><a href="../guias/girar-numerar-e-carimbar-pdf.html">Girar, numerar e carimbar</a></li><li><a href="../guias/seguranca-com-documentos-pdf.html">Segurança com documentos</a></li></ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><button class="linklike" data-modal="modal-privacidade">Política de Privacidade</button></li>
+        <li><button class="linklike" data-modal="modal-termos">Termos de Uso</button></li>
+        <li><button class="linklike" data-modal="modal-cookies">Política de Cookies</button></li>
+        <li><button class="linklike" data-modal="modal-contato">Contato</button></li>
+      </ul></div>
+    </div>
+    <div class="foot-word" aria-hidden="true">Pronto <em>PDF</em></div>
+    <div class="foot-bottom">
+      <span>© 2026 Pronto PDF — prontopdf.com.br. Todos os direitos reservados.</span>
+      <span>Feito para funcionar em qualquer dispositivo, direto no navegador.</span>
+    </div>
+  </div>
+</footer>
+<!-- ===================== MODALS LEGAIS ===================== -->
+<div class="modal" id="modal-sobre" role="dialog" aria-modal="true" aria-labelledby="sobre-t">
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="sobre-t">Sobre nós</h2>
+    <p>O Pronto PDF nasceu com uma ideia simples: oferecer as ferramentas de PDF mais usadas do dia a dia de forma gratuita, rápida e respeitosa com a privacidade.</p>
+    <p>Diferente de serviços que exigem cadastro e enviam seus documentos para servidores, aqui todo o processamento acontece no seu próprio navegador. Isso significa documentos mais seguros, resultados mais rápidos e nenhum custo de servidor repassado para você.</p>
+    <p>O site é mantido por publicidade discreta, exibida em espaços próprios e sinalizados, sem pop-ups e sem interferir nas ferramentas.</p>
+  </div>
+</div>
+
+<div class="modal" id="modal-contato" role="dialog" aria-modal="true" aria-labelledby="contato-t">
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="contato-t">Contato</h2>
+    <p>Dúvidas, sugestões de novas ferramentas ou assuntos comerciais e de publicidade:</p>
+    <p><a href="mailto:contato@prontopdf.com.br">contato@prontopdf.com.br</a></p>
+    <p>Para parcerias e mídia, escreva para <a href="mailto:comercial@prontopdf.com.br">comercial@prontopdf.com.br</a>.</p>
+    <p>Respondemos em dias úteis. Como não coletamos dados dos seus arquivos, não conseguimos recuperar documentos processados — eles nunca chegam até nós.</p>
+  </div>
+</div>
+
+<div class="modal" id="modal-privacidade" role="dialog" aria-modal="true" aria-labelledby="priv-t">
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="priv-t">Política de Privacidade</h2>
+    <p>Última atualização: 4 de dezembro de 2026.</p>
+    <h3>1. Seus arquivos</h3>
+    <p>Todos os arquivos que você processa neste site são manipulados exclusivamente no seu navegador, na memória do seu dispositivo. Nenhum arquivo, página ou conteúdo de documento é enviado, transmitido ou armazenado em servidores nossos ou de terceiros.</p>
+    <h3>2. Dados que não coletamos</h3>
+    <p>Não exigimos cadastro e não coletamos nome, e-mail, documentos de identidade ou o conteúdo dos seus arquivos para o uso das ferramentas.</p>
+    <h3>3. Publicidade e cookies de terceiros</h3>
+    <p>Este site exibe anúncios fornecidos pelo Google AdSense. O Google e seus parceiros podem usar cookies para exibir anúncios com base nas suas visitas a este e a outros sites. Você pode desativar a publicidade personalizada nas Configurações de Anúncios do Google (adssettings.google.com) e saber mais em policies.google.com/technologies/ads.</p>
+    <h3>4. Medição de audiência</h3>
+    <p>Podemos usar ferramentas de análise de audiência de forma agregada e anônima (páginas visitadas, tipo de dispositivo) apenas para melhorar o serviço.</p>
+    <h3>5. Seus direitos (LGPD)</h3>
+    <p>Nos termos da Lei nº 13.709/2018 (LGPD), você tem direito a confirmar a existência de tratamento de dados, acessar e eliminar dados pessoais. Como não mantemos banco de dados de usuários das ferramentas, em geral não há dados pessoais seus sob nossa guarda. Para qualquer solicitação, use a página de Contato.</p>
+    <h3>6. Alterações</h3>
+    <p>Esta política pode ser atualizada; a versão vigente estará sempre disponível nesta página.</p>
+  </div>
+</div>
+
+<div class="modal" id="modal-termos" role="dialog" aria-modal="true" aria-labelledby="termos-t">
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="termos-t">Termos de Uso</h2>
+    <p>Última atualização: 4 de dezembro de 2026.</p>
+    <h3>1. O serviço</h3>
+    <p>O Pronto PDF (prontopdf.com.br) oferece ferramentas gratuitas de manipulação de arquivos PDF e imagens, executadas no navegador do usuário, sem necessidade de cadastro.</p>
+    <h3>2. Uso permitido</h3>
+    <p>Você pode usar as ferramentas para fins pessoais e profissionais, sobre arquivos dos quais tenha direitos ou autorização. É vedado o uso para fins ilícitos.</p>
+    <h3>3. Responsabilidade pelos arquivos</h3>
+    <p>Como o processamento é local, você é o único responsável pelos arquivos utilizados e pelos resultados gerados. Recomendamos manter cópias dos arquivos originais.</p>
+    <h3>4. Disponibilidade e garantias</h3>
+    <p>O serviço é fornecido “como está”, sem garantia de disponibilidade contínua. Podemos alterar, suspender ou encerrar ferramentas a qualquer momento.</p>
+    <h3>5. Propriedade intelectual</h3>
+    <p>A marca, o layout e o conteúdo deste site são protegidos. Os arquivos que você processa continuam sendo exclusivamente seus.</p>
+  </div>
+</div>
+
+<div class="modal" id="modal-cookies" role="dialog" aria-modal="true" aria-labelledby="cookies-t">
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="cookies-t">Política de Cookies</h2>
+    <p>Última atualização: 4 de dezembro de 2026.</p>
+    <h3>Cookies essenciais</h3>
+    <p>As ferramentas em si não dependem de cookies para funcionar e não gravam seus arquivos em cookies ou armazenamento do navegador.</p>
+    <h3>Cookies de publicidade</h3>
+    <p>Fornecedores terceirizados, incluindo o Google, usam cookies para veicular anúncios com base em visitas anteriores a este ou a outros sites. O uso de cookies de publicidade pelo Google permite que ele e seus parceiros exibam anúncios com base nas suas visitas.</p>
+    <p>Você pode recusar os cookies não essenciais no aviso exibido ao acessar o site e pode gerenciar cookies a qualquer momento nas configurações do seu navegador.</p>
+    <h3>Como desativar</h3>
+    <ul>
+      <li>Publicidade personalizada do Google: adssettings.google.com</li>
+      <li>Cookies do navegador: configurações de privacidade do seu navegador</li>
+    </ul>
+  </div>
+</div>
+
+<div class="modal" id="modal-page-preview" role="dialog" aria-modal="true" aria-labelledby="page-preview-t">
+  <div class="modal-card" style="max-width:880px">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="page-preview-t">Página</h2>
+    <p id="page-preview-hint" style="margin:0 0 14px">Confira o conteúdo em tamanho grande. Feche para voltar e marcar ou desmarcar a página.</p>
+    <img class="page-preview-img" id="page-preview-img" alt="Página ampliada do PDF" />
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <button class="btn btn-brand" id="btn-preview-toggle" type="button">Marcar para remover</button>
+      <button class="btn btn-ghost" data-close type="button">Fechar</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal" id="modal-preview" role="dialog" aria-modal="true" aria-labelledby="preview-t">
+  <div class="modal-card" style="max-width:900px">
+    <button class="modal-close" data-close aria-label="Fechar">✕</button>
+    <h2 id="preview-t">Pré-visualização do resultado</h2>
+    <p style="margin:0 0 14px">Primeira página do arquivo gerado. Confira o resultado antes de baixar — se algo não estiver certo, feche e processe de novo com outras opções.</p>
+    <canvas id="preview-canvas" width="860" height="1100"></canvas>
+    <img id="preview-img" alt="Pré-visualização do resultado" />
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <button class="btn btn-ghost" data-close type="button">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies">
+  <p>Usamos cookies de publicidade (Google AdSense) para manter o site gratuito. As ferramentas de PDF não usam cookies e seus arquivos nunca saem do seu aparelho. Veja a <button class="linklike" data-modal="modal-cookies" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0;min-height:36px;cursor:pointer">Política de Cookies</button>.</p>
+  <div class="row">
+    <button class="btn btn-brand" id="cookie-accept" type="button">Aceitar cookies</button>
+    <button class="btn btn-ghost" id="cookie-decline" type="button">Recusar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
+<script>
+/* ============================================================
+   CONFIGURAÇÃO DO SITE (proprietário)
+   ADSENSE_PUBLISHER_ID: ID do Google AdSense ativo
+   (ca-pub-8490650242575358) — verificação de propriedade.
+   Os espaços de anúncio já estão posicionados no layout:
+   topo, meio da página, barra lateral e rodapé da ferramenta.
+   In-feed (4601975317) e Display (1975811974, usado no
+   leaderboard, no rectangle e no bottom) já são reais —
+   todos os espaços de anúncio já usam slots reais.
+   ============================================================ */
+var SITE_CONFIG = {
+  ADSENSE_PUBLISHER_ID: "ca-pub-8490650242575358",
+  ADSENSE_SLOTS: { leaderboard: "1975811974", infeed: "4601975317", rectangle: "1975811974", bottom: "1975811974" }
+};
+
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+}
+
+var ICONS = {
+  merge: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/><path d="M12 8v8m0 0l-3-3m3 3l3-3"/></svg>',
+  split: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 15.5M14.5 14.5L20 20M8.5 8.5L12 12"/></svg>',
+  compress: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-5 5m0 0V8m0 5h-5M3 16l5-5m0 0v5m0-5h5"/></svg>',
+  pdf2img: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',
+  img2pdf: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M9 15l2-2 4 4M9 17h6"/></svg>',
+  rotate: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-2.6-6.4M21 3v6h-6"/></svg>',
+  organize: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+  pagenum: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6"/><path d="M10 13H8m6 0h-2m4 4H8"/></svg>',
+  watermark: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path d="M8.5 14.5c1.2-2.5 5.8-2.5 7 0M9.5 11.5h.01M14.5 11.5h.01"/></svg>',
+  extract: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 011-1h2M17 4h2a1 1 0 011 1v2M20 17v2a1 1 0 01-1 1h-2M7 20H5a1 1 0 01-1-1v-2"/><path d="M8 9h8M8 13h5"/></svg>',
+  info: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+  create: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'
+};
+
+var CATEGORIES = [
+  { id: "all", label: "Todas" },
+  { id: "organizar", label: "Organizar" },
+  { id: "converter", label: "Converter" },
+  { id: "editar", label: "Editar" },
+  { id: "otimizar", label: "Otimizar" }
+];
+
+var TOOLS = [
+  { id:"merge", cat:"organizar", name:"Juntar PDF", desc:"Combine vários PDFs em um único arquivo, na ordem que você quiser.", icon:"merge", accept:".pdf,application/pdf", acceptLabel:"arquivos PDF", multiple:true, cta:"Juntar PDFs", tips:["Use as setas na lista para reordenar os arquivos antes de juntar.","Você pode adicionar quantos PDFs quiser de uma só vez.","A ordem da lista é a ordem final das páginas."] },
+  { id:"split", cat:"organizar", name:"Dividir PDF", desc:"Extraia um intervalo de páginas ou separe cada página em um PDF.", icon:"split", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Dividir PDF", tips:["No modo “Todas separadas”, o resultado é um arquivo ZIP com um PDF por página.","Confira o total de páginas nas informações do arquivo após selecionar."] },
+  { id:"organize", cat:"organizar", name:"Excluir páginas", desc:"Veja as miniaturas e remova as páginas que não quer manter.", icon:"organize", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Gerar PDF sem as páginas marcadas", tips:["Toque nas miniaturas para marcar as páginas que serão removidas.","As páginas não marcadas mantêm a ordem original."] },
+  { id:"compress", cat:"otimizar", name:"Comprimir PDF", desc:"Reduza o tamanho do PDF para enviar por e-mail ou WhatsApp.", icon:"compress", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Comprimir PDF", tips:["A otimização sem perdas reorganiza o arquivo mantendo a qualidade.","A compressão forte reduz muito o tamanho e é ideal para PDFs com fotos e digitalizações."] },
+  { id:"pdf2img", cat:"converter", name:"PDF para imagem", desc:"Transforme cada página do PDF em imagem JPG ou PNG de alta qualidade.", icon:"pdf2img", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Converter páginas em imagens", tips:["PNG preserva textos e linhas com mais nitidez; JPG gera arquivos menores.","Com várias páginas, o resultado é um ZIP com todas as imagens."] },
+  { id:"img2pdf", cat:"converter", name:"Imagem para PDF", desc:"Converta fotos e imagens JPG ou PNG em um único PDF.", icon:"img2pdf", accept:".jpg,.jpeg,.png,image/jpeg,image/png", acceptLabel:"imagens JPG ou PNG", multiple:true, cta:"Criar PDF com as imagens", tips:["Perfeito para transformar fotos de documentos em um PDF só.","No modo A4, as imagens são centralizadas na folha com margens."] },
+  { id:"extract", cat:"converter", name:"Extrair texto do PDF", desc:"Copie o texto de PDFs com camada de texto para um arquivo .txt.", icon:"extract", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Extrair texto", tips:["Funciona com PDFs que possuem texto selecionável.","PDFs que são apenas imagens digitalizadas não contêm texto extraível."] },
+  { id:"create", cat:"converter", name:"Texto para PDF", desc:"Digite ou cole um texto e gere um PDF formatado na hora.", icon:"create", accept:"", acceptLabel:"", multiple:false, cta:"Gerar PDF do texto", tips:["Quebras de linha do texto são respeitadas no documento.","Ideal para recibos simples, cartas e anotações."] },
+  { id:"rotate", cat:"editar", name:"Girar PDF", desc:"Gire todas as páginas em 90°, 180° ou 270° e salve o resultado.", icon:"rotate", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Girar e salvar PDF", tips:["A rotação é aplicada a todas as páginas do documento.","Útil para corrigir digitalizações deitadas ou invertidas."] },
+  { id:"pagenum", cat:"editar", name:"Números de página", desc:"Adicione numeração automática em todas as páginas do PDF.", icon:"pagenum", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Adicionar números", tips:["Escolha a posição: rodapé central, esquerdo, direito ou topo.","Você define o número inicial e o tamanho da fonte."] },
+  { id:"watermark", cat:"editar", name:"Marca d'água", desc:"Carimbe um texto como “CONFIDENCIAL” em todas as páginas.", icon:"watermark", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Aplicar marca d'água", tips:["Ajuste a transparência para não atrapalhar a leitura do documento.","A marca é desenhada na diagonal, no centro de cada página."] },
+  { id:"info", cat:"otimizar", name:"Informações do PDF", desc:"Veja páginas, tamanho, título, autor e datas do documento.", icon:"info", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Analisar PDF", tips:["Nenhuma alteração é feita no arquivo — é só leitura.","Útil para conferir o total de páginas antes de dividir ou juntar."] }
+];
+
+var state = { tool:null, files:[], removedPages:{}, resultUrl:null, resultBlob:null, resultName:"", segValues:{} };
+var $ = function(s){ return document.querySelector(s); };
+
+function toast(msg, isErr){
+  var t = $("#toast"); t.textContent = msg; t.className = "toast show" + (isErr ? " err" : "");
+  setTimeout(function(){ t.className = "toast"; }, 3600);
+}
+function fmtSize(b){
+  if (b < 1024) return b + " B";
+  if (b < 1024*1024) return (b/1024).toFixed(1).replace(".",",") + " KB";
+  return (b/(1024*1024)).toFixed(2).replace(".",",") + " MB";
+}
+function baseName(n){ return n.replace(/\.[^.]+$/, ""); }
+function setProgress(pct, text){
+  $("#progress").classList.add("show");
+  $("#progress-bar").style.width = pct + "%";
+  var st = $("#status"); st.classList.add("show"); st.textContent = text || "";
+}
+function hideProgress(){ $("#progress").classList.remove("show"); $("#status").classList.remove("show"); }
+
+/* ---------- Home: grid + filtros + busca ---------- */
+function renderFilters(){
+  var wrap = $("#filters"); wrap.innerHTML = "";
+  CATEGORIES.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = c.label;
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", function(){
+      wrap.querySelectorAll(".chip").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true"); filterTools();
+    });
+    wrap.appendChild(b);
+  });
+}
+/* Cada ferramenta tem sua própria página em assets/ferramentas/<página>.html */
+var TOOL_PAGES = {
+  merge: "juntar-pdf.html",
+  split: "dividir-pdf.html",
+  organize: "excluir-paginas.html",
+  compress: "comprimir-pdf.html",
+  pdf2img: "pdf-para-imagem.html",
+  img2pdf: "imagem-para-pdf.html",
+  extract: "extrair-texto-do-pdf.html",
+  create: "texto-para-pdf.html",
+  rotate: "girar-pdf.html",
+  pagenum: "numeros-de-pagina.html",
+  watermark: "marca-dagua-pdf.html",
+  info: "informacoes-do-pdf.html"
+};
+function renderGrid(){
+  var grid = $("#tools-grid"); grid.innerHTML = "";
+  TOOLS.forEach(function(t){
+    var b = document.createElement("a");
+    b.className = "tool-card";
+    b.href = "assets/ferramentas/" + TOOL_PAGES[t.id];
+    b.setAttribute("aria-label", "Abrir a página da ferramenta: " + t.name);
+    b.dataset.cat = t.cat; b.dataset.name = (t.name + " " + t.desc).toLowerCase(); b.dataset.tool = t.id;
+    b.innerHTML = '<span class="ic">' + ICONS[t.icon] + '</span><h3>' + t.name + '</h3><p>' + t.desc + '</p><span class="go">Usar ferramenta →</span>';
+    grid.appendChild(b);
+  });
+}
+function filterTools(){
+  var q = $("#tool-search").value.trim().toLowerCase();
+  var cat = "all";
+  document.querySelectorAll("#filters .chip").forEach(function(ch){
+    if (ch.getAttribute("aria-pressed") === "true") {
+      var found = CATEGORIES.filter(function(c){ return c.label === ch.textContent; });
+      if (found.length) cat = found[0].id;
+    }
+  });
+  var visible = 0;
+  document.querySelectorAll(".tool-card").forEach(function(card){
+    var ok = (cat === "all" || card.dataset.cat === cat) && (!q || card.dataset.name.indexOf(q) !== -1);
+    card.style.display = ok ? "" : "none"; if (ok) visible++;
+  });
+  $("#no-results").style.display = visible ? "none" : "block";
+}
+
+/* ---------- Navegação ---------- */
+function openTool(id){
+  var t = TOOLS.filter(function(x){ return x.id === id; })[0];
+  if (!t) return;
+  state.tool = t; state.files = []; state.removedPages = {}; state.segValues = {};
+  if (state.resultUrl) { URL.revokeObjectURL(state.resultUrl); state.resultUrl = null; }
+  $("#view-home").style.display = "none";
+  $("#view-tool").style.display = "block";
+  $("#tool-icon").innerHTML = ICONS[t.icon];
+  $("#tool-title").textContent = t.name;
+  $("#tool-desc").textContent = t.desc;
+  $("#btn-process").textContent = t.cta;
+  var inp = $("#file-input");
+  inp.accept = t.accept; inp.multiple = t.multiple;
+  $("#dz-title").textContent = t.id === "create" ? "Nenhum arquivo necessário" : "Arraste seus arquivos aqui";
+  $("#dz-sub").textContent = t.id === "create" ? "Digite o texto nas opções abaixo e gere o PDF." : ("Formatos aceitos: " + t.acceptLabel + ". Nada é enviado para a internet.");
+  $("#btn-pick").style.display = t.id === "create" ? "none" : "";
+  $("#tool-tips").innerHTML = t.tips.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+  var mini = $("#mini-tools"); mini.innerHTML = "";
+  TOOLS.filter(function(x){ return x.id !== id; }).slice(0, 6).forEach(function(x){
+    var b = document.createElement("button"); b.type = "button";
+    b.innerHTML = '<span class="ic">' + ICONS[x.icon] + '</span>' + x.name;
+    b.addEventListener("click", function(){ openTool(x.id); });
+    mini.appendChild(b);
+  });
+  renderFiles(); renderOptions(); resetResult(); hideProgress();
+  if (t.id === "create") { $("#options").classList.add("show"); $("#actions").classList.add("show"); }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function goHome(){
+  $("#view-tool").style.display = "none";
+  $("#view-home").style.display = "";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- Arquivos ---------- */
+function addFiles(list){
+  var t = state.tool; if (!t) return;
+  var arr = Array.prototype.slice.call(list);
+  if (!t.multiple) arr = arr.slice(0, 1);
+  if (!t.multiple) state.files = [];
+  arr.forEach(function(f){ state.files.push(f); });
+  renderFiles(); resetResult();
+  if (t.id === "organize" && state.files.length) buildThumbs();
+  if (t.id === "info" && state.files.length) { /* opções mostram após processar */ }
+}
+function renderFiles(){
+  var wrap = $("#filelist"); wrap.innerHTML = "";
+  state.files.forEach(function(f, i){
+    var ext = (f.name.split(".").pop() || "").toUpperCase().slice(0, 4);
+    var row = document.createElement("div"); row.className = "fileitem";
+    row.innerHTML = '<span class="fi-ic">' + ext + '</span><span class="fi-meta"><span class="fi-name">' + escapeHtml(f.name) + '</span><br><span class="fi-size">' + fmtSize(f.size) + '</span></span>';
+    if (state.tool && state.tool.multiple && state.files.length > 1) {
+      var up = document.createElement("button"); up.className = "iconbtn"; up.type = "button"; up.title = "Mover para cima"; up.textContent = "↑";
+      up.addEventListener("click", function(){ if (i > 0) { var tmp = state.files[i-1]; state.files[i-1] = state.files[i]; state.files[i] = tmp; renderFiles(); } });
+      var dn = document.createElement("button"); dn.className = "iconbtn"; dn.type = "button"; dn.title = "Mover para baixo"; dn.textContent = "↓";
+      dn.addEventListener("click", function(){ if (i < state.files.length - 1) { var tmp = state.files[i+1]; state.files[i+1] = state.files[i]; state.files[i] = tmp; renderFiles(); } });
+      row.appendChild(up); row.appendChild(dn);
+    }
+    var rm = document.createElement("button"); rm.className = "iconbtn"; rm.type = "button"; rm.title = "Remover arquivo"; rm.textContent = "✕";
+    rm.addEventListener("click", function(){ state.files.splice(i, 1); renderFiles(); resetResult(); if (!state.files.length) { $("#thumbs").classList.remove("show"); } });
+    row.appendChild(rm);
+    wrap.appendChild(row);
+  });
+  var has = state.files.length > 0 || (state.tool && state.tool.id === "create");
+  $("#options").classList.toggle("show", !!state.files.length || (state.tool && state.tool.id === "create"));
+  $("#actions").classList.toggle("show", !!has);
+}
+function escapeHtml(s){ return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function resetResult(){
+  $("#result").classList.remove("show");
+  $("#textout-wrap").classList.remove("show");
+  if (state.resultUrl) { URL.revokeObjectURL(state.resultUrl); state.resultUrl = null; }
+  state.resultBlob = null; state.resultName = "";
+}
+
+/* ---------- Opções por ferramenta ---------- */
+function segHtml(id, label, options, def){
+  state.segValues[id] = def;
+  var btns = options.map(function(o){
+    return '<button type="button" data-seg="' + id + '" data-val="' + o.v + '" aria-pressed="' + (o.v === def) + '">' + o.l + '</button>';
+  }).join("");
+  return '<div class="field full"><label>' + label + '</label><div class="seg" id="seg-' + id + '">' + btns + '</div></div>';
+}
+function fieldHtml(id, label, inputHtml, full){
+  return '<div class="field' + (full ? " full" : "") + '"><label for="' + id + '">' + label + '</label>' + inputHtml + '</div>';
+}
+function renderOptions(){
+  var t = state.tool; var box = $("#options");
+  var h = "<h3>Opções</h3><div class='opt-grid'>";
+  if (t.id === "split") {
+    h += segHtml("split-mode", "Modo de divisão", [{v:"range",l:"Extrair intervalo"},{v:"each",l:"Uma página por PDF (ZIP)"}], "range");
+    h += fieldHtml("split-start", "Página inicial", '<input type="number" id="split-start" value="1" min="1">');
+    h += fieldHtml("split-end", "Página final", '<input type="number" id="split-end" value="1" min="1">');
+  } else if (t.id === "compress") {
+    h += segHtml("comp-mode", "Nível de compressão", [{v:"lossless",l:"Otimização sem perdas"},{v:"strong",l:"Compressão forte (menor tamanho)"}], "lossless");
+    h += segHtml("comp-quality", "Qualidade das imagens (compressão forte)", [{v:"0.5",l:"Baixa — arquivo mínimo"},{v:"0.7",l:"Média — equilibrada"},{v:"0.85",l:"Alta — mais nitidez"}], "0.7");
+  } else if (t.id === "pdf2img") {
+    h += segHtml("img-format", "Formato da imagem", [{v:"jpg",l:"JPG"},{v:"png",l:"PNG"}], "jpg");
+    h += segHtml("img-scale", "Resolução", [{v:"1.5",l:"Boa"},{v:"2.5",l:"Alta"},{v:"3.5",l:"Máxima"}], "2.5");
+  } else if (t.id === "img2pdf") {
+    h += segHtml("page-mode", "Tamanho da página", [{v:"fit",l:"Ajustar à imagem"},{v:"a4",l:"Folha A4"}], "fit");
+  } else if (t.id === "rotate") {
+    h += segHtml("rot-angle", "Ângulo de rotação", [{v:"90",l:"90° →"},{v:"180",l:"180°"},{v:"270",l:"270° →"}], "90");
+  } else if (t.id === "pagenum") {
+    h += segHtml("num-pos", "Posição do número", [{v:"bc",l:"Rodapé — centro"},{v:"br",l:"Rodapé — direita"},{v:"bl",l:"Rodapé — esquerda"},{v:"tc",l:"Topo — centro"}], "bc");
+    h += fieldHtml("num-start", "Começar em", '<input type="number" id="num-start" value="1" min="0">');
+    h += fieldHtml("num-size", "Tamanho da fonte", '<input type="number" id="num-size" value="11" min="7" max="28">');
+  } else if (t.id === "watermark") {
+    h += fieldHtml("wm-text", "Texto da marca d'água", '<input type="text" id="wm-text" value="CONFIDENCIAL" maxlength="60">', true);
+    h += fieldHtml("wm-opacity", "Transparência (0,1 a 0,9)", '<input type="number" id="wm-opacity" value="0.25" step="0.05" min="0.1" max="0.9">');
+    h += fieldHtml("wm-size", "Tamanho da fonte", '<input type="number" id="wm-size" value="44" min="14" max="110">');
+  } else if (t.id === "create") {
+    h += fieldHtml("doc-title", "Título do documento (opcional)", '<input type="text" id="doc-title" maxlength="80" placeholder="Ex.: Carta de apresentação">', true);
+    h += fieldHtml("doc-text", "Texto do documento", '<textarea id="doc-text" placeholder="Digite ou cole o texto aqui…"></textarea>', true);
+    h += fieldHtml("doc-size", "Tamanho da fonte", '<input type="number" id="doc-size" value="12" min="9" max="20">');
+  } else {
+    h += '<div class="field full"><label>Esta ferramenta não precisa de ajustes — é só processar.</label></div>';
+  }
+  h += "</div>";
+  box.innerHTML = h;
+  box.querySelectorAll("[data-seg]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.dataset.seg; state.segValues[id] = b.dataset.val;
+      box.querySelectorAll('[data-seg="' + id + '"]').forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    });
+  });
+}
+function val(id){ var el = document.getElementById(id); return el ? el.value : ""; }
+function numVal(id, def){ var v = parseFloat(val(id)); return isNaN(v) ? def : v; }
+
+/* ---------- Miniaturas (excluir páginas) ---------- */
+var thumbTotalPages = 0;
+var previewPageNum = null;
+var previewThumbEl = null;
+function updateThumbsCount(){
+  var el = $("#thumbs-count"); if (!el) return;
+  if (!thumbTotalPages) { el.textContent = ""; return; }
+  var marked = Object.keys(state.removedPages).length;
+  el.textContent = thumbTotalPages + " página(s)" + (marked ? " · " + marked + " marcada(s) para remover" : " · nenhuma marcada para remover");
+}
+function openPagePreview(pageNum, thumbEl, canvasEl){
+  previewPageNum = pageNum; previewThumbEl = thumbEl;
+  $("#page-preview-t").textContent = "Página " + pageNum + " de " + thumbTotalPages;
+  var img = $("#page-preview-img");
+  try { img.src = canvasEl.toDataURL("image/png"); } catch(e) { return; }
+  img.alt = "Página " + pageNum + " ampliada do PDF";
+  var btn = $("#btn-preview-toggle");
+  btn.textContent = state.removedPages[pageNum] ? "Desmarcar — manter esta página" : "Marcar para remover esta página";
+  $("#modal-page-preview").classList.add("open");
+}
+function buildThumbs(){
+  if (!window.pdfjsLib) { toast("A prévia das páginas não pôde ser carregada. Verifique sua conexão.", true); return; }
+  var grid = $("#thumb-grid"); grid.innerHTML = ""; state.removedPages = {}; thumbTotalPages = 0; updateThumbsCount();
+  $("#thumbs").classList.add("show");
+  var file = state.files[0];
+  file.arrayBuffer().then(function(buf){
+    return pdfjsLib.getDocument({ data: buf }).promise;
+  }).then(function(pdf){
+    thumbTotalPages = pdf.numPages; updateThumbsCount();
+    var chain = Promise.resolve();
+    for (var p = 1; p <= pdf.numPages; p++) {
+      (function(pageNum){
+        chain = chain.then(function(){
+          return pdf.getPage(pageNum).then(function(page){
+            var baseVp = page.getViewport({ scale: 1 });
+            var targetW = 640;
+            var scale = Math.max(0.9, targetW / baseVp.width);
+            var vp = page.getViewport({ scale: scale });
+            var cv = document.createElement("canvas"); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+            var ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+            return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){
+              var b = document.createElement("button"); b.type = "button"; b.className = "thumb";
+              b.setAttribute("aria-label", "Página " + pageNum + " — tocar para marcar remoção");
+              b.setAttribute("aria-pressed", "false");
+              b.appendChild(cv);
+              var zoom = document.createElement("span"); zoom.className = "zoom-btn"; zoom.setAttribute("role", "button"); zoom.setAttribute("aria-label", "Ampliar página " + pageNum); zoom.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>'; zoom.title = "Ver página ampliada";
+              zoom.addEventListener("click", function(ev){ ev.stopPropagation(); openPagePreview(pageNum, b, cv); });
+              b.appendChild(zoom);
+              var tag = document.createElement("span"); tag.className = "pg"; tag.textContent = "Pág. " + pageNum; b.appendChild(tag);
+              b.addEventListener("click", function(){
+                if (state.removedPages[pageNum]) { delete state.removedPages[pageNum]; b.classList.remove("removed"); b.setAttribute("aria-pressed", "false"); }
+                else { state.removedPages[pageNum] = true; b.classList.add("removed"); b.setAttribute("aria-pressed", "true"); }
+                updateThumbsCount();
+              });
+              grid.appendChild(b);
+            });
+          });
+        });
+      })(p);
+    }
+    return chain;
+  }).catch(function(){ toast("Não foi possível gerar as miniaturas deste PDF.", true); });
+}
+</script>
+<script>
+/* ================= PROCESSADORES (100% no navegador) ================= */
+var PD = null, deg = null, rgbFn = null, Fonts = null;
+function initLibs(){
+  if (window.PDFLib && !PD) {
+    PD = PDFLib.PDFDocument; deg = PDFLib.degrees; rgbFn = PDFLib.rgb; Fonts = PDFLib.StandardFonts;
+  }
+  return !!PD;
+}
+
+function shareSupported(blob, filename){
+  try {
+    if (!navigator.canShare || typeof File === "undefined") return false;
+    var f = new File([blob], filename, { type: blob.type || "application/octet-stream" });
+    return navigator.canShare({ files: [f] });
+  } catch (e) { return false; }
+}
+function triggerDownload(){
+  if (!state.resultBlob) return false;
+  var url = URL.createObjectURL(state.resultBlob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.setAttribute("download", state.resultName || "arquivo");
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ a.remove(); }, 0);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 30000);
+  return true;
+}
+function deliver(blob, filename, infoText){
+  if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
+  state.resultBlob = blob; state.resultName = filename;
+  state.resultUrl = URL.createObjectURL(blob);
+  var a = $("#btn-download"); a.href = state.resultUrl; a.setAttribute("download", filename);
+  var open = $("#btn-open"); open.href = state.resultUrl; open.style.display = "";
+  $("#btn-share").style.display = shareSupported(blob, filename) ? "" : "none";
+  $("#result-info").textContent = infoText || ("Arquivo: " + filename + " · " + fmtSize(blob.size));
+  $("#result").classList.add("show");
+  setProgress(100, "Concluído!");
+  setTimeout(hideProgress, 900);
+  $("#result").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function loadPdf(file){ return file.arrayBuffer().then(function(b){ return PD.load(b, { ignoreEncryption: true }); }); }
+
+var processors = {
+  merge: function(){
+    setProgress(15, "Lendo " + state.files.length + " arquivos…");
+    var out;
+    return PD.create().then(function(o){
+      out = o;
+      var chain = Promise.resolve();
+      state.files.forEach(function(f, idx){
+        chain = chain.then(function(){
+          setProgress(15 + Math.round(70 * (idx + 1) / state.files.length), "Adicionando " + f.name + "…");
+          return loadPdf(f).then(function(src){
+            return out.copyPages(src, src.getPageIndices()).then(function(pages){
+              pages.forEach(function(p){ out.addPage(p); });
+            });
+          });
+        });
+      });
+      return chain;
+    }).then(function(){ return out.save(); })
+      .then(function(bytes){ deliver(new Blob([bytes], { type: "application/pdf" }), "pdf-juntado.pdf"); });
+  },
+
+  split: function(){
+    var file = state.files[0];
+    return loadPdf(file).then(function(src){
+      var total = src.getPageCount();
+      if (state.segValues["split-mode"] === "each") {
+        setProgress(20, "Separando " + total + " páginas…");
+        var zip = new JSZip(); var chain = Promise.resolve();
+        for (var i = 0; i < total; i++) {
+          (function(idx){
+            chain = chain.then(function(){
+              return PD.create().then(function(d){
+                return d.copyPages(src, [idx]).then(function(ps){
+                  d.addPage(ps[0]);
+                  return d.save().then(function(b){ zip.file(baseName(file.name) + "-pagina-" + (idx + 1) + ".pdf", b); });
+                });
+              });
+            });
+          })(i);
+        }
+        return chain.then(function(){ return zip.generateAsync({ type: "blob" }); })
+          .then(function(blob){ deliver(blob, baseName(file.name) + "-paginas-separadas.zip", total + " PDFs gerados em um ZIP · " + fmtSize(blob.size)); });
+      }
+      var start = Math.max(1, Math.min(total, Math.round(numVal("split-start", 1))));
+      var end = Math.max(start, Math.min(total, Math.round(numVal("split-end", total))));
+      setProgress(35, "Extraindo páginas " + start + " a " + end + " de " + total + "…");
+      return PD.create().then(function(d){
+        var idxs = []; for (var j = start - 1; j <= end - 1; j++) idxs.push(j);
+        return d.copyPages(src, idxs).then(function(ps){
+          ps.forEach(function(p){ d.addPage(p); });
+          return d.save();
+        });
+      }).then(function(bytes){
+        deliver(new Blob([bytes], { type: "application/pdf" }), baseName(file.name) + "-paginas-" + start + "-a-" + end + ".pdf");
+      });
+    });
+  },
+
+  organize: function(){
+    var removed = Object.keys(state.removedPages).map(Number);
+    if (!removed.length) { toast("Toque nas miniaturas para marcar ao menos uma página para remover.", true); hideProgress(); return Promise.resolve(); }
+    var file = state.files[0];
+    return loadPdf(file).then(function(src){
+      var total = src.getPageCount();
+      var keep = [];
+      for (var i = 0; i < total; i++) if (!state.removedPages[i + 1]) keep.push(i);
+      if (!keep.length) { toast("Você marcou todas as páginas. Mantenha ao menos uma.", true); hideProgress(); return null; }
+      setProgress(40, "Removendo " + removed.length + " página(s)…");
+      return PD.create().then(function(d){
+        return d.copyPages(src, keep).then(function(ps){
+          ps.forEach(function(p){ d.addPage(p); });
+          return d.save();
+        });
+      }).then(function(bytes){
+        if (bytes) deliver(new Blob([bytes], { type: "application/pdf" }), baseName(file.name) + "-editado.pdf", "Páginas mantidas: " + keep.length + " de " + total);
+      });
+    });
+  },
+
+  compress: function(){
+    var file = state.files[0];
+    var mode = state.segValues["comp-mode"];
+    if (mode === "lossless") {
+      setProgress(30, "Otimizando a estrutura do arquivo…");
+      return loadPdf(file).then(function(doc){
+        doc.setTitle(""); doc.setAuthor(""); doc.setSubject(""); doc.setKeywords([]); doc.setProducer("Pronto PDF"); doc.setCreator("Pronto PDF");
+        return doc.save({ useObjectStreams: true });
+      }).then(function(bytes){
+        var blob = new Blob([bytes], { type: "application/pdf" });
+        var saved = file.size - blob.size;
+        deliver(blob, baseName(file.name) + "-otimizado.pdf",
+          "Antes: " + fmtSize(file.size) + " → Depois: " + fmtSize(blob.size) + (saved > 0 ? " (economia de " + fmtSize(saved) + ")" : " (o arquivo já estava bem otimizado)"));
+      });
+    }
+    var quality = parseFloat(state.segValues["comp-quality"] || "0.7");
+    setProgress(10, "Reconstruindo páginas como imagens otimizadas…");
+    return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+    .then(function(pdf){
+      return PD.create().then(function(out){
+        var chain = Promise.resolve();
+        for (var i = 1; i <= pdf.numPages; i++) {
+          (function(pn){
+            chain = chain.then(function(){
+              setProgress(10 + Math.round(80 * pn / pdf.numPages), "Comprimindo página " + pn + " de " + pdf.numPages + "…");
+              return pdf.getPage(pn).then(function(page){
+                var scale = quality >= 0.85 ? 2 : (quality >= 0.6 ? 1.6 : 1.2);
+                var vp = page.getViewport({ scale: scale });
+                var cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
+                var ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+                return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){
+                  return new Promise(function(res){
+                    cv.toBlob(function(b){
+                      b.arrayBuffer().then(function(ab){
+                        return out.embedJpg(ab).then(function(img){
+                          var orig = page.getViewport({ scale: 1 });
+                          var pg = out.addPage([orig.width, orig.height]);
+                          pg.drawImage(img, { x: 0, y: 0, width: orig.width, height: orig.height });
+                          res();
+                        });
+                      });
+                    }, "image/jpeg", quality);
+                  });
+                });
+              });
+            });
+          })(i);
+        }
+        return chain.then(function(){ return out.save({ useObjectStreams: true }); });
+      });
+    }).then(function(bytes){
+      var blob = new Blob([bytes], { type: "application/pdf" });
+      var pct = Math.max(0, Math.round((1 - blob.size / file.size) * 100));
+      deliver(blob, baseName(file.name) + "-comprimido.pdf",
+        "Antes: " + fmtSize(file.size) + " → Depois: " + fmtSize(blob.size) + (pct > 0 ? " (" + pct + "% menor)" : ""));
+    });
+  },
+
+  pdf2img: function(){
+    var file = state.files[0];
+    var format = state.segValues["img-format"] || "jpg";
+    var scale = parseFloat(state.segValues["img-scale"] || "2.5");
+    var mime = format === "png" ? "image/png" : "image/jpeg";
+    setProgress(10, "Lendo o PDF…");
+    return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+    .then(function(pdf){
+      var blobs = [];
+      var chain = Promise.resolve();
+      for (var i = 1; i <= pdf.numPages; i++) {
+        (function(pn){
+          chain = chain.then(function(){
+            setProgress(10 + Math.round(80 * pn / pdf.numPages), "Convertendo página " + pn + " de " + pdf.numPages + "…");
+            return pdf.getPage(pn).then(function(page){
+              var vp = page.getViewport({ scale: scale });
+              var cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
+              var ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+              return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){
+                return new Promise(function(res){ cv.toBlob(function(b){ blobs.push({ n: pn, b: b }); res(); }, mime, 0.92); });
+              });
+            });
+          });
+        })(i);
+      }
+      return chain.then(function(){
+        if (blobs.length === 1) {
+          deliver(blobs[0].b, baseName(file.name) + "-pagina-1." + format);
+          return null;
+        }
+        var zip = new JSZip();
+        blobs.forEach(function(x){ zip.file(baseName(file.name) + "-pagina-" + x.n + "." + format, x.b); });
+        return zip.generateAsync({ type: "blob" }).then(function(zb){
+          deliver(zb, baseName(file.name) + "-imagens.zip", blobs.length + " imagens geradas em um ZIP · " + fmtSize(zb.size));
+        });
+      });
+    });
+  },
+
+  img2pdf: function(){
+    setProgress(20, "Montando o PDF com " + state.files.length + " imagem(ns)…");
+    var mode = state.segValues["page-mode"] || "fit";
+    return PD.create().then(function(out){
+      var chain = Promise.resolve();
+      state.files.forEach(function(f, idx){
+        chain = chain.then(function(){
+          setProgress(20 + Math.round(70 * (idx + 1) / state.files.length), "Adicionando " + f.name + "…");
+          return f.arrayBuffer().then(function(ab){
+            var isPng = f.type === "image/png" || /\.png$/i.test(f.name);
+            var embed = isPng ? out.embedPng(ab) : out.embedJpg(ab);
+            return embed.then(function(img){
+              if (mode === "a4") {
+                var W = 595.28, H = 841.89, m = 36;
+                var s = Math.min((W - 2 * m) / img.width, (H - 2 * m) / img.height);
+                var w = img.width * s, h = img.height * s;
+                var pg = out.addPage([W, H]);
+                pg.drawImage(img, { x: (W - w) / 2, y: (H - h) / 2, width: w, height: h });
+              } else {
+                var pg2 = out.addPage([img.width, img.height]);
+                pg2.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+              }
+            });
+          });
+        });
+      });
+      return chain.then(function(){ return out.save(); });
+    }).then(function(bytes){ deliver(new Blob([bytes], { type: "application/pdf" }), "imagens-em-pdf.pdf"); });
+  },
+
+  extract: function(){
+    var file = state.files[0];
+    setProgress(25, "Extraindo o texto…");
+    return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+    .then(function(pdf){
+      var parts = []; var chain = Promise.resolve();
+      for (var i = 1; i <= pdf.numPages; i++) {
+        (function(pn){
+          chain = chain.then(function(){
+            return pdf.getPage(pn).then(function(page){ return page.getTextContent(); }).then(function(tc){
+              var lines = {}, order = [];
+              tc.items.forEach(function(it){
+                var y = Math.round(it.transform[5]);
+                if (!lines[y]) { lines[y] = []; order.push(y); }
+                lines[y].push(it.str);
+              });
+              order.sort(function(a, b){ return b - a; });
+              var txt = order.map(function(y){ return lines[y].join(" "); }).join("\n");
+              parts.push("----- Página " + pn + " -----\n" + txt);
+            });
+          });
+        })(i);
+      }
+      return chain.then(function(){
+        var full = parts.join("\n\n");
+        $("#textout").value = full || "(Nenhum texto extraível foi encontrado. O PDF pode conter apenas imagens digitalizadas.)";
+        $("#textout-wrap").classList.add("show");
+        var blob = new Blob([full], { type: "text/plain;charset=utf-8" });
+        deliver(blob, baseName(file.name) + "-texto.txt", "Texto de " + pdf.numPages + " página(s) extraído · " + fmtSize(blob.size));
+      });
+    });
+  },
+
+  create: function(){
+    var text = val("doc-text").trim();
+    if (!text) { toast("Digite ou cole um texto para gerar o PDF.", true); return Promise.resolve(); }
+    setProgress(30, "Gerando o documento…");
+    var title = val("doc-title").trim();
+    var size = Math.min(20, Math.max(9, numVal("doc-size", 12)));
+    return PD.create().then(function(doc){
+      return doc.embedFont(Fonts.Helvetica).then(function(font){
+        return doc.embedFont(Fonts.HelveticaBold).then(function(bold){
+          var W = 595.28, H = 841.89, M = 56, lh = size * 1.55;
+          var maxW = W - 2 * M;
+          var lines = [];
+          text.split("\n").forEach(function(para){
+            if (!para.trim()) { lines.push(""); return; }
+            var words = para.split(/\s+/), cur = "";
+            words.forEach(function(w){
+              var test = cur ? cur + " " + w : w;
+              if (font.widthOfTextAtSize(test, size) > maxW && cur) { lines.push(cur); cur = w; }
+              else cur = test;
+            });
+            if (cur) lines.push(cur);
+          });
+          var page = doc.addPage([W, H]); var y = H - M;
+          if (title) {
+            page.drawText(title.slice(0, 90), { x: M, y: y, size: size + 6, font: bold, color: rgbFn(0.09, 0.09, 0.11) });
+            y -= lh * 1.9;
+          }
+          lines.forEach(function(ln){
+            if (y < M) { page = doc.addPage([W, H]); y = H - M; }
+            if (ln) page.drawText(ln, { x: M, y: y, size: size, font: font, color: rgbFn(0.13, 0.14, 0.17) });
+            y -= lh;
+          });
+          if (title) doc.setTitle(title);
+          doc.setCreator("Pronto PDF");
+          return doc.save();
+        });
+      });
+    }).then(function(bytes){ deliver(new Blob([bytes], { type: "application/pdf" }), (title ? title.replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() : "documento") + ".pdf"); });
+  },
+
+  rotate: function(){
+    var angle = parseInt(state.segValues["rot-angle"] || "90", 10);
+    setProgress(30, "Girando as páginas em " + angle + "°…");
+    return loadPdf(state.files[0]).then(function(doc){
+      doc.getPages().forEach(function(p){
+        var cur = p.getRotation().angle || 0;
+        p.setRotation(deg((cur + angle) % 360));
+      });
+      return doc.save();
+    }).then(function(bytes){ deliver(new Blob([bytes], { type: "application/pdf" }), baseName(state.files[0].name) + "-girado.pdf"); });
+  },
+
+  pagenum: function(){
+    var pos = state.segValues["num-pos"] || "bc";
+    var start = Math.round(numVal("num-start", 1));
+    var size = Math.min(28, Math.max(7, numVal("num-size", 11)));
+    setProgress(30, "Numerando as páginas…");
+    return loadPdf(state.files[0]).then(function(doc){
+      return doc.embedFont(Fonts.Helvetica).then(function(font){
+        var pages = doc.getPages();
+        pages.forEach(function(p, i){
+          var w = p.getWidth(), h = p.getHeight();
+          var label = String(start + i) + " / " + (start + pages.length - 1);
+          var tw = font.widthOfTextAtSize(label, size);
+          var x = pos === "br" ? w - 40 - tw : (pos === "bl" ? 40 : (w - tw) / 2);
+          var y = (pos === "tc") ? h - 30 : 24;
+          p.drawText(label, { x: x, y: y, size: size, font: font, color: rgbFn(0.35, 0.37, 0.42) });
+        });
+        return doc.save();
+      });
+    }).then(function(bytes){ deliver(new Blob([bytes], { type: "application/pdf" }), baseName(state.files[0].name) + "-numerado.pdf"); });
+  },
+
+  watermark: function(){
+    var text = (val("wm-text") || "CONFIDENCIAL").slice(0, 60);
+    var opacity = Math.min(0.9, Math.max(0.1, numVal("wm-opacity", 0.25)));
+    var size = Math.min(110, Math.max(14, numVal("wm-size", 44)));
+    setProgress(30, "Aplicando a marca d'água…");
+    return loadPdf(state.files[0]).then(function(doc){
+      return doc.embedFont(Fonts.HelveticaBold).then(function(font){
+        doc.getPages().forEach(function(p){
+          var w = p.getWidth(), h = p.getHeight();
+          var tw = font.widthOfTextAtSize(text, size);
+          p.drawText(text, { x: (w - tw * 0.72) / 2, y: h / 2, size: size, font: font, color: rgbFn(0.85, 0.14, 0.14), opacity: opacity, rotate: deg(38) });
+        });
+        return doc.save();
+      });
+    }).then(function(bytes){ deliver(new Blob([bytes], { type: "application/pdf" }), baseName(state.files[0].name) + "-com-marca-dagua.pdf"); });
+  },
+
+  info: function(){
+    var file = state.files[0];
+    setProgress(30, "Analisando o documento…");
+    return loadPdf(file).then(function(doc){
+      var rows = [
+        ["Arquivo", file.name],
+        ["Tamanho", fmtSize(file.size)],
+        ["Páginas", String(doc.getPageCount())],
+        ["Título", doc.getTitle() || "—"],
+        ["Autor", doc.getAuthor() || "—"],
+        ["Assunto", doc.getSubject() || "—"],
+        ["Criador", doc.getCreator() || "—"],
+        ["Programa produtor", doc.getProducer() || "—"],
+        ["Data de criação", doc.getCreationDate() ? doc.getCreationDate().toLocaleString("pt-BR") : "—"],
+        ["Última modificação", doc.getModificationDate() ? doc.getModificationDate().toLocaleString("pt-BR") : "—"]
+      ];
+      $("#textout").value = rows.map(function(r){ return r[0] + ": " + r[1]; }).join("\n");
+      $("#textout-wrap").classList.add("show");
+      hideProgress();
+      toast("Análise concluída: " + doc.getPageCount() + " página(s).");
+      return null;
+    });
+  }
+};
+
+/* ================= EVENTOS ================= */
+document.addEventListener("DOMContentLoaded", function(){
+  /* AdSense: os espaços só aparecem quando há anúncio real preenchido.
+     Enquanto vazios (ID provisório, sem fill ou script bloqueado), o
+     contêiner fica colapsado — sem caixa branca, borda ou texto reservado.
+     Só solicita o anúncio quando o client não é o provisório. */
+  try {
+    document.querySelectorAll("ins.adsbygoogle").forEach(function(ins){
+      var slot = ins.closest ? ins.closest(".ad-slot") : null;
+      var client = ins.getAttribute("data-ad-client") || "";
+      if (!client || client.indexOf("XXXX") !== -1) {
+        if (slot) slot.classList.remove("is-filled");
+        return;
+      }
+      var evaluateAd = function(){
+        if (!slot) return;
+        var status = ins.getAttribute("data-ad-status");
+        var hasIframe = !!ins.querySelector("iframe");
+        if (status === "filled" || hasIframe) {
+          slot.classList.add("is-filled");
+        } else if (status === "unfilled") {
+          slot.classList.remove("is-filled");
+        }
+      };
+      if (window.MutationObserver) {
+        new MutationObserver(evaluateAd).observe(ins, { attributes: true, attributeFilter: ["data-ad-status"], childList: true, subtree: true });
+      }
+      var adChecks = 0;
+      var adTimer = setInterval(function(){
+        evaluateAd(); adChecks++;
+        if ((slot && slot.classList.contains("is-filled")) || adChecks > 20) clearInterval(adTimer);
+      }, 300);
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    });
+  } catch (e) { /* AdSense ainda não ativado — espaços permanecem ocultos */ }
+  renderFilters(); renderGrid();
+  $("#tool-search").addEventListener("input", filterTools);
+  $("#brand-home").addEventListener("click", function(e){ e.preventDefault(); goHome(); });
+  document.querySelectorAll("[data-nav-home]").forEach(function(el){
+    el.addEventListener("click", function(e){ e.preventDefault(); goHome(); });
+  });
+  $("#btn-back").addEventListener("click", goHome);
+  document.querySelectorAll("[data-open-tool]").forEach(function(el){
+    el.addEventListener("click", function(){ openTool(el.dataset.openTool); });
+  });
+
+  var dz = $("#dropzone"), inp = $("#file-input");
+  $("#btn-pick").addEventListener("click", function(){ inp.click(); });
+  dz.addEventListener("click", function(e){ if (e.target === dz && state.tool && state.tool.id !== "create") inp.click(); });
+  inp.addEventListener("change", function(){ if (inp.files.length) addFiles(inp.files); inp.value = ""; });
+  ["dragenter", "dragover"].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add("drag"); }); });
+  ["dragleave", "drop"].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove("drag"); }); });
+  dz.addEventListener("drop", function(e){ if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+
+  $("#btn-process").addEventListener("click", function(){
+    var t = state.tool; if (!t) return;
+    if (t.id !== "create" && !state.files.length) { toast("Selecione ao menos um arquivo para continuar.", true); return; }
+    if (!initLibs()) { toast("A biblioteca de PDF ainda está carregando. Verifique sua conexão e tente novamente em alguns segundos.", true); return; }
+    resetResult();
+    if (t.id !== "organize") $("#thumbs").classList.toggle("show", t.id === "organize");
+    var btn = $("#btn-process"); btn.disabled = true;
+    setProgress(5, "Preparando…");
+    processors[t.id]().catch(function(err){
+      console.error(err);
+      toast("Algo deu errado ao processar. Verifique se o arquivo não está protegido por senha ou corrompido.", true);
+      hideProgress();
+    }).then(function(){ btn.disabled = false; });
+  });
+  $("#btn-download").addEventListener("click", function(e){
+    if (!state.resultBlob) return;
+    e.preventDefault();
+    if (triggerDownload()) toast("Download iniciado: " + state.resultName + ". Se nada acontecer, use “Abrir arquivo”.");
+  });
+  $("#btn-share").addEventListener("click", function(){
+    if (!state.resultBlob) return;
+    var file;
+    try { file = new File([state.resultBlob], state.resultName, { type: state.resultBlob.type || "application/octet-stream" }); }
+    catch (err) { toast("Este aparelho não permite compartilhar o arquivo.", true); return; }
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: state.resultName }).catch(function(err){
+        if (err && err.name !== "AbortError") toast("Não foi possível compartilhar. Tente “Abrir arquivo”.", true);
+      });
+    } else {
+      toast("Compartilhamento não suportado neste aparelho. Use “Abrir arquivo”.", true);
+    }
+  });
+  $("#btn-again").addEventListener("click", function(){
+    state.files = []; state.removedPages = {};
+    try { thumbTotalPages = 0; updateThumbsCount(); } catch(e) {}
+    renderFiles(); resetResult(); hideProgress();
+    $("#thumbs").classList.remove("show");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* Tamanho das miniaturas (excluir páginas) */
+  document.querySelectorAll("[data-thumb-size]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("[data-thumb-size]").forEach(function(x){ x.setAttribute("aria-pressed", x === btn ? "true" : "false"); });
+      var grid = $("#thumb-grid");
+      grid.classList.remove("sz-medium", "sz-small");
+      if (btn.dataset.thumbSize === "medium") grid.classList.add("sz-medium");
+      if (btn.dataset.thumbSize === "small") grid.classList.add("sz-small");
+    });
+  });
+  var previewToggle = $("#btn-preview-toggle");
+  if (previewToggle) previewToggle.addEventListener("click", function(){
+    if (previewPageNum == null || !previewThumbEl) return;
+    if (state.removedPages[previewPageNum]) { delete state.removedPages[previewPageNum]; previewThumbEl.classList.remove("removed"); previewThumbEl.setAttribute("aria-pressed", "false"); previewToggle.textContent = "Marcar para remover esta página"; }
+    else { state.removedPages[previewPageNum] = true; previewThumbEl.classList.add("removed"); previewThumbEl.setAttribute("aria-pressed", "true"); previewToggle.textContent = "Desmarcar — manter esta página"; }
+    updateThumbsCount();
+  });
+
+  /* Modais legais */
+  document.querySelectorAll("[data-modal]").forEach(function(el){
+    el.addEventListener("click", function(){
+      document.getElementById(el.dataset.modal).classList.add("open");
+    });
+  });
+  document.querySelectorAll(".modal").forEach(function(m){
+    m.addEventListener("click", function(e){ if (e.target === m) m.classList.remove("open"); });
+    m.querySelectorAll("[data-close]").forEach(function(c){
+      c.addEventListener("click", function(){ m.classList.remove("open"); });
+    });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach(function(m){ m.classList.remove("open"); });
+  });
+
+  /* Cookies (consentimento apenas em memória, durante a sessão) */
+  var banner = $("#cookie-banner");
+  setTimeout(function(){ banner.classList.add("show"); }, 1200);
+  $("#cookie-accept").addEventListener("click", function(){ banner.classList.remove("show"); toast("Preferência registrada. Obrigado!"); });
+  $("#cookie-decline").addEventListener("click", function(){ banner.classList.remove("show"); toast("Cookies não essenciais recusados."); });
+});
+</script>
+<script>
+/* ================= FERRAMENTAS NOVAS + RECURSOS PRO =================
+   PDF↔Word, proteger/desbloquear (AES-256 via @cantoo/pdf-lib),
+   assinatura desenhada, PDF→Excel, OCR (Tesseract), compressão por
+   tamanho-alvo, arrastar para reordenar, pré-visualização do resultado,
+   modo escuro manual e histórico recente apenas em memória (sessão). */
+ICONS.word = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6"/><path d="M8.5 13l1.2 5 1.8-3.6L13.3 18l1.2-5"/></svg>';
+ICONS.docx = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6"/><path d="M9 17v-6l3 4 3-4v6"/></svg>';
+ICONS.lock = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/><circle cx="12" cy="16" r="1.6"/></svg>';
+ICONS.unlock = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 017.8-1.3"/><circle cx="12" cy="16" r="1.6"/></svg>';
+ICONS.sign = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17c3-6 5-9 6-9 1.2 0 .6 4.5-1 7-1 1.6-2.5 2-4 2zM9 15c2-1 6-4 9-4 1.5 0 1 2-1 2H8"/><path d="M3 21h18"/></svg>';
+ICONS.sheet = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>';
+ICONS.ocr = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M7.5 15.5l2-7 2 7M8.2 13.5h2.6M14 9v6.5M14 9h2.2M17.5 15.5c-.8.4-2.2.4-3.5 0"/></svg>';
+CATEGORIES.push({ id: "seguranca", label: "Segurança" });
+Array.prototype.push.apply(TOOLS, [
+  { id:"pdf2word", cat:"converter", name:"PDF para Word", desc:"Converta o PDF em documento Word editável (.doc), com o texto organizado por páginas.", icon:"word", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Converter para Word", tips:["O documento gerado abre no Microsoft Word, no Google Docs e no LibreOffice.","PDFs digitalizados (só imagem) não têm texto para converter — use antes a ferramenta OCR."] },
+  { id:"word2pdf", cat:"converter", name:"Word para PDF", desc:"Converta documentos Word (.docx) em PDF formatado em folha A4.", icon:"docx", accept:".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document", acceptLabel:"1 arquivo Word (.docx)", multiple:false, cta:"Converter para PDF", tips:["Funciona com arquivos .docx (Word 2007 em diante).","Parágrafos e quebras de linha do documento são mantidos no PDF."] },
+  { id:"protect", cat:"seguranca", name:"Proteger PDF com senha", desc:"Criptografe o PDF com senha (AES-256) e controle impressão e cópia.", icon:"lock", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Proteger com senha", tips:["A senha é aplicada com criptografia AES-256, o padrão atual de proteção de PDFs.","Guarde a senha: sem ela, nem você consegue abrir o arquivo depois."] },
+  { id:"unlock", cat:"seguranca", name:"Desbloquear PDF", desc:"Remova a senha de um PDF seu, informando a senha atual do documento.", icon:"unlock", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Remover a senha", tips:["Use apenas em documentos seus ou com autorização do dono.","Se o PDF só tem restrições de impressão/cópia, deixe a senha em branco."] },
+  { id:"sign", cat:"editar", name:"Assinar PDF", desc:"Desenhe sua assinatura ou digite seu nome e aplique no documento, com prévia ao vivo.", icon:"sign", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Aplicar assinatura", tips:["Desenhe com o mouse ou com o dedo; use o botão Limpar para refazer.","Confira a prévia da página antes de processar."] },
+  { id:"pdf2xlsx", cat:"converter", name:"PDF para Excel", desc:"Extraia as tabelas do PDF para uma planilha Excel (.xlsx), uma aba por página.", icon:"sheet", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Converter para Excel", tips:["Funciona melhor em PDFs com texto selecionável e tabelas alinhadas.","Cada página do PDF vira uma aba da planilha."] },
+  { id:"ocr", cat:"converter", name:"OCR — PDF escaneado para texto", desc:"Reconheça o texto de PDFs digitalizados (foto de página) e gere texto ou PDF pesquisável.", icon:"ocr", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Reconhecer texto (OCR)", tips:["O OCR roda no seu aparelho com o Tesseract — a primeira página pode demorar um pouco mais.","Digitalizações retas e bem iluminadas reconhecem muito melhor."] }
+]);
+if (typeof TOOL_PAGES !== "undefined") {
+  TOOL_PAGES.pdf2word = "pdf-para-word.html"; TOOL_PAGES.word2pdf = "word-para-pdf.html";
+  TOOL_PAGES.protect = "proteger-pdf.html"; TOOL_PAGES.unlock = "desbloquear-pdf.html";
+  TOOL_PAGES.sign = "assinar-pdf.html"; TOOL_PAGES.pdf2xlsx = "pdf-para-excel.html"; TOOL_PAGES.ocr = "ocr-pdf.html";
+}
+function bindSegButtons(box){
+  box.querySelectorAll("[data-seg]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.dataset.seg; state.segValues[id] = b.dataset.val;
+      box.querySelectorAll('[data-seg="' + id + '"]').forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    });
+  });
+}
+function setOptionsHtml(h){ var box = $("#options"); box.innerHTML = h; bindSegButtons(box); }
+var _renderOptions0 = renderOptions;
+renderOptions = function(){
+  _renderOptions0();
+  var t = state.tool; if (!t) return;
+  var h = null;
+  if (t.id === "compress") {
+    h = "<h3>Opções</h3><div class='opt-grid'>";
+    h += segHtml("comp-mode", "Nível de compressão", [{v:"lossless",l:"Otimização sem perdas"},{v:"strong",l:"Compressão forte (menor tamanho)"},{v:"target",l:"Tamanho alvo — eu escolho o limite"}], "lossless");
+    h += segHtml("comp-quality", "Qualidade das imagens (compressão forte)", [{v:"0.5",l:"Baixa — arquivo mínimo"},{v:"0.7",l:"Média — equilibrada"},{v:"0.85",l:"Alta — mais nitidez"}], "0.7");
+    h += fieldHtml("comp-target", "Tamanho máximo desejado", '<input type="number" id="comp-target" value="1" min="0.1" step="0.1">');
+    h += segHtml("comp-unit", "Unidade do tamanho alvo", [{v:"mb",l:"MB"},{v:"kb",l:"KB"}], "mb");
+    h += '<div class="field full"><label>No modo “Tamanho alvo”, a ferramenta testa qualidades cada vez menores até o arquivo caber no limite — por exemplo, menos de 1 MB para sistemas de envio.</label></div>';
+    h += "</div>";
+  } else if (t.id === "pdf2word") {
+    h = "<h3>Opções</h3><div class='opt-grid'>";
+    h += segHtml("word-mode", "Estrutura do documento", [{v:"pages",l:"Uma seção por página (com quebra)"},{v:"flow",l:"Texto corrido, com separador de páginas"}], "pages");
+    h += '<div class="field full"><label>O arquivo gerado é um .doc editável, que o Word, o Google Docs e o LibreOffice abrem normalmente. Tabelas complexas podem precisar de ajustes manuais.</label></div>';
+    h += "</div>";
+  } else if (t.id === "word2pdf") {
+    h = "<h3>Opções</h3><div class='opt-grid'>";
+    h += fieldHtml("w2p-size", "Tamanho da fonte", '<input type="number" id="w2p-size" value="12" min="9" max="18">');
+    h += segHtml("w2p-margin", "Margens da folha A4", [{v:"56",l:"Normais"},{v:"36",l:"Estreitas"}], "56");
+    h += "</div>";
+  } else if (t.id === "protect") {
+    h = "<h3>Opções</h3><div class='opt-grid'>";
+    h += fieldHtml("prot-pass", "Senha para abrir o PDF", '<input type="password" id="prot-pass" autocomplete="new-password" placeholder="Mínimo de 6 caracteres">');
+    h += fieldHtml("prot-pass2", "Confirme a senha", '<input type="password" id="prot-pass2" autocomplete="new-password" placeholder="Repita a senha">');
+    h += segHtml("prot-perm", "Permissões de quem abre com a senha", [{v:"total",l:"Permitir imprimir e copiar"},{v:"restrito",l:"Restrito — sem copiar nem editar"}], "total");
+    h += '<div class="field full"><label>Criptografia AES-256 (padrão PDF 2.0). A senha nunca sai do seu aparelho — e não pode ser recuperada se for esquecida.</label></div>';
+    h += "</div>";
+  } else if (t.id === "unlock") {
+    h = "<h3>Opções</h3><div class='opt-grid'>";
+    h += fieldHtml("unlock-pass", "Senha atual do PDF (se houver)", '<input type="password" id="unlock-pass" autocomplete="current-password" placeholder="Deixe em branco se for só restrição">', true);
+    h += '<div class="field full"><label>O arquivo gerado é uma cópia sem senha. Use apenas em documentos seus ou com autorização.</label></div>';
+    h += "</div>";
+  } else if (t.id === "sign") {
+    h = "<h3>Opções</h3><div class='opt-grid'>";
+    h += segHtml("sign-mode", "Como criar a assinatura", [{v:"draw",l:"Desenhar"},{v:"text",l:"Digitar o nome"}], "draw");
+    h += fieldHtml("sign-name", "Nome (para o modo Digitar)", '<input type="text" id="sign-name" maxlength="40" placeholder="Seu nome completo">', true);
+    h += segHtml("sign-style", "Estilo do nome digitado", [{v:"script",l:"Manuscrito"},{v:"serif",l:"Clássico"},{v:"sans",l:"Moderno"}], "script");
+    h += '<div class="field sign-pad-wrap"><label>Desenhe sua assinatura (mouse ou dedo)</label><canvas id="sign-pad" width="760" height="220"></canvas><div style="margin-top:8px;display:flex;gap:8px"><button class="btn btn-ghost" id="sign-clear" type="button" style="min-height:42px;padding:8px 16px">Limpar desenho</button></div></div>';
+    h += segHtml("sign-pages", "Aplicar em", [{v:"last",l:"Última página"},{v:"first",l:"Primeira página"},{v:"all",l:"Todas as páginas"}], "last");
+    h += segHtml("sign-pos", "Posição na página", [{v:"br",l:"Rodapé — direita"},{v:"bl",l:"Rodapé — esquerda"},{v:"bc",l:"Rodapé — centro"},{v:"tr",l:"Topo — direita"}], "br");
+    h += '<div class="field"><label for="sign-scale">Tamanho da assinatura (% da largura da página)</label><input class="rng" type="range" id="sign-scale" min="10" max="50" step="1" value="25"></div>';
+    h += fieldHtml("sign-opacity", "Transparência (0,3 a 1)", '<input type="number" id="sign-opacity" value="0.9" step="0.05" min="0.3" max="1">');
+    h += '<div class="field full"><div class="sign-preview-wrap" id="sign-preview-wrap"><h4>Prévia na página</h4><canvas id="sign-preview" width="760" height="1000"></canvas></div></div>';
+    h += "</div>";
+  } else if (t.id === "pdf2xlsx") {
+    h = "<h3>Opções</h3><div class='opt-grid'>";
+    h += segHtml("xlsx-mode", "Formato de saída", [{v:"xlsx",l:"Excel (.xlsx) — uma aba por página"},{v:"csv",l:"CSV — tudo em um arquivo"}], "xlsx");
+    h += '<div class="field full"><label>As linhas e colunas são reconstruídas a partir da posição do texto em cada página. Confira a planilha e ajuste células mescladas, se houver.</label></div>';
+    h += "</div>";
+  } else if (t.id === "ocr") {
+    h = "<h3>Opções</h3><div class='opt-grid'>";
+    h += segHtml("ocr-lang", "Idioma do documento", [{v:"por",l:"Português"},{v:"eng",l:"Inglês"},{v:"spa",l:"Espanhol"},{v:"por+eng",l:"Português + Inglês"}], "por");
+    h += segHtml("ocr-out", "Resultado", [{v:"txt",l:"Arquivo de texto (.txt)"},{v:"pdf",l:"PDF pesquisável"},{v:"ambos",l:"Os dois (ZIP)"}], "txt");
+    h += '<div class="field full"><label>O PDF pesquisável mantém a imagem da página e adiciona a camada de texto reconhecida — dá para selecionar, copiar e pesquisar.</label></div>';
+    h += "</div>";
+  }
+  if (h) setOptionsHtml(h);
+};
+/* ---------- Assinatura: pad, texto e prévia ---------- */
+var signDrawn = false;
+function initSignPad(){
+  var pad = document.getElementById("sign-pad"); if (!pad) return;
+  var ctx = pad.getContext("2d"); ctx.lineWidth = 3.2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#14213d";
+  var drawing = false, last = null;
+  function pos(e){ var r = pad.getBoundingClientRect(); var src = (e.touches && e.touches[0]) || e; return { x: (src.clientX - r.left) * pad.width / r.width, y: (src.clientY - r.top) * pad.height / r.height }; }
+  function start(e){ drawing = true; last = pos(e); e.preventDefault(); }
+  function move(e){ if (!drawing) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; signDrawn = true; e.preventDefault(); }
+  function end(){ drawing = false; renderSignPreview(); }
+  pad.addEventListener("pointerdown", start); pad.addEventListener("pointermove", move); pad.addEventListener("pointerup", end); pad.addEventListener("pointerleave", end);
+  var clr = document.getElementById("sign-clear");
+  if (clr) clr.addEventListener("click", function(){ ctx.clearRect(0, 0, pad.width, pad.height); signDrawn = false; renderSignPreview(); });
+}
+function getSignCanvas(){
+  var mode = state.segValues["sign-mode"] || "draw";
+  if (mode === "text") {
+    var name = (val("sign-name") || "").trim();
+    if (!name) return null;
+    var cv = document.createElement("canvas"); cv.width = 760; cv.height = 220;
+    var ctx = cv.getContext("2d");
+    var style = state.segValues["sign-style"] || "script";
+    ctx.fillStyle = "#14213d"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    if (style === "script") ctx.font = "italic 700 92px 'Brush Script MT','Segoe Script',cursive";
+    else if (style === "serif") ctx.font = "italic 600 76px Georgia,serif";
+    else ctx.font = "600 68px Arial,sans-serif";
+    ctx.fillText(name, cv.width / 2, cv.height / 2 + 4);
+    return cv;
+  }
+  var pad = document.getElementById("sign-pad");
+  return (pad && signDrawn) ? pad : null;
+}
+function renderSignPreview(){
+  var wrap = document.getElementById("sign-preview-wrap"); var cv = document.getElementById("sign-preview");
+  if (!wrap || !cv || !state.files.length || !window.pdfjsLib) { if (wrap) wrap.classList.remove("show"); return; }
+  var file = state.files[0];
+  file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; }).then(function(pdf){
+    var which = state.segValues["sign-pages"] || "last";
+    var pn = which === "first" ? 1 : pdf.numPages;
+    return pdf.getPage(pn).then(function(page){
+      var base = page.getViewport({ scale: 1 });
+      var scale = 760 / base.width;
+      var vp = page.getViewport({ scale: scale });
+      cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+      var ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+      return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){
+        var sig = getSignCanvas();
+        if (sig) {
+          var pct = (parseFloat(val("sign-scale")) || 25) / 100;
+          var w = cv.width * pct, hh = w * sig.height / sig.width, m = 36 * scale;
+          var pos = state.segValues["sign-pos"] || "br";
+          var x = pos === "bl" ? m : (pos === "bc" ? (cv.width - w) / 2 : cv.width - w - m);
+          var y = pos === "tr" ? m : cv.height - hh - m;
+          ctx.save(); ctx.globalAlpha = Math.min(1, Math.max(0.3, numVal("sign-opacity", 0.9))); ctx.drawImage(sig, x, y, w, hh); ctx.restore();
+        }
+        wrap.classList.add("show");
+      });
+    });
+  }).catch(function(){ wrap.classList.remove("show"); });
+}
+var _openTool3 = openTool;
+openTool = function(id){ _openTool3(id); if (id === "sign") { signDrawn = false; initSignPad(); } };
+var _addFiles3 = addFiles;
+addFiles = function(list){ _addFiles3(list); if (state.tool && state.tool.id === "sign") setTimeout(renderSignPreview, 60); };
+document.addEventListener("click", function(e){
+  if (e.target && e.target.matches && e.target.matches("[data-seg]") && state.tool && state.tool.id === "sign") setTimeout(renderSignPreview, 40);
+});
+document.addEventListener("input", function(e){
+  if (state.tool && state.tool.id === "sign" && e.target && (e.target.id === "sign-scale" || e.target.id === "sign-name" || e.target.id === "sign-opacity")) renderSignPreview();
+});
+/* ---------- Histórico recente (só em memória, nesta sessão) ---------- */
+var historyLog = [];
+function renderRecent(){
+  var html = historyLog.map(function(x){
+    return '<div class="recent-item"><span class="r-name">' + escapeHtml(x.out) + '</span><span class="r-meta">' + escapeHtml(x.tool) + ' · ' + fmtSize(x.size) + ' · ' + x.when + '</span></div>';
+  }).join("");
+  var list = document.getElementById("recent-list");
+  if (list) { list.innerHTML = html; var panel = document.getElementById("recentes"); if (panel) panel.style.display = historyLog.length ? "" : "none"; }
+  var side = document.getElementById("recent-list-side");
+  if (side) side.innerHTML = html || '<div class="recent-item"><span class="r-meta">Nada processado ainda nesta sessão.</span></div>';
+}
+function pushHistory(outName, size){
+  var now = new Date();
+  var hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0");
+  historyLog.unshift({ out: outName, tool: state.tool ? state.tool.name : "", size: size, when: hh + ":" + mm });
+  if (historyLog.length > 8) historyLog.length = 8;
+  renderRecent();
+}
+/* ---------- Entrega: histórico + botão de prévia ---------- */
+var _deliver3 = deliver;
+deliver = function(blob, filename, infoText){
+  _deliver3(blob, filename, infoText);
+  try {
+    pushHistory(filename, blob.size);
+    var pb = document.getElementById("btn-preview");
+    if (pb) pb.style.display = (blob.type === "application/pdf" || blob.type.indexOf("image/") === 0) ? "" : "none";
+  } catch (e) {}
+};
+var _resetResult3 = resetResult;
+resetResult = function(){ _resetResult3(); var pb = document.getElementById("btn-preview"); if (pb) pb.style.display = "none"; };
+/* ---------- Prévia do resultado antes de baixar ---------- */
+function openResultPreview(){
+  if (!state.resultBlob) return;
+  var modal = document.getElementById("modal-preview"); if (!modal) return;
+  var cv = document.getElementById("preview-canvas"), img = document.getElementById("preview-img");
+  if (state.resultBlob.type.indexOf("image/") === 0) {
+    cv.style.display = "none"; img.style.display = "block"; img.src = state.resultUrl; modal.classList.add("open"); return;
+  }
+  if (state.resultBlob.type !== "application/pdf" || !window.pdfjsLib) { toast("A prévia está disponível para resultados em PDF ou imagem.", true); return; }
+  img.style.display = "none"; cv.style.display = "block";
+  state.resultBlob.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+  .then(function(pdf){ return pdf.getPage(1); })
+  .then(function(page){
+    var base = page.getViewport({ scale: 1 }); var scale = 860 / base.width;
+    var vp = page.getViewport({ scale: scale });
+    cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+    var ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    return page.render({ canvasContext: ctx, viewport: vp }).promise;
+  }).then(function(){ modal.classList.add("open"); })
+  .catch(function(){ toast("Não foi possível gerar a prévia deste arquivo.", true); });
+}
+document.addEventListener("click", function(e){
+  if (e.target && e.target.id === "btn-preview") openResultPreview();
+  var closer = e.target && e.target.closest ? e.target.closest("#modal-preview [data-close]") : null;
+  if (closer) document.getElementById("modal-preview").classList.remove("open");
+});
+/* ---------- Arrastar para reordenar a lista (vários arquivos) ---------- */
+var _renderFiles3 = renderFiles;
+renderFiles = function(){
+  _renderFiles3();
+  if (!state.tool || !state.tool.multiple || state.files.length < 2) return;
+  var rows = document.querySelectorAll("#filelist .fileitem");
+  rows.forEach(function(row, idx){
+    row.draggable = true;
+    row.addEventListener("dragstart", function(e){ e.dataTransfer.setData("text/plain", String(idx)); row.style.opacity = ".5"; });
+    row.addEventListener("dragend", function(){ row.style.opacity = ""; rows.forEach(function(r){ r.classList.remove("drag-over"); }); });
+    row.addEventListener("dragover", function(e){ e.preventDefault(); row.classList.add("drag-over"); });
+    row.addEventListener("dragleave", function(){ row.classList.remove("drag-over"); });
+    row.addEventListener("drop", function(e){
+      e.preventDefault();
+      var from = parseInt(e.dataTransfer.getData("text/plain"), 10);
+      if (isNaN(from) || from === idx) return;
+      var moved = state.files.splice(from, 1)[0];
+      state.files.splice(idx, 0, moved);
+      renderFiles(); resetResult();
+    });
+  });
+};
+/* ---------- Modo escuro manual ---------- */
+document.addEventListener("DOMContentLoaded", function(){
+  renderRecent();
+  var btn = document.getElementById("theme-toggle");
+  if (btn) btn.addEventListener("click", function(){
+    var root = document.documentElement;
+    var cur = root.getAttribute("data-theme");
+    if (!cur) cur = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    root.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+  });
+});
+/* ---------- Auxiliares das ferramentas novas ---------- */
+function pdfPageLines(file){
+  return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+  .then(function(pdf){
+    var pages = []; var chain = Promise.resolve();
+    for (var i = 1; i <= pdf.numPages; i++) {
+      (function(pn){
+        chain = chain.then(function(){
+          return pdf.getPage(pn).then(function(page){ return page.getTextContent(); }).then(function(tc){
+            var lines = {}, order = [];
+            tc.items.forEach(function(it){
+              var y = Math.round(it.transform[5]);
+              if (!lines[y]) { lines[y] = []; order.push(y); }
+              lines[y].push(it.str);
+            });
+            order.sort(function(a, b){ return b - a; });
+            pages.push(order.map(function(y){ return lines[y].join(" "); }));
+          });
+        });
+      })(i);
+    }
+    return chain.then(function(){ return pages; });
+  });
+}
+function strongRenderPdf(file, quality, scale){
+  return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+  .then(function(pdf){
+    return PD.create().then(function(out){
+      var chain = Promise.resolve();
+      for (var i = 1; i <= pdf.numPages; i++) {
+        (function(pn){
+          chain = chain.then(function(){
+            return pdf.getPage(pn).then(function(page){
+              var vp = page.getViewport({ scale: scale });
+              var cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
+              var ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+              return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){
+                return new Promise(function(res){
+                  cv.toBlob(function(b){
+                    b.arrayBuffer().then(function(ab){
+                      return out.embedJpg(ab).then(function(img){
+                        var orig = page.getViewport({ scale: 1 });
+                        var pg = out.addPage([orig.width, orig.height]);
+                        pg.drawImage(img, { x: 0, y: 0, width: orig.width, height: orig.height });
+                        res();
+                      });
+                    });
+                  }, "image/jpeg", quality);
+                });
+              });
+            });
+          });
+        })(i);
+      }
+      return chain.then(function(){ return out.save({ useObjectStreams: true }); });
+    });
+  }).then(function(bytes){ return new Blob([bytes], { type: "application/pdf" }); });
+}
+/* ---------- Processadores novos ---------- */
+var _origCompress = processors.compress;
+Object.assign(processors, {
+  compress: function(){
+    if ((state.segValues["comp-mode"] || "lossless") !== "target") return _origCompress();
+    var file = state.files[0];
+    var targetVal = Math.max(0.05, numVal("comp-target", 1));
+    var target = Math.round(targetVal * ((state.segValues["comp-unit"] === "kb") ? 1024 : 1024 * 1024));
+    var combos = [[0.85, 2], [0.7, 1.6], [0.55, 1.3], [0.4, 1.0], [0.3, 0.8], [0.22, 0.65], [0.15, 0.5]];
+    var best = null, idx = 0;
+    function next(){
+      if (idx >= combos.length) {
+        deliver(best, baseName(file.name) + "-comprimido.pdf",
+          "Menor tamanho alcançado: " + fmtSize(best.size) + " — mesmo na qualidade mínima, não coube em " + fmtSize(target) + ". Tente dividir o documento ou excluir páginas.");
+        return null;
+      }
+      var c = combos[idx++];
+      setProgress(10 + Math.round(80 * idx / combos.length), "Testando qualidade " + Math.round(c[0] * 100) + "% para caber em " + fmtSize(target) + "…");
+      return strongRenderPdf(file, c[0], c[1]).then(function(blob){
+        if (!best || blob.size < best.size) best = blob;
+        if (blob.size <= target) {
+          deliver(blob, baseName(file.name) + "-comprimido.pdf",
+            "Antes: " + fmtSize(file.size) + " → Depois: " + fmtSize(blob.size) + " — dentro do alvo de " + fmtSize(target) + ".");
+          return null;
+        }
+        return next();
+      });
+    }
+    return next();
+  },
+  pdf2word: function(){
+    var file = state.files[0];
+    setProgress(20, "Extraindo o texto do PDF…");
+    return pdfPageLines(file).then(function(pages){
+      var mode = state.segValues["word-mode"] || "pages";
+      var body = "";
+      var any = false;
+      pages.forEach(function(lines, i){
+        var paras = lines.filter(function(l){ return l.trim(); });
+        if (paras.length) any = true;
+        if (mode === "pages") {
+          body += '<div style="page-break-after:always"><p style="color:#888;font-size:10pt">— Página ' + (i + 1) + ' —</p>' + paras.map(function(l){ return "<p>" + escapeHtml(l) + "</p>"; }).join("") + "</div>";
+        } else {
+          body += '<p style="color:#888;font-size:10pt">— Página ' + (i + 1) + ' —</p>' + paras.map(function(l){ return "<p>" + escapeHtml(l) + "</p>"; }).join("");
+        }
+      });
+      if (!any) { toast("Nenhum texto encontrado — este PDF parece ser digitalizado. Use a ferramenta OCR primeiro.", true); hideProgress(); return null; }
+      var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + escapeHtml(baseName(file.name)) + '</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt;line-height:1.5}p{margin:0 0 8pt}</style></head><body>' + body + "</body></html>";
+      var blob = new Blob(["\ufeff" + html], { type: "application/msword" });
+      deliver(blob, baseName(file.name) + "-word.doc", "Documento Word editável gerado a partir de " + pages.length + " página(s) · " + fmtSize(blob.size));
+    });
+  },
+  word2pdf: function(){
+    var file = state.files[0];
+    if (!window.JSZip) { toast("A biblioteca de leitura do Word ainda está carregando.", true); return Promise.resolve(); }
+    setProgress(20, "Lendo o documento Word…");
+    return JSZip.loadAsync(file).then(function(zip){
+      var docFile = zip.file("word/document.xml");
+      if (!docFile) throw new Error("document.xml não encontrado");
+      return docFile.async("string");
+    }).then(function(xml){
+      var paras = [];
+      xml.split("</w:p>").forEach(function(chunk){
+        var txt = chunk.replace(/<w:tab[^>]*\/>/g, "\t").replace(/<w:br[^>]*\/>/g, "\n").replace(/<[^>]+>/g, "");
+        txt = txt.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+          .replace(/&#(\d+);/g, function(m, n){ return String.fromCharCode(parseInt(n, 10)); });
+        paras.push(txt);
+      });
+      var size = Math.min(18, Math.max(9, numVal("w2p-size", 12)));
+      var margin = parseFloat(state.segValues["w2p-margin"] || "56");
+      setProgress(45, "Montando o PDF…");
+      return PD.create().then(function(doc){
+        return doc.embedFont(Fonts.Helvetica).then(function(font){
+          return doc.embedFont(Fonts.HelveticaBold).then(function(bold){
+            var W = 595.28, H = 841.89, lh = size * 1.55, maxW = W - 2 * margin;
+            var page = doc.addPage([W, H]); var y = H - margin;
+            function newPage(){ page = doc.addPage([W, H]); y = H - margin; }
+            paras.forEach(function(para, pi){
+              var lines = [];
+              if (!para.trim()) { lines = [""]; }
+              else {
+                para.split("\n").forEach(function(seg){
+                  var words = seg.split(/\s+/), cur = "";
+                  words.forEach(function(w){
+                    var test = cur ? cur + " " + w : w;
+                    if (font.widthOfTextAtSize(test, size) > maxW && cur) { lines.push(cur); cur = w; }
+                    else cur = test;
+                  });
+                  if (cur) lines.push(cur);
+                });
+              }
+              lines.forEach(function(ln){
+                if (y < margin) newPage();
+                if (ln) page.drawText(ln, { x: margin, y: y, size: size, font: (pi === 0 && paras.length > 1) ? bold : font, color: rgbFn(0.1, 0.1, 0.12) });
+                y -= lh;
+              });
+              y -= lh * 0.35;
+            });
+            doc.setCreator("Pronto PDF");
+            return doc.save();
+          });
+        });
+      }).then(function(bytes){ deliver(new Blob([bytes], { type: "application/pdf" }), baseName(file.name) + ".pdf"); });
+    });
+  },
+  protect: function(){
+    var p1 = val("prot-pass"), p2 = val("prot-pass2");
+    if (!p1 || p1.length < 6) { toast("Defina uma senha com pelo menos 6 caracteres.", true); hideProgress(); return Promise.resolve(); }
+    if (p1 !== p2) { toast("As senhas não conferem. Digite a mesma senha nos dois campos.", true); hideProgress(); return Promise.resolve(); }
+    var file = state.files[0];
+    var restricted = (state.segValues["prot-perm"] || "total") === "restrito";
+    setProgress(35, "Criptografando com AES-256…");
+    return file.arrayBuffer().then(function(buf){ return PD.load(buf); }).then(function(doc){
+      if (typeof doc.encrypt !== "function") { toast("A criptografia não está disponível neste navegador.", true); hideProgress(); return null; }
+      doc.encrypt({
+        userPassword: p1, ownerPassword: p1, algorithm: "AES-256",
+        permissions: restricted
+          ? { printing: "lowResolution", modifying: false, copying: false, annotating: false, fillingForms: false, contentAccessibility: true, documentAssembly: false }
+          : { printing: "highResolution", modifying: true, copying: true, annotating: true, fillingForms: true, contentAccessibility: true, documentAssembly: true }
+      });
+      return doc.save().then(function(bytes){
+        deliver(new Blob([bytes], { type: "application/pdf" }), baseName(file.name) + "-protegido.pdf",
+          "PDF criptografado com AES-256" + (restricted ? " e permissões restritas" : "") + " · " + fmtSize(bytes.length));
+      });
+    });
+  },
+  unlock: function(){
+    var file = state.files[0];
+    var pwd = val("unlock-pass");
+    setProgress(35, "Removendo a senha…");
+    return file.arrayBuffer().then(function(buf){
+      var attempts = [];
+      if (pwd) attempts.push(function(){ return PD.load(buf, { password: pwd }); });
+      attempts.push(function(){ return PD.load(buf, { ignoreEncryption: true }); });
+      attempts.push(function(){ return PD.load(buf, { password: "" }); });
+      var chain = Promise.reject(new Error("start"));
+      attempts.forEach(function(fn){ chain = chain.catch(function(){ return fn(); }); });
+      return chain.catch(function(){
+        toast("Não foi possível abrir o PDF. Confira se a senha atual está correta.", true);
+        throw new Error("unlock failed");
+      });
+    }).then(function(doc){
+      return doc.save().then(function(bytes){
+        deliver(new Blob([bytes], { type: "application/pdf" }), baseName(file.name) + "-desbloqueado.pdf",
+          "Cópia sem senha gerada · " + doc.getPageCount() + " página(s) · " + fmtSize(bytes.length));
+      });
+    });
+  },
+  sign: function(){
+    var sig = getSignCanvas();
+    if (!sig) {
+      toast(state.segValues["sign-mode"] === "text" ? "Digite seu nome para gerar a assinatura." : "Desenhe sua assinatura no quadro antes de processar.", true);
+      hideProgress(); return Promise.resolve();
+    }
+    var file = state.files[0];
+    setProgress(25, "Aplicando a assinatura…");
+    return new Promise(function(res){ sig.toBlob(res, "image/png"); }).then(function(blob){
+      return blob.arrayBuffer().then(function(ab){ return loadPdf(file).then(function(doc){ return { doc: doc, ab: ab }; }); });
+    }).then(function(ctx){
+      return ctx.doc.embedPng(ctx.ab).then(function(img){
+        var pages = ctx.doc.getPages();
+        var which = state.segValues["sign-pages"] || "last";
+        var targets = which === "all" ? pages : [which === "first" ? pages[0] : pages[pages.length - 1]];
+        var pct = (parseFloat(val("sign-scale")) || 25) / 100;
+        var opacity = Math.min(1, Math.max(0.3, numVal("sign-opacity", 0.9)));
+        var pos = state.segValues["sign-pos"] || "br";
+        targets.forEach(function(p){
+          var w = p.getWidth() * pct, hh = w * img.height / img.width, m = 36;
+          var x = pos === "bl" ? m : (pos === "bc" ? (p.getWidth() - w) / 2 : p.getWidth() - w - m);
+          var y = pos === "tr" ? p.getHeight() - hh - m : m;
+          p.drawImage(img, { x: x, y: y, width: w, height: hh, opacity: opacity });
+        });
+        return ctx.doc.save();
+      });
+    }).then(function(bytes){ deliver(new Blob([bytes], { type: "application/pdf" }), baseName(file.name) + "-assinado.pdf"); });
+  },
+  pdf2xlsx: function(){
+    var file = state.files[0];
+    setProgress(15, "Lendo as páginas e reconstruindo as tabelas…");
+    return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+    .then(function(pdf){
+      var pagesRows = []; var chain = Promise.resolve();
+      for (var i = 1; i <= pdf.numPages; i++) {
+        (function(pn){
+          chain = chain.then(function(){
+            setProgress(15 + Math.round(70 * pn / pdf.numPages), "Extraindo a página " + pn + " de " + pdf.numPages + "…");
+            return pdf.getPage(pn).then(function(page){ return page.getTextContent(); }).then(function(tc){
+              var items = tc.items.map(function(it){ return { x: it.transform[4], y: it.transform[5], s: it.str }; }).filter(function(it){ return it.s.trim(); });
+              items.sort(function(a, b){ return b.y - a.y || a.x - b.x; });
+              var rows = [];
+              items.forEach(function(it){
+                var row = null;
+                for (var r = 0; r < rows.length; r++) if (Math.abs(rows[r].y - it.y) <= 3.5) { row = rows[r]; break; }
+                if (!row) { row = { y: it.y, cells: [] }; rows.push(row); }
+                row.cells.push(it);
+              });
+              var xs = [];
+              items.forEach(function(it){
+                var found = null;
+                for (var k = 0; k < xs.length; k++) if (Math.abs(xs[k] - it.x) <= 14) { found = k; break; }
+                if (found === null) { xs.push(it.x); found = xs.length - 1; }
+                it.col = found;
+              });
+              xs.sort(function(a, b){ return a - b; });
+              var colIndex = {}; xs.forEach(function(x, k){ colIndex[x] = k; });
+              var table = rows.map(function(row){
+                var arr = new Array(xs.length).fill("");
+                row.cells.sort(function(a, b){ return a.x - b.x; }).forEach(function(c){
+                  var ci = 0, best = 1e9;
+                  xs.forEach(function(x, k){ var d = Math.abs(x - c.x); if (d < best) { best = d; ci = k; } });
+                  arr[ci] = arr[ci] ? arr[ci] + " " + c.s : c.s;
+                });
+                return arr;
+              });
+              pagesRows.push(table);
+            });
+          });
+        })(i);
+      }
+      return chain.then(function(){
+        if ((state.segValues["xlsx-mode"] || "xlsx") === "csv" || !window.XLSX) {
+          var lines = [];
+          pagesRows.forEach(function(table, pi){
+            lines.push('"— Página ' + (pi + 1) + ' —"');
+            table.forEach(function(row){ lines.push(row.map(function(c){ return '"' + String(c).replace(/"/g, '""') + '"'; }).join(";")); });
+            lines.push("");
+          });
+          var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+          deliver(blob, baseName(file.name) + "-tabela.csv", "Tabela extraída em CSV · " + fmtSize(blob.size));
+          return null;
+        }
+        var wb = XLSX.utils.book_new();
+        pagesRows.forEach(function(table, pi){
+          var ws = XLSX.utils.aoa_to_sheet(table.length ? table : [["(sem texto nesta página)"]]);
+          XLSX.utils.book_append_sheet(wb, ws, "Página " + (pi + 1));
+        });
+        var out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+        var blob2 = new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+        deliver(blob2, baseName(file.name) + "-tabela.xlsx", "Planilha gerada com " + pagesRows.length + " aba(s) · " + fmtSize(blob2.size));
+      });
+    });
+  },
+  ocr: function(){
+    var file = state.files[0];
+    var lang = state.segValues["ocr-lang"] || "por";
+    var outMode = state.segValues["ocr-out"] || "txt";
+    if (!window.Tesseract) { toast("A biblioteca de OCR ainda está carregando. Tente novamente em alguns segundos.", true); return Promise.resolve(); }
+    setProgress(5, "Preparando o OCR…");
+    var worker = null;
+    function getWorker(){
+      if (worker) return Promise.resolve(worker);
+      return Tesseract.createWorker(lang, 1, {
+        logger: function(m){
+          if (m.status === "recognizing text") setProgress(Math.min(92, 10 + Math.round(m.progress * 80)), "Reconhecendo o texto… " + Math.round(m.progress * 100) + "%");
+        }
+      }).then(function(w){ worker = w; return w; });
+    }
+    return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+    .then(function(pdf){
+      return PD.create().then(function(outDoc){
+        return outDoc.embedFont(Fonts.Helvetica).then(function(font){
+          var texts = []; var chain = Promise.resolve();
+          for (var i = 1; i <= pdf.numPages; i++) {
+            (function(pn){
+              chain = chain.then(function(){
+                setProgress(8 + Math.round(10 * pn / pdf.numPages), "Renderizando a página " + pn + " de " + pdf.numPages + "…");
+                return pdf.getPage(pn).then(function(page){
+                  var scale = 2;
+                  var vp = page.getViewport({ scale: scale });
+                  var cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
+                  var ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+                  return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){
+                    return getWorker().then(function(w){ return w.recognize(cv); }).then(function(result){
+                      var data = result.data || {};
+                      texts.push("----- Página " + pn + " -----\n" + (data.text || ""));
+                      if (outMode !== "txt") {
+                        return new Promise(function(res){ cv.toBlob(res, "image/jpeg", 0.85); }).then(function(b){
+                          return b.arrayBuffer().then(function(ab){
+                            return outDoc.embedJpg(ab).then(function(img){
+                              var orig = page.getViewport({ scale: 1 });
+                              var pg = outDoc.addPage([orig.width, orig.height]);
+                              pg.drawImage(img, { x: 0, y: 0, width: orig.width, height: orig.height });
+                              var words = data.words || [];
+                              words.forEach(function(wd){
+                                if (!wd.text || !wd.bbox) return;
+                                var x0 = wd.bbox.x0 / scale, x1 = wd.bbox.x1 / scale, y0 = wd.bbox.y0 / scale, y1 = wd.bbox.y1 / scale;
+                                var fs = Math.max(4, (y1 - y0) * 0.82);
+                                try { pg.drawText(wd.text, { x: x0, y: orig.height - y1 + fs * 0.18, size: fs, font: font, color: rgbFn(0, 0, 0), opacity: 0 }); } catch (e) {}
+                              });
+                              res();
+                            });
+                          });
+                        });
+                      }
+                    });
+                  });
+                });
+              });
+            })(i);
+          }
+          return chain.then(function(){
+            if (worker) { var w2 = worker; worker = null; w2.terminate(); }
+            var fullText = texts.join("\n\n");
+            $("#textout").value = fullText || "(Nenhum texto foi reconhecido. Tente uma digitalização mais nítida e reta.)";
+            $("#textout-wrap").classList.add("show");
+            var txtBlob = new Blob([fullText], { type: "text/plain;charset=utf-8" });
+            if (outMode === "txt") { deliver(txtBlob, baseName(file.name) + "-ocr.txt", "Texto reconhecido de " + pdf.numPages + " página(s) · " + fmtSize(txtBlob.size)); return null; }
+            return outDoc.save({ useObjectStreams: true }).then(function(bytes){
+              var pdfBlob = new Blob([bytes], { type: "application/pdf" });
+              if (outMode === "pdf") { deliver(pdfBlob, baseName(file.name) + "-pesquisavel.pdf", "PDF pesquisável gerado de " + pdf.numPages + " página(s) · " + fmtSize(pdfBlob.size)); return null; }
+              var zip = new JSZip();
+              zip.file(baseName(file.name) + "-ocr.txt", txtBlob);
+              zip.file(baseName(file.name) + "-pesquisavel.pdf", pdfBlob);
+              return zip.generateAsync({ type: "blob" }).then(function(zb){
+                deliver(zb, baseName(file.name) + "-ocr.zip", "Texto + PDF pesquisável em um ZIP · " + fmtSize(zb.size));
+              });
+            });
+          });
+        });
+      });
+    });
+  }
+});
+</script>
+
+<script>
+/* ================= IDIOMAS (i18n) =================
+   Seletor no cabeçalho + detecção automática por navigator.language.
+   Português é o idioma padrão/fonte. A troca é só em memória (sessão):
+   traduz menus, botões, títulos de seção e as 19 ferramentas (nome,
+   descrição e botão de ação). Conteúdo editorial longo (artigos dos
+   guias, FAQ completo) permanece em português nesta edição. */
+var I18N_LANGS = ["pt", "en", "es", "fr", "de", "it"];
+var CAT_I18N = {
+  en: ["All", "Organize", "Convert", "Edit", "Optimize", "Security"],
+  es: ["Todas", "Organizar", "Convertir", "Editar", "Optimizar", "Seguridad"],
+  fr: ["Toutes", "Organiser", "Convertir", "Modifier", "Optimiser", "Sécurité"],
+  de: ["Alle", "Organisieren", "Konvertieren", "Bearbeiten", "Optimieren", "Sicherheit"],
+  it: ["Tutte", "Organizza", "Converti", "Modifica", "Ottimizza", "Sicurezza"]
+};
+var UI_I18N = {
+  en: { nav_tools:"Tools", nav_how:"How it works", nav_guides:"Guides", nav_faq:"FAQ", nav_know:"Knowledge center", nav_about:"About", badge:"Free · no sign-up", tools_h:"PDF Tools", tools_p:"Pick a tool to get started. Nothing to install.", search_ph:"Search a tool… e.g. merge, compress", how_h:"How it works", priv_h:"Your files never leave this device", faq_h:"Frequently asked questions", guides_h:"Learn how to work with PDFs", detail_h:"Each tool, explained", know_h:"Articles about digital documents", cmp_h:"Pronto PDF, common converters and installed software", gloss_h:"PDF terms explained in plain language", back:"← All tools", tips_h:"Good to know", others_h:"Other tools", recent_h:"Recent in this session", recent_p:"The last files you processed appear here — only in this tab, while the page is open. Nothing is saved on the device or sent to servers.", result_h:"Done! Your file is ready", pick:"Select files", dz_title:"Drag your files here", dz_none:"No file needed", foot_tools:"Popular tools", foot_site:"The site", foot_guides:"Guides in separate pages", foot_legal:"Legal", rights:"© 2026 Pronto PDF — prontopdf.com.br. All rights reserved.", made:"Made to work on any device, right in the browser.", preview:"Preview", download:"Download file", share:"Share / save", again:"Process another file", process_generic:"Process" },
+  es: { nav_tools:"Herramientas", nav_how:"Cómo funciona", nav_guides:"Guías", nav_faq:"Preguntas frecuentes", nav_know:"Centro de conocimiento", nav_about:"Acerca de", badge:"Gratis · sin registro", tools_h:"Herramientas PDF", tools_p:"Elige una herramienta para empezar. No hay nada que instalar.", search_ph:"Buscar herramienta… ej.: unir, comprimir", how_h:"Cómo funciona", priv_h:"Tus archivos no salen de este dispositivo", faq_h:"Preguntas frecuentes", guides_h:"Aprende a trabajar con PDF", detail_h:"Cada herramienta, explicada", know_h:"Artículos sobre documentos digitales", cmp_h:"Pronto PDF, conversores comunes y programas instalados", gloss_h:"Términos de PDF explicados sin tecnicismos", back:"← Todas las herramientas", tips_h:"Bueno saber", others_h:"Otras herramientas", recent_h:"Recientes en esta sesión", recent_p:"Los últimos archivos que procesaste aparecen aquí — solo en esta pestaña, mientras la página está abierta. Nada se guarda en el dispositivo ni se envía a servidores.", result_h:"¡Listo! Tu archivo está generado", pick:"Seleccionar archivos", dz_title:"Arrastra tus archivos aquí", dz_none:"No se necesita archivo", foot_tools:"Herramientas populares", foot_site:"El sitio", foot_guides:"Guías en páginas separadas", foot_legal:"Legal", rights:"© 2026 Pronto PDF — prontopdf.com.br. Todos los derechos reservados.", made:"Hecho para funcionar en cualquier dispositivo, directo en el navegador.", preview:"Vista previa", download:"Descargar archivo", share:"Compartir / guardar", again:"Procesar otro archivo", process_generic:"Procesar" },
+  fr: { nav_tools:"Outils", nav_how:"Comment ça marche", nav_guides:"Guides", nav_faq:"Questions fréquentes", nav_know:"Centre de connaissances", nav_about:"À propos", badge:"Gratuit · sans inscription", tools_h:"Outils PDF", tools_p:"Choisissez un outil pour commencer. Rien à installer.", search_ph:"Rechercher un outil… ex. : fusionner, compresser", how_h:"Comment ça marche", priv_h:"Vos fichiers ne quittent jamais cet appareil", faq_h:"Questions fréquentes", guides_h:"Apprenez à travailler avec les PDF", detail_h:"Chaque outil, expliqué", know_h:"Articles sur les documents numériques", cmp_h:"Pronto PDF, convertisseurs courants et logiciels installés", gloss_h:"Les termes PDF expliqués simplement", back:"← Tous les outils", tips_h:"Bon à savoir", others_h:"Autres outils", recent_h:"Récents dans cette session", recent_p:"Les derniers fichiers traités apparaissent ici — uniquement dans cet onglet, tant que la page est ouverte. Rien n'est enregistré sur l'appareil ni envoyé à des serveurs.", result_h:"Prêt ! Votre fichier est généré", pick:"Sélectionner des fichiers", dz_title:"Glissez vos fichiers ici", dz_none:"Aucun fichier nécessaire", foot_tools:"Outils populaires", foot_site:"Le site", foot_guides:"Guides en pages séparées", foot_legal:"Légal", rights:"© 2026 Pronto PDF — prontopdf.com.br. Tous droits réservés.", made:"Conçu pour fonctionner sur tout appareil, directement dans le navigateur.", preview:"Aperçu", download:"Télécharger le fichier", share:"Partager / enregistrer", again:"Traiter un autre fichier", process_generic:"Traiter" },
+  de: { nav_tools:"Werkzeuge", nav_how:"So funktioniert es", nav_guides:"Anleitungen", nav_faq:"Häufige Fragen", nav_know:"Wissenszentrum", nav_about:"Über uns", badge:"Kostenlos · ohne Anmeldung", tools_h:"PDF-Werkzeuge", tools_p:"Wählen Sie ein Werkzeug, um zu starten. Nichts zu installieren.", search_ph:"Werkzeug suchen… z. B. zusammenfügen, komprimieren", how_h:"So funktioniert es", priv_h:"Ihre Dateien verlassen dieses Gerät nicht", faq_h:"Häufige Fragen", guides_h:"Lernen Sie, mit PDFs zu arbeiten", detail_h:"Jedes Werkzeug erklärt", know_h:"Artikel über digitale Dokumente", cmp_h:"Pronto PDF, übliche Konverter und installierte Programme", gloss_h:"PDF-Begriffe verständlich erklärt", back:"← Alle Werkzeuge", tips_h:"Gut zu wissen", others_h:"Andere Werkzeuge", recent_h:"Zuletzt in dieser Sitzung", recent_p:"Die zuletzt verarbeiteten Dateien erscheinen hier — nur in diesem Tab, solange die Seite geöffnet ist. Nichts wird auf dem Gerät gespeichert oder an Server gesendet.", result_h:"Fertig! Ihre Datei ist erstellt", pick:"Dateien auswählen", dz_title:"Dateien hierher ziehen", dz_none:"Keine Datei nötig", foot_tools:"Beliebte Werkzeuge", foot_site:"Die Website", foot_guides:"Anleitungen auf eigenen Seiten", foot_legal:"Rechtliches", rights:"© 2026 Pronto PDF — prontopdf.com.br. Alle Rechte vorbehalten.", made:"Für jedes Gerät gemacht, direkt im Browser.", preview:"Vorschau", download:"Datei herunterladen", share:"Teilen / speichern", again:"Andere Datei verarbeiten", process_generic:"Verarbeiten" },
+  it: { nav_tools:"Strumenti", nav_how:"Come funziona", nav_guides:"Guide", nav_faq:"Domande frequenti", nav_know:"Centro di conoscenza", nav_about:"Chi siamo", badge:"Gratis · senza registrazione", tools_h:"Strumenti PDF", tools_p:"Scegli uno strumento per iniziare. Niente da installare.", search_ph:"Cerca strumento… es.: unisci, comprimi", how_h:"Come funziona", priv_h:"I tuoi file non lasciano mai questo dispositivo", faq_h:"Domande frequenti", guides_h:"Impara a lavorare con i PDF", detail_h:"Ogni strumento, spiegato", know_h:"Articoli sui documenti digitali", cmp_h:"Pronto PDF, convertitori comuni e programmi installati", gloss_h:"Termini PDF spiegati in modo semplice", back:"← Tutti gli strumenti", tips_h:"Utile sapere", others_h:"Altri strumenti", recent_h:"Recenti in questa sessione", recent_p:"Gli ultimi file elaborati compaiono qui — solo in questa scheda, finché la pagina è aperta. Niente viene salvato sul dispositivo né inviato a server.", result_h:"Pronto! Il tuo file è stato generato", pick:"Seleziona file", dz_title:"Trascina qui i tuoi file", dz_none:"Nessun file necessario", foot_tools:"Strumenti popolari", foot_site:"Il sito", foot_guides:"Guide in pagine separate", foot_legal:"Legale", rights:"© 2026 Pronto PDF — prontopdf.com.br. Tutti i diritti riservati.", made:"Fatto per funzionare su qualsiasi dispositivo, direttamente nel browser.", preview:"Anteprima", download:"Scarica file", share:"Condividi / salva", again:"Elabora un altro file", process_generic:"Elabora" }
+};
+var TOOLS_I18N = {
+  en: { merge:["Merge PDF","Combine several PDFs into a single file, in the order you choose.","Merge PDFs"], split:["Split PDF","Extract a page range or separate each page into its own PDF.","Split PDF"], organize:["Remove pages","See the thumbnails and remove the pages you don't want to keep.","Generate PDF without the marked pages"], compress:["Compress PDF","Reduce the PDF size for email or WhatsApp — including to a target size you choose.","Compress PDF"], pdf2img:["PDF to image","Turn each PDF page into a high-quality JPG or PNG image.","Convert pages to images"], img2pdf:["Image to PDF","Convert JPG or PNG photos and images into a single PDF.","Create PDF from images"], extract:["Extract text from PDF","Copy the text of PDFs with a text layer into a .txt file.","Extract text"], create:["Text to PDF","Type or paste text and generate a formatted PDF instantly.","Generate PDF from text"], rotate:["Rotate PDF","Rotate all pages by 90°, 180° or 270° and save the result.","Rotate and save PDF"], pagenum:["Page numbers","Add automatic numbering to every page of the PDF.","Add numbers"], watermark:["Watermark","Stamp a text such as “CONFIDENTIAL” on every page.","Apply watermark"], info:["PDF information","See pages, size, title, author and dates of the document.","Analyze PDF"], pdf2word:["PDF to Word","Convert the PDF into an editable Word document (.doc), with text organized by page.","Convert to Word"], word2pdf:["Word to PDF","Convert Word documents (.docx) into a formatted A4 PDF.","Convert to PDF"], protect:["Protect PDF with password","Encrypt the PDF with a password (AES-256) and control printing and copying.","Protect with password"], unlock:["Unlock PDF","Remove the password from your own PDF by entering the current password.","Remove password"], sign:["Sign PDF","Draw your signature or type your name and place it on the document, with a live preview.","Apply signature"], pdf2xlsx:["PDF to Excel","Extract the PDF tables into an Excel spreadsheet (.xlsx), one sheet per page.","Convert to Excel"], ocr:["OCR — scanned PDF to text","Recognize the text of scanned PDFs (page photos) and generate text or a searchable PDF.","Recognize text (OCR)"] },
+  es: { merge:["Unir PDF","Combina varios PDF en un solo archivo, en el orden que quieras.","Unir PDFs"], split:["Dividir PDF","Extrae un intervalo de páginas o separa cada página en un PDF.","Dividir PDF"], organize:["Eliminar páginas","Mira las miniaturas y elimina las páginas que no quieres conservar.","Generar PDF sin las páginas marcadas"], compress:["Comprimir PDF","Reduce el tamaño del PDF para correo o WhatsApp — incluso hasta un tamaño objetivo que elijas.","Comprimir PDF"], pdf2img:["PDF a imagen","Convierte cada página del PDF en imagen JPG o PNG de alta calidad.","Convertir páginas en imágenes"], img2pdf:["Imagen a PDF","Convierte fotos e imágenes JPG o PNG en un solo PDF.","Crear PDF con las imágenes"], extract:["Extraer texto del PDF","Copia el texto de PDFs con capa de texto a un archivo .txt.","Extraer texto"], create:["Texto a PDF","Escribe o pega un texto y genera un PDF con formato al instante.","Generar PDF del texto"], rotate:["Girar PDF","Gira todas las páginas 90°, 180° o 270° y guarda el resultado.","Girar y guardar PDF"], pagenum:["Números de página","Añade numeración automática a todas las páginas del PDF.","Añadir números"], watermark:["Marca de agua","Estampa un texto como “CONFIDENCIAL” en todas las páginas.","Aplicar marca de agua"], info:["Información del PDF","Consulta páginas, tamaño, título, autor y fechas del documento.","Analizar PDF"], pdf2word:["PDF a Word","Convierte el PDF en un documento Word editable (.doc), con el texto organizado por páginas.","Convertir a Word"], word2pdf:["Word a PDF","Convierte documentos Word (.docx) en un PDF A4 con formato.","Convertir a PDF"], protect:["Proteger PDF con contraseña","Cifra el PDF con contraseña (AES-256) y controla impresión y copia.","Proteger con contraseña"], unlock:["Desbloquear PDF","Quita la contraseña de tu propio PDF indicando la contraseña actual.","Quitar la contraseña"], sign:["Firmar PDF","Dibuja tu firma o escribe tu nombre y colócala en el documento, con vista previa en vivo.","Aplicar firma"], pdf2xlsx:["PDF a Excel","Extrae las tablas del PDF a una hoja de Excel (.xlsx), una pestaña por página.","Convertir a Excel"], ocr:["OCR — PDF escaneado a texto","Reconoce el texto de PDFs escaneados (foto de página) y genera texto o un PDF con búsqueda.","Reconocer texto (OCR)"] },
+  fr: { merge:["Fusionner PDF","Combinez plusieurs PDF en un seul fichier, dans l'ordre de votre choix.","Fusionner les PDF"], split:["Diviser PDF","Extrayez une plage de pages ou séparez chaque page en un PDF.","Diviser le PDF"], organize:["Supprimer des pages","Affichez les vignettes et supprimez les pages à ne pas conserver.","Générer le PDF sans les pages marquées"], compress:["Compresser PDF","Réduisez la taille du PDF pour l'e-mail ou WhatsApp — y compris jusqu'à une taille cible.","Compresser le PDF"], pdf2img:["PDF en image","Transformez chaque page du PDF en image JPG ou PNG de haute qualité.","Convertir les pages en images"], img2pdf:["Image en PDF","Convertissez des photos et images JPG ou PNG en un seul PDF.","Créer un PDF avec les images"], extract:["Extraire le texte du PDF","Copiez le texte des PDF dotés d'une couche de texte dans un fichier .txt.","Extraire le texte"], create:["Texte en PDF","Saisissez ou collez un texte et générez un PDF formaté instantanément.","Générer le PDF du texte"], rotate:["Pivoter PDF","Faites pivoter toutes les pages de 90°, 180° ou 270° et enregistrez.","Pivoter et enregistrer"], pagenum:["Numéros de page","Ajoutez une numérotation automatique à toutes les pages du PDF.","Ajouter les numéros"], watermark:["Filigrane","Apposez un texte comme « CONFIDENTIEL » sur toutes les pages.","Appliquer le filigrane"], info:["Informations du PDF","Consultez pages, taille, titre, auteur et dates du document.","Analyser le PDF"], pdf2word:["PDF en Word","Convertissez le PDF en document Word modifiable (.doc), texte organisé par page.","Convertir en Word"], word2pdf:["Word en PDF","Convertissez des documents Word (.docx) en PDF A4 formaté.","Convertir en PDF"], protect:["Protéger le PDF par mot de passe","Chiffrez le PDF avec un mot de passe (AES-256) et contrôlez impression et copie.","Protéger par mot de passe"], unlock:["Déverrouiller le PDF","Retirez le mot de passe de votre PDF en saisissant le mot de passe actuel.","Retirer le mot de passe"], sign:["Signer le PDF","Dessinez votre signature ou tapez votre nom et placez-la sur le document, avec aperçu en direct.","Appliquer la signature"], pdf2xlsx:["PDF en Excel","Extrayez les tableaux du PDF vers un classeur Excel (.xlsx), une feuille par page.","Convertir en Excel"], ocr:["OCR — PDF numérisé en texte","Reconnaissez le texte des PDF numérisés (photo de page) et générez du texte ou un PDF interrogeable.","Reconnaître le texte (OCR)"] },
+  de: { merge:["PDF zusammenfügen","Mehrere PDFs in der gewünschten Reihenfolge zu einer Datei verbinden.","PDFs zusammenfügen"], split:["PDF teilen","Einen Seitenbereich extrahieren oder jede Seite als eigenes PDF trennen.","PDF teilen"], organize:["Seiten löschen","Miniaturen ansehen und nicht benötigte Seiten entfernen.","PDF ohne markierte Seiten erstellen"], compress:["PDF komprimieren","PDF-Größe für E-Mail oder WhatsApp reduzieren — auch auf eine Zielgröße Ihrer Wahl.","PDF komprimieren"], pdf2img:["PDF zu Bild","Jede PDF-Seite in ein hochwertiges JPG- oder PNG-Bild umwandeln.","Seiten in Bilder umwandeln"], img2pdf:["Bild zu PDF","JPG- oder PNG-Fotos und Bilder in ein einziges PDF umwandeln.","PDF aus Bildern erstellen"], extract:["Text aus PDF extrahieren","Text aus PDFs mit Textebene in eine .txt-Datei kopieren.","Text extrahieren"], create:["Text zu PDF","Text eingeben oder einfügen und sofort ein formatiertes PDF erstellen.","PDF aus Text erstellen"], rotate:["PDF drehen","Alle Seiten um 90°, 180° oder 270° drehen und speichern.","Drehen und speichern"], pagenum:["Seitenzahlen","Automatische Nummerierung auf allen Seiten des PDFs hinzufügen.","Nummern hinzufügen"], watermark:["Wasserzeichen","Einen Text wie „VERTRAULICH“ auf alle Seiten stempeln.","Wasserzeichen anwenden"], info:["PDF-Informationen","Seiten, Größe, Titel, Autor und Daten des Dokuments ansehen.","PDF analysieren"], pdf2word:["PDF zu Word","PDF in ein bearbeitbares Word-Dokument (.doc) umwandeln, Text nach Seiten geordnet.","In Word umwandeln"], word2pdf:["Word zu PDF","Word-Dokumente (.docx) in ein formatiertes A4-PDF umwandeln.","In PDF umwandeln"], protect:["PDF mit Passwort schützen","PDF mit Passwort verschlüsseln (AES-256) und Drucken und Kopieren steuern.","Mit Passwort schützen"], unlock:["PDF entsperren","Passwort Ihres eigenen PDFs mit dem aktuellen Passwort entfernen.","Passwort entfernen"], sign:["PDF unterschreiben","Unterschrift zeichnen oder Namen tippen und mit Live-Vorschau ins Dokument setzen.","Unterschrift anwenden"], pdf2xlsx:["PDF zu Excel","Tabellen aus dem PDF in eine Excel-Tabelle (.xlsx) extrahieren, ein Blatt pro Seite.","In Excel umwandeln"], ocr:["OCR — gescanntes PDF zu Text","Text gescannter PDFs (Seitenfotos) erkennen und Text oder ein durchsuchbares PDF erstellen.","Text erkennen (OCR)"] },
+  it: { merge:["Unisci PDF","Unisci più PDF in un unico file, nell'ordine che preferisci.","Unisci i PDF"], split:["Dividi PDF","Estrai un intervallo di pagine o separa ogni pagina in un PDF.","Dividi PDF"], organize:["Elimina pagine","Guarda le miniature ed elimina le pagine da non conservare.","Genera PDF senza le pagine segnate"], compress:["Comprimi PDF","Riduci la dimensione del PDF per e-mail o WhatsApp — anche fino a una dimensione obiettivo.","Comprimi PDF"], pdf2img:["PDF in immagine","Trasforma ogni pagina del PDF in immagine JPG o PNG di alta qualità.","Converti pagine in immagini"], img2pdf:["Immagine in PDF","Converti foto e immagini JPG o PNG in un unico PDF.","Crea PDF con le immagini"], extract:["Estrai testo dal PDF","Copia il testo dei PDF con livello di testo in un file .txt.","Estrai testo"], create:["Testo in PDF","Digita o incolla un testo e genera subito un PDF formattato.","Genera PDF dal testo"], rotate:["Ruota PDF","Ruota tutte le pagine di 90°, 180° o 270° e salva il risultato.","Ruota e salva PDF"], pagenum:["Numeri di pagina","Aggiungi la numerazione automatica a tutte le pagine del PDF.","Aggiungi numeri"], watermark:["Filigrana","Applica un testo come “RISERVATO” su tutte le pagine.","Applica filigrana"], info:["Informazioni sul PDF","Vedi pagine, dimensione, titolo, autore e date del documento.","Analizza PDF"], pdf2word:["PDF in Word","Converti il PDF in un documento Word modificabile (.doc), con testo organizzato per pagina.","Converti in Word"], word2pdf:["Word in PDF","Converti documenti Word (.docx) in un PDF A4 formattato.","Converti in PDF"], protect:["Proteggi PDF con password","Cifra il PDF con password (AES-256) e controlla stampa e copia.","Proteggi con password"], unlock:["Sblocca PDF","Rimuovi la password dal tuo PDF inserendo la password attuale.","Rimuovi la password"], sign:["Firma PDF","Disegna la tua firma o digita il nome e applicala al documento, con anteprima dal vivo.","Applica firma"], pdf2xlsx:["PDF in Excel","Estrai le tabelle del PDF in un foglio Excel (.xlsx), un foglio per pagina.","Converti in Excel"], ocr:["OCR — PDF scansionato in testo","Riconosci il testo dei PDF scansionati (foto di pagina) e genera testo o un PDF ricercabile.","Riconosci testo (OCR)"] }
+};
+var I18N_RULES = [
+  ["nav.main a", ["nav_tools","nav_how","nav_guides","nav_faq","nav_know","nav_about"]],
+  [".badge-free", ["badge"]],
+  [".tools-head h1", ["tools_h"]], [".tools-head p", ["tools_p"]],
+  ["#como-funciona h2", ["how_h"]], ["#privacidade h2", ["priv_h"]], ["#faq h2", ["faq_h"]],
+  ["#guias h2", ["guides_h"]], ["#ferramentas-detalhe h2", ["detail_h"]], ["#conhecimento h2", ["know_h"]],
+  ["#comparativo h2", ["cmp_h"]], ["#glossario h2", ["gloss_h"]],
+  ["#btn-back", ["back"]], ["#btn-pick", ["pick"]],
+  [".side .panel h3", ["tips_h","others_h","recent_h"]],
+  ["#recentes h3", ["recent_h"]], ["#recentes p", ["recent_p"]],
+  ["#result h3", ["result_h"]], ["#btn-download", ["download"]], ["#btn-share", ["share"]], ["#btn-again", ["again"]], ["#btn-preview", ["preview"]],
+  [".foot-grid h4", ["foot_tools","foot_site","foot_guides","foot_legal"]]
+];
+var i18nOriginals = [];
+var currentLang = "pt";
+var toolsPtOriginals = TOOLS.map(function(t){ return { name: t.name, desc: t.desc, cta: t.cta }; });
+var catsPtOriginals = CATEGORIES.map(function(c){ return c.label; });
+function i18nSet(el, text){
+  var rec = null;
+  for (var i = 0; i < i18nOriginals.length; i++) if (i18nOriginals[i].el === el) { rec = i18nOriginals[i]; break; }
+  if (!rec) { rec = { el: el, text: el.textContent }; i18nOriginals.push(rec); }
+  el.textContent = (currentLang === "pt") ? rec.text : text;
+}
+function applyLang(lang){
+  if (I18N_LANGS.indexOf(lang) === -1) lang = "pt";
+  currentLang = lang;
+  document.documentElement.lang = (lang === "pt") ? "pt-BR" : lang;
+  var sel = document.getElementById("lang-select");
+  if (sel) sel.value = lang;
+  var dict = UI_I18N[lang] || {};
+  I18N_RULES.forEach(function(rule){
+    var els = document.querySelectorAll(rule[0]);
+    rule[1].forEach(function(key, i){
+      if (els[i] && (lang === "pt" || dict[key])) i18nSet(els[i], dict[key]);
+    });
+  });
+  var search = document.getElementById("tool-search");
+  if (search && (lang === "pt" || dict.search_ph)) {
+    if (!search.dataset.phPt) search.dataset.phPt = search.getAttribute("placeholder") || "";
+    search.setAttribute("placeholder", lang === "pt" ? search.dataset.phPt : dict.search_ph);
+  }
+  TOOLS.forEach(function(t, i){
+    var tr = (TOOLS_I18N[lang] || {})[t.id];
+    if (lang !== "pt" && tr) { t.name = tr[0]; t.desc = tr[1]; t.cta = tr[2]; }
+    else { t.name = toolsPtOriginals[i].name; t.desc = toolsPtOriginals[i].desc; t.cta = toolsPtOriginals[i].cta; }
+  });
+  CATEGORIES.forEach(function(c, i){
+    c.label = (lang !== "pt" && CAT_I18N[lang]) ? CAT_I18N[lang][i] : catsPtOriginals[i];
+  });
+  if (typeof renderFilters === "function" && document.getElementById("filters")) { renderFilters(); }
+  if (typeof renderGrid === "function" && document.getElementById("tools-grid")) { renderGrid(); if (typeof filterTools === "function") filterTools(); }
+  if (state.tool) {
+    document.getElementById("tool-title").textContent = state.tool.name;
+    document.getElementById("tool-desc").textContent = state.tool.desc;
+    document.getElementById("btn-process").textContent = state.tool.cta;
+    var dzT = document.getElementById("dz-title"), dzS = document.getElementById("dz-sub");
+    if (dzT && (lang === "pt" || dict.dz_title)) dzT.textContent = state.tool.id === "create" ? (lang === "pt" ? "Nenhum arquivo necessário" : dict.dz_none) : (lang === "pt" ? "Arraste seus arquivos aqui" : dict.dz_title);
+    if (dzS && lang === "pt") dzS.textContent = state.tool.id === "create" ? "Digite o texto nas opções abaixo e gere o PDF." : ("Formatos aceitos: " + state.tool.acceptLabel + ". Nada é enviado para a internet.");
+  }
+  if (typeof renderRecent === "function") renderRecent();
+}
+document.addEventListener("DOMContentLoaded", function(){
+  var sel = document.getElementById("lang-select");
+  var nav = ((navigator.language || "pt-BR") + "").toLowerCase().slice(0, 2);
+  var detected = I18N_LANGS.indexOf(nav) !== -1 ? nav : "pt";
+  if (sel) {
+    sel.value = detected;
+    sel.addEventListener("change", function(){ applyLang(sel.value); });
+  }
+  if (detected !== "pt") applyLang(detected);
+});
+</script>
+<script>
+function goHome(){ window.location.href = "../../index.html#ferramentas"; }
+document.addEventListener("DOMContentLoaded", function(){
+  openTool("create");
+  var mini = document.getElementById("mini-tools");
+  if (mini) {
+    mini.innerHTML = "";
+    TOOLS.filter(function(x){ return x.id !== "create"; }).slice(0, 8).forEach(function(x){
+      var a = document.createElement("a");
+      a.href = TOOL_PAGES[x.id];
+      a.innerHTML = '<span class="ic">' + ICONS[x.icon] + '</span>' + x.name;
+      mini.appendChild(a);
+    });
+  }
+});
+</script>
+</body>
+</html>
