@@ -1,0 +1,42 @@
+PRONTO PDF — PACOTE COMPLETO DO SITE
+====================================
+
+Este ZIP contem o site inteiro, ja na estrutura certa para publicar.
+E extrair e subir tudo de uma so vez.
+
+O QUE TEM DENTRO
+----------------
+index.html ............ pagina inicial, com as 12 ferramentas
+assets/guias/ ......... os 6 guias, cada um em sua pagina separada
+ads.txt ............... arquivo do AdSense (precisa ficar na RAIZ)
+sitemap.xml ........... mapa do site para o Google indexar as 7 paginas
+robots.txt ............ libera a indexacao de todo o site
+LEIA-ME.txt ........... este arquivo
+
+COMO SUBIR NO GITHUB (tudo de uma vez)
+--------------------------------------
+1. Extraia este ZIP no seu computador.
+2. Abra o seu repositorio no GitHub.
+3. Clique em "Add file" > "Upload files".
+4. Arraste TUDO o que foi extraido de uma vez so:
+   o index.html, o ads.txt, o sitemap.xml, o robots.txt
+   e a pasta "assets" inteira (com a pasta "guias" dentro).
+   Nao solte os arquivos dos guias fora da pasta assets/guias.
+5. Clique em "Commit changes".
+6. Aguarde de 1 a 2 minutos e teste:
+   - prontopdf.com.br
+   - prontopdf.com.br/assets/guias/como-comprimir-pdf.html
+   - prontopdf.com.br/ads.txt
+     (tem que mostrar: google.com, pub-8490650242575358, DIRECT, f08c47fec0942fa0)
+
+GOOGLE SEARCH CONSOLE
+---------------------
+Depois de subir, envie o sitemap uma vez:
+prontopdf.com.br/sitemap.xml
+Assim o Google indexa a pagina inicial e os 6 guias.
+
+ADSENSE (ja configurado, nao precisa mexer)
+-------------------------------------------
+Editor: ca-pub-8490650242575358
+Slot In-feed (apos a grade de ferramentas): 4601975317
+Slot Display (demais espacos): 1975811974
