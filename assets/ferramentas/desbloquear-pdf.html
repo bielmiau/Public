@@ -36,8 +36,9 @@
 <link rel="icon" type="image/svg+xml" href="../logo.svg" />
 <link rel="apple-touch-icon" href="../logo.svg" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8490650242575358" crossorigin="anonymous"></script>
+<script>/* Anúncios personalizados só com aceite no aviso de cookies: sem aceite guardado, o AdSense trabalha em modo não personalizado. */(function(){var v=null;try{var m=document.cookie.match(/(?:^|; )prontopdf_cookie_consent=([^;]*)/);if(m)v=decodeURIComponent(m[1]);}catch(e){}if(!v){try{v=window.localStorage.getItem("prontopdf_cookie_consent");}catch(e){}}(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=(v==="accepted")?0:1;})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Desbloquear PDF — Pronto PDF", "url": "https://prontopdf.com.br/assets/ferramentas/desbloquear-pdf.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "description": "Remova a senha de um PDF seu, informando a senha atual do documento."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A ferramenta quebra senhas?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Ela só remove a senha de documentos quando você informa a senha atual correta — ou quando o PDF tem apenas restrições, sem senha de abertura."}}, {"@type": "Question", "name": "O arquivo desbloqueado é idêntico ao original?", "acceptedAnswer": {"@type": "Answer", "text": "Sim: mesmo conteúdo e mesmas páginas, apenas sem a criptografia."}}, {"@type": "Question", "name": "Posso desbloquear um documento de outra pessoa?", "acceptedAnswer": {"@type": "Answer", "text": "Só com autorização do dono. A responsabilidade pelo uso é de quem processa o arquivo."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A ferramenta quebra senhas?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Ela só remove a senha e as restrições de um documento quando você informa a senha atual correta. Sem a senha correta, nada é desbloqueado."}}, {"@type": "Question", "name": "O arquivo desbloqueado é idêntico ao original?", "acceptedAnswer": {"@type": "Answer", "text": "Sim: mesmo conteúdo e mesmas páginas, apenas sem a criptografia."}}, {"@type": "Question", "name": "Posso desbloquear um documento de outra pessoa?", "acceptedAnswer": {"@type": "Answer", "text": "Só com autorização do dono. A responsabilidade pelo uso é de quem processa o arquivo."}}, {"@type": "Question", "name": "Qual é o resultado final de Desbloquear PDF?", "acceptedAnswer": {"@type": "Answer", "text": "O resultado é uma cópia idêntica do documento, sem senha e sem restrições, pronta para baixar. Use apenas em documentos seus ou com autorização do dono."}}, {"@type": "Question", "name": "Preciso me preocupar com algum limite ao usar Desbloquear PDF?", "acceptedAnswer": {"@type": "Answer", "text": "O limite é a senha: sem a senha correta do documento, a ferramenta não processa nada — ela não quebra nem adivinha senhas."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://prontopdf.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://prontopdf.com.br/#ferramentas"}, {"@type": "ListItem", "position": 3, "name": "Desbloquear PDF", "item": "https://prontopdf.com.br/assets/ferramentas/desbloquear-pdf.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -536,8 +537,80 @@ table{max-width:100%}
   .cookie{max-height:calc(100dvh - 20px);overflow-y:auto}
 }
 </style>
+<style>/* Banner de cookies compacto no celular: texto e botões menores, sem cobrir as ferramentas */
+@media (max-width:640px){.cookie{padding:12px}.cookie p{font-size:.84rem;line-height:1.45;margin:0 0 8px}.cookie .row{gap:8px;flex-wrap:nowrap}.cookie .row .btn{flex:1 1 0;min-height:48px;padding:8px 6px;font-size:.78rem;line-height:1.25}}</style>
+<style id="pp-layout-css">
+/* ===== Layout próprio desta página — variante exclusiva do Pronto PDF ===== */
+body.lv-w1 .wrap{max-width:1000px}
+body.lv-w2 .wrap{max-width:1320px}
+/* Cabeçalho da ferramenta — família A */
+body.lv-h1 .hero-tool{text-align:center}
+body.lv-h1 .hero-tool .lead{margin-left:auto;margin-right:auto}
+body.lv-h2 .hero-tool{background:var(--accent-soft);border:2px solid var(--ink);border-radius:var(--radius);padding:24px 22px;margin-top:16px;box-shadow:var(--shadow)}
+body.lv-h3 .hero-tool{position:relative;padding-top:36px}
+body.lv-h3 .hero-tool::before{content:"N\00BA  " attr(data-num);position:absolute;top:6px;left:0;background:var(--yellow);color:#101613;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.78rem;padding:5px 10px;border:2px solid var(--ink);border-radius:4px;transform:rotate(-2deg)}
+body.lv-h3 .hero-tool h1{text-transform:uppercase}
+body.lv-h4 .hero-tool{display:grid;grid-template-columns:1.15fr .85fr;gap:6px 28px;align-items:end}
+body.lv-h4 .hero-tool .lead{margin-top:0}
+@media(max-width:760px){body.lv-h4 .hero-tool{grid-template-columns:1fr}}
+body.lv-h5 .hero-tool h1{border-bottom:5px solid var(--brand);padding-bottom:12px;text-transform:uppercase;letter-spacing:0}
+body.lv-h5 .hero-tool .lead{max-width:600px}
+/* Painel da área de trabalho — família A */
+body.lv-c1 .tool-card{box-shadow:-6px 6px 0 rgba(16,22,19,.9)}
+@media (prefers-color-scheme:dark){body.lv-c1 .tool-card{box-shadow:-6px 6px 0 rgba(0,0,0,.55)}}
+body.lv-c2 .tool-card{box-shadow:none;border:1.5px solid var(--line);border-radius:16px}
+body.lv-c3 .tool-card{border-radius:0;border-top:7px solid var(--brand)}
+/* Passos (Como usar) — família A */
+body.lv-s1 section.lv-steps .steps{grid-template-columns:1fr}
+body.lv-s1 section.lv-steps .step{display:grid;grid-template-columns:118px 1fr;column-gap:14px}
+body.lv-s1 section.lv-steps .step .num{grid-row:span 2;font-size:1.02rem}
+@media(max-width:640px){body.lv-s1 section.lv-steps .step{grid-template-columns:1fr}body.lv-s1 section.lv-steps .step .num{grid-row:auto}}
+body.lv-s2 section.lv-steps .step{background:var(--accent-soft);border-color:var(--ink)}
+body.lv-s2 section.lv-steps .step .num{background:var(--ink);color:var(--bg);display:inline-block;padding:3px 9px;border-radius:3px}
+/* Sobre — família A */
+@media(min-width:920px){body.lv-a1 section.lv-about{columns:2;column-gap:32px}body.lv-a1 section.lv-about h2{column-span:all}}
+/* FAQ — família A */
+body.lv-f1 section.lv-faq details{background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:12px 2px}
+body.lv-f2 section.lv-faq{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+body.lv-f2 section.lv-faq h2{grid-column:1/-1}
+@media(max-width:760px){body.lv-f2 section.lv-faq{grid-template-columns:1fr}}
+/* Relacionadas — família A */
+body.lv-r1 section.lv-rel .rel{grid-template-columns:1fr}
+body.lv-r1 section.lv-rel .rel a{background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:12px 2px;display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+body.lv-r1 section.lv-rel .rel a h3{flex:none}
+body.lv-r1 section.lv-rel .rel a p{text-align:right}
+body.lv-r2 section.lv-rel .rel a{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.lv-r2 section.lv-rel .rel a p{color:var(--ink-3)}
+body.lv-r2 section.lv-rel .rel a:hover{border-color:var(--brand)}
+/* Títulos de seção — as duas famílias */
+body.lv-g1 section.block h2,body.lv-g1 .tool-about h2,body.lv-g1 .tool-faq h2{border-left:6px solid var(--brand);padding-left:12px}
+body.lv-g2 section.block h2,body.lv-g2 .tool-about h2,body.lv-g2 .tool-faq h2{font-family:"IBM Plex Mono",monospace;font-size:1.04rem;text-transform:uppercase;letter-spacing:.07em;border-bottom:2px solid var(--line);padding-bottom:9px}
+/* Trilho lateral (relacionadas ao lado do conteúdo) — família A */
+.lv-cols{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:26px;align-items:start}
+.lv-col-side{position:sticky;top:92px}
+.lv-col-side section.block{padding-top:26px}
+.lv-col-side .rel{grid-template-columns:1fr}
+@media(max-width:920px){.lv-cols{grid-template-columns:1fr}.lv-col-side{position:static}}
+/* Cabeçalho da ferramenta — família B */
+body.lv-bh1 .tool-head{flex-direction:column;align-items:center;text-align:center}
+body.lv-bh1 .tool-head p{margin-left:auto;margin-right:auto}
+body.lv-bh2 .tool-head{flex-direction:row-reverse;justify-content:space-between}
+body.lv-bh3 .tool-head{background:var(--accent-soft);border:2px solid var(--ink);border-radius:6px;padding:18px;margin-top:14px}
+body.lv-bi1 .tool-head .ic{background:var(--brand);color:#fff}
+/* Barra lateral à esquerda — família B */
+@media(min-width:1024px){
+body.lv-side1 .workspace{grid-template-columns:320px 1fr}
+body.lv-side1 .workspace>.panel{grid-column:2;grid-row:1}
+body.lv-side1 .workspace>aside.side{grid-column:1;grid-row:1}
+}
+/* Painéis — família B */
+body.lv-bp1 .panel{border-radius:14px}
+body.lv-bp2 .panel{border-top:6px solid var(--brand)}
+body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
+</style>
+<style id="pp-palette">/* Paleta exclusiva desta página: teal */:root{--brand:#0E7C7B;--brand-dark:#0A5F5E;--brand-soft:#DFF2F1;--accent:#C6502A;--accent-soft:#FBE7DD;--ok:#C6502A;--ok-soft:#FBE7DD}@media (prefers-color-scheme:dark){:root{--brand:#35B5B3;--brand-dark:#35B5B3;--brand-soft:#0F2E2D;--accent:#FF8A5C;--accent-soft:#38200F;--ok:#FF8A5C;--ok-soft:#38200F}}:root[data-theme="light"]{--brand:#0E7C7B;--brand-dark:#0A5F5E;--brand-soft:#DFF2F1;--accent:#C6502A;--accent-soft:#FBE7DD;--ok:#C6502A;--ok-soft:#FBE7DD}:root[data-theme="dark"]{--brand:#35B5B3;--brand-dark:#35B5B3;--brand-soft:#0F2E2D;--accent:#FF8A5C;--accent-soft:#38200F;--ok:#FF8A5C;--ok-soft:#38200F}</style>
 </head>
-<body>
+<body class="lv-p7 lv-side1 lv-bh2 lv-bp2 lv-w0 lv-bi1 lv-aw1 lv-g0">
 <header class="site">
   <div class="wrap header-in">
     <a class="brand" href="../../index.html#" id="brand-home"><img class="logo-img" src="../logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a>
@@ -646,18 +719,24 @@ table{max-width:100%}
     <ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8490650242575358" data-ad-slot="1975811974" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
   </div>
 
+    <section class="tool-faq" aria-label="Perguntas frequentes sobre Desbloquear PDF">
+      <h2 style="font-size:1.35rem;font-weight:900;margin:26px 0 6px">Perguntas frequentes</h2>
+      <details><summary>A ferramenta quebra senhas?</summary><p>Não. Ela só remove a senha e as restrições de um documento quando você informa a senha atual correta. Sem a senha correta, nada é desbloqueado.</p></details><details><summary>O arquivo desbloqueado é idêntico ao original?</summary><p>Sim: mesmo conteúdo e mesmas páginas, apenas sem a criptografia.</p></details><details><summary>Posso desbloquear um documento de outra pessoa?</summary><p>Só com autorização do dono. A responsabilidade pelo uso é de quem processa o arquivo.</p></details>
+    <details><summary>Qual é o resultado final de Desbloquear PDF?</summary><p>O resultado é uma cópia idêntica do documento, sem senha e sem restrições, pronta para baixar. Use apenas em documentos seus ou com autorização do dono.</p></details><details><summary>Preciso me preocupar com algum limite ao usar Desbloquear PDF?</summary><p>O limite é a senha: sem a senha correta do documento, a ferramenta não processa nada — ela não quebra nem adivinha senhas.</p></details></section>
     <section class="block tool-about" aria-labelledby="about-tool-t" style="padding-top:44px">
       <span class="sec-label">Sobre esta ferramenta</span>
       <h2 id="about-tool-t" style="margin-bottom:14px">Desbloquear PDF — como funciona</h2>
       <span class="td-use">Use quando: você tem a senha de um PDF seu e quer uma cópia livre para usar no dia a dia</span>
-      <p>Informe a senha atual do documento: a ferramenta abre o arquivo com ela e salva uma cópia idêntica, sem criptografia. Se o PDF tiver apenas restrições de impressão e cópia (sem senha de abertura), deixe o campo em branco.</p>
+      <p>Informe a senha atual do documento: a ferramenta só abre o arquivo com a senha correta e, a partir dela, salva uma cópia idêntica, sem senha e sem restrições. Sem a senha correta, nenhum PDF é desbloqueado — nem mesmo os que têm apenas restrições de impressão e cópia.</p>
       <p>Use somente em documentos seus ou com autorização expressa do dono — a ferramenta não quebra senhas desconhecidas.</p>
       <p style="margin-top:18px">Quer o passo a passo completo? Leia o guia <a href="../guias/seguranca-com-documentos-pdf.html">Segurança com documentos: por que processar no navegador muda tudo</a>.</p>
-    </section>
-    <section class="tool-faq" aria-label="Perguntas frequentes sobre Desbloquear PDF">
-      <h2 style="font-size:1.35rem;font-weight:900;margin:26px 0 6px">Perguntas frequentes</h2>
-      <details><summary>A ferramenta quebra senhas?</summary><p>Não. Ela só remove a senha de documentos quando você informa a senha atual correta — ou quando o PDF tem apenas restrições, sem senha de abertura.</p></details><details><summary>O arquivo desbloqueado é idêntico ao original?</summary><p>Sim: mesmo conteúdo e mesmas páginas, apenas sem a criptografia.</p></details><details><summary>Posso desbloquear um documento de outra pessoa?</summary><p>Só com autorização do dono. A responsabilidade pelo uso é de quem processa o arquivo.</p></details>
-    </section>
+    <h3>Entradas e saídas</h3>
+<p>Você entra com 1 arquivo PDF e a senha atual dele, digitada por você. No fim, recebe uma cópia idêntica do documento, sem senha e sem restrições, pronta para baixar. O processamento acontece inteiro no seu aparelho, sem upload e sem cadastro.</p>
+<h3>Limites e cuidados</h3>
+<p>A ferramenta só trabalha com a senha correta, informada por você: ela não quebra, não adivinha e não força senhas. Sem a senha certa, nenhum arquivo é processado — nem mesmo os que têm apenas restrições de impressão e cópia. Use somente em documentos seus ou com autorização expressa do dono, e lembre que tudo acontece no seu navegador, sem envio do arquivo.</p>
+<h3>Exemplo prático</h3>
+<p>Pense neste caso: você tem a senha de um PDF seu e quer uma cópia livre para usar no dia a dia. É só fornecer 1 arquivo PDF e a senha atual dele, digitada por você: você recebe uma cópia idêntica do documento, sem senha e sem restrições, pronta para baixar, na hora, direto no navegador.</p>
+</section>
     <div class="ad-slot leaderboard" role="complementary" aria-label="Publicidade"><span class="ad-label">Publicidade</span><span class="ad-size">Espaço reservado para anúncio responsivo</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8490650242575358" data-ad-slot="1975811974" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
 </main>
 <footer class="site">
@@ -672,6 +751,8 @@ table{max-width:100%}
       <div><h4>Guias em páginas separadas</h4><ul><li><a href="../guias/como-juntar-pdf.html">Como juntar PDF</a></li><li><a href="../guias/como-comprimir-pdf.html">Como comprimir PDF</a></li><li><a href="../guias/pdf-para-imagem-e-imagem-para-pdf.html">PDF para imagem e imagem para PDF</a></li><li><a href="../guias/como-dividir-e-excluir-paginas.html">Dividir e excluir páginas</a></li><li><a href="../guias/girar-numerar-e-carimbar-pdf.html">Girar, numerar e carimbar</a></li><li><a href="../guias/seguranca-com-documentos-pdf.html">Segurança com documentos</a></li></ul></div>
       <div><h4>Legal</h4><ul>
         <li><button class="linklike" data-modal="modal-privacidade">Política de Privacidade</button></li>
+        <li><a href="../politica-de-privacidade.html">Política de Privacidade — página completa</a></li>
+        <li><button class="linklike" id="cookie-settings" data-cookie-settings>Configurações de cookies</button></li>
         <li><button class="linklike" data-modal="modal-termos">Termos de Uso</button></li>
         <li><button class="linklike" data-modal="modal-cookies">Política de Cookies</button></li>
         <li><button class="linklike" data-modal="modal-contato">Contato</button></li>
@@ -689,9 +770,8 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="sobre-t">Sobre nós</h2>
-    <p>O Pronto PDF nasceu com uma ideia simples: oferecer as ferramentas de PDF mais usadas do dia a dia de forma gratuita, rápida e respeitosa com a privacidade.</p>
-    <p>Diferente de serviços que exigem cadastro e enviam seus documentos para servidores, aqui todo o processamento acontece no seu próprio navegador. Isso significa documentos mais seguros, resultados mais rápidos e nenhum custo de servidor repassado para você.</p>
-    <p>O site é mantido por publicidade discreta, exibida em espaços próprios e sinalizados, sem pop-ups e sem interferir nas ferramentas.</p>
+    <p>O Pronto PDF oferece as ferramentas de PDF e as utilidades mais usadas do dia a dia de forma gratuita, rápida e respeitosa com a privacidade: todo o processamento acontece no seu próprio navegador, sem cadastro e sem envio de documentos para servidores.</p>
+    <p>O site é mantido por publicidade discreta, exibida em espaços próprios e sinalizados, sem pop-ups e sem interferir nas ferramentas. Conheça todas as ferramentas na <a href="../../index.html#ferramentas">página inicial</a>.</p>
   </div>
 </div>
 
@@ -699,9 +779,7 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="contato-t">Contato</h2>
-    <p>Dúvidas, sugestões de novas ferramentas ou assuntos comerciais e de publicidade:</p>
-    <p><a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a></p>
-    <p>Para parcerias e mídia, escreva para <a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a>.</p>
+    <p>Dúvidas, sugestões de novas ferramentas ou assuntos comerciais e de publicidade: <a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a></p>
     <p>Respondemos em dias úteis. Como não coletamos dados dos seus arquivos, não conseguimos recuperar documentos processados — eles nunca chegam até nós.</p>
   </div>
 </div>
@@ -710,19 +788,9 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="priv-t">Política de Privacidade</h2>
-    <p>Última atualização: 4 de dezembro de 2026.</p>
-    <h3>1. Seus arquivos</h3>
-    <p>Todos os arquivos que você processa neste site são manipulados exclusivamente no seu navegador, na memória do seu dispositivo. Nenhum arquivo, página ou conteúdo de documento é enviado, transmitido ou armazenado em servidores nossos ou de terceiros.</p>
-    <h3>2. Dados que não coletamos</h3>
-    <p>Não exigimos cadastro e não coletamos nome, e-mail, documentos de identidade ou o conteúdo dos seus arquivos para o uso das ferramentas.</p>
-    <h3>3. Publicidade e cookies de terceiros</h3>
-    <p>Este site exibe anúncios fornecidos pelo Google AdSense. O Google e seus parceiros podem usar cookies para exibir anúncios com base nas suas visitas a este e a outros sites. Você pode desativar a publicidade personalizada nas Configurações de Anúncios do Google (adssettings.google.com) e saber mais em policies.google.com/technologies/ads.</p>
-    <h3>4. Medição de audiência</h3>
-    <p>Podemos usar ferramentas de análise de audiência de forma agregada e anônima (páginas visitadas, tipo de dispositivo) apenas para melhorar o serviço.</p>
-    <h3>5. Seus direitos (LGPD)</h3>
-    <p>Nos termos da Lei nº 13.709/2018 (LGPD), você tem direito a confirmar a existência de tratamento de dados, acessar e eliminar dados pessoais. Como não mantemos banco de dados de usuários das ferramentas, em geral não há dados pessoais seus sob nossa guarda. Para qualquer solicitação, use a página de Contato.</p>
-    <h3>6. Alterações</h3>
-    <p>Esta política pode ser atualizada; a versão vigente estará sempre disponível nesta página.</p>
+    <p><strong>Resumo:</strong> seus arquivos são processados só no seu navegador — nada é enviado ou guardado em servidores, não exigimos cadastro e não coletamos o conteúdo dos seus documentos. A política completa está na <a href="../politica-de-privacidade.html">página de Política de Privacidade</a>.</p>
+    <p><strong>Publicidade:</strong> fornecedores terceiros, incluindo o Google (AdSense), usam cookies para exibir anúncios com base nas suas visitas a este e a outros sites. Anúncios personalizados só aparecem com o seu aceite no aviso de cookies; você pode mudar ou revogar a escolha em “Configurações de cookies”, no rodapé, desativar a personalização nas <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configurações de Anúncios do Google</a> ou em <a href="https://www.aboutads.info" target="_blank" rel="noopener">www.aboutads.info</a>, e ver <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">como o Google usa informações de sites parceiros</a>.</p>
+    <p><strong>Audiência e direitos:</strong> a medição de audiência (Google Analytics) é agregada e só acontece com o seu consentimento. Seus direitos seguem a LGPD (Lei nº 13.709/2018). Última atualização: 6 de dezembro de 2026.</p>
   </div>
 </div>
 
@@ -730,17 +798,8 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="termos-t">Termos de Uso</h2>
-    <p>Última atualização: 4 de dezembro de 2026.</p>
-    <h3>1. O serviço</h3>
-    <p>O Pronto PDF (prontopdf.com.br) oferece ferramentas gratuitas de manipulação de arquivos PDF e imagens, executadas no navegador do usuário, sem necessidade de cadastro.</p>
-    <h3>2. Uso permitido</h3>
-    <p>Você pode usar as ferramentas para fins pessoais e profissionais, sobre arquivos dos quais tenha direitos ou autorização. É vedado o uso para fins ilícitos.</p>
-    <h3>3. Responsabilidade pelos arquivos</h3>
-    <p>Como o processamento é local, você é o único responsável pelos arquivos utilizados e pelos resultados gerados. Recomendamos manter cópias dos arquivos originais.</p>
-    <h3>4. Disponibilidade e garantias</h3>
-    <p>O serviço é fornecido “como está”, sem garantia de disponibilidade contínua. Podemos alterar, suspender ou encerrar ferramentas a qualquer momento.</p>
-    <h3>5. Propriedade intelectual</h3>
-    <p>A marca, o layout e o conteúdo deste site são protegidos. Os arquivos que você processa continuam sendo exclusivamente seus.</p>
+    <p><strong>Resumo:</strong> o Pronto PDF oferece ferramentas gratuitas executadas no seu navegador, sem cadastro, para fins pessoais e profissionais, sobre arquivos seus ou que você tenha autorização para usar — é vedado o uso para fins ilícitos.</p>
+    <p>Como o processamento é local, você é o responsável pelos arquivos e pelos resultados: mantenha cópias dos originais. O serviço é fornecido “como está”, sem garantia de disponibilidade contínua, e ferramentas podem mudar ou ser encerradas. A marca, o layout e o conteúdo do site são protegidos; os arquivos que você processa continuam exclusivamente seus. Última atualização: 4 de dezembro de 2026.</p>
   </div>
 </div>
 
@@ -748,17 +807,9 @@ table{max-width:100%}
   <div class="modal-card">
     <button class="modal-close" data-close aria-label="Fechar">✕</button>
     <h2 id="cookies-t">Política de Cookies</h2>
-    <p>Última atualização: 4 de dezembro de 2026.</p>
-    <h3>Cookies essenciais</h3>
-    <p>As ferramentas em si não dependem de cookies para funcionar e não gravam seus arquivos em cookies ou armazenamento do navegador.</p>
-    <h3>Cookies de publicidade</h3>
-    <p>Fornecedores terceirizados, incluindo o Google, usam cookies para veicular anúncios com base em visitas anteriores a este ou a outros sites. O uso de cookies de publicidade pelo Google permite que ele e seus parceiros exibam anúncios com base nas suas visitas.</p>
-    <p>Você pode recusar os cookies não essenciais no aviso exibido ao acessar o site. Sua escolha (aceitar ou recusar) fica guardada por 12 meses neste navegador, em um cookie próprio de consentimento, e o aviso não volta a aparecer nesse período — ele só reaparece se você limpar os cookies do navegador. Você também pode gerenciar cookies a qualquer momento nas configurações do seu navegador.</p>
-    <h3>Como desativar</h3>
-    <ul>
-      <li>Publicidade personalizada do Google: adssettings.google.com</li>
-      <li>Cookies do navegador: configurações de privacidade do seu navegador</li>
-    </ul>
+    <p><strong>Resumo:</strong> as ferramentas não dependem de cookies e não gravam seus arquivos em cookies nem no armazenamento do navegador. Detalhes completos na <a href="../politica-de-privacidade.html">Política de Privacidade</a>.</p>
+    <p><strong>Publicidade:</strong> o Google e fornecedores terceiros usam cookies para veicular anúncios com base nas suas visitas a este e a outros sites. No aviso do site, você escolhe entre anúncios personalizados, apenas não personalizados ou recusar os cookies não essenciais; a escolha fica guardada por 12 meses neste navegador e pode ser mudada ou revogada a qualquer momento em “Configurações de cookies”, no rodapé.</p>
+    <p><strong>Como desativar:</strong> a personalização do Google em <a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a>, a de fornecedores terceiros em <a href="https://www.aboutads.info" target="_blank" rel="noopener">www.aboutads.info</a>, ou nas configurações de privacidade do seu navegador. Última atualização: 6 de dezembro de 2026.</p>
   </div>
 </div>
 
@@ -790,9 +841,10 @@ table{max-width:100%}
 </div>
 
 <div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies">
-  <p>Usamos cookies de publicidade (Google AdSense) para manter o site gratuito. As ferramentas de PDF não usam cookies e seus arquivos nunca saem do seu aparelho. Veja a <button class="linklike" data-modal="modal-cookies" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0;min-height:36px;cursor:pointer">Política de Cookies</button>.</p>
+  <p>O Google e fornecedores terceiros usam cookies de publicidade (Google AdSense) para manter o site gratuito. Anúncios personalizados só com o seu aceite; sem ele, são não personalizados. Veja a <a href="../politica-de-privacidade.html" style="color:var(--brand);font-weight:700">Política de Privacidade</a> e a <button class="linklike" data-modal="modal-cookies" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0;min-height:36px;cursor:pointer">Política de Cookies</button>.</p>
   <div class="row">
-    <button class="btn btn-brand" id="cookie-accept" type="button">Aceitar cookies</button>
+    <button class="btn btn-brand" id="cookie-accept" type="button">Aceitar anúncios personalizados</button>
+    <button class="btn btn-ghost" id="cookie-nonpersonalized" type="button">Só anúncios não personalizados</button>
     <button class="btn btn-ghost" id="cookie-decline" type="button">Recusar</button>
   </div>
 </div>
@@ -1675,7 +1727,9 @@ document.addEventListener("DOMContentLoaded", function(){
   }
   if (!getConsent()) { setTimeout(function(){ banner.classList.add("show"); }, 1200); }
   $("#cookie-accept").addEventListener("click", function(){ setConsent("accepted"); banner.classList.remove("show"); toast("Preferência registrada. Obrigado!"); });
+    var cnp = $("#cookie-nonpersonalized"); if (cnp) cnp.addEventListener("click", function(){ setConsent("nonpersonalized"); banner.classList.remove("show"); toast("Anúncios não personalizados ativados."); });
   $("#cookie-decline").addEventListener("click", function(){ setConsent("declined"); banner.classList.remove("show"); toast("Cookies não essenciais recusados."); });
+  document.addEventListener("click", function(e){ var st = e.target && e.target.closest ? e.target.closest("#cookie-settings") : null; if (st) banner.classList.add("show"); });
 });
 </script>
 <script>
@@ -1696,7 +1750,7 @@ Array.prototype.push.apply(TOOLS, [
   { id:"pdf2word", cat:"converter", name:"PDF para Word", desc:"Converta o PDF em documento Word editável (.docx), com o texto organizado por páginas.", icon:"word", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Converter para Word", tips:["O documento gerado abre no Microsoft Word, no Google Docs e no LibreOffice.","PDFs digitalizados (só imagem) não têm texto para converter — use antes a ferramenta OCR."] },
   { id:"word2pdf", cat:"converter", name:"Word para PDF", desc:"Converta documentos Word (.docx) em PDF formatado em folha A4.", icon:"docx", accept:".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document", acceptLabel:"1 arquivo Word (.docx)", multiple:false, cta:"Converter para PDF", tips:["Funciona com arquivos .docx (Word 2007 em diante).","Parágrafos e quebras de linha do documento são mantidos no PDF."] },
   { id:"protect", cat:"seguranca", name:"Proteger PDF com senha", desc:"Criptografe o PDF com senha (AES-256) e controle impressão e cópia.", icon:"lock", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Proteger com senha", tips:["A senha é aplicada com criptografia AES-256, o padrão atual de proteção de PDFs.","Guarde a senha: sem ela, nem você consegue abrir o arquivo depois."] },
-  { id:"unlock", cat:"seguranca", name:"Desbloquear PDF", desc:"Remova a senha de um PDF seu, informando a senha atual do documento.", icon:"unlock", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Remover a senha", tips:["Use apenas em documentos seus ou com autorização do dono.","Se o PDF só tem restrições de impressão/cópia, deixe a senha em branco."] },
+  { id:"unlock", cat:"seguranca", name:"Desbloquear PDF", desc:"Remova a senha de um PDF seu, informando a senha atual do documento.", icon:"unlock", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Remover a senha", tips:["Use apenas em documentos seus ou com autorização do dono.","A senha atual é obrigatória: sem ela, a ferramenta não remove a senha nem as restrições."] },
   { id:"sign", cat:"editar", name:"Assinar PDF", desc:"Desenhe sua assinatura ou digite seu nome e aplique no documento, com prévia ao vivo.", icon:"sign", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Aplicar assinatura", tips:["Desenhe com o mouse ou com o dedo; use o botão Limpar para refazer.","Confira a prévia da página antes de processar."] },
   { id:"pdf2xlsx", cat:"converter", name:"PDF para Excel", desc:"Extraia as tabelas do PDF para uma planilha Excel (.xlsx), uma aba por página.", icon:"sheet", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Converter para Excel", tips:["Funciona melhor em PDFs com texto selecionável e tabelas alinhadas.","Cada página do PDF vira uma aba da planilha."] },
   { id:"ocr", cat:"converter", name:"OCR — PDF escaneado para texto", desc:"Reconheça o texto de PDFs digitalizados (foto de página) e gere texto ou PDF pesquisável.", icon:"ocr", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Reconhecer texto (OCR)", tips:["O OCR roda no seu aparelho com o Tesseract — a primeira página pode demorar um pouco mais.","Digitalizações retas e bem iluminadas reconhecem muito melhor."] }
@@ -1747,8 +1801,8 @@ renderOptions = function(){
     h += "</div>";
   } else if (t.id === "unlock") {
     h = "<h3>Opções</h3><div class='opt-grid'>";
-    h += fieldHtml("unlock-pass", "Senha atual do PDF (se houver)", '<input type="password" id="unlock-pass" autocomplete="current-password" placeholder="Deixe em branco se for só restrição">', true);
-    h += '<div class="field full"><label>O arquivo gerado é uma cópia sem senha. Use apenas em documentos seus ou com autorização.</label></div>';
+    h += fieldHtml("unlock-pass", "Senha atual do PDF (obrigatória)", '<input type="password" id="unlock-pass" autocomplete="current-password" placeholder="Digite a senha atual do documento">', true);
+    h += '<div class="field full"><label>A senha é obrigatória: sem a senha atual correta, a ferramenta não desbloqueia o PDF nem remove restrições de impressão e cópia. O arquivo gerado é uma cópia sem senha. Use apenas em documentos seus ou com autorização.</label></div>';
     h += "</div>";
   } else if (t.id === "sign") {
     h = "<h3>Opções</h3><div class='opt-grid'>";
@@ -2180,23 +2234,18 @@ Object.assign(processors, {
   unlock: function(){
     var file = state.files[0];
     var pwd = val("unlock-pass");
-    setProgress(35, "Removendo a senha…");
+    if (!pwd) { toast("Informe a senha atual do PDF. Sem a senha correta, o documento não pode ser desbloqueado.", true); hideProgress(); return Promise.resolve(); }
+    setProgress(35, "Verificando a senha e removendo a proteção…");
     return file.arrayBuffer().then(function(buf){
-      var attempts = [];
-      if (pwd) attempts.push(function(){ return PD.load(buf, { password: pwd }); });
-      attempts.push(function(){ return PD.load(buf, { ignoreEncryption: true }); });
-      attempts.push(function(){ return PD.load(buf, { password: "" }); });
-      var chain = Promise.reject(new Error("start"));
-      attempts.forEach(function(fn){ chain = chain.catch(function(){ return fn(); }); });
-      return chain.catch(function(){
-        toast("Não foi possível abrir o PDF. Confira se a senha atual está correta.", true);
-        throw new Error("unlock failed");
-      });
+      return PD.load(buf, { password: pwd });
     }).then(function(doc){
       return doc.save().then(function(bytes){
         deliver(new Blob([bytes], { type: "application/pdf" }), baseName(file.name) + "-desbloqueado.pdf",
           "Cópia sem senha gerada · " + doc.getPageCount() + " página(s) · " + fmtSize(bytes.length));
       });
+    }).catch(function(){
+      toast("Não foi possível abrir o PDF. Confira se a senha atual está correta — sem ela, nada é desbloqueado.", true);
+      hideProgress();
     });
   },
   sign: function(){
@@ -2495,6 +2544,7 @@ document.addEventListener("DOMContentLoaded", function(){
   }
 });
 </script>
+<script src="../analytics.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
 </body>
 </html>
