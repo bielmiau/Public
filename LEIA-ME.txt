@@ -15,11 +15,14 @@ COMO SUBIR (tudo de uma vez):
    linha do AdSense) e https://prontopdf.com.br/sitemap.xml
 
 O QUE VEM NESTE ZIP:
-- index.html (página inicial, 12 ferramentas no topo)
+- index.html (página inicial, ferramentas no topo)
 - ads.txt, sitemap.xml, robots.txt, CNAME (na raiz, como o AdSense e o Google pedem)
 - assets/logo.svg (logo profissional do Pronto PDF)
 - assets/guias/ — 6 guias em páginas separadas
-- assets/ferramentas/ — 19 ferramentas, cada uma em sua própria página
+- assets/ferramentas/ — 29 ferramentas, cada uma em sua própria página
+  (19 de PDF + 10 utilidades: QR Code, gerador de senha, contador de
+  palavras, calculadoras de porcentagem/IMC/idade, sorteador de loteria,
+  conversor de texto, conversor de unidades, validador CPF/CNPJ)
 
 AdSense já configurado em todas as páginas:
 editor ca-pub-8490650242575358, slot In-feed 4601975317 (página inicial)
