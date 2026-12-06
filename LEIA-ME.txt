@@ -1,0 +1,29 @@
+PRONTO PDF — pacote completo para o GitHub Pages
+================================================
+
+COMO SUBIR (tudo de uma vez):
+1. Extraia este ZIP. Os arquivos devem ficar soltos numa pasta, sem
+   uma pasta extra dentro (a raiz da pasta extraída deve ter index.html,
+   ads.txt, sitemap.xml e robots.txt, mais a pasta assets/).
+2. No GitHub, abra o repositório "prontopdf" e clique em
+   "Add file" > "Upload files".
+3. Arraste TODOS os arquivos e a pasta assets/ de uma vez, mantendo a
+   estrutura de pastas, e clique em "Commit changes".
+4. Aguarde 1 a 2 minutos. Teste: https://prontopdf.com.br/
+   e https://prontopdf.com.br/assets/guias/como-comprimir-pdf.html
+5. Confira também: https://prontopdf.com.br/ads.txt (deve mostrar a
+   linha do AdSense) e https://prontopdf.com.br/sitemap.xml
+
+O QUE VEM NESTE ZIP:
+- index.html (página inicial, 12 ferramentas no topo)
+- ads.txt, sitemap.xml, robots.txt (na raiz, como o AdSense e o Google pedem)
+- assets/logo.svg (logo profissional do Pronto PDF)
+- assets/guias/ — 6 guias em páginas separadas
+- assets/ferramentas/ — 19 ferramentas, cada uma em sua própria página
+
+AdSense já configurado em todas as páginas:
+editor ca-pub-8490650242575358, slot In-feed 4601975317 (página inicial)
+e slots Display 1975811974 nas demais páginas.
+
+Não há nenhuma opção de baixar o site dentro do site — este ZIP é
+só para você subir no GitHub.
