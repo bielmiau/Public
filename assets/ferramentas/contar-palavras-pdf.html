@@ -599,15 +599,84 @@ bindDrop("file-input","dz",function(fs){loadPdfJs(fs[0])});
 </script>
 <script src="../analytics.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
-<style>
-/* Prévia de arquivo (Pronto PDF): miniatura da 1ª página junto ao nome do arquivo */
-.file-list .fi{flex-wrap:wrap}
-.pp-thumb{flex:0 0 100%;margin:2px 0 8px;cursor:zoom-in}
-.pp-thumb canvas,.pp-thumb img{width:132px;height:auto;display:block;border:1px solid var(--line);border-radius:3px;cursor:zoom-in;background:#fff}
-.pp-thumb .pp-cap{font-size:.78rem;color:var(--ink-2);margin-top:4px}
-.pp-thumb .pp-lock{font-size:1.5rem;line-height:1.2}
-.pp-thumb .pp-noprev{font-size:.8rem;color:var(--ink-2);margin-top:2px}
-#c-out .pp-thumb{display:inline-block;vertical-align:top;margin:0 10px 4px 0}
+<style id="pp-cards-css">
+/* ===== Grade de cartões dos arquivos enviados (padrão do Juntar PDF) =====
+   Cartão com a miniatura real da 1ª página, balão com tamanho/páginas ao
+   passar o mouse, botões circulares Zoom/Girar/Remover, seletor "Tamanho
+   da visão" e área de trabalho clara — nas cores e fontes do Pronto PDF. */
+.mc-desk-wrap{position:relative;margin-top:16px}
+.mc-desk-wrap .file-list{margin-top:10px}
+.mc-info{display:none;align-items:flex-start;gap:9px;background:var(--accent-soft);border:1.5px solid var(--line);border-radius:6px;color:var(--ink-2);font-size:.88rem;padding:10px 14px;margin:0 84px 12px 0}
+.mc-info svg{flex:none;margin-top:1px;color:var(--accent)}
+.mc-desk-wrap .thumbs-toolbar{margin:0 84px 12px 0}
+.mc-rail{position:absolute;top:0;right:0;display:none;flex-direction:column;align-items:center;gap:10px;z-index:9}
+.mc-add{position:relative;width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);background:var(--brand);color:#fff;font-size:2rem;line-height:1;display:grid;place-items:center;box-shadow:4px 4px 0 rgba(16,22,19,.85);padding:0}
+.mc-add:hover{background:var(--brand-dark)}
+.mc-count{position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;border-radius:12px;background:var(--yellow);color:#101613;border:2px solid var(--ink);font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:700;display:grid;place-items:center;padding:0 6px;line-height:1}
+.mc-sort{width:48px;height:48px;border-radius:50%;background:var(--surface);border:2px solid var(--ink);color:var(--ink);font-family:"Archivo",sans-serif;font-weight:800;font-size:.78rem;display:grid;place-items:center;box-shadow:3px 3px 0 rgba(16,22,19,.85);padding:0}
+.mc-sort:hover{background:var(--yellow)}
+.mc-desk-wrap .file-list{display:none}
+.file-list.mc-desk{display:flex;flex-direction:row;flex-wrap:wrap;gap:18px;align-items:flex-start;background:#E8EAE4;border:1.5px solid var(--line);border-radius:8px;padding:24px 92px 24px 24px;min-height:296px}
+@media (prefers-color-scheme:dark){.file-list.mc-desk{background:#141816}}
+:root[data-theme="dark"] .file-list.mc-desk{background:#141816}
+:root[data-theme="light"] .file-list.mc-desk{background:#E8EAE4}
+.mc-desk-wrap.mc-dragover .file-list.mc-desk{outline:2.5px dashed var(--accent);outline-offset:-3px}
+.file-list.mc-desk .mcard{position:relative;flex:none;width:200px;height:258px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;box-shadow:0 2px 8px rgba(16,22,19,.10);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:16px 12px 32px;margin:0;cursor:pointer;user-select:none;-webkit-user-select:none}
+.file-list.mc-desk .mcard:hover{box-shadow:0 8px 20px rgba(16,22,19,.16)}
+.file-list.mc-desk .mcard.mc-sel{border-color:var(--ink);box-shadow:0 8px 20px rgba(16,22,19,.18)}
+.file-list.mc-desk .mcard:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.file-list.mc-desk .mcard .fi-thumb-wrap.mc-thumb{width:128px;height:172px;min-height:0;flex:none;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:3px;overflow:hidden;cursor:pointer}
+.file-list.mc-desk .mcard .fi-thumb{width:128px;height:172px;max-width:none;max-height:none;object-fit:contain;display:block;background:#fff}
+.file-list.mc-desk .mcard .fi-thumb-wrap .fi-ic{width:72px;height:96px;border-radius:6px;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.02rem;letter-spacing:.05em;box-shadow:0 4px 10px rgba(16,22,19,.25)}
+.file-list.mc-desk .mcard .mc-name{margin-top:11px;font-size:.82rem;font-weight:500;color:var(--ink-3);text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.file-list.mc-desk .mcard .fi-lock,.file-list.mc-desk .mcard .fi-err{font-size:.74rem;color:var(--ink-3);margin-top:3px}
+.file-list.mc-desk .mcard .mono{display:none}
+.file-list.mc-desk .mc-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(3px);background:#101613;color:#F2F3EE;font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;padding:6px 11px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:7;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+.file-list.mc-desk .mc-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#101613}
+.file-list.mc-desk .mcard:hover .mc-tip,.file-list.mc-desk .mcard:focus-within .mc-tip{opacity:1;transform:translateX(-50%) translateY(0)}
+.file-list.mc-desk .mc-actions{position:absolute;top:8px;right:8px;display:flex;gap:6px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}
+.file-list.mc-desk .mcard:hover .mc-actions,.file-list.mc-desk .mcard:focus-within .mc-actions,.file-list.mc-desk .mcard.mc-sel .mc-actions{opacity:1;pointer-events:auto}
+.file-list.mc-desk .mc-btn{width:34px;height:34px;min-height:34px;border-radius:50%;background:#fff;border:1.5px solid #C9CFC4;color:#33393A;display:grid;place-items:center;box-shadow:0 2px 6px rgba(16,22,19,.18);padding:0}
+.file-list.mc-desk .mc-btn:hover{border-color:var(--brand);color:var(--brand)}
+.file-list.mc-desk .mc-rot{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--bg);font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:700;border-radius:3px;padding:3px 7px;z-index:4}
+.file-list.mc-desk .mc-arrows{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.file-list.mc-desk .mc-arrow{width:32px;height:24px;min-height:24px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-3);display:grid;place-items:center;padding:0;font-size:.85rem;line-height:1;opacity:.75}
+.file-list.mc-desk .mc-arrow:hover{opacity:1;color:var(--brand);border-color:var(--brand)}
+.file-list.mc-desk .mc-ph{flex:none;width:200px;height:258px;border:2.5px dashed var(--brand);border-radius:8px;background:var(--brand-soft);pointer-events:none}
+.file-list.mc-desk.sz-medium .mcard{width:156px;height:212px;padding:12px 10px 30px}
+.file-list.mc-desk.sz-medium .mcard .fi-thumb-wrap.mc-thumb{width:98px;height:134px}
+.file-list.mc-desk.sz-medium .mcard .fi-thumb{width:98px;height:134px;max-width:none;max-height:none}
+.file-list.mc-desk.sz-medium .mcard .fi-thumb-wrap .fi-ic{width:56px;height:76px;font-size:.9rem}
+.file-list.mc-desk.sz-medium .mc-ph{width:156px;height:212px}
+.file-list.mc-desk.sz-medium .mc-name{font-size:.78rem}
+.file-list.mc-desk.sz-small .mcard{width:120px;height:172px;padding:10px 8px 28px}
+.file-list.mc-desk.sz-small .mcard .fi-thumb-wrap.mc-thumb{width:74px;height:102px}
+.file-list.mc-desk.sz-small .mcard .fi-thumb{width:74px;height:102px;max-width:none;max-height:none}
+.file-list.mc-desk.sz-small .mcard .fi-thumb-wrap .fi-ic{width:44px;height:60px;font-size:.78rem}
+.file-list.mc-desk.sz-small .mc-ph{width:120px;height:172px}
+.file-list.mc-desk.sz-small .mc-name{font-size:.72rem;margin-top:8px}
+.file-list.mc-desk.sz-small .mc-btn{width:30px;height:30px;min-height:30px}
+@media (max-width:640px){
+  .file-list.mc-desk{padding:18px 76px 18px 16px;gap:12px;min-height:0}
+  .mc-info{margin-right:76px}
+  .mc-desk-wrap .thumbs-toolbar{margin-right:76px}
+  .mc-add{width:50px;height:50px}
+  .mc-sort{width:44px;height:44px}
+}
+@media (pointer:coarse){
+  .file-list.mc-desk .mc-btn{width:40px;height:40px;min-height:40px}
+  .file-list.mc-desk .mc-arrow{width:40px;height:32px;min-height:32px}
+  .file-list.mc-desk.sz-small .mc-btn{width:36px;height:36px;min-height:36px}
+}
+/* Cartão avulso de imagem (capa/logo escolhida num campo do formulário) */
+.mc-imgdesk{margin-top:10px;min-height:0}
+/* Miniatura-cartão na tabela do Contador de páginas */
+#c-out .mc-cell{display:inline-block;vertical-align:top;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;box-shadow:0 2px 8px rgba(16,22,19,.10);padding:8px;margin:0 10px 6px 0;text-align:center}
+#c-out .mc-cell img{width:84px;height:auto;display:block;border:1px solid var(--line);border-radius:3px;background:#fff}
+#c-out .mc-cell .mc-cell-cap{font-size:.72rem;color:var(--ink-2);margin-top:5px}
+#c-out .mc-cell .pp-lock{font-size:1.3rem;line-height:1.2}
+#c-out .mc-cell .pp-noprev{font-size:.74rem;color:var(--ink-2)}
+/* Modal de prévia em tela cheia */
 #pp-preview-modal .modal-card{max-width:940px}
 #pp-preview-modal canvas,#pp-preview-modal img{max-width:100%;height:auto;display:block;margin:0 auto}
 #pp-preview-title{word-break:break-word}
@@ -618,30 +687,59 @@ bindDrop("file-input","dz",function(fs){loadPdfJs(fs[0])});
 .thumbs-size button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:4px;padding:8px 14px;font-weight:700;min-height:40px;font-size:.88rem}
 .thumbs-size button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 @media (pointer:coarse){.thumbs-size button{min-height:44px}}
-body.pp-sz-medium .pp-thumb canvas,body.pp-sz-medium .pp-thumb img{width:96px}
-body.pp-sz-small .pp-thumb canvas,body.pp-sz-small .pp-thumb img{width:64px}
 #blank-thumbs.sz-medium{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 #blank-thumbs.sz-small{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+/* Azulejos das páginas em branco no mesmo visual de cartão */
+#blank-thumbs .thumb{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;box-shadow:0 2px 8px rgba(16,22,19,.10);padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#blank-thumbs .thumb canvas{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:3px;background:#fff}
+#blank-thumbs .thumb .n{font-size:.84rem;font-weight:600;color:var(--ink-2);line-height:1.3}
 </style>
 <script>
 (function(){
 "use strict";
 if(window.__ppPreview)return;window.__ppPreview=true;
 var PDFJS_W="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+/* ===== Grade de cartões dos arquivos enviados (padrão do Juntar PDF) =====
+   Cada arquivo enviado vira um cartão (.mcard) sobre a área de trabalho
+   (.mc-desk): miniatura real da 1ª página (fila preguiçosa via pdf.js e
+   cache por arquivo, os mesmos de antes), balão .mc-tip com tamanho e
+   páginas, botões circulares Zoom/Girar/Remover, clique só seleciona.
+   Ferramentas de um arquivo mostram um único cartão, sem trilho de +/A↓Z
+   e sem arrastar. O seletor "Tamanho da visão" alterna as classes
+   sz-medium/sz-small no contêiner dos cartões. */
+var MC_HAS_ROTATE=false;
+var MC_CFG={"file-info": {"input": "file-input"}};
+var MC_ICON_ZOOM='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>';
+var MC_ICON_ROT='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-2.6-6.4M21 3v6h-6"/></svg>';
+var MC_ICON_X='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+/* Chave i18n drag_hint — as mesmas traduções do Juntar PDF, nos 6 idiomas */
+var MC_DRAG_HINT={
+  pt:"Para mudar a ordem dos seus PDFs, arraste e solte os arquivos como quiser.",
+  en:"To change the order of your PDFs, drag and drop the files as you want.",
+  es:"Para cambiar el orden de tus PDF, arrastra y suelta los archivos como quieras.",
+  fr:"Pour changer l'ordre de vos PDF, faites glisser les fichiers et déposez-les où vous voulez.",
+  de:"Um die Reihenfolge Ihrer PDFs zu ändern, ziehen Sie die Dateien einfach an die gewünschte Position.",
+  it:"Per cambiare l'ordine dei tuoi PDF, trascina e rilascia i file come preferisci."
+};
+function mcDragHint(){var l=window.__ppLang||"pt";return MC_DRAG_HINT[l]||MC_DRAG_HINT.pt;}
 function isImg(f){return !!f&&((/^image\//i).test(f.type||"")||(/\.(png|jpe?g|gif|webp|bmp|svg)$/i).test(f.name||""));}
 function isPdf(f){return !!f&&((/pdf/i).test(f.type||"")||(/\.pdf$/i).test(f.name||""));}
 function keyOf(f){return (f.name||"")+"|"+(f.size||0);}
+function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1).replace(".",",")+" KB";return (b/1048576).toFixed(2).replace(".",",")+" MB";}
 var files={};
 var cache={};
 var pending={};
 var queue=[];
 var busy=false;
+var rotByKey={};
+var rotBytesCache={};
 function remember(f){if(!f||!f.name)return;files[keyOf(f)]={file:f,isImage:isImg(f)};}
 function findByName(name){
   var best=null;
   for(var k in files){if(files[k].file.name===name)best=files[k];}
   return best;
 }
+function slotCfg(slot){return MC_CFG[slot]||null;}
 function ensureModal(){
   var m=document.getElementById("pp-preview-modal");
   if(m)return m;
@@ -697,32 +795,54 @@ function renderPdfThumb(file,done){
     done({error:locked?"locked":"corrupt"});
   });
 }
-function makeThumbBox(){var d=document.createElement("div");d.className="pp-thumb";return d;}
-function applyPdfThumb(host,entry){
-  var box=makeThumbBox();
+/* ---------- Cartões ---------- */
+function updateTip(card){
+  var tip=card.querySelector(".mc-tip");if(!tip)return;
+  var f=card._file;
+  if(!f){tip.textContent=card._dispName||"";return;}
+  var e=cache[card._key];
+  var txt=fmtSize(f.size);
+  if(e&&e.numPages)txt+=" - "+e.numPages+(e.numPages===1?" página":" páginas");
+  tip.textContent=txt;
+}
+function syncRotChip(card){
+  var deg=rotByKey[card._key]||0;
+  var chip=card.querySelector(".mc-rot");
+  if(chip){chip.style.display=deg?"":"none";chip.textContent="↻ "+deg+"°";}
+  var img=card.querySelector(".fi-thumb");
+  if(img)img.style.transform=deg?("rotate("+deg+"deg)"+(deg%180!==0?" scale(.71)":"")):"";
+}
+function applyCardThumb(card,entry){
+  var img=card.querySelector(".fi-thumb");
+  var ic=card.querySelector(".fi-ic");
+  var lock=card.querySelector(".fi-lock");
+  var err=card.querySelector(".fi-err");
   if(entry.error==="locked"){
-    box.innerHTML='<div class="pp-lock" title="PDF protegido por senha">🔒</div><div class="pp-noprev">PDF protegido por senha — prévia indisponível</div>';
+    if(lock)lock.style.display="";
   }else if(entry.error){
-    box.innerHTML='<div class="pp-noprev">sem prévia</div>';
+    if(err)err.style.display="";
+  }else if(img){
+    img.src=entry.dataUrl;img.style.display="";
+    if(ic)ic.style.display="none";
+    syncRotChip(card);
+  }
+  updateTip(card);
+}
+function applyCellThumb(td,entry){
+  var cell=document.createElement("span");cell.className="mc-cell";
+  if(entry.error==="locked"){
+    cell.innerHTML='<div class="pp-lock" title="PDF protegido por senha">🔒</div><div class="pp-noprev">PDF protegido por senha — prévia indisponível</div>';
+  }else if(entry.error){
+    cell.innerHTML='<div class="pp-noprev">sem prévia</div>';
   }else{
     var img=document.createElement("img");
-    img.src=entry.dataUrl;img.alt="Prévia da primeira página";img.title="Clique para ampliar";
-    box.addEventListener("click",function(){openPreview(entry.file,entry.file.name);});
-    box.appendChild(img);
-    var cap=document.createElement("div");cap.className="pp-cap";
+    img.src=entry.dataUrl;img.alt="Prévia da primeira página";img.setAttribute("draggable","false");
+    cell.appendChild(img);
+    var cap=document.createElement("div");cap.className="mc-cell-cap";
     cap.textContent=entry.numPages?("1ª página de "+entry.numPages):"1ª página";
-    box.appendChild(cap);
+    cell.appendChild(cap);
   }
-  host.insertBefore(box,host.firstChild);
-}
-function attachImage(host,file){
-  var box=makeThumbBox();
-  var img=document.createElement("img");
-  img.src=URL.createObjectURL(file);img.alt=file.name;img.title="Clique para ampliar";
-  box.addEventListener("click",function(){openPreview(file,file.name);});
-  box.appendChild(img);
-  var cap=document.createElement("div");cap.className="pp-cap";cap.textContent="Imagem selecionada";box.appendChild(cap);
-  host.insertBefore(box,host.firstChild);
+  td.insertBefore(cell,td.firstChild);
 }
 function pump(){
   if(busy||!queue.length)return;
@@ -730,26 +850,152 @@ function pump(){
   renderPdfThumb(item.file,function(res){
     busy=false;res.file=item.file;cache[item.key]=res;
     var hosts=pending[item.key]||[];delete pending[item.key];
-    for(var i=0;i<hosts.length;i++){if(hosts[i].isConnected)applyPdfThumb(hosts[i],res);}
+    for(var i=0;i<hosts.length;i++){
+      var h=hosts[i];if(!h.isConnected)continue;
+      if(h._mcCell)applyCellThumb(h,res);else applyCardThumb(h,res);
+    }
     pump();
   });
 }
 function enqueuePdf(host,file){
   var k=keyOf(file);
-  if(cache[k]){if(host.isConnected)applyPdfThumb(host,cache[k]);return;}
+  if(cache[k]){if(host.isConnected){if(host._mcCell)applyCellThumb(host,cache[k]);else applyCardThumb(host,cache[k]);}return;}
   if(pending[k]){pending[k].push(host);return;}
   pending[k]=[host];
   queue.push({file:file,key:k});
   pump();
 }
-function attachToRow(row,name){
-  var rec=findByName(name);if(!rec)return;
-  if(rec.isImage)attachImage(row,rec.file);
-  else if(isPdf(rec.file))enqueuePdf(row,rec.file);
+function setCardImage(card,file){
+  var img=card.querySelector(".fi-thumb");
+  var ic=card.querySelector(".fi-ic");
+  if(card._objUrl)URL.revokeObjectURL(card._objUrl);
+  card._objUrl=URL.createObjectURL(file);
+  if(img){img.src=card._objUrl;img.alt=file.name;img.style.display="";}
+  if(ic)ic.style.display="none";
+  updateTip(card);
 }
-function attachToCell(td,name){
-  var rec=findByName(name);if(!rec)return;
-  if(isPdf(rec.file))enqueuePdf(td,rec.file);
+/* ---------- Rotação por arquivo (aplicada ao estado vivo da página) ---------- */
+function rotDocBy(doc,delta){
+  if(!doc||!window.PDFLib)return;
+  try{
+    doc.getPages().forEach(function(p){
+      var cur=0;try{cur=p.getRotation().angle||0;}catch(e){}
+      p.setRotation(PDFLib.degrees((cur+delta)%360));
+    });
+  }catch(e){}
+}
+function rotateBufferGlobal(name,delta){
+  var buf=window[name];if(!buf||!window.PDFLib)return;
+  var copy;try{copy=buf.slice(0);}catch(e){return;}
+  PDFLib.PDFDocument.load(copy,{ignoreEncryption:true}).then(function(doc){
+    rotDocBy(doc,delta);
+    return doc.save();
+  }).then(function(bytes){window[name]=bytes;}).catch(function(){});
+}
+function applyRotLive(cfg,delta){
+  if(!cfg||!window.PDFLib)return;
+  [cfg.doc,cfg.doc2].forEach(function(n){if(n)rotDocBy(window[n],delta);});
+  [cfg.buf,cfg.buf2].forEach(function(n){if(n)rotateBufferGlobal(n,delta);});
+}
+window.__ppRotDeg=function(slot){
+  var list=document.getElementById(slot);if(!list)return 0;
+  var card=list.querySelector(".mcard");if(!card)return 0;
+  return rotByKey[card._key]||0;
+};
+window.__ppRotFileBytes=function(file,slot){
+  var deg=window.__ppRotDeg(slot);
+  if(!deg||!window.PDFLib)return file.arrayBuffer();
+  var ck=keyOf(file)+"@"+deg;
+  if(rotBytesCache[ck])return rotBytesCache[ck];
+  rotBytesCache[ck]=file.arrayBuffer().then(function(buf){
+    return PDFLib.PDFDocument.load(buf.slice(0),{ignoreEncryption:true}).then(function(doc){
+      rotDocBy(doc,deg);
+      return doc.save();
+    });
+  });
+  return rotBytesCache[ck];
+};
+function rotClick(card){
+  var deg=((rotByKey[card._key]||0)+90)%360;
+  rotByKey[card._key]=deg;
+  syncRotChip(card);
+  var cfg=slotCfg(card._slot);
+  if(cfg&&cfg.ab&&card._ab)cfg=cfg.ab[card._ab]||cfg;
+  applyRotLive(cfg,90);
+}
+/* ---------- Remover ---------- */
+function clearSlotState(cfg,ab){
+  if(!cfg)return;
+  var c=cfg;
+  if(cfg.ab&&ab)c=cfg.ab[ab]||cfg;
+  if(c.clearObj){var o=window[c.clearObj[0]];if(o)o[c.clearObj[1]]=null;}
+  (c.clear||[]).forEach(function(n){try{window[n]=null;}catch(e){}});
+  if(c.vals){for(var k in c.vals){try{window[k]=c.vals[k];}catch(e){}}}
+  if(c.input){var inp=document.getElementById(c.input);if(inp)inp.value="";}
+  (c.clearEl||[]).forEach(function(id){var el=document.getElementById(id);if(el){el.innerHTML="";el.removeAttribute("data-fields");}});
+  (c.clearTxt||[]).forEach(function(id){var el=document.getElementById(id);if(el)el.textContent="";});
+  if(c.btn){var b=document.getElementById("btn-process");if(b)b.disabled=true;}
+  (c.callFn||[]).forEach(function(n){if(typeof window[n]==="function"){try{window[n]();}catch(e){}}});
+}
+function removeCard(card){
+  if(card._objUrl)URL.revokeObjectURL(card._objUrl);
+  var list=card.parentNode;
+  if(list)list.removeChild(card);
+  delete rotByKey[card._key];
+  clearSlotState(slotCfg(card._slot),card._ab);
+  syncDesks();
+}
+/* ---------- Montagem do cartão ---------- */
+function decorateCard(card,slot,file,dispName,ab){
+  card._slot=slot;card._file=file||null;card._ab=ab||null;
+  card._dispName=dispName||"";
+  card._key=file?keyOf(file):("name|"+(dispName||""));
+  card.classList.add("mcard");
+  card.setAttribute("tabindex","0");
+  var nameSpan=card.querySelector("span");
+  if(nameSpan){nameSpan.classList.add("mc-name");nameSpan.setAttribute("title",file?file.name:dispName);}
+  var ext=file?((file.name.split(".").pop()||"").toUpperCase().slice(0,4)||"PDF"):"PDF";
+  var tip=document.createElement("span");tip.className="mc-tip";tip.setAttribute("aria-hidden","true");
+  var chip=document.createElement("span");chip.className="mc-rot";chip.style.display="none";
+  var actions=document.createElement("span");actions.className="mc-actions";
+  var cfg=slotCfg(slot);
+  var effCfg=cfg;
+  if(cfg&&cfg.ab&&ab)effCfg=cfg.ab[ab]||cfg;
+  var canRot=MC_HAS_ROTATE&&effCfg&&(effCfg.doc||effCfg.buf||effCfg.doc2||effCfg.buf2||effCfg.rotSpecial)&&file&&isPdf(file);
+  var zb=null,rb=null;
+  if(file){
+    zb=document.createElement("button");zb.type="button";zb.className="mc-btn mc-zoom";zb.title="Ampliar (Zoom)";zb.setAttribute("aria-label","Ampliar a primeira página de "+file.name);zb.innerHTML=MC_ICON_ZOOM;
+    actions.appendChild(zb);
+  }
+  if(canRot){
+    rb=document.createElement("button");rb.type="button";rb.className="mc-btn mc-rotate";rb.title="Girar as páginas deste arquivo em 90°";rb.setAttribute("aria-label","Girar "+file.name+" em 90 graus");rb.innerHTML=MC_ICON_ROT;
+    actions.appendChild(rb);
+  }
+  var xb=document.createElement("button");xb.type="button";xb.className="mc-btn mc-remove";xb.title="Remover arquivo";xb.setAttribute("aria-label","Remover "+(file?file.name:dispName));xb.innerHTML=MC_ICON_X;
+  actions.appendChild(xb);
+  var wrap=document.createElement("span");wrap.className="fi-thumb-wrap mc-thumb";
+  var ic=document.createElement("span");ic.className="fi-ic";ic.textContent=ext;
+  var img=document.createElement("img");img.className="fi-thumb";img.alt="";img.setAttribute("draggable","false");img.style.display="none";
+  img.addEventListener("dragstart",function(e){e.preventDefault();});
+  wrap.appendChild(ic);wrap.appendChild(img);
+  var lock=document.createElement("span");lock.className="fi-lock";lock.style.display="none";lock.textContent="🔒 Protegido por senha";
+  var err=document.createElement("span");err.className="fi-err";err.style.display="none";err.textContent="sem prévia";
+  card.appendChild(tip);card.appendChild(chip);card.appendChild(actions);
+  if(nameSpan)card.insertBefore(wrap,nameSpan);else card.appendChild(wrap);
+  card.appendChild(lock);card.appendChild(err);
+  if(zb)zb.addEventListener("click",function(ev){ev.stopPropagation();openPreview(file,file.name);});
+  if(rb)rb.addEventListener("click",function(ev){ev.stopPropagation();rotClick(card);});
+  xb.addEventListener("click",function(ev){ev.stopPropagation();removeCard(card);});
+  card.addEventListener("click",function(){
+    var list=card.parentNode;
+    if(list)list.querySelectorAll(".mcard").forEach(function(c){c.classList.remove("mc-sel");});
+    card.classList.add("mc-sel");
+  });
+  card.addEventListener("keydown",function(ev){
+    if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();card.click();}
+  });
+  updateTip(card);
+  return card;
 }
 function rowName(row){
   var s=row.querySelector("span");
@@ -757,34 +1003,81 @@ function rowName(row){
   t=(t||"").trim();
   return t.replace(/^[AB]:\s*/,"");
 }
-
-/* Seletor "Tamanho da visão" (igual ao Excluir páginas): a barra é criada
-   acima da lista de arquivos e só aparece quando há miniatura na página. */
+function buildCard(row,list){
+  var dispSpan=row.querySelector("span");
+  var dispName=dispSpan?dispSpan.textContent.trim():"";
+  var m=dispName.match(/^([AB]):\s*/);
+  var ab=m?m[1].toLowerCase():null;
+  var rec=findByName(rowName(row));
+  var file=rec?rec.file:null;
+  decorateCard(row,list.id,file,dispName,ab);
+  if(file){
+    if(rec.isImage)setCardImage(row,file);
+    else if(isPdf(file))enqueuePdf(row,file);
+    else{var err=row.querySelector(".fi-err");if(err)err.style.display="";}
+  }
+  ensureDesk(list);
+  list.classList.add("mc-desk");
+  syncDesks();
+}
+/* ---------- Área de trabalho (mesa) ---------- */
+function ensureDesk(list){
+  if(list._mcDesk)return list._mcDesk;
+  var wrap=document.createElement("div");wrap.className="mc-desk-wrap";
+  if(list.parentNode)list.parentNode.insertBefore(wrap,list);
+  wrap.appendChild(list);
+  list._mcDesk=wrap;
+  var cfg=slotCfg(list.id);
+  if(cfg&&cfg.multi){
+    var info=document.createElement("div");info.className="mc-info";
+    info.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><span></span>';
+    info.querySelector("span").textContent=mcDragHint();
+    wrap.insertBefore(info,list);
+    var rail=document.createElement("div");rail.className="mc-rail";
+    var add=document.createElement("button");add.type="button";add.className="mc-add";add.title="Adicionar mais arquivos";add.setAttribute("aria-label","Adicionar mais arquivos");
+    add.innerHTML='<span aria-hidden="true">+</span>';
+    var cnt=document.createElement("span");cnt.className="mc-count";cnt.textContent="0";add.appendChild(cnt);
+    add.addEventListener("click",function(){var inp=document.getElementById(cfg.input||"file-input");if(inp)inp.click();});
+    var sort=document.createElement("button");sort.type="button";sort.className="mc-sort";sort.title="Ordenar por nome (A–Z)";sort.setAttribute("aria-label","Ordenar arquivos por nome, de A a Z");sort.textContent="A↓Z";
+    rail.appendChild(add);rail.appendChild(sort);
+    wrap.appendChild(rail);
+  }
+  return wrap;
+}
+/* ---------- Seletor "Tamanho da visão" ---------- */
 var __ppSize="large";
 function __ppSizeToolbar(){
   var tb=document.getElementById("pp-size-toolbar");
   if(tb)return tb;
   var host=document.getElementById("file-info")||document.getElementById("file-info2");
   if(!host||!host.parentNode)return null;
+  var wrap=ensureDesk(host);
   tb=document.createElement("div");
   tb.className="thumbs-toolbar";tb.id="pp-size-toolbar";tb.style.display="none";
   tb.innerHTML='<div class="thumbs-size" role="group" aria-label="Tamanho das páginas"><span>Tamanho da visão:</span><button type="button" data-thumb-size="large" aria-pressed="true">Grande</button><button type="button" data-thumb-size="medium" aria-pressed="false">Médio</button><button type="button" data-thumb-size="small" aria-pressed="false">Pequeno</button></div>';
-  host.parentNode.insertBefore(tb,host);
+  wrap.insertBefore(tb,host);
   tb.querySelectorAll("[data-thumb-size]").forEach(function(btn){
     btn.addEventListener("click",function(){
       __ppSize=btn.getAttribute("data-thumb-size");
       tb.querySelectorAll("[data-thumb-size]").forEach(function(x){x.setAttribute("aria-pressed",x===btn?"true":"false");});
-      document.body.classList.toggle("pp-sz-medium",__ppSize==="medium");
-      document.body.classList.toggle("pp-sz-small",__ppSize==="small");
+      document.querySelectorAll(".file-list").forEach(function(l){
+        l.classList.toggle("sz-medium",__ppSize==="medium");
+        l.classList.toggle("sz-small",__ppSize==="small");
+      });
       var bt=document.getElementById("blank-thumbs");
       if(bt){bt.classList.toggle("sz-medium",__ppSize==="medium");bt.classList.toggle("sz-small",__ppSize==="small");}
     });
   });
   return tb;
 }
-function __ppSizeSync(){
+function syncDesks(){
+  ["file-info","file-info2"].forEach(function(id){
+    var list=document.getElementById(id);if(!list)return;
+    if(!list.querySelector(".mcard"))list.classList.remove("mc-desk");
+  });
   var tb=__ppSizeToolbar();if(!tb)return;
-  tb.style.display=document.querySelectorAll(".pp-thumb").length?"":"none";
+  var has=document.querySelector(".file-list .mcard")||document.querySelector("#blank-thumbs .thumb")||document.querySelector("#c-out .mc-cell");
+  tb.style.display=has?"":"none";
 }
 function scan(){
   var lists=[document.getElementById("file-info"),document.getElementById("file-info2")];
@@ -795,7 +1088,7 @@ function scan(){
       var row=rows[i];
       if(row.getAttribute("data-pp"))continue;
       row.setAttribute("data-pp","1");
-      attachToRow(row,rowName(row));
+      buildCard(row,list);
     }
   });
   var cout=document.getElementById("c-out");
@@ -806,10 +1099,13 @@ function scan(){
       if(tr.getAttribute("data-pp"))continue;
       tr.setAttribute("data-pp","1");
       var td=tr.querySelector("td");
-      if(td)attachToCell(td,(td.textContent||"").trim());
+      if(td){
+        var rec=findByName((td.textContent||"").trim());
+        if(rec&&isPdf(rec.file)){td._mcCell=true;enqueuePdf(td,rec.file);}
+      }
     }
   }
-  __ppSizeSync();
+  syncDesks();
 }
 function maybeImgThumb(input,file){
   if(!isImg(file))return;
@@ -817,15 +1113,23 @@ function maybeImgThumb(input,file){
   var host=input.closest?input.closest(".field"):null;
   if(!host)host=input.parentNode;
   if(!host)return;
-  var old=host.querySelector(".pp-imgthumb");
-  if(old){var oi=old.querySelector("img");if(oi&&oi.src)URL.revokeObjectURL(oi.src);old.remove();}
-  var wrap=document.createElement("div");wrap.className="pp-thumb pp-imgthumb";
-  var img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt=file.name;img.title="Clique para ampliar";
-  wrap.addEventListener("click",function(){openPreview(file,file.name);});
-  wrap.appendChild(img);
-  var cap=document.createElement("div");cap.className="pp-cap";cap.textContent=file.name;wrap.appendChild(cap);
-  host.appendChild(wrap);
-  __ppSizeSync();
+  var old=host.querySelector(".mc-imgdesk");
+  if(old){
+    var oc=old.querySelector(".mcard");
+    if(oc&&oc._objUrl)URL.revokeObjectURL(oc._objUrl);
+    old.remove();
+  }
+  var list=document.createElement("div");list.className="file-list mc-desk mc-imgdesk";
+  if(__ppSize==="medium")list.classList.add("sz-medium");
+  if(__ppSize==="small")list.classList.add("sz-small");
+  var card=document.createElement("div");card.className="fi";card.setAttribute("data-pp","1");
+  var ns=document.createElement("span");ns.textContent=file.name;card.appendChild(ns);
+  var ms=document.createElement("span");ms.className="mono";ms.textContent=fmtSize(file.size);card.appendChild(ms);
+  list.appendChild(card);
+  host.appendChild(list);
+  decorateCard(card,"img",file,file.name,null);
+  setCardImage(card,file);
+  syncDesks();
 }
 document.addEventListener("change",function(e){
   var t=e.target;
