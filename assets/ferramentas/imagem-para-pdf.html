@@ -622,6 +622,76 @@ body.lv-bp2 .panel{border-top:6px solid var(--brand)}
 body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </style>
 <style id="pp-palette">/* Paleta exclusiva desta página: original */:root{--brand:#E8490F;--brand-dark:#C53D0B;--brand-soft:#FDECE3;--accent:#0C5B4C;--accent-soft:#DDEEE7;--ok:#0C5B4C;--ok-soft:#DDEEE7}@media (prefers-color-scheme:dark){:root{--brand:#FF6A35;--brand-dark:#FF6A35;--brand-soft:#38200F;--accent:#35B98F;--accent-soft:#143227;--ok:#35B98F;--ok-soft:#143227}}:root[data-theme="light"]{--brand:#E8490F;--brand-dark:#C53D0B;--brand-soft:#FDECE3;--accent:#0C5B4C;--accent-soft:#DDEEE7;--ok:#0C5B4C;--ok-soft:#DDEEE7}:root[data-theme="dark"]{--brand:#FF6A35;--brand-dark:#FF6A35;--brand-soft:#38200F;--accent:#35B98F;--accent-soft:#143227;--ok:#35B98F;--ok-soft:#143227}</style>
+<style id="pp-cards-css">
+/* ===== Juntar PDF — grade de cartões dos arquivos enviados =====
+   Padrão de funcionamento: cartão com a miniatura real da 1ª página, balão
+   com tamanho/páginas ao passar o mouse, botões circulares Zoom/Girar/
+   Remover, arrastar com indicador tracejado e botões + / A↓Z — tudo nas
+   cores, fontes e estilo do Pronto PDF. */
+#mc-desk-wrap{position:relative;margin-top:16px}
+#mc-desk-wrap #filelist{margin-top:10px}
+#mc-info{display:none;align-items:flex-start;gap:9px;background:var(--accent-soft);border:1.5px solid var(--line);border-radius:6px;color:var(--ink-2);font-size:.88rem;padding:10px 14px;margin:0 84px 12px 0}
+#mc-info svg{flex:none;margin-top:1px;color:var(--accent)}
+#mc-desk-wrap .thumbs-toolbar{margin:0 84px 12px 0}
+#mc-rail{position:absolute;top:0;right:0;display:none;flex-direction:column;align-items:center;gap:10px;z-index:9}
+#mc-add{position:relative;width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);background:var(--brand);color:#fff;font-size:2rem;line-height:1;display:grid;place-items:center;box-shadow:4px 4px 0 rgba(16,22,19,.85);padding:0}
+#mc-add:hover{background:var(--brand-dark)}
+#mc-count{position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;border-radius:12px;background:var(--yellow);color:#101613;border:2px solid var(--ink);font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:700;display:grid;place-items:center;padding:0 6px;line-height:1}
+#mc-sort{width:48px;height:48px;border-radius:50%;background:var(--surface);border:2px solid var(--ink);color:var(--ink);font-family:"Archivo",sans-serif;font-weight:800;font-size:.78rem;display:grid;place-items:center;box-shadow:3px 3px 0 rgba(16,22,19,.85);padding:0}
+#mc-sort:hover{background:var(--yellow)}
+#filelist{display:none}
+#filelist.mc-desk{display:flex;flex-direction:row;flex-wrap:wrap;gap:18px;align-items:flex-start;background:#E8EAE4;border:1.5px solid var(--line);border-radius:8px;padding:24px 92px 24px 24px;min-height:296px}
+@media (prefers-color-scheme:dark){#filelist.mc-desk{background:#141816}}
+:root[data-theme="dark"] #filelist.mc-desk{background:#141816}
+:root[data-theme="light"] #filelist.mc-desk{background:#E8EAE4}
+#mc-desk-wrap.mc-dragover #filelist.mc-desk{outline:2.5px dashed var(--accent);outline-offset:-3px}
+#filelist .mcard{position:relative;flex:none;width:200px;height:258px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;box-shadow:0 2px 8px rgba(16,22,19,.10);display:flex;flex-direction:column;align-items:center;padding:16px 12px 32px;cursor:pointer;user-select:none;-webkit-user-select:none}
+#filelist .mcard:hover{box-shadow:0 8px 20px rgba(16,22,19,.16)}
+#filelist .mcard.mc-sel{border-color:var(--ink);box-shadow:0 8px 20px rgba(16,22,19,.18)}
+#filelist .mcard:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#filelist .mcard .fi-thumb-wrap.mc-thumb{width:128px;height:172px;min-height:0;flex:none;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:3px;overflow:hidden;cursor:pointer}
+#filelist .mcard .fi-thumb{width:128px;height:172px;max-width:none;max-height:none;object-fit:contain;display:block;background:#fff}
+#filelist .mcard .fi-thumb-wrap .fi-ic{width:72px;height:96px;border-radius:6px;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.02rem;letter-spacing:.05em;box-shadow:0 4px 10px rgba(16,22,19,.25)}
+#filelist .mcard .mc-name{margin-top:11px;font-size:.82rem;font-weight:500;color:var(--ink-3);text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+#filelist .mcard .fi-lock,#filelist .mcard .fi-err{font-size:.74rem;color:var(--ink-3);margin-top:3px}
+#filelist .mc-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(3px);background:#101613;color:#F2F3EE;font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;padding:6px 11px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:7;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+#filelist .mc-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#101613}
+#filelist .mcard:hover .mc-tip,#filelist .mcard:focus-within .mc-tip{opacity:1;transform:translateX(-50%) translateY(0)}
+#filelist .mc-actions{position:absolute;top:8px;right:8px;display:flex;gap:6px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}
+#filelist .mcard:hover .mc-actions,#filelist .mcard:focus-within .mc-actions,#filelist .mcard.mc-sel .mc-actions{opacity:1;pointer-events:auto}
+#filelist .mc-btn{width:34px;height:34px;min-height:34px;border-radius:50%;background:#fff;border:1.5px solid #C9CFC4;color:#33393A;display:grid;place-items:center;box-shadow:0 2px 6px rgba(16,22,19,.18);padding:0}
+#filelist .mc-btn:hover{border-color:var(--brand);color:var(--brand)}
+#filelist .mc-rot{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--bg);font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:700;border-radius:3px;padding:3px 7px;z-index:4}
+#filelist .mc-arrows{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+#filelist .mc-arrow{width:32px;height:24px;min-height:24px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-3);display:grid;place-items:center;padding:0;font-size:.85rem;line-height:1;opacity:.75}
+#filelist .mc-arrow:hover{opacity:1;color:var(--brand);border-color:var(--brand)}
+#filelist .mc-ph{flex:none;width:200px;height:258px;border:2.5px dashed var(--brand);border-radius:8px;background:var(--brand-soft)}
+#filelist.sz-medium .mcard{width:156px;height:212px;padding:12px 10px 30px}
+#filelist.sz-medium .mcard .fi-thumb-wrap.mc-thumb{width:98px;height:134px}
+#filelist.sz-medium .mcard .fi-thumb{width:98px;height:134px;max-width:none;max-height:none}
+#filelist.sz-medium .mcard .fi-thumb-wrap .fi-ic{width:56px;height:76px;font-size:.9rem}
+#filelist.sz-medium .mc-ph{width:156px;height:212px}
+#filelist.sz-medium .mc-name{font-size:.78rem}
+#filelist.sz-small .mcard{width:120px;height:172px;padding:10px 8px 28px}
+#filelist.sz-small .mcard .fi-thumb-wrap.mc-thumb{width:74px;height:102px}
+#filelist.sz-small .mcard .fi-thumb{width:74px;height:102px;max-width:none;max-height:none}
+#filelist.sz-small .mcard .fi-thumb-wrap .fi-ic{width:44px;height:60px;font-size:.78rem}
+#filelist.sz-small .mc-ph{width:120px;height:172px}
+#filelist.sz-small .mc-name{font-size:.72rem;margin-top:8px}
+#filelist.sz-small .mc-btn{width:30px;height:30px;min-height:30px}
+@media (max-width:640px){
+  #filelist.mc-desk{padding:18px 76px 18px 16px;gap:12px;min-height:0}
+  #mc-info{margin-right:76px}
+  #mc-desk-wrap .thumbs-toolbar{margin-right:76px}
+  #mc-add{width:50px;height:50px}
+  #mc-sort{width:44px;height:44px}
+}
+@media (pointer:coarse){
+  #filelist .mc-btn{width:40px;height:40px;min-height:40px}
+  #filelist .mc-arrow{width:40px;height:32px;min-height:32px}
+  #filelist.sz-small .mc-btn{width:36px;height:36px;min-height:36px}
+}
+</style>
 </head>
 <body class="lv-p0 lv-side1 lv-bh1 lv-bp2 lv-w2 lv-bi0 lv-aw0 lv-g2">
 <header class="site">
@@ -2633,11 +2703,11 @@ var CAT_I18N = {
   it: ["Tutte", "Organizza", "Converti", "Modifica", "Ottimizza", "Sicurezza"]
 };
 var UI_I18N = {
-  en: { nav_tools:"Tools", nav_how:"How it works", nav_guides:"Guides", nav_faq:"FAQ", nav_know:"Knowledge center", nav_about:"About", badge:"Free · no sign-up", tools_h:"PDF Tools", tools_p:"Pick a tool to get started. Nothing to install.", search_ph:"Search a tool… e.g. merge, compress", how_h:"How it works", priv_h:"Your files never leave this device", faq_h:"Frequently asked questions", guides_h:"Learn how to work with PDFs", detail_h:"Each tool, explained", know_h:"Articles about digital documents", cmp_h:"Pronto PDF, common converters and installed software", gloss_h:"PDF terms explained in plain language", back:"← All tools", tips_h:"Good to know", others_h:"Other tools", recent_h:"Recent in this session", recent_p:"The last files you processed appear here — only in this tab, while the page is open. Nothing is saved on the device or sent to servers.", result_h:"Done! Your file is ready", pick:"Select files", dz_title:"Drag your files here", dz_none:"No file needed", foot_tools:"Popular tools", foot_site:"The site", foot_guides:"Guides in separate pages", foot_legal:"Legal", rights:"© 2026 Pronto PDF — prontopdf.com.br. All rights reserved.", made:"Made to work on any device, right in the browser.", preview:"Preview", download:"Download file", share:"Share / save", again:"Process another file", process_generic:"Process" },
-  es: { nav_tools:"Herramientas", nav_how:"Cómo funciona", nav_guides:"Guías", nav_faq:"Preguntas frecuentes", nav_know:"Centro de conocimiento", nav_about:"Acerca de", badge:"Gratis · sin registro", tools_h:"Herramientas PDF", tools_p:"Elige una herramienta para empezar. No hay nada que instalar.", search_ph:"Buscar herramienta… ej.: unir, comprimir", how_h:"Cómo funciona", priv_h:"Tus archivos no salen de este dispositivo", faq_h:"Preguntas frecuentes", guides_h:"Aprende a trabajar con PDF", detail_h:"Cada herramienta, explicada", know_h:"Artículos sobre documentos digitales", cmp_h:"Pronto PDF, conversores comunes y programas instalados", gloss_h:"Términos de PDF explicados sin tecnicismos", back:"← Todas las herramientas", tips_h:"Bueno saber", others_h:"Otras herramientas", recent_h:"Recientes en esta sesión", recent_p:"Los últimos archivos que procesaste aparecen aquí — solo en esta pestaña, mientras la página está abierta. Nada se guarda en el dispositivo ni se envía a servidores.", result_h:"¡Listo! Tu archivo está generado", pick:"Seleccionar archivos", dz_title:"Arrastra tus archivos aquí", dz_none:"No se necesita archivo", foot_tools:"Herramientas populares", foot_site:"El sitio", foot_guides:"Guías en páginas separadas", foot_legal:"Legal", rights:"© 2026 Pronto PDF — prontopdf.com.br. Todos los derechos reservados.", made:"Hecho para funcionar en cualquier dispositivo, directo en el navegador.", preview:"Vista previa", download:"Descargar archivo", share:"Compartir / guardar", again:"Procesar otro archivo", process_generic:"Procesar" },
-  fr: { nav_tools:"Outils", nav_how:"Comment ça marche", nav_guides:"Guides", nav_faq:"Questions fréquentes", nav_know:"Centre de connaissances", nav_about:"À propos", badge:"Gratuit · sans inscription", tools_h:"Outils PDF", tools_p:"Choisissez un outil pour commencer. Rien à installer.", search_ph:"Rechercher un outil… ex. : fusionner, compresser", how_h:"Comment ça marche", priv_h:"Vos fichiers ne quittent jamais cet appareil", faq_h:"Questions fréquentes", guides_h:"Apprenez à travailler avec les PDF", detail_h:"Chaque outil, expliqué", know_h:"Articles sur les documents numériques", cmp_h:"Pronto PDF, convertisseurs courants et logiciels installés", gloss_h:"Les termes PDF expliqués simplement", back:"← Tous les outils", tips_h:"Bon à savoir", others_h:"Autres outils", recent_h:"Récents dans cette session", recent_p:"Les derniers fichiers traités apparaissent ici — uniquement dans cet onglet, tant que la page est ouverte. Rien n'est enregistré sur l'appareil ni envoyé à des serveurs.", result_h:"Prêt ! Votre fichier est généré", pick:"Sélectionner des fichiers", dz_title:"Glissez vos fichiers ici", dz_none:"Aucun fichier nécessaire", foot_tools:"Outils populaires", foot_site:"Le site", foot_guides:"Guides en pages séparées", foot_legal:"Légal", rights:"© 2026 Pronto PDF — prontopdf.com.br. Tous droits réservés.", made:"Conçu pour fonctionner sur tout appareil, directement dans le navigateur.", preview:"Aperçu", download:"Télécharger le fichier", share:"Partager / enregistrer", again:"Traiter un autre fichier", process_generic:"Traiter" },
-  de: { nav_tools:"Werkzeuge", nav_how:"So funktioniert es", nav_guides:"Anleitungen", nav_faq:"Häufige Fragen", nav_know:"Wissenszentrum", nav_about:"Über uns", badge:"Kostenlos · ohne Anmeldung", tools_h:"PDF-Werkzeuge", tools_p:"Wählen Sie ein Werkzeug, um zu starten. Nichts zu installieren.", search_ph:"Werkzeug suchen… z. B. zusammenfügen, komprimieren", how_h:"So funktioniert es", priv_h:"Ihre Dateien verlassen dieses Gerät nicht", faq_h:"Häufige Fragen", guides_h:"Lernen Sie, mit PDFs zu arbeiten", detail_h:"Jedes Werkzeug erklärt", know_h:"Artikel über digitale Dokumente", cmp_h:"Pronto PDF, übliche Konverter und installierte Programme", gloss_h:"PDF-Begriffe verständlich erklärt", back:"← Alle Werkzeuge", tips_h:"Gut zu wissen", others_h:"Andere Werkzeuge", recent_h:"Zuletzt in dieser Sitzung", recent_p:"Die zuletzt verarbeiteten Dateien erscheinen hier — nur in diesem Tab, solange die Seite geöffnet ist. Nichts wird auf dem Gerät gespeichert oder an Server gesendet.", result_h:"Fertig! Ihre Datei ist erstellt", pick:"Dateien auswählen", dz_title:"Dateien hierher ziehen", dz_none:"Keine Datei nötig", foot_tools:"Beliebte Werkzeuge", foot_site:"Die Website", foot_guides:"Anleitungen auf eigenen Seiten", foot_legal:"Rechtliches", rights:"© 2026 Pronto PDF — prontopdf.com.br. Alle Rechte vorbehalten.", made:"Für jedes Gerät gemacht, direkt im Browser.", preview:"Vorschau", download:"Datei herunterladen", share:"Teilen / speichern", again:"Andere Datei verarbeiten", process_generic:"Verarbeiten" },
-  it: { nav_tools:"Strumenti", nav_how:"Come funziona", nav_guides:"Guide", nav_faq:"Domande frequenti", nav_know:"Centro di conoscenza", nav_about:"Chi siamo", badge:"Gratis · senza registrazione", tools_h:"Strumenti PDF", tools_p:"Scegli uno strumento per iniziare. Niente da installare.", search_ph:"Cerca strumento… es.: unisci, comprimi", how_h:"Come funziona", priv_h:"I tuoi file non lasciano mai questo dispositivo", faq_h:"Domande frequenti", guides_h:"Impara a lavorare con i PDF", detail_h:"Ogni strumento, spiegato", know_h:"Articoli sui documenti digitali", cmp_h:"Pronto PDF, convertitori comuni e programmi installati", gloss_h:"Termini PDF spiegati in modo semplice", back:"← Tutti gli strumenti", tips_h:"Utile sapere", others_h:"Altri strumenti", recent_h:"Recenti in questa sessione", recent_p:"Gli ultimi file elaborati compaiono qui — solo in questa scheda, finché la pagina è aperta. Niente viene salvato sul dispositivo né inviato a server.", result_h:"Pronto! Il tuo file è stato generato", pick:"Seleziona file", dz_title:"Trascina qui i tuoi file", dz_none:"Nessun file necessario", foot_tools:"Strumenti popolari", foot_site:"Il sito", foot_guides:"Guide in pagine separate", foot_legal:"Legale", rights:"© 2026 Pronto PDF — prontopdf.com.br. Tutti i diritti riservati.", made:"Fatto per funzionare su qualsiasi dispositivo, direttamente nel browser.", preview:"Anteprima", download:"Scarica file", share:"Condividi / salva", again:"Elabora un altro file", process_generic:"Elabora" }
+  en: { nav_tools:"Tools", nav_how:"How it works", nav_guides:"Guides", nav_faq:"FAQ", nav_know:"Knowledge center", nav_about:"About", badge:"Free · no sign-up", tools_h:"PDF Tools", tools_p:"Pick a tool to get started. Nothing to install.", search_ph:"Search a tool… e.g. merge, compress", how_h:"How it works", priv_h:"Your files never leave this device", faq_h:"Frequently asked questions", guides_h:"Learn how to work with PDFs", detail_h:"Each tool, explained", know_h:"Articles about digital documents", cmp_h:"Pronto PDF, common converters and installed software", gloss_h:"PDF terms explained in plain language", back:"← All tools", tips_h:"Good to know", others_h:"Other tools", recent_h:"Recent in this session", recent_p:"The last files you processed appear here — only in this tab, while the page is open. Nothing is saved on the device or sent to servers.", result_h:"Done! Your file is ready", pick:"Select files", dz_title:"Drag your files here", dz_none:"No file needed", foot_tools:"Popular tools", foot_site:"The site", foot_guides:"Guides in separate pages", foot_legal:"Legal", rights:"© 2026 Pronto PDF — prontopdf.com.br. All rights reserved.", made:"Made to work on any device, right in the browser.", preview:"Preview", download:"Download file", share:"Share / save", again:"Process another file", process_generic:"Process", drag_hint:"To change the order of your PDFs, drag and drop the files as you want." },
+  es: { nav_tools:"Herramientas", nav_how:"Cómo funciona", nav_guides:"Guías", nav_faq:"Preguntas frecuentes", nav_know:"Centro de conocimiento", nav_about:"Acerca de", badge:"Gratis · sin registro", tools_h:"Herramientas PDF", tools_p:"Elige una herramienta para empezar. No hay nada que instalar.", search_ph:"Buscar herramienta… ej.: unir, comprimir", how_h:"Cómo funciona", priv_h:"Tus archivos no salen de este dispositivo", faq_h:"Preguntas frecuentes", guides_h:"Aprende a trabajar con PDF", detail_h:"Cada herramienta, explicada", know_h:"Artículos sobre documentos digitales", cmp_h:"Pronto PDF, conversores comunes y programas instalados", gloss_h:"Términos de PDF explicados sin tecnicismos", back:"← Todas las herramientas", tips_h:"Bueno saber", others_h:"Otras herramientas", recent_h:"Recientes en esta sesión", recent_p:"Los últimos archivos que procesaste aparecen aquí — solo en esta pestaña, mientras la página está abierta. Nada se guarda en el dispositivo ni se envía a servidores.", result_h:"¡Listo! Tu archivo está generado", pick:"Seleccionar archivos", dz_title:"Arrastra tus archivos aquí", dz_none:"No se necesita archivo", foot_tools:"Herramientas populares", foot_site:"El sitio", foot_guides:"Guías en páginas separadas", foot_legal:"Legal", rights:"© 2026 Pronto PDF — prontopdf.com.br. Todos los derechos reservados.", made:"Hecho para funcionar en cualquier dispositivo, directo en el navegador.", preview:"Vista previa", download:"Descargar archivo", share:"Compartir / guardar", again:"Procesar otro archivo", process_generic:"Procesar", drag_hint:"Para cambiar el orden de tus PDF, arrastra y suelta los archivos como quieras." },
+  fr: { nav_tools:"Outils", nav_how:"Comment ça marche", nav_guides:"Guides", nav_faq:"Questions fréquentes", nav_know:"Centre de connaissances", nav_about:"À propos", badge:"Gratuit · sans inscription", tools_h:"Outils PDF", tools_p:"Choisissez un outil pour commencer. Rien à installer.", search_ph:"Rechercher un outil… ex. : fusionner, compresser", how_h:"Comment ça marche", priv_h:"Vos fichiers ne quittent jamais cet appareil", faq_h:"Questions fréquentes", guides_h:"Apprenez à travailler avec les PDF", detail_h:"Chaque outil, expliqué", know_h:"Articles sur les documents numériques", cmp_h:"Pronto PDF, convertisseurs courants et logiciels installés", gloss_h:"Les termes PDF expliqués simplement", back:"← Tous les outils", tips_h:"Bon à savoir", others_h:"Autres outils", recent_h:"Récents dans cette session", recent_p:"Les derniers fichiers traités apparaissent ici — uniquement dans cet onglet, tant que la page est ouverte. Rien n'est enregistré sur l'appareil ni envoyé à des serveurs.", result_h:"Prêt ! Votre fichier est généré", pick:"Sélectionner des fichiers", dz_title:"Glissez vos fichiers ici", dz_none:"Aucun fichier nécessaire", foot_tools:"Outils populaires", foot_site:"Le site", foot_guides:"Guides en pages séparées", foot_legal:"Légal", rights:"© 2026 Pronto PDF — prontopdf.com.br. Tous droits réservés.", made:"Conçu pour fonctionner sur tout appareil, directement dans le navigateur.", preview:"Aperçu", download:"Télécharger le fichier", share:"Partager / enregistrer", again:"Traiter un autre fichier", process_generic:"Traiter", drag_hint:"Pour changer l'ordre de vos PDF, faites glisser les fichiers et déposez-les où vous voulez." },
+  de: { nav_tools:"Werkzeuge", nav_how:"So funktioniert es", nav_guides:"Anleitungen", nav_faq:"Häufige Fragen", nav_know:"Wissenszentrum", nav_about:"Über uns", badge:"Kostenlos · ohne Anmeldung", tools_h:"PDF-Werkzeuge", tools_p:"Wählen Sie ein Werkzeug, um zu starten. Nichts zu installieren.", search_ph:"Werkzeug suchen… z. B. zusammenfügen, komprimieren", how_h:"So funktioniert es", priv_h:"Ihre Dateien verlassen dieses Gerät nicht", faq_h:"Häufige Fragen", guides_h:"Lernen Sie, mit PDFs zu arbeiten", detail_h:"Jedes Werkzeug erklärt", know_h:"Artikel über digitale Dokumente", cmp_h:"Pronto PDF, übliche Konverter und installierte Programme", gloss_h:"PDF-Begriffe verständlich erklärt", back:"← Alle Werkzeuge", tips_h:"Gut zu wissen", others_h:"Andere Werkzeuge", recent_h:"Zuletzt in dieser Sitzung", recent_p:"Die zuletzt verarbeiteten Dateien erscheinen hier — nur in diesem Tab, solange die Seite geöffnet ist. Nichts wird auf dem Gerät gespeichert oder an Server gesendet.", result_h:"Fertig! Ihre Datei ist erstellt", pick:"Dateien auswählen", dz_title:"Dateien hierher ziehen", dz_none:"Keine Datei nötig", foot_tools:"Beliebte Werkzeuge", foot_site:"Die Website", foot_guides:"Anleitungen auf eigenen Seiten", foot_legal:"Rechtliches", rights:"© 2026 Pronto PDF — prontopdf.com.br. Alle Rechte vorbehalten.", made:"Für jedes Gerät gemacht, direkt im Browser.", preview:"Vorschau", download:"Datei herunterladen", share:"Teilen / speichern", again:"Andere Datei verarbeiten", process_generic:"Verarbeiten", drag_hint:"Um die Reihenfolge Ihrer PDFs zu ändern, ziehen Sie die Dateien einfach an die gewünschte Position." },
+  it: { nav_tools:"Strumenti", nav_how:"Come funziona", nav_guides:"Guide", nav_faq:"Domande frequenti", nav_know:"Centro di conoscenza", nav_about:"Chi siamo", badge:"Gratis · senza registrazione", tools_h:"Strumenti PDF", tools_p:"Scegli uno strumento per iniziare. Niente da installare.", search_ph:"Cerca strumento… es.: unisci, comprimi", how_h:"Come funziona", priv_h:"I tuoi file non lasciano mai questo dispositivo", faq_h:"Domande frequenti", guides_h:"Impara a lavorare con i PDF", detail_h:"Ogni strumento, spiegato", know_h:"Articoli sui documenti digitali", cmp_h:"Pronto PDF, convertitori comuni e programmi installati", gloss_h:"Termini PDF spiegati in modo semplice", back:"← Tutti gli strumenti", tips_h:"Utile sapere", others_h:"Altri strumenti", recent_h:"Recenti in questa sessione", recent_p:"Gli ultimi file elaborati compaiono qui — solo in questa scheda, finché la pagina è aperta. Niente viene salvato sul dispositivo né inviato a server.", result_h:"Pronto! Il tuo file è stato generato", pick:"Seleziona file", dz_title:"Trascina qui i tuoi file", dz_none:"Nessun file necessario", foot_tools:"Strumenti popolari", foot_site:"Il sito", foot_guides:"Guide in pagine separate", foot_legal:"Legale", rights:"© 2026 Pronto PDF — prontopdf.com.br. Tutti i diritti riservati.", made:"Fatto per funzionare su qualsiasi dispositivo, direttamente nel browser.", preview:"Anteprima", download:"Scarica file", share:"Condividi / salva", again:"Elabora un altro file", process_generic:"Elabora", drag_hint:"Per cambiare l'ordine dei tuoi PDF, trascina e rilascia i file come preferisci." }
 };
 var TOOLS_I18N = {
   en: { merge:["Merge PDF","Combine several PDFs into a single file, in the order you choose.","Merge PDFs"], split:["Split PDF","Extract a page range or separate each page into its own PDF.","Split PDF"], organize:["Remove pages","See the thumbnails and remove the pages you don't want to keep.","Generate PDF without the marked pages"], compress:["Compress PDF","Reduce the PDF size for email or WhatsApp — including to a target size you choose.","Compress PDF"], pdf2img:["PDF to image","Turn each PDF page into a high-quality JPG or PNG image.","Convert pages to images"], img2pdf:["Image to PDF","Convert JPG or PNG photos and images into a single PDF.","Create PDF from images"], extract:["Extract text from PDF","Copy the text of PDFs with a text layer into a .txt file.","Extract text"], create:["Text to PDF","Type or paste text and generate a formatted PDF instantly.","Generate PDF from text"], rotate:["Rotate PDF","Rotate all pages by 90°, 180° or 270° and save the result.","Rotate and save PDF"], pagenum:["Page numbers","Add automatic numbering to every page of the PDF.","Add numbers"], watermark:["Watermark","Stamp a text such as “CONFIDENTIAL” on every page.","Apply watermark"], info:["PDF information","See pages, size, title, author and dates of the document.","Analyze PDF"], pdf2word:["PDF to Word","Convert the PDF into an editable Word document (.docx), with text organized by page.","Convert to Word"], word2pdf:["Word to PDF","Convert Word documents (.docx) into a formatted A4 PDF.","Convert to PDF"], protect:["Protect PDF with password","Encrypt the PDF with a password (AES-256) and control printing and copying.","Protect with password"], unlock:["Unlock PDF","Remove the password from your own PDF by entering the current password.","Remove password"], sign:["Sign PDF","Draw your signature or type your name and place it on the document, with a live preview.","Apply signature"], pdf2xlsx:["PDF to Excel","Extract the PDF tables into an Excel spreadsheet (.xlsx), one sheet per page.","Convert to Excel"], ocr:["OCR — scanned PDF to text","Recognize the text of scanned PDFs (page photos) and generate text or a searchable PDF.","Recognize text (OCR)"] },
@@ -2657,7 +2727,8 @@ var I18N_RULES = [
   [".side .panel h3", ["tips_h","others_h","recent_h"]],
   ["#recentes h3", ["recent_h"]], ["#recentes p", ["recent_p"]],
   ["#result h3", ["result_h"]], ["#btn-download", ["download"]], ["#btn-share", ["share"]], ["#btn-again", ["again"]], ["#btn-preview", ["preview"]],
-  [".foot-grid h4", ["foot_tools","foot_site","foot_guides","foot_legal"]]
+  [".foot-grid h4", ["foot_tools","foot_site","foot_guides","foot_legal"]],
+  ["#mc-info span", ["drag_hint"]]
 ];
 var i18nOriginals = [];
 var currentLang = "pt";
@@ -2735,6 +2806,262 @@ document.addEventListener("DOMContentLoaded", function(){
   }
 });
 </script>
+<script>
+/* ================= GRADE DE CARTÕES DOS ARQUIVOS (padrão do Juntar PDF) =================
+   A lista vertical vira uma grade de cartões sobre uma área de trabalho
+   cinza-clara: cada cartão mostra a miniatura real da 1ª página e só o
+   nome do arquivo; tamanho e páginas aparecem num balão ao passar o
+   mouse. Botões circulares no canto do cartão: lupa (amplia no modal de
+   prévia que já existe), girar (90° por clique, aplicado no PDF gerado —
+   só nas ferramentas cuja saída é PDF montado dos arquivos) e X
+   (remover). Clicar no cartão só seleciona (borda mais escura).
+   Arrastar mostra um espaço tracejado na cor da marca no destino.
+   Botão “+” com selo de quantidade e botão A↓Z no canto da área.
+   Reaproveita o cache de miniaturas (__ppThumb*) e o modal de prévia. */
+var MC_ICON_ZOOM = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>';
+var MC_ICON_ROT = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-2.6-6.4M21 3v6h-6"/></svg>';
+var MC_ICON_X = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+var MC_HAS_ROTATE = false;
+var __ppRotMap = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
+var __ppRotList = [];
+function __ppRotGet(f){
+  if (__ppRotMap) return __ppRotMap.get(f) || 0;
+  for (var i = 0; i < __ppRotList.length; i++) if (__ppRotList[i].f === f) return __ppRotList[i].r;
+  return 0;
+}
+function __ppRotSet(f, r){
+  if (__ppRotMap) { __ppRotMap.set(f, r); return; }
+  for (var i = 0; i < __ppRotList.length; i++) if (__ppRotList[i].f === f) { __ppRotList[i].r = r; return; }
+  __ppRotList.push({ f: f, r: r });
+}
+var mcSelIdx = -1;
+var mcDrag = null;
+var mcDeskWrap = null, mcRail = null, mcCount = null, mcSortBtn = null, mcInfo = null;
+
+function mcCleanupDrag(){
+  if (!mcDrag) return;
+  if (mcDrag.ph && mcDrag.ph.parentNode) mcDrag.ph.parentNode.removeChild(mcDrag.ph);
+  if (mcDrag.card && mcDrag.card.parentNode) { mcDrag.card.style.display = ""; mcDrag.card.classList.remove("mc-dragging"); }
+  mcDrag = null;
+}
+function mcCardSync(){
+  document.querySelectorAll("#filelist .mcard").forEach(function(row){
+    var idx = parseInt(row.getAttribute("data-idx"), 10);
+    if (isNaN(idx)) return;
+    var f = state.files[idx]; if (!f) return;
+    var e = __ppThumbGet(f);
+    var tip = row.querySelector(".mc-tip");
+    if (tip) tip.textContent = (e && e.pages) ? (fmtSize(f.size) + " - " + e.pages + (e.pages === 1 ? " página" : " páginas")) : fmtSize(f.size);
+    var rot = __ppRotGet(f);
+    var img = row.querySelector(".fi-thumb");
+    if (img) img.style.transform = rot ? ("rotate(" + rot + "deg)" + (rot % 180 !== 0 ? " scale(.71)" : "")) : "";
+    var chip = row.querySelector(".mc-rot");
+    if (chip) { chip.style.display = rot ? "" : "none"; chip.textContent = "↻ " + rot + "°"; }
+  });
+}
+var _ppThumbRefreshMc = __ppThumbRefresh;
+__ppThumbRefresh = function(){ _ppThumbRefreshMc(); mcCardSync(); };
+
+var _mcPrevRenderFiles = renderFiles;
+renderFiles = function(){
+  if (state.tool && state.tool.id === "create") { _mcPrevRenderFiles(); return; }
+  var wrap = $("#filelist"); if (!wrap) return;
+  wrap.innerHTML = "";
+  var multi = state.files.length > 1;
+  state.files.forEach(function(f, i){
+    var ext = (f.name.split(".").pop() || "").toUpperCase().slice(0, 4) || "PDF";
+    var prev = __ppIsPreviewable(f);
+    var card = document.createElement("div");
+    card.className = "fileitem mcard" + (i === mcSelIdx ? " mc-sel" : "");
+    card.setAttribute("data-idx", String(i));
+    card.setAttribute("draggable", "true");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", "Arquivo " + (i + 1) + " de " + state.files.length + ": " + f.name + ". Clique para selecionar; arraste para reordenar.");
+    card.innerHTML =
+      '<span class="mc-tip" aria-hidden="true"></span>' +
+      '<span class="mc-rot" style="display:none"></span>' +
+      '<span class="mc-actions">' +
+        (prev ? '<button type="button" class="mc-btn mc-zoom" title="Ampliar (Zoom)" aria-label="Ampliar a primeira página de ' + escapeHtml(f.name) + '">' + MC_ICON_ZOOM + '</button>' : '') +
+        (MC_HAS_ROTATE ? '<button type="button" class="mc-btn mc-rotate" title="Girar as páginas deste arquivo em 90°" aria-label="Girar ' + escapeHtml(f.name) + ' em 90 graus">' + MC_ICON_ROT + '</button>' : '') +
+        '<button type="button" class="mc-btn mc-remove" title="Remover arquivo" aria-label="Remover ' + escapeHtml(f.name) + '">' + MC_ICON_X + '</button>' +
+      '</span>' +
+      '<span class="fi-thumb-wrap mc-thumb"><span class="fi-ic">' + escapeHtml(ext) + '</span><img class="fi-thumb" alt="" draggable="false" style="display:none"></span>' +
+      '<span class="mc-name" title="' + escapeHtml(f.name) + '">' + escapeHtml(f.name) + '</span>' +
+      '<span class="fi-lock" style="display:none">🔒 Protegido por senha</span>' +
+      '<span class="fi-err" style="display:none">sem prévia</span>';
+    if (multi) {
+      var arrows = document.createElement("span");
+      arrows.className = "mc-arrows";
+      arrows.innerHTML =
+        '<button type="button" class="mc-arrow mc-up" title="Mover para trás" aria-label="Mover ' + escapeHtml(f.name) + ' para trás">←</button>' +
+        '<button type="button" class="mc-arrow mc-dn" title="Mover para frente" aria-label="Mover ' + escapeHtml(f.name) + ' para frente">→</button>';
+      arrows.querySelector(".mc-up").addEventListener("click", function(ev){
+        ev.stopPropagation();
+        var ix = state.files.indexOf(f);
+        if (ix > 0) { var t1 = state.files[ix - 1]; state.files[ix - 1] = state.files[ix]; state.files[ix] = t1; mcSelIdx = ix - 1; renderFiles(); }
+      });
+      arrows.querySelector(".mc-dn").addEventListener("click", function(ev){
+        ev.stopPropagation();
+        var ix = state.files.indexOf(f);
+        if (ix !== -1 && ix < state.files.length - 1) { var t2 = state.files[ix + 1]; state.files[ix + 1] = state.files[ix]; state.files[ix] = t2; mcSelIdx = ix + 1; renderFiles(); }
+      });
+      card.appendChild(arrows);
+    }
+    var zb = card.querySelector(".mc-zoom");
+    if (zb) zb.addEventListener("click", function(ev){ ev.stopPropagation(); __ppOpenInputPreview(f); });
+    var rb = card.querySelector(".mc-rotate");
+    if (rb) rb.addEventListener("click", function(ev){ ev.stopPropagation(); __ppRotSet(f, (__ppRotGet(f) + 90) % 360); mcCardSync(); resetResult(); });
+    card.querySelector(".mc-remove").addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var ix = state.files.indexOf(f);
+      if (ix !== -1) state.files.splice(ix, 1);
+      if (mcSelIdx === ix) mcSelIdx = -1; else if (mcSelIdx > ix) mcSelIdx--;
+      renderFiles(); resetResult();
+      if (!state.files.length) { var th = $("#thumbs"); if (th) th.classList.remove("show"); }
+    });
+    card.addEventListener("click", function(){
+      mcSelIdx = state.files.indexOf(f);
+      wrap.querySelectorAll(".mcard").forEach(function(c){ c.classList.remove("mc-sel"); });
+      card.classList.add("mc-sel");
+    });
+    card.addEventListener("keydown", function(ev){
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); card.click(); }
+    });
+    card.addEventListener("dragstart", function(e){
+      mcDrag = { from: state.files.indexOf(f), card: card, ph: document.createElement("div"), dropped: false };
+      mcDrag.ph.className = "mc-ph"; mcDrag.ph.setAttribute("aria-hidden", "true");
+      try { e.dataTransfer.setData("text/plain", String(mcDrag.from)); } catch (err) {}
+      try { e.dataTransfer.effectAllowed = "move"; } catch (err) {}
+      card.classList.add("mc-dragging");
+      setTimeout(function(){
+        if (!mcDrag || mcDrag.card !== card || !card.parentNode) return;
+        card.parentNode.insertBefore(mcDrag.ph, card);
+        card.style.display = "none";
+      }, 0);
+    });
+    card.addEventListener("dragend", function(){
+      if (!mcDrag) return;
+      var wasDropped = mcDrag.dropped;
+      mcCleanupDrag();
+      if (!wasDropped) renderFiles();
+    });
+    wrap.appendChild(card);
+    if (prev && !__ppThumbGet(f)) __ppThumbSet(f, { status: "pending", pages: 0, dataUrl: "" });
+  });
+  var has = state.files.length > 0;
+  wrap.classList.toggle("mc-desk", has);
+  var dz = $("#dropzone"); if (dz) dz.style.display = has ? "none" : "";
+  $("#options").classList.toggle("show", !!has);
+  $("#actions").classList.toggle("show", !!has);
+  (function(){
+    if (!state.tool || state.tool.id === "organize") return;
+    var tb = document.querySelector("#thumbs .thumbs-toolbar") || document.getElementById("pp-file-toolbar");
+    if (!tb) return;
+    if (wrap.querySelector(".fi-thumb-wrap")) {
+      if (!tb.getAttribute("data-pp-moved")) { tb.setAttribute("data-pp-moved", "1"); tb.id = "pp-file-toolbar"; wrap.parentNode.insertBefore(tb, wrap); }
+      tb.style.display = "";
+    } else { tb.style.display = "none"; }
+  })();
+  if (mcRail) mcRail.style.display = has ? "flex" : "none";
+  if (mcCount) mcCount.textContent = String(state.files.length);
+  if (mcSortBtn) mcSortBtn.style.display = multi ? "" : "none";
+  if (mcInfo) mcInfo.style.display = multi ? "flex" : "none";
+  __ppThumbRefresh();
+  __ppThumbQueue();
+};
+
+/* Área de trabalho: trilho com “+” (selo de quantidade) e A↓Z, caixa de
+   informação e destino de arrastar — montados uma única vez. */
+(function mcBuildChrome(){
+  var fl = document.getElementById("filelist");
+  if (!fl || !fl.parentNode) return;
+  mcDeskWrap = document.createElement("div");
+  mcDeskWrap.id = "mc-desk-wrap";
+  fl.parentNode.insertBefore(mcDeskWrap, fl);
+  mcDeskWrap.appendChild(fl);
+  mcInfo = document.createElement("div");
+  mcInfo.id = "mc-info";
+  mcInfo.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><span>Para mudar a ordem dos seus PDFs, arraste e solte os arquivos como quiser.</span>';
+  mcDeskWrap.insertBefore(mcInfo, fl);
+  mcRail = document.createElement("div");
+  mcRail.id = "mc-rail";
+  var add = document.createElement("button");
+  add.type = "button"; add.id = "mc-add";
+  add.title = "Adicionar mais arquivos";
+  add.setAttribute("aria-label", "Adicionar mais arquivos");
+  add.innerHTML = '<span aria-hidden="true">+</span>';
+  mcCount = document.createElement("span");
+  mcCount.id = "mc-count"; mcCount.textContent = "0";
+  add.appendChild(mcCount);
+  add.addEventListener("click", function(){ var inp = document.getElementById("file-input"); if (inp) inp.click(); });
+  mcSortBtn = document.createElement("button");
+  mcSortBtn.type = "button"; mcSortBtn.id = "mc-sort";
+  mcSortBtn.title = "Ordenar por nome (A–Z)";
+  mcSortBtn.setAttribute("aria-label", "Ordenar arquivos por nome, de A a Z");
+  mcSortBtn.textContent = "A↓Z";
+  mcSortBtn.addEventListener("click", function(){
+    state.files.sort(function(a, b){ return a.name.localeCompare(b.name, "pt-BR"); });
+    mcSelIdx = -1; renderFiles(); resetResult();
+  });
+  mcRail.appendChild(add);
+  mcRail.appendChild(mcSortBtn);
+  mcDeskWrap.appendChild(mcRail);
+  /* Arrastar cartões: posiciona o indicador tracejado no destino */
+  mcDeskWrap.addEventListener("dragover", function(e){
+    if (mcDrag) {
+      if (e.target === mcDrag.ph || (e.target && e.target.closest && e.target.closest("#mc-rail"))) { e.preventDefault(); try { e.dataTransfer.dropEffect = "move"; } catch (err) {} return; }
+      e.preventDefault();
+      try { e.dataTransfer.dropEffect = "move"; } catch (err) {}
+      var t = e.target && e.target.closest ? e.target.closest(".mcard") : null;
+      if (t && t !== mcDrag.card && fl.contains(t)) {
+        var r = t.getBoundingClientRect();
+        var ref = ((e.clientX - r.left) < r.width / 2) ? t : t.nextSibling;
+        if (ref !== mcDrag.ph && mcDrag.ph.nextSibling !== ref) fl.insertBefore(mcDrag.ph, ref);
+      } else if (!t && e.target !== mcInfo && (!e.target || !e.target.closest || !e.target.closest(".thumbs-toolbar"))) {
+        if (mcDrag.ph.parentNode !== fl || fl.lastElementChild !== mcDrag.ph) fl.appendChild(mcDrag.ph);
+      }
+      return;
+    }
+    if (e.dataTransfer && e.dataTransfer.types && Array.prototype.indexOf.call(e.dataTransfer.types, "Files") !== -1) {
+      e.preventDefault();
+      mcDeskWrap.classList.add("mc-dragover");
+    }
+  });
+  mcDeskWrap.addEventListener("dragleave", function(e){ if (e.target === mcDeskWrap) mcDeskWrap.classList.remove("mc-dragover"); });
+  mcDeskWrap.addEventListener("drop", function(e){
+    /* Reordenar interno vem ANTES dos arquivos externos: um arrastar que
+       começa na miniatura pode chegar com Files (a própria imagem em PNG)
+       e isso nunca pode virar um arquivo novo na lista. */
+    if (mcDrag) {
+      e.preventDefault();
+      mcDeskWrap.classList.remove("mc-dragover");
+      var from = mcDrag.from;
+      var target = 0, node = fl.firstElementChild;
+      while (node) {
+        if (node === mcDrag.ph) break;
+        if (node.classList && node.classList.contains("mcard") && node !== mcDrag.card) target++;
+        node = node.nextElementSibling;
+      }
+      mcDrag.dropped = true;
+      if (from > -1 && from < state.files.length) {
+        var moved = state.files.splice(from, 1)[0];
+        state.files.splice(target, 0, moved);
+        mcSelIdx = target;
+      }
+      mcCleanupDrag();
+      renderFiles(); resetResult();
+      return;
+    }
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+      e.preventDefault();
+      mcDeskWrap.classList.remove("mc-dragover");
+      addFiles(e.dataTransfer.files);
+    }
+  });
+})();
+</script>
+
 <script src="../analytics.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
 </body>
