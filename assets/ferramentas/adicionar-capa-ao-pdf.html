@@ -358,7 +358,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <div class="ad-slot" aria-hidden="true"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8490650242575358" data-ad-slot="7627061072" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 <section class="block faq lv-faq"><h2>Perguntas frequentes</h2><details><summary>A capa altera o conteúdo do PDF?</summary><p>Não. As páginas originais são copiadas exatamente como estão; a ferramenta só acrescenta uma página nova no início, com a sua imagem.</p></details><details><summary>Qual o melhor formato de imagem para a capa?</summary><p>JPG para fotos e PNG para artes com texto ou logo. Use uma imagem com pelo menos 1200 px no lado maior para a capa ficar nítida na tela e na impressão.</p></details><details><summary>Posso colocar a capa no meio do documento?</summary><p>Esta ferramenta coloca a capa no início, que é o uso mais comum. Para inserir páginas em qualquer posição, use a ferramenta Inserir páginas de outro PDF.</p></details><details><summary>O que Adicionar capa ao PDF entrega quando termina?</summary><p>Ao terminar, você tem em mãos um novo PDF pronto para baixar — o arquivo original não é alterado.</p></details><details><summary>Adicionar capa ao PDF tem algum limite?</summary><p>O limite prático é a memória do seu aparelho, porque o processamento é local e sem upload. Arquivos enormes ou com centenas de páginas podem demorar em celulares simples; PDFs com senha de abertura precisam ser desbloqueados antes.</p></details></section>
 <section class="block lv-steps"><h2>Como usar</h2><div class="steps"><div class="step"><span class="num">PASSO 1</span><h3>Escolha o PDF</h3><p>O documento que vai ganhar a capa nova.</p></div><div class="step"><span class="num">PASSO 2</span><h3>Envie a imagem da capa</h3><p>Uma foto, arte ou logo em PNG ou JPG, de preferência vertical.</p></div><div class="step"><span class="num">PASSO 3</span><h3>Baixe o PDF com capa</h3><p>A imagem vira a página 1 e o documento inteiro vem logo depois.</p></div></div></section>
-<section class="block lv-about"><h2>Sobre esta ferramenta</h2><p>A primeira página é o cartão de visitas de qualquer documento: é ela que aparece na miniatura do explorador de arquivos, no anexo do e-mail e na prévia do WhatsApp. Com esta ferramenta, você transforma qualquer imagem em capa do PDF — a arte do trabalho da faculdade, a foto do imóvel do relatório, o logo da proposta comercial — sem precisar de editor de PDF pago.</p><p>A capa é desenhada exatamente no tamanho da primeira página do documento, preenchendo a folha toda ou cabendo inteira com fundo branco, como você preferir. Todas as outras páginas são copiadas sem nenhuma alteração de conteúdo ou qualidade.</p><h3>Entradas e saídas</h3>
+<section class="block lv-about"><h2>Sobre esta ferramenta</h2><p>A primeira página é o cartão de visitas de qualquer documento: é ela que aparece na miniatura do explorador de arquivos, no anexo do e-mail e na prévia do WhatsApp. Com esta ferramenta, você transforma qualquer imagem em capa do PDF — a arte do trabalho da faculdade, a foto do imóvel do relatório, o logo da proposta comercial — sem precisar de editor de PDF pago. No Adicionar capa ao PDF, o seletor “Tamanho da visão”, acima da lista de arquivos, ajusta o tamanho da miniatura da primeira página — Grande, Médio ou Pequeno — sem mudar nada no arquivo.</p><p>A capa é desenhada exatamente no tamanho da primeira página do documento, preenchendo a folha toda ou cabendo inteira com fundo branco, como você preferir. Todas as outras páginas são copiadas sem nenhuma alteração de conteúdo ou qualidade.</p><h3>Entradas e saídas</h3>
 <p>O que você fornece: um arquivo PDF selecionado do seu aparelho. O que você recebe de volta: um novo PDF pronto para baixar — o arquivo original não é alterado. Como tudo roda no navegador, nada passa pela internet.</p>
 <h3>Limites e cuidados</h3>
 <p>Como não há servidor envolvido, quem define o limite é o seu aparelho: arquivos muito grandes consomem a memória do navegador e podem travar em dispositivos com pouca RAM. Se o PDF tiver senha de abertura, desbloqueie-o antes nesta mesma plataforma. O original fica intacto — você sempre baixa uma cópia nova.</p>
@@ -641,6 +641,17 @@ $("#btn-process").addEventListener("click",function(){
 #pp-preview-modal .modal-card{max-width:940px}
 #pp-preview-modal canvas,#pp-preview-modal img{max-width:100%;height:auto;display:block;margin:0 auto}
 #pp-preview-title{word-break:break-word}
+/* Seletor "Tamanho da visão" (igual ao Excluir páginas) */
+.thumbs-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:6px}
+.thumbs-size{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.thumbs-size>span{font-size:.84rem;font-weight:700;color:var(--ink-2)}
+.thumbs-size button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:4px;padding:8px 14px;font-weight:700;min-height:40px;font-size:.88rem}
+.thumbs-size button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (pointer:coarse){.thumbs-size button{min-height:44px}}
+body.pp-sz-medium .pp-thumb canvas,body.pp-sz-medium .pp-thumb img{width:96px}
+body.pp-sz-small .pp-thumb canvas,body.pp-sz-small .pp-thumb img{width:64px}
+#blank-thumbs.sz-medium{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+#blank-thumbs.sz-small{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
 </style>
 <script>
 (function(){
@@ -776,6 +787,35 @@ function rowName(row){
   t=(t||"").trim();
   return t.replace(/^[AB]:\s*/,"");
 }
+
+/* Seletor "Tamanho da visão" (igual ao Excluir páginas): a barra é criada
+   acima da lista de arquivos e só aparece quando há miniatura na página. */
+var __ppSize="large";
+function __ppSizeToolbar(){
+  var tb=document.getElementById("pp-size-toolbar");
+  if(tb)return tb;
+  var host=document.getElementById("file-info")||document.getElementById("file-info2");
+  if(!host||!host.parentNode)return null;
+  tb=document.createElement("div");
+  tb.className="thumbs-toolbar";tb.id="pp-size-toolbar";tb.style.display="none";
+  tb.innerHTML='<div class="thumbs-size" role="group" aria-label="Tamanho das páginas"><span>Tamanho da visão:</span><button type="button" data-thumb-size="large" aria-pressed="true">Grande</button><button type="button" data-thumb-size="medium" aria-pressed="false">Médio</button><button type="button" data-thumb-size="small" aria-pressed="false">Pequeno</button></div>';
+  host.parentNode.insertBefore(tb,host);
+  tb.querySelectorAll("[data-thumb-size]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      __ppSize=btn.getAttribute("data-thumb-size");
+      tb.querySelectorAll("[data-thumb-size]").forEach(function(x){x.setAttribute("aria-pressed",x===btn?"true":"false");});
+      document.body.classList.toggle("pp-sz-medium",__ppSize==="medium");
+      document.body.classList.toggle("pp-sz-small",__ppSize==="small");
+      var bt=document.getElementById("blank-thumbs");
+      if(bt){bt.classList.toggle("sz-medium",__ppSize==="medium");bt.classList.toggle("sz-small",__ppSize==="small");}
+    });
+  });
+  return tb;
+}
+function __ppSizeSync(){
+  var tb=__ppSizeToolbar();if(!tb)return;
+  tb.style.display=document.querySelectorAll(".pp-thumb").length?"":"none";
+}
 function scan(){
   var lists=[document.getElementById("file-info"),document.getElementById("file-info2")];
   lists.forEach(function(list){
@@ -799,6 +839,7 @@ function scan(){
       if(td)attachToCell(td,(td.textContent||"").trim());
     }
   }
+  __ppSizeSync();
 }
 function maybeImgThumb(input,file){
   if(!isImg(file))return;
@@ -814,6 +855,7 @@ function maybeImgThumb(input,file){
   wrap.appendChild(img);
   var cap=document.createElement("div");cap.className="pp-cap";cap.textContent=file.name;wrap.appendChild(cap);
   host.appendChild(wrap);
+  __ppSizeSync();
 }
 document.addEventListener("change",function(e){
   var t=e.target;
