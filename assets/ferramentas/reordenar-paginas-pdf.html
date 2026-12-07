@@ -84,6 +84,13 @@ nav.main a:hover{background:#1E2621;color:#fff}
 .seg button{background:var(--surface);border:0;border-right:1px solid var(--line);padding:9px 14px;font-weight:600;min-height:44px;color:var(--ink)}
 .seg button:last-child{border-right:0}.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:16px 0}
+.thumbs-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:6px}
+.thumbs-size{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.thumbs-size>span{font-size:.84rem;font-weight:700;color:var(--ink-2)}
+.thumbs-size button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:4px;padding:8px 14px;font-weight:700;min-height:40px;font-size:.88rem}
+.thumbs-size button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#thumbs.sz-medium{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+#thumbs.sz-small{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
 .thumb{border:2px solid var(--line);border-radius:4px;background:var(--surface);padding:6px;text-align:center;cursor:pointer}
 .thumb canvas{width:100%;height:auto;display:block;border:1px solid var(--line)}
 .thumb .n{font-family:"IBM Plex Mono",monospace;font-size:.8rem;margin-top:5px;color:var(--ink-2)}
@@ -340,6 +347,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div>
 <div class="file-list" id="file-info"></div>
 <div class="field"><label>Ordem das páginas — use as setas ← → em cada miniatura para mover</label>
+<div class="thumbs-toolbar" id="pp-size-toolbar" style="display:none"><div class="thumbs-size" role="group" aria-label="Tamanho das páginas"><span>Tamanho da visão:</span><button type="button" data-thumb-size="large" aria-pressed="true">Grande</button><button type="button" data-thumb-size="medium" aria-pressed="false">Médio</button><button type="button" data-thumb-size="small" aria-pressed="false">Pequeno</button></div></div>
 <div class="thumbs" id="thumbs"></div></div>
 <button class="btn" id="btn-process" type="button" disabled>Salvar PDF na nova ordem</button>
 <div class="progress" id="progress"><i id="progress-bar"></i></div>
@@ -357,7 +365,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div>
 <div class="ad-slot" aria-hidden="true"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8490650242575358" data-ad-slot="7627061072" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 <section class="block lv-steps"><h2>Como usar</h2><div class="steps"><div class="step"><span class="num">PASSO 1</span><h3>Selecione o PDF</h3><p>As miniaturas mostram todas as páginas na ordem atual do documento.</p></div><div class="step"><span class="num">PASSO 2</span><h3>Reorganize</h3><p>Use as setas de cada miniatura para mover a página para antes ou para depois, quantas vezes precisar.</p></div><div class="step"><span class="num">PASSO 3</span><h3>Salve o resultado</h3><p>Gere o PDF com a nova ordem e baixe — as páginas não perdem qualidade.</p></div></div></section>
-<section class="block lv-about"><h2>Sobre esta ferramenta</h2><p>Digitalizações fora de ordem, capítulos montados na sequência errada e anexos que deveriam vir antes do documento principal: reorganizar páginas é uma das edições mais comuns em PDF. Aqui você enxerga o documento inteiro de uma vez, em miniaturas legíveis, e move cada página com setas — funciona bem no celular e no computador, sem precisar instalar programa.</p><p>A nova ordem é aplicada copiando as páginas exatamente como estão: nada vira imagem, o texto continua selecionável e o tamanho do arquivo praticamente não muda. Como tudo roda no seu navegador, documentos pessoais e de trabalho não são enviados para servidores de terceiros.</p><h3>Entradas e saídas</h3>
+<section class="block lv-about"><h2>Sobre esta ferramenta</h2><p>Digitalizações fora de ordem, capítulos montados na sequência errada e anexos que deveriam vir antes do documento principal: reorganizar páginas é uma das edições mais comuns em PDF. Aqui você enxerga o documento inteiro de uma vez, em miniaturas legíveis, e move cada página com setas — funciona bem no celular e no computador, sem precisar instalar programa. No Reordenar páginas do PDF, o seletor “Tamanho da visão”, acima da grade de páginas, ajusta o tamanho das miniaturas — Grande, Médio ou Pequeno — sem mudar a ordem das páginas.</p><p>A nova ordem é aplicada copiando as páginas exatamente como estão: nada vira imagem, o texto continua selecionável e o tamanho do arquivo praticamente não muda. Como tudo roda no seu navegador, documentos pessoais e de trabalho não são enviados para servidores de terceiros.</p><h3>Entradas e saídas</h3>
 <p>O que você fornece: um arquivo PDF selecionado do seu aparelho. O que você recebe de volta: um novo PDF pronto para baixar — o arquivo original não é alterado. Como tudo roda no navegador, nada passa pela internet.</p>
 <h3>Limites e cuidados</h3>
 <p>Tudo roda na memória do seu navegador, sem upload: o limite prático é a memória do aparelho. PDFs com centenas de páginas ou digitalizações muito pesadas podem demorar em celulares simples — nesses casos, processe um arquivo por vez. PDFs protegidos por senha de abertura precisam passar antes pela ferramenta Desbloquear PDF, e o arquivo original nunca é modificado: o resultado é sempre um arquivo novo.</p>
@@ -516,7 +524,13 @@ function loadPdfFile(file){
   }).catch(function(e){hideP();toast("Não foi possível ler este PDF. Ele pode estar protegido ou corrompido.",true)});
 }
 function renderThumbs(){
-  var wrap=$("#thumbs");wrap.innerHTML="";
+  var wrap=$("#thumbs");
+  /* Reaproveita os canvas já desenhados: recriar tudo a cada reordenação
+     deixava as miniaturas em branco até o pdf.js redesenhar. */
+  var oldCanvas={};
+  wrap.querySelectorAll(".thumb").forEach(function(t){ var cv=t.querySelector("canvas"); if(cv) oldCanvas[t.dataset.page]=cv; });
+  wrap.innerHTML="";
+  var tb=document.getElementById("pp-size-toolbar"); if(tb) tb.style.display=pageOrder.length?"":"none";
   pageOrder.forEach(function(pi,pos){
     var d=document.createElement("div");d.className="thumb"+(selected[pi]?" sel":"");d.dataset.page=pi;d.draggable=true;
     d.innerHTML='<canvas></canvas><div class="n">Página '+(pi+1)+'</div>'+(window._movable?'<div class="mv"><button type="button" data-mv="-1" aria-label="Mover para antes">←</button><button type="button" data-mv="1" aria-label="Mover para depois">→</button></div>':"");
@@ -529,10 +543,12 @@ function renderThumbs(){
       if(window._selectable){ if(selected[pi])delete selected[pi]; else selected[pi]=true; d.classList.toggle("sel"); updateSelCount(); }
     });
     wrap.appendChild(d);
+    var cv=d.querySelector("canvas");
+    if(oldCanvas[String(pi)]){ d.replaceChild(oldCanvas[String(pi)],cv); return; }
     pdfJsDoc.getPage(pi+1).then(function(page){
       var vp=page.getViewport({scale:1});var sc=124/vp.width;var v2=page.getViewport({scale:sc*2});
-      var cv=d.querySelector("canvas");cv.width=v2.width;cv.height=v2.height;cv.style.aspectRatio=v2.width+"/"+v2.height;
-      page.render({canvasContext:cv.getContext("2d"),viewport:v2});
+      var cv2=d.querySelector("canvas");cv2.width=v2.width;cv2.height=v2.height;cv2.style.aspectRatio=v2.width+"/"+v2.height;
+      page.render({canvasContext:cv2.getContext("2d"),viewport:v2});
     });
   });
   if(window.updateSelCount)updateSelCount();
@@ -643,7 +659,7 @@ $("#btn-process").addEventListener("click",function(){
 <style>
 /* Reordenar por arrastar (Pronto PDF): indicador de onde a página vai cair */
 #thumbs .thumb{cursor:grab}
-#thumbs .thumb.dragging{opacity:.45}
+#thumbs .thumb.dragging{outline:2px solid var(--brand);outline-offset:-2px}
 #thumbs .thumb.drop-before{box-shadow:-5px 0 0 var(--brand)}
 #thumbs .thumb.drop-after{box-shadow:5px 0 0 var(--brand)}
 </style>
@@ -700,6 +716,16 @@ wrap.addEventListener("drop",function(e){
   order.splice(to,0,item);
   dragFrom=-1;dropTo=-1;
   if(typeof renderThumbs==="function")renderThumbs();
+});
+/* Tamanho das miniaturas (igual ao Excluir páginas) */
+document.querySelectorAll("#pp-size-toolbar [data-thumb-size]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll("#pp-size-toolbar [data-thumb-size]").forEach(function(x){ x.setAttribute("aria-pressed", x===btn?"true":"false"); });
+    var g=document.getElementById("thumbs");
+    g.classList.remove("sz-medium","sz-small");
+    if(btn.getAttribute("data-thumb-size")==="medium")g.classList.add("sz-medium");
+    if(btn.getAttribute("data-thumb-size")==="small")g.classList.add("sz-small");
+  });
 });
 })();
 </script>
