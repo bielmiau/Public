@@ -315,6 +315,42 @@ body.lv-bp2 .panel{border-top:6px solid var(--brand)}
 body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </style>
 <style id="pp-palette">/* Paleta exclusiva desta página: teal */:root{--brand:#0E7C7B;--brand-dark:#0A5F5E;--brand-soft:#DFF2F1;--accent:#C6502A;--accent-soft:#FBE7DD;--ok:#C6502A;--ok-soft:#FBE7DD}@media (prefers-color-scheme:dark){:root{--brand:#35B5B3;--brand-dark:#35B5B3;--brand-soft:#0F2E2D;--accent:#FF8A5C;--accent-soft:#38200F;--ok:#FF8A5C;--ok-soft:#38200F}}</style>
+<style id="pp-cards-css">
+/* ===== Grade de páginas em cartões (padrão do Juntar PDF) =====
+   Cartão branco com a miniatura real da página centralizada e margem
+   branca ao redor, número legível abaixo, balão ao passar o mouse e
+   borda escura no azulejo selecionado — nas cores e fontes do Pronto PDF. */
+#thumbs{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;background:#E8EAE4;border:1.5px solid var(--line);border-radius:8px;padding:24px;margin:16px 0}
+@media (prefers-color-scheme:dark){#thumbs{background:#141816}}
+#thumbs:empty{display:none}
+#thumbs .thumb{position:relative;flex:none;width:200px;height:258px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;box-shadow:0 2px 8px rgba(16,22,19,.10);display:flex;flex-direction:column;align-items:center;padding:16px 12px 32px;cursor:pointer;user-select:none;-webkit-user-select:none;text-align:center}
+#thumbs .thumb:hover{box-shadow:0 8px 20px rgba(16,22,19,.16)}
+#thumbs .thumb.sel{border-color:var(--ink);background:var(--surface);box-shadow:0 8px 20px rgba(16,22,19,.18)}
+#thumbs .thumb:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#thumbs .thumb canvas{width:128px;height:172px;max-width:none;object-fit:contain;display:block;background:#fff;border:1px solid var(--line);border-radius:3px;flex:none}
+#thumbs .thumb .n{margin-top:11px;font-family:inherit;font-size:.82rem;font-weight:500;color:var(--ink-3);text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;line-height:1.35}
+#thumbs .mc-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(3px);background:#101613;color:#F2F3EE;font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;padding:6px 11px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:7;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+#thumbs .mc-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#101613}
+#thumbs .thumb:hover .mc-tip,#thumbs .thumb:focus-within .mc-tip{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:640px){#thumbs{padding:18px 16px;gap:12px}}
+/* Seletor "Tamanho da visão" da grade (padrão do Reordenar páginas):
+   barra .thumbs-toolbar + classes sz-medium/sz-small na grade. */
+.thumbs-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:6px}
+.thumbs-size{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.thumbs-size>span{font-size:.84rem;font-weight:700;color:var(--ink-2)}
+.thumbs-size button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:4px;padding:8px 14px;font-weight:700;min-height:40px;font-size:.88rem}
+.thumbs-size button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#thumbs.sz-medium{gap:14px}
+#thumbs.sz-medium .thumb{width:156px;height:212px;padding:12px 10px 30px}
+#thumbs.sz-medium .thumb canvas{width:98px;height:134px}
+#thumbs.sz-medium .mc-ph{width:156px;height:212px}
+#thumbs.sz-medium .thumb .n{font-size:.78rem}
+#thumbs.sz-small{gap:10px}
+#thumbs.sz-small .thumb{width:120px;height:172px;padding:10px 8px 28px}
+#thumbs.sz-small .thumb canvas{width:74px;height:102px}
+#thumbs.sz-small .mc-ph{width:120px;height:172px}
+#thumbs.sz-small .thumb .n{font-size:.72rem;margin-top:8px}
+</style>
 </head>
 <body class="lv-p7 lv-h0 lv-c3 lv-w0 lv-s1 lv-a0 lv-f0 lv-r1 lv-g0 lv-o2 lv-rail1">
 <header class="site"><div class="wrap header-in">
@@ -339,6 +375,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <input type="file" id="file-input" accept=".pdf,application/pdf" hidden />
 </div>
 <div class="file-list" id="file-info"></div>
+<div class="thumbs-toolbar" id="pp-size-toolbar" style="display:none"><div class="thumbs-size" role="group" aria-label="Tamanho das páginas"><span>Tamanho da visão:</span><button type="button" data-thumb-size="large" aria-pressed="true">Grande</button><button type="button" data-thumb-size="medium" aria-pressed="false">Médio</button><button type="button" data-thumb-size="small" aria-pressed="false">Pequeno</button></div></div>
 <div class="thumbs" id="thumbs"></div>
 <button class="btn" id="btn-process" type="button" disabled>Inverter a ordem das páginas</button>
 <div class="progress" id="progress"><i id="progress-bar"></i></div>
@@ -521,7 +558,7 @@ function renderThumbs(){
   var wrap=$("#thumbs");wrap.innerHTML="";
   pageOrder.forEach(function(pi,pos){
     var d=document.createElement("div");d.className="thumb"+(selected[pi]?" sel":"");d.dataset.page=pi;
-    d.innerHTML='<canvas></canvas><div class="n">Página '+(pi+1)+'</div>'+(window._movable?'<div class="mv"><button type="button" data-mv="-1" aria-label="Mover para antes">←</button><button type="button" data-mv="1" aria-label="Mover para depois">→</button></div>':"");
+    d.innerHTML='<canvas></canvas><div class="n">Página '+(pi+1)+'</div><span class="mc-tip">Página '+(pi+1)+' de '+pageOrder.length+'</span>'+(window._movable?'<div class="mv"><button type="button" data-mv="-1" aria-label="Mover para antes">←</button><button type="button" data-mv="1" aria-label="Mover para depois">→</button></div>':"");
     d.addEventListener("click",function(e){
       if(e.target.hasAttribute("data-mv")){
         var dir=parseInt(e.target.getAttribute("data-mv"),10);var np=pos+dir;
@@ -642,5 +679,29 @@ $("#btn-process").addEventListener("click",function(){
 </script>
 <script src="../analytics.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
+<script>
+(function(){
+"use strict";
+if(window.__ppThumbsSize)return;window.__ppThumbsSize=true;
+var wrap=document.getElementById("thumbs");
+var tb=document.getElementById("pp-size-toolbar");
+if(!wrap||!tb)return;
+/* Tamanho das miniaturas (igual ao Reordenar páginas): o clique só troca as
+   classes sz-medium/sz-small da grade — conteúdo e ordem dos cartões não
+   são tocados. */
+document.querySelectorAll("#pp-size-toolbar [data-thumb-size]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll("#pp-size-toolbar [data-thumb-size]").forEach(function(x){ x.setAttribute("aria-pressed", x===btn?"true":"false"); });
+    wrap.classList.remove("sz-medium","sz-small");
+    if(btn.getAttribute("data-thumb-size")==="medium")wrap.classList.add("sz-medium");
+    if(btn.getAttribute("data-thumb-size")==="small")wrap.classList.add("sz-small");
+  });
+});
+/* A barra só aparece quando a grade tem páginas (padrão do Reordenar). */
+function syncTb(){ tb.style.display=wrap.children.length?"":"none"; }
+if(typeof MutationObserver!=="undefined")new MutationObserver(syncTb).observe(wrap,{childList:true});
+syncTb();
+})();
+</script>
 </body>
 </html>
