@@ -518,7 +518,7 @@ function loadPdfFile(file){
 function renderThumbs(){
   var wrap=$("#thumbs");wrap.innerHTML="";
   pageOrder.forEach(function(pi,pos){
-    var d=document.createElement("div");d.className="thumb"+(selected[pi]?" sel":"");d.dataset.page=pi;
+    var d=document.createElement("div");d.className="thumb"+(selected[pi]?" sel":"");d.dataset.page=pi;d.draggable=true;
     d.innerHTML='<canvas></canvas><div class="n">Página '+(pi+1)+'</div>'+(window._movable?'<div class="mv"><button type="button" data-mv="-1" aria-label="Mover para antes">←</button><button type="button" data-mv="1" aria-label="Mover para depois">→</button></div>':"");
     d.addEventListener("click",function(e){
       if(e.target.hasAttribute("data-mv")){
@@ -640,5 +640,69 @@ $("#btn-process").addEventListener("click",function(){
 </script>
 <script src="../analytics.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
+<style>
+/* Reordenar por arrastar (Pronto PDF): indicador de onde a página vai cair */
+#thumbs .thumb{cursor:grab}
+#thumbs .thumb.dragging{opacity:.45}
+#thumbs .thumb.drop-before{box-shadow:-5px 0 0 var(--brand)}
+#thumbs .thumb.drop-after{box-shadow:5px 0 0 var(--brand)}
+</style>
+<script>
+(function(){
+"use strict";
+if(window.__ppReorderDrag)return;window.__ppReorderDrag=true;
+var wrap=document.getElementById("thumbs");
+if(!wrap)return;
+var dragFrom=-1,dropTo=-1,dropBefore=true;
+function thumbOf(el){return el&&el.closest?el.closest(".thumb"):null;}
+function clearMarks(){wrap.querySelectorAll(".thumb.drop-before,.thumb.drop-after").forEach(function(t){t.classList.remove("drop-before");t.classList.remove("drop-after");});}
+wrap.addEventListener("dragstart",function(e){
+  var t=thumbOf(e.target);if(!t)return;
+  dragFrom=Array.prototype.indexOf.call(wrap.children,t);
+  try{e.dataTransfer.setData("text/plain",String(dragFrom));e.dataTransfer.effectAllowed="move";}catch(err){}
+  t.classList.add("dragging");
+});
+wrap.addEventListener("dragend",function(){
+  dragFrom=-1;dropTo=-1;
+  wrap.querySelectorAll(".thumb.dragging").forEach(function(t){t.classList.remove("dragging");});
+  clearMarks();
+});
+wrap.addEventListener("dragover",function(e){
+  e.preventDefault();
+  try{var ea=e.dataTransfer.effectAllowed||"uninitialized";if(ea==="uninitialized"||ea==="all"||ea.indexOf("move")>=0)e.dataTransfer.dropEffect="move";}catch(err){}
+  var t=thumbOf(e.target);
+  clearMarks();
+  if(!t){dropTo=window.pageOrder?window.pageOrder.length:wrap.children.length;dropBefore=true;return;}
+  var idx=Array.prototype.indexOf.call(wrap.children,t);
+  if(idx===dragFrom){dropTo=-1;return;}
+  var r=t.getBoundingClientRect();
+  dropBefore=e.clientX<r.left+r.width/2;
+  dropTo=idx;
+  t.classList.add(dropBefore?"drop-before":"drop-after");
+});
+wrap.addEventListener("dragleave",function(e){
+  if(e.target===wrap||!wrap.contains(e.relatedTarget)){clearMarks();dropTo=-1;}
+});
+wrap.addEventListener("drop",function(e){
+  if(dropTo<0)return;
+  e.preventDefault();
+  var order=window.pageOrder;
+  if(!order||!order.length)return;
+  var from=dragFrom;
+  if(from<0){try{var g=e.dataTransfer&&e.dataTransfer.getData?e.dataTransfer.getData("text/plain"):"";from=parseInt(g,10);}catch(err){}}
+  if(isNaN(from)||from<0||from>=order.length)return;
+  var to=dropTo;
+  if(!dropBefore)to=dropTo+1;
+  if(from<to)to--;
+  if(from===to)return;
+  var item=order.splice(from,1)[0];
+  if(to<0)to=0;if(to>order.length)to=order.length;
+  order.splice(to,0,item);
+  dragFrom=-1;dropTo=-1;
+  if(typeof renderThumbs==="function")renderThumbs();
+});
+})();
+</script>
+
 </body>
 </html>
