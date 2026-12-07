@@ -322,6 +322,42 @@ body.lv-bp2 .panel{border-top:6px solid var(--brand)}
 body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </style>
 <style id="pp-palette">/* Paleta exclusiva desta página: folha */:root{--brand:#2E7D46;--brand-dark:#226636;--brand-soft:#E2F0E4;--accent:#C25E0A;--accent-soft:#FBEEDD;--ok:#C25E0A;--ok-soft:#FBEEDD}@media (prefers-color-scheme:dark){:root{--brand:#4CC06E;--brand-dark:#4CC06E;--brand-soft:#12301B;--accent:#FF9A3C;--accent-soft:#38220E;--ok:#FF9A3C;--ok-soft:#38220E}}</style>
+<style id="pp-cards-css">
+/* ===== Grade de páginas em cartões (padrão do Juntar PDF) =====
+   Cartão branco com a miniatura real da página centralizada e margem
+   branca ao redor, número legível abaixo, balão ao passar o mouse,
+   setas em pílula no rodapé do cartão, indicador de destino tracejado
+   (.mc-ph) ao arrastar e os 3 tamanhos do seletor "Tamanho da visão"
+   — nas cores e fontes do Pronto PDF. */
+#thumbs{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;background:#E8EAE4;border:1.5px solid var(--line);border-radius:8px;padding:24px;margin:16px 0}
+@media (prefers-color-scheme:dark){#thumbs{background:#141816}}
+#thumbs:empty{display:none}
+#thumbs .thumb{position:relative;flex:none;width:200px;height:258px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;box-shadow:0 2px 8px rgba(16,22,19,.10);display:flex;flex-direction:column;align-items:center;padding:16px 12px 32px;cursor:grab;user-select:none;-webkit-user-select:none;text-align:center}
+#thumbs .thumb:hover{box-shadow:0 8px 20px rgba(16,22,19,.16)}
+#thumbs .thumb.sel{border-color:var(--ink);background:var(--surface);box-shadow:0 8px 20px rgba(16,22,19,.18)}
+#thumbs .thumb:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#thumbs .thumb canvas{width:128px;height:172px;max-width:none;object-fit:contain;display:block;background:#fff;border:1px solid var(--line);border-radius:3px;flex:none}
+#thumbs .thumb .n{margin-top:11px;font-family:inherit;font-size:.82rem;font-weight:500;color:var(--ink-3);text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;line-height:1.35}
+#thumbs .mc-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(3px);background:#101613;color:#F2F3EE;font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;padding:6px 11px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:7;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+#thumbs .mc-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#101613}
+#thumbs .thumb:hover .mc-tip,#thumbs .thumb:focus-within .mc-tip{opacity:1;transform:translateX(-50%) translateY(0)}
+#thumbs .thumb .mv{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:6px;margin:0}
+#thumbs .thumb .mv button{width:32px;height:24px;min-width:32px;min-height:24px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-3);display:grid;place-items:center;padding:0;font-size:.85rem;line-height:1;opacity:.75}
+#thumbs .thumb .mv button:hover{opacity:1;color:var(--brand);border-color:var(--brand)}
+#thumbs .mc-ph{flex:none;width:200px;height:258px;border:2.5px dashed var(--brand);border-radius:8px;background:var(--brand-soft);pointer-events:none}
+#thumbs.sz-medium{gap:14px}
+#thumbs.sz-medium .thumb{width:156px;height:212px;padding:12px 10px 30px}
+#thumbs.sz-medium .thumb canvas{width:98px;height:134px}
+#thumbs.sz-medium .mc-ph{width:156px;height:212px}
+#thumbs.sz-medium .thumb .n{font-size:.78rem}
+#thumbs.sz-small{gap:10px}
+#thumbs.sz-small .thumb{width:120px;height:172px;padding:10px 8px 28px}
+#thumbs.sz-small .thumb canvas{width:74px;height:102px}
+#thumbs.sz-small .mc-ph{width:120px;height:172px}
+#thumbs.sz-small .thumb .n{font-size:.72rem;margin-top:8px}
+@media (max-width:640px){#thumbs{padding:18px 16px;gap:12px}}
+@media (pointer:coarse){#thumbs .thumb .mv button{width:40px;height:32px;min-height:32px}}
+</style>
 </head>
 <body class="lv-p3 lv-h1 lv-c1 lv-w0 lv-s2 lv-a0 lv-f0 lv-r1 lv-g0 lv-o5 lv-rail0">
 <header class="site"><div class="wrap header-in">
@@ -533,7 +569,7 @@ function renderThumbs(){
   var tb=document.getElementById("pp-size-toolbar"); if(tb) tb.style.display=pageOrder.length?"":"none";
   pageOrder.forEach(function(pi,pos){
     var d=document.createElement("div");d.className="thumb"+(selected[pi]?" sel":"");d.dataset.page=pi;d.draggable=true;
-    d.innerHTML='<canvas></canvas><div class="n">Página '+(pi+1)+'</div>'+(window._movable?'<div class="mv"><button type="button" data-mv="-1" aria-label="Mover para antes">←</button><button type="button" data-mv="1" aria-label="Mover para depois">→</button></div>':"");
+    d.innerHTML='<canvas draggable="false"></canvas><div class="n">Página '+(pi+1)+'</div><span class="mc-tip">Página '+(pi+1)+' de '+pageOrder.length+'</span>'+(window._movable?'<div class="mv"><button type="button" data-mv="-1" aria-label="Mover para antes">←</button><button type="button" data-mv="1" aria-label="Mover para depois">→</button></div>':"");
     d.addEventListener("click",function(e){
       if(e.target.hasAttribute("data-mv")){
         var dir=parseInt(e.target.getAttribute("data-mv"),10);var np=pos+dir;
@@ -657,11 +693,10 @@ $("#btn-process").addEventListener("click",function(){
 <script src="../analytics.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
 <style>
-/* Reordenar por arrastar (Pronto PDF): indicador de onde a página vai cair */
-#thumbs .thumb{cursor:grab}
-#thumbs .thumb.dragging{outline:2px solid var(--brand);outline-offset:-2px}
-#thumbs .thumb.drop-before{box-shadow:-5px 0 0 var(--brand)}
-#thumbs .thumb.drop-after{box-shadow:5px 0 0 var(--brand)}
+/* Reordenar por arrastar (Pronto PDF): o cartão arrastado sai da grade e o
+   destino é o indicador tracejado .mc-ph (ver pp-cards-css); os demais
+   cartões deslizam para abrir espaço. */
+#thumbs .thumb.dragging{cursor:grabbing}
 </style>
 <script>
 (function(){
@@ -669,55 +704,85 @@ $("#btn-process").addEventListener("click",function(){
 if(window.__ppReorderDrag)return;window.__ppReorderDrag=true;
 var wrap=document.getElementById("thumbs");
 if(!wrap)return;
-var dragFrom=-1,dropTo=-1,dropBefore=true;
+/* Arrastar no padrão do Juntar PDF: ao começar, um indicador tracejado
+   (.mc-ph) entra no lugar do cartão e o cartão some da grade; os demais
+   cartões deslizam enquanto o indicador marca o destino. */
+var drag=null; /* {from, card, ph, dropped} */
 function thumbOf(el){return el&&el.closest?el.closest(".thumb"):null;}
-function clearMarks(){wrap.querySelectorAll(".thumb.drop-before,.thumb.drop-after").forEach(function(t){t.classList.remove("drop-before");t.classList.remove("drop-after");});}
+function cleanupDrag(){
+  if(!drag)return;
+  if(drag.ph&&drag.ph.parentNode)drag.ph.parentNode.removeChild(drag.ph);
+  if(drag.card&&drag.card.parentNode){drag.card.style.display="";drag.card.classList.remove("dragging");}
+  drag=null;
+}
 wrap.addEventListener("dragstart",function(e){
   var t=thumbOf(e.target);if(!t)return;
-  dragFrom=Array.prototype.indexOf.call(wrap.children,t);
-  try{e.dataTransfer.setData("text/plain",String(dragFrom));e.dataTransfer.effectAllowed="move";}catch(err){}
+  drag={from:Array.prototype.indexOf.call(wrap.children,t),card:t,ph:document.createElement("div"),dropped:false};
+  drag.ph.className="mc-ph";drag.ph.setAttribute("aria-hidden","true");
+  try{e.dataTransfer.setData("text/plain",String(drag.from));e.dataTransfer.effectAllowed="move";}catch(err){}
   t.classList.add("dragging");
+  setTimeout(function(){
+    if(!drag||drag.card!==t||!t.parentNode)return;
+    t.parentNode.insertBefore(drag.ph,t);
+    t.style.display="none";
+  },0);
 });
 wrap.addEventListener("dragend",function(){
-  dragFrom=-1;dropTo=-1;
-  wrap.querySelectorAll(".thumb.dragging").forEach(function(t){t.classList.remove("dragging");});
-  clearMarks();
+  if(!drag)return;
+  var wasDropped=drag.dropped;
+  cleanupDrag();
+  if(!wasDropped&&typeof renderThumbs==="function")renderThumbs();
 });
 wrap.addEventListener("dragover",function(e){
-  e.preventDefault();
-  try{var ea=e.dataTransfer.effectAllowed||"uninitialized";if(ea==="uninitialized"||ea==="all"||ea.indexOf("move")>=0)e.dataTransfer.dropEffect="move";}catch(err){}
-  var t=thumbOf(e.target);
-  clearMarks();
-  if(!t){dropTo=window.pageOrder?window.pageOrder.length:wrap.children.length;dropBefore=true;return;}
-  var idx=Array.prototype.indexOf.call(wrap.children,t);
-  if(idx===dragFrom){dropTo=-1;return;}
-  var r=t.getBoundingClientRect();
-  dropBefore=e.clientX<r.left+r.width/2;
-  dropTo=idx;
-  t.classList.add(dropBefore?"drop-before":"drop-after");
-});
-wrap.addEventListener("dragleave",function(e){
-  if(e.target===wrap||!wrap.contains(e.relatedTarget)){clearMarks();dropTo=-1;}
+  if(drag){
+    /* preventDefault sempre — inclusive quando o alvo é o indicador
+       (.mc-ph também tem pointer-events:none, como no Juntar PDF). */
+    e.preventDefault();
+    try{e.dataTransfer.dropEffect="move";}catch(err){}
+    var t=thumbOf(e.target);
+    if(t&&t!==drag.card&&wrap.contains(t)){
+      var r=t.getBoundingClientRect();
+      var ref=((e.clientX-r.left)<r.width/2)?t:t.nextSibling;
+      if(ref!==drag.ph&&drag.ph.nextSibling!==ref)wrap.insertBefore(drag.ph,ref);
+    }
+    /* Alvo nulo (o próprio indicador, que tem pointer-events:none, ou um vão
+       entre cartões): NÃO mover o indicador — ele fica na última posição
+       válida. Jogá-lo para o fim fazia a página arrastada para o meio da
+       grade cair sempre no fim, porque com o cartão fora da grade os demais
+       deslizam e o cursor parado passa a ficar sobre o indicador/vão. */
+    return;
+  }
+  if(e.dataTransfer&&e.dataTransfer.types&&Array.prototype.indexOf.call(e.dataTransfer.types,"Files")!==-1){e.preventDefault();}
 });
 wrap.addEventListener("drop",function(e){
-  if(dropTo<0)return;
-  e.preventDefault();
-  var order=window.pageOrder;
-  if(!order||!order.length)return;
-  var from=dragFrom;
-  if(from<0){try{var g=e.dataTransfer&&e.dataTransfer.getData?e.dataTransfer.getData("text/plain"):"";from=parseInt(g,10);}catch(err){}}
-  if(isNaN(from)||from<0||from>=order.length)return;
-  var to=dropTo;
-  if(!dropBefore)to=dropTo+1;
-  if(from<to)to--;
-  if(from===to)return;
-  var item=order.splice(from,1)[0];
-  if(to<0)to=0;if(to>order.length)to=order.length;
-  order.splice(to,0,item);
-  dragFrom=-1;dropTo=-1;
-  if(typeof renderThumbs==="function")renderThumbs();
+  /* Reordenar interno vem ANTES de qualquer branch de arquivos externos:
+     um arrastar que começa na miniatura nunca pode virar arquivo novo. */
+  if(drag){
+    e.preventDefault();
+    var from=drag.from;
+    var target=0,node=wrap.firstElementChild;
+    while(node){
+      if(node===drag.ph)break;
+      if(node.classList&&node.classList.contains("thumb")&&node!==drag.card)target++;
+      node=node.nextElementSibling;
+    }
+    drag.dropped=true;
+    var order=window.pageOrder;
+    cleanupDrag();
+    if(order&&from>-1&&from<order.length){
+      var moved=order.splice(from,1)[0];
+      if(target>order.length)target=order.length;
+      order.splice(target,0,moved);
+    }
+    if(typeof renderThumbs==="function")renderThumbs();
+    return;
+  }
+  if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){
+    e.preventDefault();
+    if(typeof loadPdfFile==="function")loadPdfFile(e.dataTransfer.files[0]);
+  }
 });
-/* Tamanho das miniaturas (igual ao Excluir páginas) */
+/* Tamanho das miniaturas (igual ao Excluir páginas): redimensiona os cartões */
 document.querySelectorAll("#pp-size-toolbar [data-thumb-size]").forEach(function(btn){
   btn.addEventListener("click",function(){
     document.querySelectorAll("#pp-size-toolbar [data-thumb-size]").forEach(function(x){ x.setAttribute("aria-pressed", x===btn?"true":"false"); });
