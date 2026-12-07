@@ -1290,7 +1290,7 @@ var processors = {
       });
       return chain;
     }).then(function(){ return out.save(); })
-      .then(function(bytes){ deliver(new Blob([bytes], { type: "application/pdf" }), "pdf-juntado.pdf"); });
+      .then(function(bytes){ deliver(new Blob([bytes], { type: "application/pdf" }), "PDF COMPLETO.pdf"); });
   },
 
   split: function(){
