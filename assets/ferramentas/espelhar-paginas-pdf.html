@@ -641,5 +641,211 @@ $("#btn-process").addEventListener("click",function(){
 </script>
 <script src="../analytics.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<style>
+/* Prévia de arquivo (Pronto PDF): miniatura da 1ª página junto ao nome do arquivo */
+.file-list .fi{flex-wrap:wrap}
+.pp-thumb{flex:0 0 100%;margin:2px 0 8px;cursor:zoom-in}
+.pp-thumb canvas,.pp-thumb img{width:132px;height:auto;display:block;border:1px solid var(--line);border-radius:3px;cursor:zoom-in;background:#fff}
+.pp-thumb .pp-cap{font-size:.78rem;color:var(--ink-2);margin-top:4px}
+.pp-thumb .pp-lock{font-size:1.5rem;line-height:1.2}
+.pp-thumb .pp-noprev{font-size:.8rem;color:var(--ink-2);margin-top:2px}
+#c-out .pp-thumb{display:inline-block;vertical-align:top;margin:0 10px 4px 0}
+#pp-preview-modal .modal-card{max-width:940px}
+#pp-preview-modal canvas,#pp-preview-modal img{max-width:100%;height:auto;display:block;margin:0 auto}
+#pp-preview-title{word-break:break-word}
+</style>
+<script>
+(function(){
+"use strict";
+if(window.__ppPreview)return;window.__ppPreview=true;
+var PDFJS_W="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+function isImg(f){return !!f&&((/^image\//i).test(f.type||"")||(/\.(png|jpe?g|gif|webp|bmp|svg)$/i).test(f.name||""));}
+function isPdf(f){return !!f&&((/pdf/i).test(f.type||"")||(/\.pdf$/i).test(f.name||""));}
+function keyOf(f){return (f.name||"")+"|"+(f.size||0);}
+var files={};
+var cache={};
+var pending={};
+var queue=[];
+var busy=false;
+function remember(f){if(!f||!f.name)return;files[keyOf(f)]={file:f,isImage:isImg(f)};}
+function findByName(name){
+  var best=null;
+  for(var k in files){if(files[k].file.name===name)best=files[k];}
+  return best;
+}
+function ensureModal(){
+  var m=document.getElementById("pp-preview-modal");
+  if(m)return m;
+  m=document.createElement("div");
+  m.className="modal";m.id="pp-preview-modal";
+  m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
+  m.innerHTML='<div class="modal-card"><button class="modal-close" type="button" data-close aria-label="Fechar">✕</button><h2 id="pp-preview-title"></h2><div id="pp-preview-body"></div></div>';
+  document.body.appendChild(m);
+  m.querySelector("[data-close]").addEventListener("click",function(){m.classList.remove("open");});
+  m.addEventListener("click",function(e){if(e.target===m)m.classList.remove("open");});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")m.classList.remove("open");});
+  return m;
+}
+function openPreview(file,title){
+  var m=ensureModal();
+  var t=document.getElementById("pp-preview-title");if(t)t.textContent=title||file.name;
+  var body=document.getElementById("pp-preview-body");if(!body)return;
+  body.innerHTML="";
+  if(isImg(file)){
+    var img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt=file.name;body.appendChild(img);
+  }else if(window.pdfjsLib){
+    var cv=document.createElement("canvas");body.appendChild(cv);
+    try{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_W;}catch(e){}
+    file.arrayBuffer().then(function(buf){return pdfjsLib.getDocument({data:buf.slice(0)}).promise;})
+    .then(function(doc){return doc.getPage(1);})
+    .then(function(page){
+      var vp=page.getViewport({scale:1});var sc=860/vp.width;var v2=page.getViewport({scale:sc});
+      cv.width=v2.width;cv.height=v2.height;
+      return page.render({canvasContext:cv.getContext("2d"),viewport:v2}).promise;
+    })
+    .catch(function(){body.innerHTML="<p>Não foi possível abrir a prévia deste arquivo.</p>";});
+  }else{
+    body.innerHTML="<p>Não foi possível abrir a prévia deste arquivo.</p>";
+  }
+  m.classList.add("open");
+}
+function renderPdfThumb(file,done){
+  if(!window.pdfjsLib){done({error:"nolib"});return;}
+  try{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_W;}catch(e){}
+  file.arrayBuffer().then(function(buf){return pdfjsLib.getDocument({data:buf.slice(0)}).promise;})
+  .then(function(doc){
+    var n=doc.numPages;
+    return doc.getPage(1).then(function(page){
+      var vp=page.getViewport({scale:1});var sc=132/vp.width;var v2=page.getViewport({scale:sc*2});
+      var cv=document.createElement("canvas");cv.width=v2.width;cv.height=v2.height;
+      return page.render({canvasContext:cv.getContext("2d"),viewport:v2}).promise.then(function(){
+        return {dataUrl:cv.toDataURL("image/png"),numPages:n};
+      });
+    });
+  })
+  .then(function(res){done(res);},function(err){
+    var locked=!!err&&((err.name==="PasswordException")||(/password/i).test(err.message||""));
+    done({error:locked?"locked":"corrupt"});
+  });
+}
+function makeThumbBox(){var d=document.createElement("div");d.className="pp-thumb";return d;}
+function applyPdfThumb(host,entry){
+  var box=makeThumbBox();
+  if(entry.error==="locked"){
+    box.innerHTML='<div class="pp-lock" title="PDF protegido por senha">🔒</div><div class="pp-noprev">PDF protegido por senha — prévia indisponível</div>';
+  }else if(entry.error){
+    box.innerHTML='<div class="pp-noprev">sem prévia</div>';
+  }else{
+    var img=document.createElement("img");
+    img.src=entry.dataUrl;img.alt="Prévia da primeira página";img.title="Clique para ampliar";
+    box.addEventListener("click",function(){openPreview(entry.file,entry.file.name);});
+    box.appendChild(img);
+    var cap=document.createElement("div");cap.className="pp-cap";
+    cap.textContent=entry.numPages?("1ª página de "+entry.numPages):"1ª página";
+    box.appendChild(cap);
+  }
+  host.insertBefore(box,host.firstChild);
+}
+function attachImage(host,file){
+  var box=makeThumbBox();
+  var img=document.createElement("img");
+  img.src=URL.createObjectURL(file);img.alt=file.name;img.title="Clique para ampliar";
+  box.addEventListener("click",function(){openPreview(file,file.name);});
+  box.appendChild(img);
+  var cap=document.createElement("div");cap.className="pp-cap";cap.textContent="Imagem selecionada";box.appendChild(cap);
+  host.insertBefore(box,host.firstChild);
+}
+function pump(){
+  if(busy||!queue.length)return;
+  var item=queue.shift();busy=true;
+  renderPdfThumb(item.file,function(res){
+    busy=false;res.file=item.file;cache[item.key]=res;
+    var hosts=pending[item.key]||[];delete pending[item.key];
+    for(var i=0;i<hosts.length;i++){if(hosts[i].isConnected)applyPdfThumb(hosts[i],res);}
+    pump();
+  });
+}
+function enqueuePdf(host,file){
+  var k=keyOf(file);
+  if(cache[k]){if(host.isConnected)applyPdfThumb(host,cache[k]);return;}
+  if(pending[k]){pending[k].push(host);return;}
+  pending[k]=[host];
+  queue.push({file:file,key:k});
+  pump();
+}
+function attachToRow(row,name){
+  var rec=findByName(name);if(!rec)return;
+  if(rec.isImage)attachImage(row,rec.file);
+  else if(isPdf(rec.file))enqueuePdf(row,rec.file);
+}
+function attachToCell(td,name){
+  var rec=findByName(name);if(!rec)return;
+  if(isPdf(rec.file))enqueuePdf(td,rec.file);
+}
+function rowName(row){
+  var s=row.querySelector("span");
+  var t=s?s.textContent:row.textContent;
+  t=(t||"").trim();
+  return t.replace(/^[AB]:\s*/,"");
+}
+function scan(){
+  var lists=[document.getElementById("file-info"),document.getElementById("file-info2")];
+  lists.forEach(function(list){
+    if(!list)return;
+    var rows=list.querySelectorAll(".fi");
+    for(var i=0;i<rows.length;i++){
+      var row=rows[i];
+      if(row.getAttribute("data-pp"))continue;
+      row.setAttribute("data-pp","1");
+      attachToRow(row,rowName(row));
+    }
+  });
+  var cout=document.getElementById("c-out");
+  if(cout){
+    var trs=cout.querySelectorAll("tbody tr");
+    for(var j=0;j<trs.length;j++){
+      var tr=trs[j];
+      if(tr.getAttribute("data-pp"))continue;
+      tr.setAttribute("data-pp","1");
+      var td=tr.querySelector("td");
+      if(td)attachToCell(td,(td.textContent||"").trim());
+    }
+  }
+}
+function maybeImgThumb(input,file){
+  if(!isImg(file))return;
+  if(document.getElementById("file-info2"))return;
+  var host=input.closest?input.closest(".field"):null;
+  if(!host)host=input.parentNode;
+  if(!host)return;
+  var old=host.querySelector(".pp-imgthumb");
+  if(old){var oi=old.querySelector("img");if(oi&&oi.src)URL.revokeObjectURL(oi.src);old.remove();}
+  var wrap=document.createElement("div");wrap.className="pp-thumb pp-imgthumb";
+  var img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt=file.name;img.title="Clique para ampliar";
+  wrap.addEventListener("click",function(){openPreview(file,file.name);});
+  wrap.appendChild(img);
+  var cap=document.createElement("div");cap.className="pp-cap";cap.textContent=file.name;wrap.appendChild(cap);
+  host.appendChild(wrap);
+}
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t&&t.tagName==="INPUT"&&t.type==="file"&&t.files&&t.files.length){
+    for(var i=0;i<t.files.length;i++){remember(t.files[i]);maybeImgThumb(t,t.files[i]);}
+  }
+},true);
+document.addEventListener("drop",function(e){
+  var dt=e.dataTransfer;
+  if(dt&&dt.files&&dt.files.length){for(var i=0;i<dt.files.length;i++)remember(dt.files[i]);}
+},true);
+var mo=new MutationObserver(function(){scan();});
+["file-info","file-info2","c-out"].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el)mo.observe(el,{childList:true,subtree:true});
+});
+scan();
+})();
+</script>
+
 </body>
 </html>
