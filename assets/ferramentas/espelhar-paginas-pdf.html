@@ -355,7 +355,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div>
 </div>
 <div class="ad-slot" aria-hidden="true"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8490650242575358" data-ad-slot="7627061072" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
-<section class="block lv-about"><h2>Sobre esta ferramenta</h2><p>Espelhar é inverter a página na horizontal, como o reflexo no espelho: o que estava à esquerda vai para a direita. É a etapa obrigatória de trabalhos que são aplicados “ao contrário” — transfer termocolante para camisetas e tecidos, decalques e adesivos lidos pelo verso do vidro, transparências e matrizes de serigrafia e carimbos.</p><p>Diferente de girar (que vira a página de cabeça para baixo), o espelhamento troca os lados sem girar: textos ficam invertidos justamente para serem lidos corretamente depois da aplicação. O conteúdo é redesenhado como vetor, sem virar imagem, então a qualidade de impressão é a mesma do arquivo original.</p><h3>Entradas e saídas</h3>
+<section class="block lv-about"><h2>Sobre esta ferramenta</h2><p>Espelhar é inverter a página na horizontal, como o reflexo no espelho: o que estava à esquerda vai para a direita. É a etapa obrigatória de trabalhos que são aplicados “ao contrário” — transfer termocolante para camisetas e tecidos, decalques e adesivos lidos pelo verso do vidro, transparências e matrizes de serigrafia e carimbos. No Espelhar páginas do PDF, o seletor “Tamanho da visão”, acima da lista de arquivos, ajusta o tamanho da miniatura da primeira página — Grande, Médio ou Pequeno — sem mudar nada no arquivo.</p><p>Diferente de girar (que vira a página de cabeça para baixo), o espelhamento troca os lados sem girar: textos ficam invertidos justamente para serem lidos corretamente depois da aplicação. O conteúdo é redesenhado como vetor, sem virar imagem, então a qualidade de impressão é a mesma do arquivo original.</p><h3>Entradas e saídas</h3>
 <p>Entrada: um arquivo PDF selecionado do seu aparelho. Saída: um novo PDF pronto para baixar — o arquivo original não é alterado. Tudo é processado no seu navegador — nada é enviado para servidores.</p>
 <h3>Limites e cuidados</h3>
 <p>Tudo roda na memória do seu navegador, sem upload: o limite prático é a memória do aparelho. PDFs com centenas de páginas ou digitalizações muito pesadas podem demorar em celulares simples — nesses casos, processe um arquivo por vez. PDFs protegidos por senha de abertura precisam passar antes pela ferramenta Desbloquear PDF, e o arquivo original nunca é modificado: o resultado é sempre um arquivo novo.</p>
@@ -654,6 +654,17 @@ $("#btn-process").addEventListener("click",function(){
 #pp-preview-modal .modal-card{max-width:940px}
 #pp-preview-modal canvas,#pp-preview-modal img{max-width:100%;height:auto;display:block;margin:0 auto}
 #pp-preview-title{word-break:break-word}
+/* Seletor "Tamanho da visão" (igual ao Excluir páginas) */
+.thumbs-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:6px}
+.thumbs-size{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.thumbs-size>span{font-size:.84rem;font-weight:700;color:var(--ink-2)}
+.thumbs-size button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:4px;padding:8px 14px;font-weight:700;min-height:40px;font-size:.88rem}
+.thumbs-size button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (pointer:coarse){.thumbs-size button{min-height:44px}}
+body.pp-sz-medium .pp-thumb canvas,body.pp-sz-medium .pp-thumb img{width:96px}
+body.pp-sz-small .pp-thumb canvas,body.pp-sz-small .pp-thumb img{width:64px}
+#blank-thumbs.sz-medium{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+#blank-thumbs.sz-small{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
 </style>
 <script>
 (function(){
@@ -789,6 +800,35 @@ function rowName(row){
   t=(t||"").trim();
   return t.replace(/^[AB]:\s*/,"");
 }
+
+/* Seletor "Tamanho da visão" (igual ao Excluir páginas): a barra é criada
+   acima da lista de arquivos e só aparece quando há miniatura na página. */
+var __ppSize="large";
+function __ppSizeToolbar(){
+  var tb=document.getElementById("pp-size-toolbar");
+  if(tb)return tb;
+  var host=document.getElementById("file-info")||document.getElementById("file-info2");
+  if(!host||!host.parentNode)return null;
+  tb=document.createElement("div");
+  tb.className="thumbs-toolbar";tb.id="pp-size-toolbar";tb.style.display="none";
+  tb.innerHTML='<div class="thumbs-size" role="group" aria-label="Tamanho das páginas"><span>Tamanho da visão:</span><button type="button" data-thumb-size="large" aria-pressed="true">Grande</button><button type="button" data-thumb-size="medium" aria-pressed="false">Médio</button><button type="button" data-thumb-size="small" aria-pressed="false">Pequeno</button></div>';
+  host.parentNode.insertBefore(tb,host);
+  tb.querySelectorAll("[data-thumb-size]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      __ppSize=btn.getAttribute("data-thumb-size");
+      tb.querySelectorAll("[data-thumb-size]").forEach(function(x){x.setAttribute("aria-pressed",x===btn?"true":"false");});
+      document.body.classList.toggle("pp-sz-medium",__ppSize==="medium");
+      document.body.classList.toggle("pp-sz-small",__ppSize==="small");
+      var bt=document.getElementById("blank-thumbs");
+      if(bt){bt.classList.toggle("sz-medium",__ppSize==="medium");bt.classList.toggle("sz-small",__ppSize==="small");}
+    });
+  });
+  return tb;
+}
+function __ppSizeSync(){
+  var tb=__ppSizeToolbar();if(!tb)return;
+  tb.style.display=document.querySelectorAll(".pp-thumb").length?"":"none";
+}
 function scan(){
   var lists=[document.getElementById("file-info"),document.getElementById("file-info2")];
   lists.forEach(function(list){
@@ -812,6 +852,7 @@ function scan(){
       if(td)attachToCell(td,(td.textContent||"").trim());
     }
   }
+  __ppSizeSync();
 }
 function maybeImgThumb(input,file){
   if(!isImg(file))return;
@@ -827,6 +868,7 @@ function maybeImgThumb(input,file){
   wrap.appendChild(img);
   var cap=document.createElement("div");cap.className="pp-cap";cap.textContent=file.name;wrap.appendChild(cap);
   host.appendChild(wrap);
+  __ppSizeSync();
 }
 document.addEventListener("change",function(e){
   var t=e.target;
