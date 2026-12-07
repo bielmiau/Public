@@ -424,6 +424,13 @@ input[type="range"].rng{width:100%;min-height:36px}
 .side .mini-tools a .ic{width:32px;height:32px;border-radius:3px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;flex:none}
 .fileitem[draggable="true"]{cursor:grab}
 .fileitem.drag-over{outline:2px dashed var(--brand);outline-offset:-2px}
+.fileitem .fi-thumb-wrap{position:relative;flex:none;width:64px;min-height:84px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);border-radius:4px;overflow:hidden;cursor:zoom-in}
+.fileitem .fi-thumb-wrap .fi-ic{width:64px;height:84px;border-radius:0}
+.fileitem .fi-thumb{width:64px;height:auto;max-height:120px;display:block}
+.fileitem.dragging{opacity:.45}
+.fileitem.drop-before{box-shadow:inset 0 3px 0 var(--accent)}
+.fileitem.drop-after{box-shadow:inset 0 -3px 0 var(--accent)}
+.fileitem .fi-lock{color:var(--ink-2);font-size:.78rem}
 .tool-about{max-width:920px}
 .tool-about .td-use{display:inline-flex;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.84rem;border-radius:3px;padding:6px 11px;margin-bottom:12px}
 .tool-about p{color:var(--ink-2);font-size:.97rem;line-height:1.7;margin:0 0 12px}
@@ -900,18 +907,18 @@ var CATEGORIES = [
 ];
 
 var TOOLS = [
-  { id:"merge", cat:"organizar", name:"Juntar PDF", desc:"Combine vários PDFs em um único arquivo, na ordem que você quiser.", icon:"merge", accept:".pdf,application/pdf", acceptLabel:"arquivos PDF", multiple:true, cta:"Juntar PDFs", tips:["Use as setas na lista para reordenar os arquivos antes de juntar.","Você pode adicionar quantos PDFs quiser de uma só vez.","A ordem da lista é a ordem final das páginas."] },
-  { id:"split", cat:"organizar", name:"Dividir PDF", desc:"Extraia um intervalo de páginas ou separe cada página em um PDF.", icon:"split", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Dividir PDF", tips:["No modo “Todas separadas”, o resultado é um arquivo ZIP com um PDF por página.","Confira o total de páginas nas informações do arquivo após selecionar."] },
+  { id:"merge", cat:"organizar", name:"Juntar PDF", desc:"Combine vários PDFs em um único arquivo, na ordem que você quiser.", icon:"merge", accept:".pdf,application/pdf", acceptLabel:"arquivos PDF", multiple:true, cta:"Juntar PDFs", tips:["Cada arquivo mostra a miniatura da primeira página — toque nela para ampliar. Reordene com as setas ou arrastando as linhas.","Você pode adicionar quantos PDFs quiser de uma só vez.","A ordem da lista é a ordem final das páginas."] },
+  { id:"split", cat:"organizar", name:"Dividir PDF", desc:"Extraia um intervalo de páginas ou separe cada página em um PDF.", icon:"split", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Dividir PDF", tips:["No modo “Todas separadas”, o resultado é um arquivo ZIP com um PDF por página.","Confira o total de páginas nas informações do arquivo após selecionar.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
   { id:"organize", cat:"organizar", name:"Excluir páginas", desc:"Veja as miniaturas e remova as páginas que não quer manter.", icon:"organize", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Gerar PDF sem as páginas marcadas", tips:["Toque nas miniaturas para marcar as páginas que serão removidas.","As páginas não marcadas mantêm a ordem original."] },
-  { id:"compress", cat:"otimizar", name:"Comprimir PDF", desc:"Reduza o tamanho do PDF para enviar por e-mail ou WhatsApp.", icon:"compress", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Comprimir PDF", tips:["A otimização sem perdas reorganiza o arquivo mantendo a qualidade.","A compressão forte reduz muito o tamanho e é ideal para PDFs com fotos e digitalizações."] },
-  { id:"pdf2img", cat:"converter", name:"PDF para imagem", desc:"Transforme cada página do PDF em imagem JPG ou PNG de alta qualidade.", icon:"pdf2img", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Converter páginas em imagens", tips:["PNG preserva textos e linhas com mais nitidez; JPG gera arquivos menores.","Com várias páginas, o resultado é um ZIP com todas as imagens."] },
-  { id:"img2pdf", cat:"converter", name:"Imagem para PDF", desc:"Converta fotos e imagens JPG ou PNG em um único PDF.", icon:"img2pdf", accept:".jpg,.jpeg,.png,image/jpeg,image/png", acceptLabel:"imagens JPG ou PNG", multiple:true, cta:"Criar PDF com as imagens", tips:["Perfeito para transformar fotos de documentos em um PDF só.","No modo A4, as imagens são centralizadas na folha com margens."] },
-  { id:"extract", cat:"converter", name:"Extrair texto do PDF", desc:"Copie o texto de PDFs com camada de texto para um arquivo .txt.", icon:"extract", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Extrair texto", tips:["Funciona com PDFs que possuem texto selecionável.","PDFs que são apenas imagens digitalizadas não contêm texto extraível."] },
+  { id:"compress", cat:"otimizar", name:"Comprimir PDF", desc:"Reduza o tamanho do PDF para enviar por e-mail ou WhatsApp.", icon:"compress", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Comprimir PDF", tips:["A otimização sem perdas reorganiza o arquivo mantendo a qualidade.","A compressão forte reduz muito o tamanho e é ideal para PDFs com fotos e digitalizações.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
+  { id:"pdf2img", cat:"converter", name:"PDF para imagem", desc:"Transforme cada página do PDF em imagem JPG ou PNG de alta qualidade.", icon:"pdf2img", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Converter páginas em imagens", tips:["PNG preserva textos e linhas com mais nitidez; JPG gera arquivos menores.","Com várias páginas, o resultado é um ZIP com todas as imagens.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
+  { id:"img2pdf", cat:"converter", name:"Imagem para PDF", desc:"Converta fotos e imagens JPG ou PNG em um único PDF.", icon:"img2pdf", accept:".jpg,.jpeg,.png,image/jpeg,image/png", acceptLabel:"imagens JPG ou PNG", multiple:true, cta:"Criar PDF com as imagens", tips:["Perfeito para transformar fotos de documentos em um PDF só.","No modo A4, as imagens são centralizadas na folha com margens.","Toque na miniatura da foto para ampliar."] },
+  { id:"extract", cat:"converter", name:"Extrair texto do PDF", desc:"Copie o texto de PDFs com camada de texto para um arquivo .txt.", icon:"extract", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Extrair texto", tips:["Funciona com PDFs que possuem texto selecionável.","PDFs que são apenas imagens digitalizadas não contêm texto extraível.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
   { id:"create", cat:"converter", name:"Texto para PDF", desc:"Digite ou cole um texto e gere um PDF formatado na hora.", icon:"create", accept:"", acceptLabel:"", multiple:false, cta:"Gerar PDF do texto", tips:["Quebras de linha do texto são respeitadas no documento.","Ideal para recibos simples, cartas e anotações."] },
-  { id:"rotate", cat:"editar", name:"Girar PDF", desc:"Gire todas as páginas em 90°, 180° ou 270° e salve o resultado.", icon:"rotate", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Girar e salvar PDF", tips:["A rotação é aplicada a todas as páginas do documento.","Útil para corrigir digitalizações deitadas ou invertidas."] },
-  { id:"pagenum", cat:"editar", name:"Números de página", desc:"Adicione numeração automática em todas as páginas do PDF.", icon:"pagenum", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Adicionar números", tips:["Escolha a posição: rodapé central, esquerdo, direito ou topo.","Você define o número inicial e o tamanho da fonte."] },
-  { id:"watermark", cat:"editar", name:"Marca d'água", desc:"Carimbe um texto como “CONFIDENCIAL” em todas as páginas.", icon:"watermark", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Aplicar marca d'água", tips:["Ajuste a transparência para não atrapalhar a leitura do documento.","A marca é desenhada na diagonal, no centro de cada página."] },
-  { id:"info", cat:"otimizar", name:"Informações do PDF", desc:"Veja páginas, tamanho, título, autor e datas do documento.", icon:"info", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Analisar PDF", tips:["Nenhuma alteração é feita no arquivo — é só leitura.","Útil para conferir o total de páginas antes de dividir ou juntar."] }
+  { id:"rotate", cat:"editar", name:"Girar PDF", desc:"Gire todas as páginas em 90°, 180° ou 270° e salve o resultado.", icon:"rotate", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Girar e salvar PDF", tips:["A rotação é aplicada a todas as páginas do documento.","Útil para corrigir digitalizações deitadas ou invertidas.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
+  { id:"pagenum", cat:"editar", name:"Números de página", desc:"Adicione numeração automática em todas as páginas do PDF.", icon:"pagenum", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Adicionar números", tips:["Escolha a posição: rodapé central, esquerdo, direito ou topo.","Você define o número inicial e o tamanho da fonte.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
+  { id:"watermark", cat:"editar", name:"Marca d'água", desc:"Carimbe um texto como “CONFIDENCIAL” em todas as páginas.", icon:"watermark", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Aplicar marca d'água", tips:["Ajuste a transparência para não atrapalhar a leitura do documento.","A marca é desenhada na diagonal, no centro de cada página.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
+  { id:"info", cat:"otimizar", name:"Informações do PDF", desc:"Veja páginas, tamanho, título, autor e datas do documento.", icon:"info", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Analisar PDF", tips:["Nenhuma alteração é feita no arquivo — é só leitura.","Útil para conferir o total de páginas antes de dividir ou juntar.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] }
 ];
 
 var state = { tool:null, files:[], removedPages:{}, resultUrl:null, resultBlob:null, resultName:"", segValues:{} };
@@ -1042,16 +1049,25 @@ function renderFiles(){
   var wrap = $("#filelist"); wrap.innerHTML = "";
   state.files.forEach(function(f, i){
     var ext = (f.name.split(".").pop() || "").toUpperCase().slice(0, 4);
-    var row = document.createElement("div"); row.className = "fileitem";
-    row.innerHTML = '<span class="fi-ic">' + ext + '</span><span class="fi-meta"><span class="fi-name">' + escapeHtml(f.name) + '</span><br><span class="fi-size">' + fmtSize(f.size) + '</span></span>';
+    var row = document.createElement("div"); row.className = "fileitem"; row.setAttribute("data-idx", String(i));
+    var prev = __ppIsPreviewable(f);
+    var thumbHtml = prev
+      ? '<span class="fi-thumb-wrap" title="Toque para ampliar"><span class="fi-ic">' + ext + '</span><img class="fi-thumb" alt="" style="display:none"></span>'
+      : '<span class="fi-ic">' + ext + '</span>';
+    row.innerHTML = thumbHtml + '<span class="fi-meta"><span class="fi-name">' + escapeHtml(f.name) + '</span><br><span class="fi-size"><span class="fi-pages"></span>' + fmtSize(f.size) + '</span><span class="fi-lock" style="display:none"> \uD83D\uDD12 Protegido por senha</span><span class="fi-err" style="display:none"> \· sem pr\évia</span></span>';
+    if (prev) {
+      var w = row.querySelector(".fi-thumb-wrap");
+      if (w) w.addEventListener("click", function(){ __ppOpenInputPreview(f); });
+      if (!__ppThumbGet(f)) __ppThumbSet(f, { status: "pending", pages: 0, dataUrl: "" });
+    }
     if (state.tool && state.tool.multiple && state.files.length > 1) {
-      var up = document.createElement("button"); up.className = "iconbtn"; up.type = "button"; up.title = "Mover para cima"; up.textContent = "↑";
+      var up = document.createElement("button"); up.className = "iconbtn"; up.type = "button"; up.title = "Mover para cima"; up.textContent = "\↑";
       up.addEventListener("click", function(){ if (i > 0) { var tmp = state.files[i-1]; state.files[i-1] = state.files[i]; state.files[i] = tmp; renderFiles(); } });
-      var dn = document.createElement("button"); dn.className = "iconbtn"; dn.type = "button"; dn.title = "Mover para baixo"; dn.textContent = "↓";
+      var dn = document.createElement("button"); dn.className = "iconbtn"; dn.type = "button"; dn.title = "Mover para baixo"; dn.textContent = "\↓";
       dn.addEventListener("click", function(){ if (i < state.files.length - 1) { var tmp = state.files[i+1]; state.files[i+1] = state.files[i]; state.files[i] = tmp; renderFiles(); } });
       row.appendChild(up); row.appendChild(dn);
     }
-    var rm = document.createElement("button"); rm.className = "iconbtn"; rm.type = "button"; rm.title = "Remover arquivo"; rm.textContent = "✕";
+    var rm = document.createElement("button"); rm.className = "iconbtn"; rm.type = "button"; rm.title = "Remover arquivo"; rm.textContent = "\✕";
     rm.addEventListener("click", function(){ state.files.splice(i, 1); renderFiles(); resetResult(); if (!state.files.length) { $("#thumbs").classList.remove("show"); } });
     row.appendChild(rm);
     wrap.appendChild(row);
@@ -1059,6 +1075,7 @@ function renderFiles(){
   var has = state.files.length > 0 || (state.tool && state.tool.id === "create");
   $("#options").classList.toggle("show", !!state.files.length || (state.tool && state.tool.id === "create"));
   $("#actions").classList.toggle("show", !!has);
+  __ppThumbQueue();
 }
 function escapeHtml(s){ return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function resetResult(){
@@ -1748,13 +1765,13 @@ ICONS.sheet = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" strok
 ICONS.ocr = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M7.5 15.5l2-7 2 7M8.2 13.5h2.6M14 9v6.5M14 9h2.2M17.5 15.5c-.8.4-2.2.4-3.5 0"/></svg>';
 CATEGORIES.push({ id: "seguranca", label: "Segurança" });
 Array.prototype.push.apply(TOOLS, [
-  { id:"pdf2word", cat:"converter", name:"PDF para Word", desc:"Converta o PDF em documento Word editável (.docx), com o texto organizado por páginas.", icon:"word", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Converter para Word", tips:["O documento gerado abre no Microsoft Word, no Google Docs e no LibreOffice.","PDFs digitalizados (só imagem) não têm texto para converter — use antes a ferramenta OCR."] },
-  { id:"word2pdf", cat:"converter", name:"Word para PDF", desc:"Converta documentos Word (.docx) em PDF formatado em folha A4.", icon:"docx", accept:".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document", acceptLabel:"1 arquivo Word (.docx)", multiple:false, cta:"Converter para PDF", tips:["Funciona com arquivos .docx (Word 2007 em diante).","Parágrafos e quebras de linha do documento são mantidos no PDF."] },
-  { id:"protect", cat:"seguranca", name:"Proteger PDF com senha", desc:"Criptografe o PDF com senha (AES-256) e controle impressão e cópia.", icon:"lock", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Proteger com senha", tips:["A senha é aplicada com criptografia AES-256, o padrão atual de proteção de PDFs.","Guarde a senha: sem ela, nem você consegue abrir o arquivo depois."] },
+  { id:"pdf2word", cat:"converter", name:"PDF para Word", desc:"Converta o PDF em documento Word editável (.docx), com o texto organizado por páginas.", icon:"word", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Converter para Word", tips:["O documento gerado abre no Microsoft Word, no Google Docs e no LibreOffice.","PDFs digitalizados (só imagem) não têm texto para converter — use antes a ferramenta OCR.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
+  { id:"word2pdf", cat:"converter", name:"Word para PDF", desc:"Converta documentos Word (.docx) em PDF formatado em folha A4.", icon:"docx", accept:".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document", acceptLabel:"1 arquivo Word (.docx)", multiple:false, cta:"Converter para PDF", tips:["Funciona com arquivos .docx (Word 2007 em diante).","Parágrafos e quebras de linha do documento são mantidos no PDF.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
+  { id:"protect", cat:"seguranca", name:"Proteger PDF com senha", desc:"Criptografe o PDF com senha (AES-256) e controle impressão e cópia.", icon:"lock", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Proteger com senha", tips:["A senha é aplicada com criptografia AES-256, o padrão atual de proteção de PDFs.","Guarde a senha: sem ela, nem você consegue abrir o arquivo depois.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
   { id:"unlock", cat:"seguranca", name:"Desbloquear PDF", desc:"Remova a senha de um PDF seu, informando a senha atual do documento.", icon:"unlock", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Remover a senha", tips:["Use apenas em documentos seus ou com autorização do dono.","A senha atual é obrigatória: sem ela, a ferramenta não remove a senha nem as restrições."] },
-  { id:"sign", cat:"editar", name:"Assinar PDF", desc:"Desenhe sua assinatura ou digite seu nome e aplique no documento, com prévia ao vivo.", icon:"sign", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Aplicar assinatura", tips:["Desenhe com o mouse ou com o dedo; use o botão Limpar para refazer.","Confira a prévia da página antes de processar."] },
-  { id:"pdf2xlsx", cat:"converter", name:"PDF para Excel", desc:"Extraia as tabelas do PDF para uma planilha Excel (.xlsx), uma aba por página.", icon:"sheet", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Converter para Excel", tips:["Funciona melhor em PDFs com texto selecionável e tabelas alinhadas.","Cada página do PDF vira uma aba da planilha."] },
-  { id:"ocr", cat:"converter", name:"OCR — PDF escaneado para texto", desc:"Reconheça o texto de PDFs digitalizados (foto de página) e gere texto ou PDF pesquisável.", icon:"ocr", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Reconhecer texto (OCR)", tips:["O OCR roda no seu aparelho com o Tesseract — a primeira página pode demorar um pouco mais.","Digitalizações retas e bem iluminadas reconhecem muito melhor."] }
+  { id:"sign", cat:"editar", name:"Assinar PDF", desc:"Desenhe sua assinatura ou digite seu nome e aplique no documento, com prévia ao vivo.", icon:"sign", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Aplicar assinatura", tips:["Desenhe com o mouse ou com o dedo; use o botão Limpar para refazer.","Confira a prévia da página antes de processar.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
+  { id:"pdf2xlsx", cat:"converter", name:"PDF para Excel", desc:"Extraia as tabelas do PDF para uma planilha Excel (.xlsx), uma aba por página.", icon:"sheet", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Converter para Excel", tips:["Funciona melhor em PDFs com texto selecionável e tabelas alinhadas.","Cada página do PDF vira uma aba da planilha.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
+  { id:"ocr", cat:"converter", name:"OCR — PDF escaneado para texto", desc:"Reconheça o texto de PDFs digitalizados (foto de página) e gere texto ou PDF pesquisável.", icon:"ocr", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Reconhecer texto (OCR)", tips:["O OCR roda no seu aparelho com o Tesseract — a primeira página pode demorar um pouco mais.","Digitalizações retas e bem iluminadas reconhecem muito melhor.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] }
 ]);
 if (typeof TOOL_PAGES !== "undefined") {
   TOOL_PAGES.pdf2word = "pdf-para-word.html"; TOOL_PAGES.word2pdf = "word-para-pdf.html";
@@ -1957,24 +1974,168 @@ document.addEventListener("click", function(e){
   var closer = e.target && e.target.closest ? e.target.closest("#modal-preview [data-close]") : null;
   if (closer) document.getElementById("modal-preview").classList.remove("open");
 });
-/* ---------- Arrastar para reordenar a lista (vários arquivos) ---------- */
+/* ---------- Miniaturas dos arquivos de entrada (pr\u00E9via) ---------- */
+var __ppThumbCache = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
+var __ppThumbList = [];
+var __ppThumbBusy = false;
+function __ppIsPreviewable(f){
+  if (!f || !f.name) return false;
+  if (/\.pdf$/i.test(f.name)) return true;
+  if (/^image\//.test(f.type || "")) return true;
+  return /\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(f.name);
+}
+function __ppThumbGet(f){
+  if (__ppThumbCache) return __ppThumbCache.get(f) || null;
+  for (var i = 0; i < __ppThumbList.length; i++) if (__ppThumbList[i].f === f) return __ppThumbList[i];
+  return null;
+}
+function __ppThumbSet(f, v){
+  v.f = f;
+  if (__ppThumbCache) { __ppThumbCache.set(f, v); return; }
+  __ppThumbList.push(v);
+}
+function __ppThumbQueue(){
+  if (__ppThumbBusy) return;
+  for (var i = 0; i < state.files.length; i++) {
+    var e = __ppThumbGet(state.files[i]);
+    if (e && e.status === "pending") { __ppThumbBusy = true; __ppRenderThumbJob(state.files[i], e); return; }
+  }
+}
+function __ppThumbDone(){ __ppThumbBusy = false; __ppThumbRefresh(); __ppThumbQueue(); }
+function __ppRenderThumbJob(f, e){
+  if (/^image\//.test(f.type || "") || /\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(f.name)) {
+    var url;
+    try { url = URL.createObjectURL(f); } catch (err) { e.status = "error"; __ppThumbDone(); return; }
+    var img = new Image();
+    img.onload = function(){ e.status = "done"; e.dataUrl = url; __ppThumbDone(); };
+    img.onerror = function(){ e.status = "error"; __ppThumbDone(); };
+    img.src = url;
+    return;
+  }
+  if (!window.pdfjsLib || !f.arrayBuffer) { e.status = "error"; __ppThumbDone(); return; }
+  f.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+  .then(function(pdf){
+    e.pages = pdf.numPages;
+    return pdf.getPage(1).then(function(page){
+      var base = page.getViewport({ scale: 1 });
+      var scale = 132 / base.width;
+      var vp = page.getViewport({ scale: scale });
+      var cv = document.createElement("canvas");
+      cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+      var ctx = cv.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+      return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){
+        try { e.dataUrl = cv.toDataURL("image/png"); e.status = "done"; }
+        catch (err) { e.status = "error"; }
+      });
+    });
+  }).catch(function(err){
+    e.status = (err && err.name === "PasswordException") ? "locked" : "error";
+  }).then(__ppThumbDone, __ppThumbDone);
+}
+function __ppThumbRefresh(){
+  var rows = document.querySelectorAll("#filelist .fileitem");
+  rows.forEach(function(row){
+    var idx = parseInt(row.getAttribute("data-idx"), 10);
+    if (isNaN(idx)) return;
+    var f = state.files[idx]; if (!f) return;
+    var e = __ppThumbGet(f); if (!e) return;
+    var img = row.querySelector(".fi-thumb");
+    var badge = row.querySelector(".fi-thumb-wrap .fi-ic");
+    var pages = row.querySelector(".fi-pages");
+    if (e.pages && pages && !pages.getAttribute("data-done")) { pages.textContent = e.pages + (e.pages === 1 ? " p\u00E1gina \u00B7 " : " p\u00E1ginas \u00B7 "); pages.setAttribute("data-done", "1"); }
+    if (e.status === "done" && img) {
+      if (!img.getAttribute("src")) img.setAttribute("src", e.dataUrl);
+      img.style.display = "block";
+      if (badge) badge.style.display = "none";
+    } else if (e.status === "locked") {
+      var lock = row.querySelector(".fi-lock"); if (lock) lock.style.display = "";
+      if (badge) badge.textContent = "\uD83D\uDD12";
+    } else if (e.status === "error") {
+      var w = row.querySelector(".fi-err"); if (w) w.style.display = "";
+    }
+  });
+}
+function __ppOpenInputPreview(f){
+  var modal = document.getElementById("modal-preview"); if (!modal) return;
+  var cv = document.getElementById("preview-canvas"), img = document.getElementById("preview-img");
+  if (!cv || !img) return;
+  var t = document.getElementById("preview-t");
+  var p = modal.querySelector(".modal-card p");
+  if (t) t.textContent = "Pr\u00E9-visualiza\u00E7\u00E3o do arquivo";
+  if (p) p.textContent = "Primeira p\u00E1gina do arquivo selecionado. Feche para voltar \u00E0 lista.";
+  if (/^image\//.test(f.type || "") || /\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name)) {
+    try { img.src = URL.createObjectURL(f); } catch (err) { toast("N\u00E3o foi poss\u00EDvel gerar a pr\u00E9via deste arquivo.", true); return; }
+    img.style.display = "block"; cv.style.display = "none";
+    modal.classList.add("open");
+    return;
+  }
+  if (!window.pdfjsLib || !f.arrayBuffer) { toast("A pr\u00E9via n\u00E3o est\u00E1 dispon\u00EDvel agora.", true); return; }
+  img.style.display = "none"; cv.style.display = "block";
+  f.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+  .then(function(pdf){ return pdf.getPage(1); })
+  .then(function(page){
+    var base = page.getViewport({ scale: 1 }); var scale = 860 / base.width;
+    var vp = page.getViewport({ scale: scale });
+    cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+    var ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    return page.render({ canvasContext: ctx, viewport: vp }).promise;
+  }).then(function(){ modal.classList.add("open"); })
+  .catch(function(err){
+    if (err && err.name === "PasswordException") toast("Este PDF est\u00E1 protegido por senha \u2014 desbloqueie antes de ver a pr\u00E9via.", true);
+    else toast("N\u00E3o foi poss\u00EDvel gerar a pr\u00E9via deste arquivo.", true);
+  });
+}
+var _openResultPreview = openResultPreview;
+openResultPreview = function(){
+  var t = document.getElementById("preview-t");
+  if (t) t.textContent = "Pr\u00E9-visualiza\u00E7\u00E3o do resultado";
+  var modal = document.getElementById("modal-preview");
+  var p = modal ? modal.querySelector(".modal-card p") : null;
+  if (p) p.textContent = "Primeira p\u00E1gina do arquivo gerado. Confira o resultado antes de baixar \u2014 se algo n\u00E3o estiver certo, feche e processe de novo com outras op\u00E7\u00F5es.";
+  _openResultPreview();
+};
+/* ---------- Arrastar para reordenar a lista (v\u00E1rios arquivos) ---------- */
 var _renderFiles3 = renderFiles;
 renderFiles = function(){
   _renderFiles3();
   if (!state.tool || !state.tool.multiple || state.files.length < 2) return;
   var rows = document.querySelectorAll("#filelist .fileitem");
+  var dragFrom = null;
   rows.forEach(function(row, idx){
     row.draggable = true;
-    row.addEventListener("dragstart", function(e){ e.dataTransfer.setData("text/plain", String(idx)); row.style.opacity = ".5"; });
-    row.addEventListener("dragend", function(){ row.style.opacity = ""; rows.forEach(function(r){ r.classList.remove("drag-over"); }); });
-    row.addEventListener("dragover", function(e){ e.preventDefault(); row.classList.add("drag-over"); });
-    row.addEventListener("dragleave", function(){ row.classList.remove("drag-over"); });
+    row.addEventListener("dragstart", function(e){
+      dragFrom = idx;
+      try { e.dataTransfer.setData("text/plain", String(idx)); } catch (err) {}
+      try { e.dataTransfer.effectAllowed = "move"; } catch (err) {}
+      row.classList.add("dragging");
+    });
+    row.addEventListener("dragend", function(){
+      dragFrom = null;
+      row.classList.remove("dragging");
+      rows.forEach(function(r){ r.classList.remove("drop-before"); r.classList.remove("drop-after"); });
+    });
+    row.addEventListener("dragover", function(e){
+      e.preventDefault();
+      try { e.dataTransfer.dropEffect = "move"; } catch (err) {}
+      var r = row.getBoundingClientRect();
+      var before = (e.clientY - r.top) < r.height / 2;
+      rows.forEach(function(x){ x.classList.remove("drop-before"); x.classList.remove("drop-after"); });
+      row.classList.add(before ? "drop-before" : "drop-after");
+    });
+    row.addEventListener("dragleave", function(){
+      row.classList.remove("drop-before"); row.classList.remove("drop-after");
+    });
     row.addEventListener("drop", function(e){
       e.preventDefault();
-      var from = parseInt(e.dataTransfer.getData("text/plain"), 10);
-      if (isNaN(from) || from === idx) return;
+      var from = dragFrom;
+      if (from == null || isNaN(from)) { try { from = parseInt(e.dataTransfer.getData("text/plain"), 10); } catch (err) { from = NaN; } }
+      if (isNaN(from) || from === idx || from < 0 || from >= state.files.length) return;
+      var r = row.getBoundingClientRect();
+      var before = (e.clientY - r.top) < r.height / 2;
       var moved = state.files.splice(from, 1)[0];
-      state.files.splice(idx, 0, moved);
+      var to = (from < idx) ? (before ? idx - 1 : idx) : (before ? idx : idx + 1);
+      state.files.splice(to, 0, moved);
       renderFiles(); resetResult();
     });
   });
