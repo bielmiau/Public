@@ -365,7 +365,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <div class="lv-cols"><div class="lv-col-main">
 <section class="block faq lv-faq"><h2>Perguntas frequentes</h2><details><summary>Qual arquivo devo colocar primeiro?</summary><p>O das frentes (páginas 1, 3, 5…) como primeiro e o dos versos (2, 4, 6…) como segundo. Se o resultado sair trocado, basta inverter a ordem dos arquivos e gerar de novo.</p></details><details><summary>Quando devo marcar “inverter a ordem do segundo PDF”?</summary><p>Quando você virou a pilha inteira para escanear os versos: nesse caso, o primeiro verso digitalizado é o da última página. Sem a inversão, os versos ficariam todos fora de lugar.</p></details><details><summary>E se um PDF tiver mais páginas que o outro?</summary><p>As páginas excedentes são acrescentadas ao final, na ordem original. Nada é descartado.</p></details><details><summary>O que Juntar PDFs alternando páginas entrega quando termina?</summary><p>Ao terminar, você tem em mãos um novo PDF pronto para baixar — o arquivo original não é alterado.</p></details><details><summary>Juntar PDFs alternando páginas tem algum limite?</summary><p>O limite prático é a memória do seu aparelho, porque o processamento é local e sem upload. Arquivos enormes ou com centenas de páginas podem demorar em celulares simples; PDFs com senha de abertura precisam ser desbloqueados antes.</p></details></section>
 <section class="block lv-steps"><h2>Como usar</h2><div class="steps"><div class="step"><span class="num">PASSO 1</span><h3>Envie o primeiro PDF</h3><p>Normalmente o arquivo com as frentes (páginas ímpares).</p></div><div class="step"><span class="num">PASSO 2</span><h3>Envie o segundo PDF</h3><p>O arquivo com os versos — marque a inversão se ele foi digitalizado de trás para frente.</p></div><div class="step"><span class="num">PASSO 3</span><h3>Baixe o documento intercalado</h3><p>As páginas se alternam na ordem certa, prontas para ler ou imprimir.</p></div></div></section>
-<section class="block lv-about"><h2>Sobre esta ferramenta</h2><p>Quem digitaliza documentos frente e verso em scanner sem alimentador duplex conhece o problema: saem dois arquivos, um com todas as frentes e outro com todos os versos, e montar o documento final na mão leva uma eternidade. Esta ferramenta intercala os dois PDFs automaticamente, página a página, na ordem A1, B1, A2, B2…</p><p>O detalhe que salva o dia é a opção de inverter o segundo arquivo: ao virar a pilha de versos para digitalizar, a primeira folha escaneada costuma ser o verso da última página. Marcando a inversão, cada verso cai exatamente atrás da sua frente. Se os arquivos tiverem quantidades diferentes de páginas, as páginas que sobram vão para o fim, sem perda.</p><h3>Entradas e saídas</h3>
+<section class="block lv-about"><h2>Sobre esta ferramenta</h2><p>Quem digitaliza documentos frente e verso em scanner sem alimentador duplex conhece o problema: saem dois arquivos, um com todas as frentes e outro com todos os versos, e montar o documento final na mão leva uma eternidade. Esta ferramenta intercala os dois PDFs automaticamente, página a página, na ordem A1, B1, A2, B2… No Juntar PDFs alternando páginas, o seletor “Tamanho da visão”, acima da lista de arquivos, ajusta o tamanho da miniatura da primeira página — Grande, Médio ou Pequeno — sem mudar nada no arquivo.</p><p>O detalhe que salva o dia é a opção de inverter o segundo arquivo: ao virar a pilha de versos para digitalizar, a primeira folha escaneada costuma ser o verso da última página. Marcando a inversão, cada verso cai exatamente atrás da sua frente. Se os arquivos tiverem quantidades diferentes de páginas, as páginas que sobram vão para o fim, sem perda.</p><h3>Entradas e saídas</h3>
 <p>O que você fornece: um arquivo PDF selecionado do seu aparelho. O que você recebe de volta: um novo PDF pronto para baixar — o arquivo original não é alterado. Como tudo roda no navegador, nada passa pela internet.</p>
 <h3>Limites e cuidados</h3>
 <p>Como não há servidor envolvido, quem define o limite é o seu aparelho: arquivos muito grandes consomem a memória do navegador e podem travar em dispositivos com pouca RAM. Se o PDF tiver senha de abertura, desbloqueie-o antes nesta mesma plataforma. O original fica intacto — você sempre baixa uma cópia nova.</p>
@@ -639,6 +639,17 @@ $("#btn-process").addEventListener("click",function(){
 #pp-preview-modal .modal-card{max-width:940px}
 #pp-preview-modal canvas,#pp-preview-modal img{max-width:100%;height:auto;display:block;margin:0 auto}
 #pp-preview-title{word-break:break-word}
+/* Seletor "Tamanho da visão" (igual ao Excluir páginas) */
+.thumbs-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:6px}
+.thumbs-size{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.thumbs-size>span{font-size:.84rem;font-weight:700;color:var(--ink-2)}
+.thumbs-size button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:4px;padding:8px 14px;font-weight:700;min-height:40px;font-size:.88rem}
+.thumbs-size button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (pointer:coarse){.thumbs-size button{min-height:44px}}
+body.pp-sz-medium .pp-thumb canvas,body.pp-sz-medium .pp-thumb img{width:96px}
+body.pp-sz-small .pp-thumb canvas,body.pp-sz-small .pp-thumb img{width:64px}
+#blank-thumbs.sz-medium{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+#blank-thumbs.sz-small{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
 </style>
 <script>
 (function(){
@@ -774,6 +785,35 @@ function rowName(row){
   t=(t||"").trim();
   return t.replace(/^[AB]:\s*/,"");
 }
+
+/* Seletor "Tamanho da visão" (igual ao Excluir páginas): a barra é criada
+   acima da lista de arquivos e só aparece quando há miniatura na página. */
+var __ppSize="large";
+function __ppSizeToolbar(){
+  var tb=document.getElementById("pp-size-toolbar");
+  if(tb)return tb;
+  var host=document.getElementById("file-info")||document.getElementById("file-info2");
+  if(!host||!host.parentNode)return null;
+  tb=document.createElement("div");
+  tb.className="thumbs-toolbar";tb.id="pp-size-toolbar";tb.style.display="none";
+  tb.innerHTML='<div class="thumbs-size" role="group" aria-label="Tamanho das páginas"><span>Tamanho da visão:</span><button type="button" data-thumb-size="large" aria-pressed="true">Grande</button><button type="button" data-thumb-size="medium" aria-pressed="false">Médio</button><button type="button" data-thumb-size="small" aria-pressed="false">Pequeno</button></div>';
+  host.parentNode.insertBefore(tb,host);
+  tb.querySelectorAll("[data-thumb-size]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      __ppSize=btn.getAttribute("data-thumb-size");
+      tb.querySelectorAll("[data-thumb-size]").forEach(function(x){x.setAttribute("aria-pressed",x===btn?"true":"false");});
+      document.body.classList.toggle("pp-sz-medium",__ppSize==="medium");
+      document.body.classList.toggle("pp-sz-small",__ppSize==="small");
+      var bt=document.getElementById("blank-thumbs");
+      if(bt){bt.classList.toggle("sz-medium",__ppSize==="medium");bt.classList.toggle("sz-small",__ppSize==="small");}
+    });
+  });
+  return tb;
+}
+function __ppSizeSync(){
+  var tb=__ppSizeToolbar();if(!tb)return;
+  tb.style.display=document.querySelectorAll(".pp-thumb").length?"":"none";
+}
 function scan(){
   var lists=[document.getElementById("file-info"),document.getElementById("file-info2")];
   lists.forEach(function(list){
@@ -797,6 +837,7 @@ function scan(){
       if(td)attachToCell(td,(td.textContent||"").trim());
     }
   }
+  __ppSizeSync();
 }
 function maybeImgThumb(input,file){
   if(!isImg(file))return;
@@ -812,6 +853,7 @@ function maybeImgThumb(input,file){
   wrap.appendChild(img);
   var cap=document.createElement("div");cap.className="pp-cap";cap.textContent=file.name;wrap.appendChild(cap);
   host.appendChild(wrap);
+  __ppSizeSync();
 }
 document.addEventListener("change",function(e){
   var t=e.target;
