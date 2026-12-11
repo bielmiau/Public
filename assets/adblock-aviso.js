@@ -91,11 +91,12 @@
 
   function pageLang() {
     try {
-      var sel = document.getElementById("lang-select");
+      var sel = document.getElementById("lang-select") || document.getElementById("lang-select-guide");
       if (sel && sel.value && TEXTS[sel.value]) return sel.value;
       if (typeof window.currentLang === "string" && TEXTS[window.currentLang]) return window.currentLang;
-      var nav = ((navigator.language || "pt") + "").toLowerCase().slice(0, 2);
-      if (TEXTS[nav]) return nav;
+      var saved = null;
+      try { saved = window.localStorage.getItem("prontopdf_lang"); } catch (e2) {}
+      if (saved && TEXTS[saved]) return saved;
     } catch (e) {}
     return "pt";
   }
