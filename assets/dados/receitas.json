@@ -1,0 +1,535 @@
+{
+  "atualizado_em": "2026-12-11",
+  "responsavel": "Gabriel Pires — Pronto PDF",
+  "receitas": [
+    {
+      "slug": "frango-crocante-air-fryer",
+      "titulo": "Frango crocante na air fryer",
+      "categorias": [
+        "air-fryer",
+        "frango",
+        "refeicoes-rapidas"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 22,
+      "tempo_total_minutos": 37,
+      "rendimento_porcoes": 4,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/frango-crocante-air-fryer.html"
+    },
+    {
+      "slug": "batata-rustica-air-fryer",
+      "titulo": "Batata rústica na air fryer",
+      "categorias": [
+        "air-fryer",
+        "receitas-baratas",
+        "poucos-ingredientes"
+      ],
+      "tempo_preparo_minutos": 10,
+      "tempo_cozimento_minutos": 25,
+      "tempo_total_minutos": 35,
+      "rendimento_porcoes": 4,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/batata-rustica-air-fryer.html"
+    },
+    {
+      "slug": "peixe-empanado-air-fryer",
+      "titulo": "Peixe empanado na air fryer",
+      "categorias": [
+        "air-fryer",
+        "refeicoes-rapidas"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 12,
+      "tempo_total_minutos": 27,
+      "rendimento_porcoes": 4,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/peixe-empanado-air-fryer.html"
+    },
+    {
+      "slug": "legumes-assados-air-fryer",
+      "titulo": "Legumes assados na air fryer",
+      "categorias": [
+        "air-fryer",
+        "marmita",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 12,
+      "tempo_cozimento_minutos": 18,
+      "tempo_total_minutos": 30,
+      "rendimento_porcoes": 4,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/legumes-assados-air-fryer.html"
+    },
+    {
+      "slug": "bolo-cenoura-liquidificador",
+      "titulo": "Bolo de cenoura de liquidificador",
+      "categorias": [
+        "bolos",
+        "lanches"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 40,
+      "tempo_total_minutos": 55,
+      "rendimento_porcoes": 12,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-cenoura-liquidificador.html"
+    },
+    {
+      "slug": "bolo-banana-aveia",
+      "titulo": "Bolo de banana com aveia",
+      "categorias": [
+        "bolos",
+        "receitas-baratas",
+        "poucos-ingredientes"
+      ],
+      "tempo_preparo_minutos": 12,
+      "tempo_cozimento_minutos": 35,
+      "tempo_total_minutos": 47,
+      "rendimento_porcoes": 10,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-banana-aveia.html"
+    },
+    {
+      "slug": "bolo-chocolate-simples",
+      "titulo": "Bolo de chocolate simples",
+      "categorias": [
+        "bolos",
+        "sobremesas"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 38,
+      "tempo_total_minutos": 53,
+      "rendimento_porcoes": 12,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-chocolate-simples.html"
+    },
+    {
+      "slug": "bolo-laranja-simples",
+      "titulo": "Bolo de laranja simples",
+      "categorias": [
+        "bolos",
+        "lanches",
+        "poucos-ingredientes"
+      ],
+      "tempo_preparo_minutos": 12,
+      "tempo_cozimento_minutos": 36,
+      "tempo_total_minutos": 48,
+      "rendimento_porcoes": 10,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-laranja-simples.html"
+    },
+    {
+      "slug": "frango-desfiado-pressao",
+      "titulo": "Frango desfiado na panela de pressão",
+      "categorias": [
+        "frango",
+        "marmita",
+        "refeicoes-rapidas"
+      ],
+      "tempo_preparo_minutos": 10,
+      "tempo_cozimento_minutos": 25,
+      "tempo_total_minutos": 35,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/frango-desfiado-pressao.html"
+    },
+    {
+      "slug": "estrogonofe-frango-simples",
+      "titulo": "Estrogonofe de frango simples",
+      "categorias": [
+        "frango",
+        "refeicoes-rapidas"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 20,
+      "tempo_total_minutos": 35,
+      "rendimento_porcoes": 5,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/estrogonofe-frango-simples.html"
+    },
+    {
+      "slug": "frango-xadrez-caseiro",
+      "titulo": "Frango xadrez caseiro",
+      "categorias": [
+        "frango",
+        "refeicoes-rapidas"
+      ],
+      "tempo_preparo_minutos": 18,
+      "tempo_cozimento_minutos": 15,
+      "tempo_total_minutos": 33,
+      "rendimento_porcoes": 4,
+      "dificuldade": "Média",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/frango-xadrez-caseiro.html"
+    },
+    {
+      "slug": "sopa-frango-legumes",
+      "titulo": "Sopa de frango com legumes",
+      "categorias": [
+        "frango",
+        "receitas-baratas",
+        "marmita"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 35,
+      "tempo_total_minutos": 50,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/sopa-frango-legumes.html"
+    },
+    {
+      "slug": "marmita-frango-arroz-feijao-legumes",
+      "titulo": "Marmita de frango, arroz, feijão e legumes",
+      "categorias": [
+        "marmita",
+        "frango",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 25,
+      "tempo_cozimento_minutos": 45,
+      "tempo_total_minutos": 70,
+      "rendimento_porcoes": 5,
+      "dificuldade": "Média",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/marmita-frango-arroz-feijao-legumes.html"
+    },
+    {
+      "slug": "marmita-carne-moida-batata-doce",
+      "titulo": "Marmita de carne moída com batata-doce",
+      "categorias": [
+        "marmita",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 18,
+      "tempo_cozimento_minutos": 35,
+      "tempo_total_minutos": 53,
+      "rendimento_porcoes": 5,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/marmita-carne-moida-batata-doce.html"
+    },
+    {
+      "slug": "salada-pote-grao-de-bico",
+      "titulo": "Salada de pote com grão-de-bico",
+      "categorias": [
+        "marmita",
+        "lanches",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 18,
+      "tempo_cozimento_minutos": 0,
+      "tempo_total_minutos": 18,
+      "rendimento_porcoes": 4,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/salada-pote-grao-de-bico.html"
+    },
+    {
+      "slug": "omelete-forno-legumes",
+      "titulo": "Omelete de forno com legumes",
+      "categorias": [
+        "marmita",
+        "lanches",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 28,
+      "tempo_total_minutos": 43,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/omelete-forno-legumes.html"
+    },
+    {
+      "slug": "arroz-temperado-uma-panela",
+      "titulo": "Arroz temperado de uma panela só",
+      "categorias": [
+        "receitas-baratas",
+        "refeicoes-rapidas",
+        "poucos-ingredientes"
+      ],
+      "tempo_preparo_minutos": 12,
+      "tempo_cozimento_minutos": 25,
+      "tempo_total_minutos": 37,
+      "rendimento_porcoes": 5,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/arroz-temperado-uma-panela.html"
+    },
+    {
+      "slug": "macarrao-alho-oleo-brocolis",
+      "titulo": "Macarrão alho e óleo com brócolis",
+      "categorias": [
+        "receitas-baratas",
+        "refeicoes-rapidas",
+        "poucos-ingredientes"
+      ],
+      "tempo_preparo_minutos": 10,
+      "tempo_cozimento_minutos": 15,
+      "tempo_total_minutos": 25,
+      "rendimento_porcoes": 4,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/macarrao-alho-oleo-brocolis.html"
+    },
+    {
+      "slug": "lentilha-temperada",
+      "titulo": "Lentilha temperada",
+      "categorias": [
+        "receitas-baratas",
+        "marmita",
+        "poucos-ingredientes"
+      ],
+      "tempo_preparo_minutos": 10,
+      "tempo_cozimento_minutos": 30,
+      "tempo_total_minutos": 40,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/lentilha-temperada.html"
+    },
+    {
+      "slug": "panqueca-banana-tres-ingredientes",
+      "titulo": "Panqueca de banana com três ingredientes",
+      "categorias": [
+        "poucos-ingredientes",
+        "lanches",
+        "refeicoes-rapidas"
+      ],
+      "tempo_preparo_minutos": 8,
+      "tempo_cozimento_minutos": 10,
+      "tempo_total_minutos": 18,
+      "rendimento_porcoes": 2,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/panqueca-banana-tres-ingredientes.html"
+    },
+    {
+      "slug": "sanduiche-atum-cenoura",
+      "titulo": "Sanduíche de atum com cenoura",
+      "categorias": [
+        "lanches",
+        "refeicoes-rapidas"
+      ],
+      "tempo_preparo_minutos": 12,
+      "tempo_cozimento_minutos": 0,
+      "tempo_total_minutos": 12,
+      "rendimento_porcoes": 4,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/sanduiche-atum-cenoura.html"
+    },
+    {
+      "slug": "tapioca-queijo-tomate",
+      "titulo": "Tapioca de queijo com tomate",
+      "categorias": [
+        "lanches",
+        "poucos-ingredientes",
+        "refeicoes-rapidas"
+      ],
+      "tempo_preparo_minutos": 8,
+      "tempo_cozimento_minutos": 6,
+      "tempo_total_minutos": 14,
+      "rendimento_porcoes": 2,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/tapioca-queijo-tomate.html"
+    },
+    {
+      "slug": "bolinho-arroz-forno",
+      "titulo": "Bolinho de arroz de forno",
+      "categorias": [
+        "lanches",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 25,
+      "tempo_total_minutos": 40,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolinho-arroz-forno.html"
+    },
+    {
+      "slug": "mousse-maracuja-copinho",
+      "titulo": "Mousse de maracujá de copinho",
+      "categorias": [
+        "sobremesas",
+        "poucos-ingredientes"
+      ],
+      "tempo_preparo_minutos": 12,
+      "tempo_cozimento_minutos": 0,
+      "tempo_total_minutos": 12,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/mousse-maracuja-copinho.html"
+    },
+    {
+      "slug": "salada-frutas-hortela",
+      "titulo": "Salada de frutas com hortelã",
+      "categorias": [
+        "sobremesas",
+        "lanches",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 18,
+      "tempo_cozimento_minutos": 0,
+      "tempo_total_minutos": 18,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/salada-frutas-hortela.html"
+    },
+    {
+      "slug": "brigadeiro-colher",
+      "titulo": "Brigadeiro de colher",
+      "categorias": [
+        "sobremesas",
+        "poucos-ingredientes"
+      ],
+      "tempo_preparo_minutos": 5,
+      "tempo_cozimento_minutos": 12,
+      "tempo_total_minutos": 17,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/brigadeiro-colher.html"
+    },
+    {
+      "slug": "escondidinho-de-frango-simples",
+      "titulo": "Escondidinho de frango simples",
+      "categorias": [
+        "frango",
+        "marmita"
+      ],
+      "tempo_preparo_minutos": 25,
+      "tempo_cozimento_minutos": 25,
+      "tempo_total_minutos": 50,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/escondidinho-de-frango-simples.html"
+    },
+    {
+      "slug": "arroz-de-forno-com-legumes",
+      "titulo": "Arroz de forno com legumes",
+      "categorias": [
+        "receitas-baratas",
+        "refeicoes-rapidas",
+        "marmita"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 25,
+      "tempo_total_minutos": 40,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/arroz-de-forno-com-legumes.html"
+    },
+    {
+      "slug": "feijao-carioca-temperado",
+      "titulo": "Feijão carioca temperado",
+      "categorias": [
+        "receitas-baratas",
+        "marmita"
+      ],
+      "tempo_preparo_minutos": 10,
+      "tempo_cozimento_minutos": 35,
+      "tempo_total_minutos": 45,
+      "rendimento_porcoes": 8,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/feijao-carioca-temperado.html"
+    },
+    {
+      "slug": "bolo-de-fuba-simples",
+      "titulo": "Bolo de fubá simples",
+      "categorias": [
+        "bolos",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 40,
+      "tempo_total_minutos": 55,
+      "rendimento_porcoes": 12,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-de-fuba-simples.html"
+    },
+    {
+      "slug": "pate-de-frango-para-sanduiche",
+      "titulo": "Patê de frango para sanduíche",
+      "categorias": [
+        "lanches",
+        "frango",
+        "poucos-ingredientes"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 0,
+      "tempo_total_minutos": 15,
+      "rendimento_porcoes": 8,
+      "dificuldade": "Muito fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/pate-de-frango-para-sanduiche.html"
+    },
+    {
+      "slug": "salada-de-macarrao-com-legumes",
+      "titulo": "Salada de macarrão com legumes",
+      "categorias": [
+        "refeicoes-rapidas",
+        "marmita",
+        "lanches"
+      ],
+      "tempo_preparo_minutos": 20,
+      "tempo_cozimento_minutos": 10,
+      "tempo_total_minutos": 30,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/salada-de-macarrao-com-legumes.html"
+    },
+    {
+      "slug": "couve-flor-gratinada-simples",
+      "titulo": "Couve-flor gratinada simples",
+      "categorias": [
+        "refeicoes-rapidas",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 25,
+      "tempo_total_minutos": 40,
+      "rendimento_porcoes": 4,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/couve-flor-gratinada-simples.html"
+    },
+    {
+      "slug": "pudim-de-leite-simples",
+      "titulo": "Pudim de leite simples",
+      "categorias": [
+        "sobremesas",
+        "poucos-ingredientes"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 60,
+      "tempo_total_minutos": 75,
+      "rendimento_porcoes": 10,
+      "dificuldade": "Média",
+      "data_publicacao": "2026-12-11",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/pudim-de-leite-simples.html"
+    }
+  ]
+}
