@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <title>Apoie o projeto — Pronto PDF</title>
 <meta name="description" content="O Pronto PDF é 100% gratuito para sempre, sem nada trancado. Se você quiser, pode apoiar voluntariamente os custos do projeto via Pix — apoiar é opcional e não muda nada no uso das ferramentas." />
-<meta name="robots" content="noindex, follow" />
+<meta name="robots" content="index, follow" />
 <meta name="author" content="Pronto PDF" />
 <link rel="canonical" href="https://prontopdf.com.br/assets/apoie-o-projeto.html" />
 <link rel="alternate" hreflang="pt-BR" href="https://prontopdf.com.br/assets/apoie-o-projeto.html" />
@@ -218,6 +218,26 @@ table{max-width:100%}
 .mail-card p{margin:8px 0 0;color:var(--ink-2);font-size:.95rem}
 .cat-intro{color:var(--ink-2)}
 </style>
+
+<style>
+/* ===== Apoio via Pix ===== */
+.pix-card{background:var(--surface);border:2px solid var(--ink);border-radius:6px;box-shadow:var(--shadow);padding:24px;margin:22px 0;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+.pix-qr{text-align:center}
+.pix-qr canvas{display:block;width:min(280px,100%);height:auto;background:#fff;border:2px solid var(--ink);border-radius:6px;margin:0 auto}
+.pix-qr p{margin:10px 0 0;font-size:.86rem;color:var(--ink-2)}
+.pix-info{min-width:0}
+.pix-info h3{font-size:1.05rem;font-weight:800;margin:0 0 10px}
+.pix-recebedor{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 16px;font-size:.95rem}
+.pix-recebedor dt{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+.pix-recebedor dd{margin:0;font-weight:700;color:var(--ink)}
+.pix-field{margin-bottom:16px}
+.pix-field label{display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.pix-field textarea,.pix-field input{width:100%;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85rem;line-height:1.5;color:var(--ink);background:var(--surface-2);border:2px solid var(--line);border-radius:4px;padding:10px 12px;resize:none;word-break:break-all}
+.pix-field .btn{margin-top:8px;min-height:46px;padding:10px 18px;font-size:.84rem}
+.pix-field .btn.copiado{background:var(--accent)}
+#pix-copia-cola{height:80px}#pix-chave{height:48px}
+@media (max-width:640px){.pix-card{grid-template-columns:1fr;padding:18px 16px}.pix-field .btn{width:100%}.pix-field textarea{font-size:16px}#pix-copia-cola{height:150px}#pix-chave{height:76px}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -256,20 +276,31 @@ table{max-width:100%}
 
 <h2>Como o apoio funciona</h2>
 <p>A contribuição é feita via <strong>Pix</strong>, no valor que você quiser, uma única vez ou quando der vontade — sem assinatura, sem cobrança recorrente e sem cadastro. O valor vai para os custos do projeto: domínio, hospedagem e desenvolvimento de novas ferramentas e guias.</p>
-<div class="note"><p><strong>O canal de apoio está sendo ativado.</strong> Estamos preparando a chave Pix oficial do projeto e, assim que ela estiver pronta, o QR Code e o código copia-e-cola aparecerão aqui nesta página. Por enquanto, se você quiser apoiar ou tirar qualquer dúvida sobre o projeto, escreva para <a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a> — respondemos pessoalmente, em geral em até dois dias úteis.</p></div>
-
-<!-- ============================================================
-     ÁREA DO PIX — INSERIR AQUI QUANDO A CHAVE ESTIVER DISPONÍVEL
-     1) Troque o bloco .note acima (ou adicione abaixo dele) por:
-        - a imagem do QR Code Pix (salvar em assets/ e usar <img>);
-        - o código Pix copia-e-cola em um campo somente leitura,
-          com botão "Copiar código Pix".
-     2) NÃO inventar chave: usar somente a chave oficial fornecida
-        pelo dono do projeto (Gabriel Pires) e conferir o nome do
-        recebedor exibido no aplicativo do banco antes de publicar.
-     3) Ao ativar: remover o noindex desta página, incluir a URL
-        no sitemap.xml e avaliar link no rodapé/menu.
-     ============================================================ -->
+<div class="pix-card">
+<div class="pix-qr">
+<canvas id="pix-qr" width="290" height="290" role="img" aria-label="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco."></canvas>
+<p>Aponte a câmera do aplicativo do seu banco para o QR Code e escolha o valor que quiser.</p>
+</div>
+<div class="pix-info">
+<h3>Confira antes de confirmar</h3>
+<dl class="pix-recebedor">
+<dt>Recebedor</dt><dd>Gabriel Pires Passos</dd>
+<dt>Banco</dt><dd>Nubank</dd>
+<dt>Valor</dt><dd>Livre — você escolhe no aplicativo</dd>
+</dl>
+<div class="pix-field">
+<label for="pix-copia-cola">Pix copia e cola</label>
+<textarea id="pix-copia-cola" rows="4" readonly>00020126580014br.gov.bcb.pix013651c407f8-fbee-4bc2-8e7d-d3b193b22c995204000053039865802BR5920GABRIEL PIRES PASSOS6014PORTO NACIONAL62070503***6304F584</textarea>
+<button class="btn" id="pix-copy-code" type="button">Copiar código Pix</button>
+</div>
+<div class="pix-field">
+<label for="pix-chave">Chave Pix aleatória</label>
+<textarea id="pix-chave" rows="2" readonly>51c407f8-fbee-4bc2-8e7d-d3b193b22c99</textarea>
+<button class="btn" id="pix-copy-key" type="button">Copiar chave Pix</button>
+</div>
+<p style="margin:0">Apoiar é totalmente voluntário: o Pronto PDF continua 100% gratuito para todo mundo, com todas as ferramentas completas, e nenhum benefício, recurso premium ou vantagem é desbloqueado em troca. Se o nome do recebedor no seu aplicativo for diferente do mostrado acima, não confirme e avise a gente pelo <a href="contato.html">contato</a>.</p>
+</div>
+</div>
 
 <h2>Outras formas de ajudar (que não custam nada)</h2>
 <p>Se preferir não contribuir com dinheiro, há jeitos igualmente valiosos de apoiar: indicar o Pronto PDF para quem vive brigando com PDF, reportar um erro que você encontrou em uma ferramenta pela <a href="contato.html">página de contato</a> (relatos assim já corrigiram muita coisa por aqui) e sugerir ferramentas que fazem falta no seu dia a dia. Conheça também a história e os compromissos do site na página <a href="sobre.html">Sobre o Pronto PDF</a>.</p>
@@ -308,7 +339,7 @@ table{max-width:100%}
           <li><a href="politica-de-privacidade.html">Política de Privacidade</a></li>
           <li><a href="politica-de-cookies.html">Política de Cookies</a></li>
           <li><a href="publicidade-e-afiliados.html">Publicidade e afiliados</a></li>
-          <li><a href="anuncie.html">Anuncie no Pronto PDF</a></li>
+          <li><a href="anuncie.html">Anuncie no Pronto PDF</a></li><li><a href="apoie-o-projeto.html">Apoie o projeto</a></li>
           <li><button class="linklike" data-cookie-settings type="button">Configurações de cookies</button></li>
           <li><a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a></li>
         </ul>
@@ -423,5 +454,65 @@ window.addEventListener("scroll",function(){
 
 <script src="analytics.js" defer></script>
 <script src="adblock-aviso.js" defer></script>
+
+<script src="qrcode.min.js"></script>
+<script>
+/* QR Code Pix gerado no navegador com a biblioteca local do site.
+   Payload BR Code de valor livre (sem valor fixo): quem apoia escolhe
+   o valor no aplicativo do banco. */
+(function(){
+  var PAYLOAD = "00020126580014br.gov.bcb.pix013651c407f8-fbee-4bc2-8e7d-d3b193b22c995204000053039865802BR5920GABRIEL PIRES PASSOS6014PORTO NACIONAL62070503***6304F584";
+  var canvas = document.getElementById("pix-qr");
+  if (canvas && window.qrcode) {
+    try {
+      var qr = qrcode(0, "M");
+      qr.addData(PAYLOAD);
+      qr.make();
+      var n = qr.getModuleCount();
+      var quiet = 4; /* margem (quiet zone) em módulos */
+      var scale = Math.max(4, Math.floor(580 / (n + quiet * 2)));
+      var size = (n + quiet * 2) * scale;
+      canvas.width = size;
+      canvas.height = size;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#000000";
+      for (var r = 0; r < n; r++) {
+        for (var c = 0; c < n; c++) {
+          if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+        }
+      }
+    } catch (e) { /* o código copia e cola e a chave continuam disponíveis abaixo */ }
+  }
+  function copiar(texto, botao, rotulo) {
+    function ok() {
+      botao.textContent = "Copiado \u2713";
+      botao.classList.add("copiado");
+      var t = document.getElementById("toast");
+      if (t) { t.textContent = rotulo; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 3200); }
+      setTimeout(function(){ botao.textContent = botao.getAttribute("data-label"); botao.classList.remove("copiado"); }, 2600);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(ok, fallback);
+    } else { fallback(); }
+  }
+  var btnCode = document.getElementById("pix-copy-code");
+  var btnKey = document.getElementById("pix-copy-key");
+  if (btnCode) { btnCode.setAttribute("data-label", btnCode.textContent); btnCode.addEventListener("click", function(){ copiar(PAYLOAD, btnCode, "Código Pix copiado. Cole no aplicativo do seu banco."); }); }
+  if (btnKey) { btnKey.setAttribute("data-label", btnKey.textContent); btnKey.addEventListener("click", function(){ copiar("51c407f8-fbee-4bc2-8e7d-d3b193b22c99", btnKey, "Chave Pix copiada."); }); }
+})();
+</script>
 </body>
 </html>
