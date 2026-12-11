@@ -37,6 +37,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://prontopdf.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://prontopdf.com.br/#ferramentas"}, {"@type": "ListItem", "position": 3, "name": "Excluir páginas", "item": "https://prontopdf.com.br/assets/ferramentas/excluir-paginas.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <style>
 :root{
@@ -705,6 +706,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 #thumb-grid .thumb.removed{border-color:var(--brand)}
 </style>
 <style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style><link rel="stylesheet" href="../pronto-visual.css" />
+<link rel="stylesheet" href="../manipulacao-fluida.css" />
 </head>
 <body class="lv-p1 lv-side1 lv-bh0 lv-bp0 lv-w2 lv-bi0 lv-aw1 lv-g1">
 <header class="site">
@@ -754,7 +756,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 
         <div class="thumbs" id="thumbs">
           <h3>Páginas do documento</h3>
-          <p>Toque numa página para marcar para <strong>remover</strong> — toque de novo para desmarcar. Use o botão de lupa no canto da página para ver ampliada antes de decidir. As páginas não marcadas serão mantidas, na mesma ordem.</p>
+          <p>Toque numa página para marcar para <strong>remover</strong> — toque de novo para desmarcar. Use o botão de lupa no canto da página para ver ampliada antes de decidir. Arraste os cartões para mudar a ordem: as páginas mantidas saem na ordem da grade.</p>
           <div class="thumbs-toolbar">
             <div class="thumbs-size" role="group" aria-label="Tamanho das páginas">
               <span>Tamanho da visão:</span>
@@ -828,7 +830,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </aside>
 <section class="pix-apoio" aria-labelledby="pix-apoio-t">
   <div class="pix-apoio-qr">
-    <img src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
+    <img loading="lazy" decoding="async" src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
     <span>Valor livre, você escolhe</span>
   </div>
   <div class="pix-apoio-txt">
@@ -906,7 +908,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="../../index.html"><img class="logo-img" src="../logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a>
+        <a class="brand" href="../../index.html"><img loading="lazy" decoding="async" class="logo-img" src="../logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a>
         <p>O Pronto PDF (prontopdf.com.br) oferece ferramentas de PDF gratuitas que rodam 100% no seu navegador. Sem cadastro, sem servidor, sem enviar seus documentos para ninguém.</p>
       </div>
       <div><h4>Ferramentas</h4><ul><li><a href="juntar-pdf.html">Juntar PDF</a></li><li><a href="dividir-pdf.html">Dividir PDF</a></li><li><a href="excluir-paginas.html">Excluir páginas</a></li><li><a href="comprimir-pdf.html">Comprimir PDF</a></li><li><a href="pdf-para-imagem.html">PDF para imagem</a></li><li><a href="imagem-para-pdf.html">Imagem para PDF</a></li><li><a href="extrair-texto-do-pdf.html">Extrair texto do PDF</a></li><li><a href="texto-para-pdf.html">Texto para PDF</a></li><li><a href="girar-pdf.html">Girar PDF</a></li><li><a href="numeros-de-pagina.html">Números de página</a></li></ul></div>
@@ -1014,11 +1016,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
+<script src="../bibliotecas-sob-demanda.js" data-pp-modo="central" data-pp-qrcode="0"></script>
 <script>
 /* ============================================================
    CONFIGURAÇÃO DO SITE (proprietário)
@@ -1354,7 +1352,10 @@ function buildThumbs(){
             var cv = document.createElement("canvas"); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
             var ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
             return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){
-              var b = document.createElement("button"); b.type = "button"; b.className = "thumb";
+              var b = document.createElement("div"); b.className = "thumb";
+              b.dataset.page = String(pageNum - 1); /* 0-based, como nas demais grades */
+              b.setAttribute("tabindex", "0");
+              b.setAttribute("role", "button");
               b.setAttribute("aria-label", "Página " + pageNum + " — tocar para marcar remoção");
               b.setAttribute("aria-pressed", "false");
               b.appendChild(cv);
@@ -1483,14 +1484,17 @@ var processors = {
 
   organize: function(){
     var removed = Object.keys(state.removedPages).map(Number);
-    if (!removed.length) { toast("Toque nas miniaturas para marcar ao menos uma página para remover.", true); hideProgress(); return Promise.resolve(); }
+    /* ordem visual da grade (manipulação fluida) */
+    var ordem = (window.__ppFluidOrder && window.__ppFluidOrder.length) ? window.__ppFluidOrder.slice() : null;
+    var reordenou = !!ordem && ordem.some(function(p, i){ return p !== i; });
+    if (!removed.length && !reordenou) { toast("Toque nas miniaturas para marcar ao menos uma página para remover — ou arraste os cartões para mudar a ordem.", true); hideProgress(); return Promise.resolve(); }
     var file = state.files[0];
     return loadPdf(file).then(function(src){
       var total = src.getPageCount();
-      var keep = [];
-      for (var i = 0; i < total; i++) if (!state.removedPages[i + 1]) keep.push(i);
+      if (!ordem || ordem.length !== total) { ordem = []; for (var j = 0; j < total; j++) ordem.push(j); }
+      var keep = ordem.filter(function(p){ return !state.removedPages[p + 1]; });
       if (!keep.length) { toast("Você marcou todas as páginas. Mantenha ao menos uma.", true); hideProgress(); return null; }
-      setProgress(40, "Removendo " + removed.length + " página(s)…");
+      setProgress(40, removed.length ? ("Removendo " + removed.length + " página(s)…") : "Gerando o PDF na ordem da grade…");
       return PD.create().then(function(d){
         return d.copyPages(src, keep).then(function(ps){
           ps.forEach(function(p){ d.addPage(p); });
@@ -3150,5 +3154,6 @@ renderFiles = function(){
 <script src="../adblock-aviso.js" defer></script>
 <script src="../pix-apoio.js" defer></script>
 <script src="../girar-paginas.js" defer></script>
+<script src="../manipulacao-fluida.js" defer></script>
 </body>
 </html>
