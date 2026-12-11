@@ -11,11 +11,6 @@
 <meta name="theme-color" content="#101613" />
 <link rel="canonical" href="https://prontopdf.com.br/assets/ferramentas/imagem-para-base64.html" />
 <link rel="alternate" hreflang="pt-BR" href="https://prontopdf.com.br/assets/ferramentas/imagem-para-base64.html" />
-<link rel="alternate" hreflang="en" href="https://prontopdf.com.br/assets/ferramentas/imagem-para-base64.html" />
-<link rel="alternate" hreflang="es" href="https://prontopdf.com.br/assets/ferramentas/imagem-para-base64.html" />
-<link rel="alternate" hreflang="fr" href="https://prontopdf.com.br/assets/ferramentas/imagem-para-base64.html" />
-<link rel="alternate" hreflang="de" href="https://prontopdf.com.br/assets/ferramentas/imagem-para-base64.html" />
-<link rel="alternate" hreflang="it" href="https://prontopdf.com.br/assets/ferramentas/imagem-para-base64.html" />
 <link rel="alternate" hreflang="x-default" href="https://prontopdf.com.br/assets/ferramentas/imagem-para-base64.html" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
@@ -321,9 +316,9 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <a class="brand" href="../../index.html" aria-label="Pronto PDF — página inicial"><span class="mark">P!</span><span>Pronto<em>PDF</em></span></a>
 <nav class="main" aria-label="Navegação principal">
 <a href="../../index.html#ferramentas">Ferramentas</a>
-<a href="../../index.html#guias">Guias</a>
+<a href="../guias.html">Guias</a>
 <a href="../../index.html#faq">Perguntas frequentes</a>
-<a href="../../index.html#sobre">Sobre</a>
+<a href="../sobre.html">Sobre</a>
 </nav>
 <label class="lang-wrap"><span class="sr-only">Idioma / Language</span><select id="lang-select" class="lang-select" aria-label="Idioma / Language"><option value="pt">PT — Português</option><option value="en">EN — English</option><option value="es">ES — Español</option><option value="fr">FR — Français</option><option value="de">DE — Deutsch</option><option value="it">IT — Italiano</option></select></label>
 <span class="badge-free">100% grátis</span>
@@ -383,6 +378,39 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div><div class="lv-col-side">
 <section class="block lv-rel"><h2>Ferramentas relacionadas</h2><div class="rel"><a href="base64.html"><h3>Codificador Base64</h3><p>Codifique e decodifique textos em Base64 sem quebrar acentos.</p></a><a href="converter-imagem.html"><h3>Converter imagem</h3><p>Converta entre PNG, JPG e WebP com qualidade ajustável.</p></a><a href="comprimir-imagem.html"><h3>Comprimir imagem</h3><p>Reduza o peso de fotos JPG, PNG e WebP com controle de qualidade.</p></a><a href="gerador-qr-code.html"><h3>Gerador de QR Code</h3><p>Crie QR Codes para links, Wi-Fi, Pix e textos em segundos.</p></a></div></section>
 </div></div>
+<style>
+.editorial-guia{max-width:920px;margin:0 auto;padding:44px 20px 10px}
+.editorial-guia h2{font-size:1.35rem;font-weight:900;line-height:1.3;margin:0 0 14px}
+.editorial-guia h3{font-size:1.05rem;font-weight:800;margin:26px 0 8px}
+.editorial-guia p{color:var(--ink-2,#444);line-height:1.7;margin:0 0 12px;max-width:820px}
+.editorial-guia ul,.editorial-guia ol{color:var(--ink-2,#444);line-height:1.7;margin:0 0 14px;padding-left:22px;max-width:820px}
+.editorial-guia li{margin:0 0 7px}
+.editorial-guia .ed-byline{margin-top:26px;padding-top:14px;border-top:2px solid var(--line,#ddd);font-size:.88rem;font-weight:700;color:var(--ink,#222)}
+</style>
+<section class="block editorial-guia" aria-label="Guia prático"><h2>Imagem dentro do código: quando o Base64 vale a pena (e quando não vale)</h2>
+<p>Embutir uma imagem como texto parece truque de programador, mas resolve problemas bem concretos: o ícone que precisa viajar dentro do HTML, a logo que o e-mail marketing não pode buscar num servidor, a figurinha que uma API devolveu como código e você quer de volta como arquivo. O preço é conhecido: o texto fica cerca de um terço maior que a imagem original.</p>
+<h3>Situações reais de uso</h3>
+<ul>
+<li><strong>Ícone ou logo pequena num site de página única:</strong> em vez de hospedar um arquivo separado, o código vai direto no HTML ou no CSS e a página abre completa de uma vez.</li>
+<li><strong>E-mail HTML:</strong> muitos clientes de e-mail bloqueiam imagens externas; uma logo embutida em Base64 aparece sem o leitor precisar clicar em “mostrar imagens”.</li>
+<li><strong>Resposta de API:</strong> sistemas de assinatura, captura de tela e geração de QR Code costumam devolver a imagem como texto Base64 — aqui você recupera o arquivo.</li>
+<li><strong>Teste rápido:</strong> conferir se um código colado num JSON é mesmo a imagem esperada.</li>
+</ul>
+<h3>Como usar, nos dois sentidos</h3>
+<ol>
+<li>Para gerar o código, deixe selecionado <strong>Imagem → Base64</strong> e clique em selecionar a imagem (JPG, PNG, WebP, GIF ou BMP).</li>
+<li>O resultado aparece como data URI completa, já com o prefixo <em>data:image/png;base64,</em> — é essa forma que você cola no atributo src de uma tag de imagem ou num background do CSS.</li>
+<li>Use <strong>Copiar código</strong> para colar direto no editor, ou <strong>Baixar como .txt</strong> se o código for grande demais para a área de transferência do celular.</li>
+<li>Para o caminho inverso, troque para <strong>Base64 → Imagem</strong>, cole o código com ou sem o prefixo e clique em converter: a figura é reconstruída e pode ser baixada ou compartilhada.</li>
+</ol>
+<h3>Exemplo com números</h3>
+<p>Uma logo em PNG de 12 KB vira um texto de aproximadamente 16 KB — os 33% a mais são o custo da codificação. Num HTML, isso significa uma página de 40 KB passar a 56 KB, mas sem nenhuma requisição extra de imagem. Já uma foto de 800 KB viraria mais de 1 MB de texto: funciona, mas deixa a página lenta. Embuta só imagens pequenas, até uns 30–50 KB.</p>
+<h3>Erros comuns</h3>
+<p>O mais frequente é colar o código cortado: se faltar um pedaço no fim, a imagem não abre ou abre pela metade. Outro é esquecer o prefixo da data URI ao usar no HTML — sem o <em>data:image/png;base64,</em> o navegador trata o texto como endereço e mostra imagem quebrada. E atenção ao formato declarado: um JPG com prefixo de PNG costuma até abrir nos navegadores modernos, mas pode falhar em clientes de e-mail mais rígidos.</p>
+<h3>Limites honestos e privacidade</h3>
+<p>Base64 não comprime nem protege: qualquer pessoa decodifica o código e recupera a imagem original, então não serve para esconder nada. Para fotos e imagens grandes, hospedar o arquivo normalmente é mais leve; e se o objetivo é só reduzir o peso da figura, <a href="comprimir-imagem.html">comprimir a imagem</a> antes resolve melhor. Para textos comuns, o caminho é o <a href="base64.html">codificador Base64 de texto</a>. Tudo aqui roda no seu navegador: a imagem selecionada não é enviada para servidor nenhum.</p>
+<p class="ed-byline">Conteúdo revisado por Gabriel Pires — Pronto PDF · Atualizado em dezembro de 2026</p>
+</section>
 <div class="ad-slot" aria-hidden="true"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8490650242575358" data-ad-slot="7627061072" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </main>
 <footer class="site"><div class="wrap">
@@ -396,18 +424,17 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </ul></div>
 <div><h4>O site</h4><ul>
 <li><a href="../../index.html#ferramentas">Todas as ferramentas</a></li>
-<li><a href="../../index.html#guias">Guias e tutoriais</a></li>
-<li><a href="../../index.html#sobre">Sobre o Pronto PDF</a></li>
+<li><a href="../guias.html">Guias e tutoriais</a></li>
+<li><a href="../sobre.html">Sobre o Pronto PDF</a></li>
 <li><a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a></li>
 </ul></div>
 <div><h4>Legal</h4><ul>
-<li><button class="linklike" data-modal="modal-privacidade" type="button">Política de Privacidade</button></li>
-<li><a href="../politica-de-privacidade.html">Política de Privacidade — página completa</a></li>
+<li><a href="../politica-de-privacidade.html">Política de Privacidade</a></li>
 <li><button class="linklike" id="cookie-settings" data-cookie-settings type="button">Configurações de cookies</button></li>
-<li><button class="linklike" data-modal="modal-termos" type="button">Termos de Uso</button></li>
-<li><button class="linklike" data-modal="modal-cookies" type="button">Política de Cookies</button></li>
-<li><button class="linklike" data-modal="modal-contato" type="button">Contato</button></li>
-</ul></div>
+<li><a href="../termos-de-uso.html">Termos de Uso</a></li>
+<li><a href="../politica-de-cookies.html">Política de Cookies</a></li>
+<li><a href="../contato.html">Contato</a></li>
+<li><a href="../publicidade-e-afiliados.html">Publicidade e afiliados</a></li><li><a href="../anuncie.html">Anuncie no Pronto PDF</a></li></ul></div>
 </div>
 <p class="fine">© 2026 Pronto PDF — prontopdf.com.br · Ferramentas gratuitas, sem cadastro e sem envio de arquivos.</p>
 </div></footer>
@@ -459,7 +486,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div>
 
 <div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies">
-  <p>O Google e fornecedores terceiros usam cookies de publicidade (Google AdSense) para manter o site gratuito. Anúncios personalizados só com o seu aceite; sem ele, são não personalizados. Veja a <a href="../politica-de-privacidade.html" style="color:var(--brand);font-weight:700">Política de Privacidade</a> e a <button class="linklike" data-modal="modal-cookies" type="button" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0;min-height:36px;cursor:pointer;font:inherit">Política de Cookies</button>.</p>
+  <p>O Google e fornecedores terceiros usam cookies de publicidade (Google AdSense) para manter o site gratuito. Anúncios personalizados só com o seu aceite; sem ele, são não personalizados. Veja a <a href="../politica-de-privacidade.html" style="color:var(--brand);font-weight:700">Política de Privacidade</a> e a <a href="../politica-de-cookies.html" style="color:var(--brand);font-weight:700">Política de Cookies</a>.</p>
   <div class="row">
     <button class="btn" id="cookie-accept" type="button">Aceitar anúncios personalizados</button>
     <button class="btn ghost" id="cookie-nonpersonalized" type="button">Só anúncios não personalizados</button>
@@ -568,7 +595,7 @@ $("#btn-dec").addEventListener("click",function(){
 
 </script>
 
-<script src="../i18n-long.js"></script>
+<script src="../idiomas-aviso.js"></script>
 <script>
 (function(){
   /* ===== Modais legais (Privacidade, Termos, Cookies, Contato, Sobre) ===== */
@@ -600,8 +627,8 @@ $("#btn-dec").addEventListener("click",function(){
   }
   function trMsg(pt){
     var lang = window.__ppLang || "pt";
-    if (lang === "pt" || !window.LONG_I18N) return pt;
-    var t = window.LONG_I18N[pt];
+    if (lang === "pt" || !window.PP_UI_I18N) return pt;
+    var t = window.PP_UI_I18N[pt];
     return (t && t[lang]) ? t[lang] : pt;
   }
   if (banner && !getConsent()) { setTimeout(function(){ banner.classList.add("show"); }, 1200); }
@@ -611,9 +638,10 @@ $("#btn-dec").addEventListener("click",function(){
   if (cnp) cnp.addEventListener("click", function(){ setConsent("nonpersonalized"); banner.classList.remove("show"); if (typeof toast === "function") toast(trMsg("Anúncios não personalizados ativados.")); });
   document.addEventListener("click", function(e){ var st = e.target && e.target.closest ? e.target.closest("#cookie-settings") : null; if (st && banner) banner.classList.add("show"); });
 
-  /* ===== Idiomas — seletor no cabeçalho + detecção automática.
-     O conteúdo longo é traduzido pelo motor de ../i18n-long.js (__longApply);
-     aqui traduzimos navegação, botões e migalhas pelo mesmo dicionário. ===== */
+  /* ===== Idiomas — seletor no cabeçalho, sem detecção automática:
+     português é o padrão e a escolha fica salva neste navegador.
+     Só a interface é traduzida; o conteúdo longo fica em português,
+     íntegro, com aviso discreto (idiomas-aviso.js). ===== */
   var LANGS = ["pt", "en", "es", "fr", "de", "it"];
   var store = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
   var plain = [];
@@ -626,23 +654,25 @@ $("#btn-dec").addEventListener("click",function(){
       if (getO(el) === undefined) setO(el, el.textContent);
       var orig = getO(el);
       if (lang === "pt") { if (el.textContent !== orig) el.textContent = orig; return; }
-      var tr = window.LONG_I18N && window.LONG_I18N[norm(orig)];
+      var tr = window.PP_UI_I18N && window.PP_UI_I18N[norm(orig)];
       if (tr && tr[lang]) el.textContent = tr[lang];
     });
   }
   function applyLang(lang){
     if (LANGS.indexOf(lang) === -1) lang = "pt";
+    try { window.localStorage.setItem("prontopdf_lang", lang); } catch (e) {}
     window.__ppLang = lang;
     document.documentElement.lang = (lang === "pt") ? "pt-BR" : lang;
     var sel = document.getElementById("lang-select");
     if (sel) sel.value = lang;
     applyExtra(lang);
-    if (window.__longApply) window.__longApply(lang);
+    if (window.__ppLangNotice) window.__ppLangNotice(lang);
   }
   window.__ppApplyLang = applyLang;
   var sel0 = document.getElementById("lang-select");
-  var nav = ((navigator.language || "pt-BR") + "").toLowerCase().slice(0, 2);
-  var det = LANGS.indexOf(nav) !== -1 ? nav : "pt";
+  var savedLang = null;
+  try { savedLang = window.localStorage.getItem("prontopdf_lang"); } catch (e) {}
+  var det = LANGS.indexOf(savedLang) !== -1 ? savedLang : "pt";
   if (sel0) {
     sel0.value = det;
     sel0.addEventListener("change", function(){ applyLang(sel0.value); });
