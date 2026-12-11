@@ -64,6 +64,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <style>
 :root{
@@ -615,6 +616,8 @@ table{max-width:100%}
       </label>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filtrar por categoria"></div>
+    <div class="search-status" id="search-status" role="status" aria-live="polite" hidden></div>
+    <div class="grid" id="search-results" hidden></div>
     <div class="grid" id="tools-grid"></div>
     <div class="no-results" id="no-results">Nenhuma ferramenta encontrada para essa busca. Tente “juntar”, “dividir” ou “converter”.</div>
 
@@ -905,7 +908,7 @@ table{max-width:100%}
     </section>
     <section class="pix-apoio" aria-labelledby="pix-apoio-t">
   <div class="pix-apoio-qr">
-    <img src="assets/pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
+    <img loading="lazy" decoding="async" src="assets/pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
     <span>Valor livre, você escolhe</span>
   </div>
   <div class="pix-apoio-txt">
@@ -1346,7 +1349,7 @@ table{max-width:100%}
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="#" data-nav-home><img class="logo-img" src="assets/logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a>
+        <a class="brand" href="#" data-nav-home><img loading="lazy" decoding="async" class="logo-img" src="assets/logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a>
         <p>O Pronto PDF (prontopdf.com.br) oferece ferramentas de PDF gratuitas que rodam 100% no seu navegador. Sem cadastro, sem servidor, sem enviar seus documentos para ninguém.</p>
       </div>
       <div>
@@ -1500,12 +1503,7 @@ table{max-width:100%}
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
-<script src="assets/qrcode.min.js"></script>
+<script src="assets/bibliotecas-sob-demanda.js" data-pp-modo="central" data-pp-qrcode="1"></script>
 <script>
 /* ============================================================
    CONFIGURAÇÃO DO SITE (proprietário)
@@ -1586,19 +1584,439 @@ function setProgress(pct, text){
 function hideProgress(){ $("#progress").classList.remove("show"); $("#status").classList.remove("show"); }
 
 /* ---------- Home: grid + filtros + busca ---------- */
+/* Busca em TODAS as 200 ferramentas do catálogo: sem acento, parcial,
+   várias palavras em qualquer ordem, palavras-chave e sinônimos.
+   Digitar busca no site inteiro (ignora o filtro de categoria); só
+   restringe à categoria se a pessoa clicar num filtro já buscando,
+   e aí o aviso mostra a contagem e o botão para voltar ao site todo. */
+var activeCat = "all";
+var catChosenAfterSearch = false;
+var searchIndex = null;
+var SEARCH_STOPWORDS = { de:1, do:1, da:1, dos:1, das:1, para:1, pra:1, com:1, e:1, em:1, no:1, na:1, nos:1, nas:1, ao:1, aos:1, o:1, a:1, os:1, as:1, um:1, uma:1, por:1, pelo:1, pela:1, que:1, seu:1, sua:1, meu:1, minha:1 };
+var SEARCH_SYNONYMS = {
+  diminuir:["comprimir","reduzir"], reduzir:["comprimir"], encolher:["comprimir"], compactar:["comprimir"], compress:["comprimir"],
+  unir:["juntar"], combinar:["juntar"], mesclar:["juntar"], fundir:["juntar"], merge:["juntar"],
+  separar:["dividir"], split:["dividir"],
+  apagar:["excluir","remover"], deletar:["excluir","remover"],
+  rotacionar:["girar"], rotate:["girar"],
+  assinatura:["assinar"], sign:["assinar"],
+  bloquear:["proteger"], trancar:["proteger"], password:["senha"], protect:["proteger"], unlock:["desbloquear"],
+  watermark:["marca","carimbo"],
+  foto:["imagem","foto"], fotos:["imagem","fotos"],
+  planilha:["excel","xlsx","planilha"],
+  conversor:["converter","conversor"], converter:["conversor","converter"],
+  calcular:["calculadora"], calculo:["calculadora"],
+  sorteio:["sorteador","sorteio"], sortear:["sorteador"],
+  gerar:["gerador"], validar:["validador"], conferir:["validador","conferir"],
+  contar:["contador","contar"], contador:["contar","contador"],
+  musica:["audio","metronomo"], som:["audio","som"],
+  escaneado:["ocr","escaneado"], digitalizado:["ocr","digitalizado"], scanner:["ocr","escaneado"],
+  ordenar:["reordenar","ordenar"], reorganizar:["reordenar","ordenar"]
+};
+var CAT_SEARCH_WORDS = {
+  organizar:"organizar paginas pdf", converter:"converter conversor pdf", editar:"editar pdf",
+  otimizar:"otimizar pdf", seguranca:"seguranca senha pdf", imagens:"imagem foto imagens fotos",
+  audio:"audio video som musica", texto:"texto dados codigo", calculadoras:"calculadora calcular",
+  utilidades:"utilidade utilidades"
+};
+var TOOL_KEYWORDS = {
+  "juntar-pdf": "unir combinar mesclar merge varios pdfs um so",
+  "dividir-pdf": "separar split extrair intervalo partes",
+  "excluir-paginas": "apagar remover deletar tirar paginas miniaturas",
+  "extrair-paginas-pdf": "separar selecionar paginas novo pdf",
+  "reordenar-paginas-pdf": "ordenar ordem mover posicao arrastar reorganizar",
+  "inverter-ordem-pdf": "virar tras frente ordem reverso",
+  "girar-paginas-selecionadas": "rotacionar deitada invertida rotate",
+  "adicionar-paginas-em-branco": "inserir folha branca vazia",
+  "paginas-por-folha-pdf": "nup 2 4 6 folha a4 imprimir economizar papel",
+  "separar-paginas-duplas": "dividir dupla digitalizada escaneada livro",
+  "remover-paginas-em-branco": "apagar vazias sem texto",
+  "dividir-pdf-por-tamanho": "separar mb tamanho partes quebrar",
+  "inserir-paginas-pdf": "adicionar outro pdf dentro posicao",
+  "criar-livreto-pdf": "booklet imprimir dobrar grampear folheto",
+  "paginas-impares-e-pares-pdf": "impar par extrair frente verso",
+  "duplicar-paginas-pdf": "repetir copia copias",
+  "juntar-pdf-alternando-paginas": "unir intercalar frente verso alternando",
+  "remover-paginas-duplicadas-do-pdf": "repetidas unicas apagar",
+  "extrair-paginas-por-palavra-chave": "buscar palavra frase contem",
+  "dividir-pdf-a-cada-n-paginas": "separar partes iguais zip quebrar",
+  "extrair-ultimas-paginas-do-pdf": "final assinatura anexo conclusao",
+  "espelhar-paginas-pdf": "espelho horizontal inverter",
+  "pdf-para-imagem": "jpg png foto pagina converter",
+  "imagem-para-pdf": "foto jpg png converter documento",
+  "extrair-texto-do-pdf": "copiar texto txt camada",
+  "texto-para-pdf": "digitar colar gerar documento carta",
+  "pdf-para-word": "docx editavel doc converter",
+  "word-para-pdf": "docx doc converter a4",
+  "pdf-para-excel": "xlsx planilha tabela converter",
+  "ocr-pdf": "escaneado digitalizado foto texto pesquisavel reconhecer scanner",
+  "pdf-para-html": "site pagina web converter",
+  "pdf-para-csv": "planilha excel tabela dados converter",
+  "extrair-imagens-pdf": "fotos logos figuras embutidas zip",
+  "pdf-para-markdown": "md texto converter",
+  "girar-pdf": "rotacionar rotate 90 180 deitado",
+  "numeros-de-pagina": "numeracao paginacao rodape numerar",
+  "marca-dagua-pdf": "watermark dagua confidencial carimbo fundo",
+  "assinar-pdf": "assinatura desenhar sign rubricar",
+  "recortar-pdf": "corte margens bordas crop aparar",
+  "redimensionar-paginas-pdf": "tamanho folha a4 a5 carta oficio padronizar",
+  "editar-metadados-pdf": "titulo autor palavras chave propriedades",
+  "assinar-pdf-com-imagem": "assinatura escaneada imagem rubricar",
+  "cabecalho-e-rodape-pdf": "topo rodape numeracao header footer",
+  "inverter-cores-pdf": "escuro claro fundo negativo dark",
+  "adicionar-margens-pdf": "margem branca encadernar anotar",
+  "adicionar-capa-ao-pdf": "capa imagem primeira pagina",
+  "preencher-formulario-pdf": "formulario campos preencher form",
+  "marca-dagua-com-logo-no-pdf": "watermark dagua logo empresa carimbo",
+  "adicionar-carimbo-ao-pdf": "aprovado confidencial diagonal stamp",
+  "assinar-pdf-com-texto": "assinatura nome digitado manuscrito rubricar",
+  "sobrepor-pdf": "timbrado modelo overlay sobrepor",
+  "adicionar-sumario-ao-pdf": "indice marcadores bookmarks sumario",
+  "criar-campos-de-formulario-pdf": "formulario preenchivel campos selecao form",
+  "comprimir-pdf": "diminuir reduzir tamanho peso mb whatsapp email compress compactar",
+  "informacoes-do-pdf": "detalhes paginas tamanho titulo autor datas propriedades info",
+  "pdf-escala-de-cinza": "preto branco pb imprimir cinza grayscale",
+  "achatar-pdf": "flatten formulario anotacoes permanente",
+  "reparar-pdf": "corrompido nao abre erro consertar recuperar",
+  "comparar-pdf": "diferencas versoes mudancas diff",
+  "remover-anotacoes-pdf": "comentarios destaques apagar anotacoes",
+  "contador-de-paginas-pdf": "contar quantas paginas total",
+  "remover-metadados-pdf": "apagar titulo autor privacidade limpar",
+  "contar-palavras-pdf": "contador palavras caracteres linhas",
+  "extrair-links-do-pdf": "urls links clicaveis lista",
+  "proteger-pdf": "senha password bloquear trancar criptografar aes seguranca protect",
+  "desbloquear-pdf": "senha password remover tirar unlock destrancar",
+  "comprimir-imagem": "diminuir reduzir tamanho peso foto jpg png webp compress",
+  "redimensionar-imagem": "tamanho pixels porcentagem foto resize ampliar diminuir",
+  "converter-imagem": "png jpg webp formato foto lote",
+  "girar-e-espelhar-imagem": "rotacionar foto espelho horizontal vertical",
+  "cortar-imagem-redonda": "circulo redonda perfil avatar foto transparente",
+  "marca-dagua-em-imagem": "watermark dagua nome foto proteger",
+  "colagem-de-fotos": "montagem grade fotos juntar",
+  "gerador-de-favicon": "icone site ico png",
+  "foto-3x4-online": "documento 3x4 5x7 imprimir folha copias rg passaporte",
+  "pixelizar-imagem": "borrar esconder rosto placa privacidade foto mosaico",
+  "adicionar-borda-imagem": "moldura foto cor espessura cantos",
+  "svg-para-png": "vetor converter png",
+  "paleta-de-cores-da-imagem": "cores dominantes hex foto arte",
+  "ajustar-imagem-redes-sociais": "instagram youtube facebook tamanho foto perfil capa",
+  "gerador-de-memes": "meme texto foto engracado",
+  "foto-em-desenho-a-lapis": "sketch efeito desenho lapis arte",
+  "converter-imagem-para-ascii": "ascii art letras simbolos foto txt",
+  "comparador-antes-e-depois": "antes depois lado foto comparar slider",
+  "remover-dados-exif-da-foto": "exif gps camera privacidade metadados foto",
+  "ajustar-brilho-e-contraste-da-imagem": "brilho contraste saturacao foto escura clara corrigir",
+  "juntar-imagens-lado-a-lado": "combinar fotos montagem empilhadas unir",
+  "dividir-imagem-em-partes": "cortar grade 3x3 partes zip foto",
+  "foto-preto-e-branco": "pb preto branco limiar contraste efeito",
+  "remover-fundo-branco-da-imagem": "fundo transparente png apagar branco recortar",
+  "webp-para-png": "converter webp png foto",
+  "png-para-jpg": "converter png jpg menor foto",
+  "adicionar-texto-na-imagem": "escrever texto foto fonte legenda",
+  "desfocar-imagem": "blur borrar esconder rosto placa privacidade desfoque",
+  "texto-para-voz": "ouvir ler voz fala tts narrar audio",
+  "metronomo-online": "musica bpm compasso ritmo clique tempo",
+  "gravador-de-voz-online": "gravar microfone audio voz record",
+  "cortar-audio-online": "aparar trecho wav editar som trim",
+  "juntar-audios-online": "unir combinar audios som merge",
+  "aumentar-volume-do-audio": "amplificar som baixo volume wav",
+  "gerador-de-tons-online": "tom teste hz frequencia som wav beep",
+  "criar-video-com-fotos": "slideshow fotos video webm montagem",
+  "inverter-audio-online": "reverso tras frente som efeito",
+  "conversor-de-audio-online": "converter wav mp3 som formato",
+  "ruido-branco-online": "dormir concentrar som rosa marrom timer relaxar",
+  "imagem-para-base64": "base64 data uri converter foto codigo",
+  "formatador-json": "json formatar validar minificar codigo",
+  "base64": "codificar decodificar texto encode decode",
+  "gerador-lorem-ipsum": "lorem texto preenchimento layout prototipo",
+  "remover-linhas-duplicadas": "lista repetidas limpar duplicadas texto",
+  "numeros-romanos": "romano algarismo converter xv",
+  "numero-por-extenso": "extenso reais cheque contrato escrever valor",
+  "conversor-de-bases": "binario octal decimal hexadecimal base numerica",
+  "contador-de-caracteres": "caracteres espacos limites redes sociais contar",
+  "gerador-de-hash": "sha256 sha1 sha512 hash arquivo texto",
+  "comparar-textos": "diferencas linhas versoes diff texto",
+  "conversor-de-cores": "hex rgb hsl cmyk cor codigo",
+  "remover-acentos": "acentos cedilha tirar texto url arquivo",
+  "ordenar-lista": "alfabetica ordenar embaralhar lista nomes",
+  "texto-para-binario": "binario converter texto emoji codigo",
+  "tradutor-de-codigo-morse": "morse codigo bipes sos traduzir",
+  "gerador-de-uuid": "uuid guid identificador v4 lote",
+  "codificar-e-decodificar-url": "url encode decode endereco link",
+  "gerador-de-gradiente-css": "gradiente css cores codigo fundo",
+  "decodificador-jwt": "jwt token header payload decodificar",
+  "letras-diferentes-para-instagram": "fontes negrito cursiva instagram bio copiar texto",
+  "contador-de-frequencia-de-palavras": "frequencia repetidas palavras tabela texto",
+  "inverter-texto-online": "inverter tras frente letras palavras linhas reverso",
+  "contador-de-linhas": "linhas contar vazias duplicadas numerar texto",
+  "calculadora-de-porcentagem": "porcento desconto aumento percentual %",
+  "calculadora-de-imc": "imc massa corporal peso altura saude",
+  "calculadora-de-idade": "idade anos aniversario nascimento quantos anos",
+  "conversor-de-unidades": "comprimento peso temperatura area volume velocidade medidas converter",
+  "calculadora-de-juros-compostos": "investimento aportes juros rendimento poupanca",
+  "calculadora-de-ferias": "ferias terco abono valor bruto trabalho",
+  "calculadora-de-horas": "horas jornada tempo soma decimal relogio",
+  "dias-entre-datas": "datas diferenca dias semanas calendario prazo",
+  "tabuada": "multiplicacao tabela matematica numero",
+  "calculadora-de-media": "media escolar nota prova escola",
+  "calculadora-dias-uteis": "dias uteis feriados prazo trabalho",
+  "regra-de-tres": "proporcao direta inversa matematica",
+  "calculadora-mmc-mdc": "mmc mdc multiplo divisor matematica",
+  "simulador-financiamento": "financiamento parcela price emprestimo amortizacao juros imovel carro",
+  "calculadora-de-desconto": "desconto preco promocao economia oferta",
+  "calculadora-de-combustivel": "gasolina etanol consumo viagem carro km litro",
+  "calculadora-de-energia-eletrica": "kwh conta luz aparelho gasto energia reais",
+  "calculadora-de-pace": "corrida pace tempo distancia caminhada esporte",
+  "calculadora-de-ovulacao": "ovulacao fertil menstruacao ciclo gravidez",
+  "calculadora-cientifica": "trigonometria log raiz potencia matematica seno cosseno",
+  "calculadora-de-gestacao": "gravidez gestacao parto semanas bebe trimestre",
+  "calculadora-de-salario-liquido": "salario inss irrf clt liquido desconto holerite",
+  "calculadora-de-churrasco": "churrasco carne cerveja carvao convidados festa",
+  "calculadora-de-gorjeta": "gorjeta restaurante conta dividir pessoa garcom",
+  "calculadora-de-rescisao": "rescisao fgts aviso previo ferias demissao trabalho",
+  "calculadora-de-horas-extras": "hora extra dsr trabalho adicional salario",
+  "calculadora-de-juros-simples": "juros montante capital taxa emprestimo",
+  "calculadora-media-ponderada": "media notas pesos escola ponderada",
+  "calculadora-valor-hora-freelancer": "freelancer pj valor hora preco trabalho autonomo",
+  "calculadora-de-tinta": "tinta parede litros demaos pintura lata galao",
+  "calculadora-de-piso": "piso azulejo revestimento caixas pecas obra",
+  "calculadora-de-calorias": "calorias tmb gasto dieta emagrecer metabolismo",
+  "somar-dias-a-uma-data": "data somar prazo vencimento calendario dias",
+  "regra-de-tres-composta": "proporcao grandezas matematica composta",
+  "idade-do-cachorro-em-anos-humanos": "cachorro cao pet idade anos humanos porte",
+  "conversor-de-medidas-de-cozinha": "xicara gramas colher ml receita ingrediente cozinha",
+  "calculadora-de-festa": "festa convidados salgados doces bolo bebidas aniversario",
+  "calculadora-de-nota-do-enem": "enem nota media pesos curso vestibular",
+  "calculadora-de-juros-de-atraso": "atraso boleto multa mora conta vencida juros",
+  "conversor-de-temperatura": "celsius fahrenheit kelvin graus converter",
+  "calculadora-de-velocidade-media": "velocidade viagem corrida pace distancia tempo",
+  "calculadora-imposto-de-renda": "imposto renda irrf inss salario dependentes ir",
+  "calculadora-de-fgts": "fgts saldo deposito salario trabalho fundo",
+  "calculadora-decimo-terceiro": "decimo terceiro 13 salario parcela inss",
+  "calculadora-de-areas": "area geometria quadrado circulo triangulo formula",
+  "gerador-qr-code": "qr code link pix wifi png codigo",
+  "gerador-de-senha": "senha forte aleatoria segura password criar",
+  "contador-de-palavras": "palavras caracteres frases paragrafos leitura contar texto",
+  "sorteador-loteria": "mega sena lotofacil quina lotomania sorteio jogo numeros",
+  "conversor-de-texto": "maiusculas minusculas capitalizar acentos espacos texto caixa",
+  "validador-cpf-cnpj": "cpf cnpj validar conferir documento numero",
+  "gerador-de-cpf-cnpj": "cpf cnpj gerar teste documento numero",
+  "sorteador-de-nomes": "sorteio nomes ganhadores lista rifa",
+  "gerador-link-whatsapp": "whatsapp link wa mensagem bio contato",
+  "cronometro": "cronometro temporizador voltas contagem alarme tempo relogio",
+  "gerador-numeros-aleatorios": "numeros aleatorios sorteio intervalo random",
+  "gerador-de-curriculo": "curriculo cv emprego formulario baixar",
+  "temporizador-online": "temporizador contagem regressiva alarme timer cozinha estudo treino",
+  "sorteio-amigo-secreto": "amigo secreto sorteio natal quem tira quem",
+  "validador-de-emails": "email validar lista formato dominio duplicados",
+  "sorteador-de-bingo": "bingo bolas sorteio jogo 75 90",
+  "gerador-assinatura-email": "assinatura email html profissional rodape",
+  "validador-de-placa": "placa veiculo mercosul carro validar formato",
+  "teste-de-velocidade-de-digitacao": "digitacao velocidade palavras minuto teclado teste wpm",
+  "gerador-de-qr-code-pix": "pix qr code chave copia cola pagamento",
+  "conversor-de-fuso-horario": "fuso horario cidade mundo hora relogio timezone",
+  "validador-de-cartao-de-credito": "cartao credito luhn bandeira validar numero",
+  "gerador-de-codigo-de-barras": "codigo barras ean code128 code39 png svg",
+  "gerador-de-recibo": "recibo pdf valor extenso vias pagamento",
+  "contagem-regressiva": "contagem regressiva data dias horas segundos countdown evento",
+  "sorteador-de-times": "times jogadores sorteio equilibrados futebol equipes"
+};
+function normSearch(s){
+  return (s || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+}
+function searchTokens(q){
+  var toks = normSearch(q).split(" ").filter(function(t){ return t.length > 0; });
+  var kept = toks.filter(function(t){ return !SEARCH_STOPWORDS[t]; });
+  return kept.length ? kept : toks;
+}
+function tokenVariants(t){
+  var out = [t];
+  if (t.length > 3 && /s$/.test(t)) out.push(t.slice(0, -1));
+  if (/ens$/.test(t)) out.push(t.slice(0, -3) + "em");
+  if (/oes$/.test(t)) out.push(t.slice(0, -3) + "ao");
+  if (/ais$/.test(t)) out.push(t.slice(0, -3) + "al");
+  return out;
+}
+function wordMatches(token, words){
+  var alts = [token].concat(SEARCH_SYNONYMS[token] || []);
+  for (var i = 0; i < alts.length; i++) {
+    var vars = tokenVariants(alts[i]);
+    for (var j = 0; j < vars.length; j++) {
+      var v = vars[j];
+      for (var k = 0; k < words.length; k++) {
+        var w = words[k];
+        if (w === v || w.indexOf(v) === 0) return true;
+        if (v.length >= 4 && w.length >= 4 && v.indexOf(w) === 0) return true;
+      }
+    }
+  }
+  return false;
+}
+function buildSearchIndex(){
+  if (searchIndex) return searchIndex;
+  searchIndex = [];
+  document.querySelectorAll(".cat-group .tool-card").forEach(function(card, idx){
+    var href = card.getAttribute("href") || "";
+    var slug = href.split("/").pop().replace(/\.html$/, "");
+    var h3 = card.querySelector("h3");
+    var name = h3 ? h3.textContent : "";
+    var nameNorm = normSearch(name);
+    var kwNorm = normSearch(slug.replace(/-/g, " ") + " " + (TOOL_KEYWORDS[slug] || "") + " " + (CAT_SEARCH_WORDS[card.dataset.cat] || ""));
+    var descNorm = normSearch(card.dataset.name || card.textContent || "");
+    searchIndex.push({
+      card: card, slug: slug, cat: card.dataset.cat || "", order: idx,
+      nameNorm: nameNorm,
+      nameWords: nameNorm.split(" "),
+      kwWords: kwNorm.split(" "),
+      allWords: (nameNorm + " " + kwNorm + " " + descNorm).split(" ")
+    });
+  });
+  return searchIndex;
+}
+function scoreEntry(entry, tokens, phrase){
+  var score = 0;
+  for (var i = 0; i < tokens.length; i++) {
+    var t = tokens[i];
+    if (!wordMatches(t, entry.allWords)) return -1;
+    if (wordMatches(t, entry.nameWords)) score += 10;
+    else if (wordMatches(t, entry.kwWords)) score += 4;
+    else score += 1;
+  }
+  if (phrase && entry.nameNorm.indexOf(phrase) === 0) score += 30;
+  else if (phrase && entry.nameNorm.indexOf(phrase) !== -1) score += 15;
+  return score;
+}
+function syncChips(){
+  document.querySelectorAll("#filters .chip").forEach(function(ch){
+    ch.setAttribute("aria-pressed", ch.dataset.cat === activeCat ? "true" : "false");
+  });
+}
 function renderFilters(){
   var wrap = $("#filters"); wrap.innerHTML = "";
-  CATEGORIES.forEach(function(c, i){
+  CATEGORIES.forEach(function(c){
     var b = document.createElement("button");
     b.className = "chip"; b.type = "button"; b.textContent = c.label;
-    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.dataset.cat = c.id;
+    b.setAttribute("aria-pressed", c.id === activeCat ? "true" : "false");
     b.addEventListener("click", function(){
-      wrap.querySelectorAll(".chip").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
-      b.setAttribute("aria-pressed","true"); filterTools();
+      activeCat = c.id;
+      if ($("#tool-search").value.trim()) catChosenAfterSearch = true;
+      syncChips(); filterTools();
     });
     wrap.appendChild(b);
   });
 }
+function clearSearch(){
+  var input = $("#tool-search");
+  input.value = "";
+  activeCat = "all"; catChosenAfterSearch = false;
+  syncChips(); filterTools();
+  input.focus();
+}
+function onSearchInput(){
+  /* Digitar sempre busca no site inteiro, sem filtro de categoria escondendo resultado */
+  if (activeCat !== "all") { activeCat = "all"; syncChips(); }
+  catChosenAfterSearch = false;
+  filterTools();
+}
+function catLabel(id){
+  var found = CATEGORIES.filter(function(c){ return c.id === id; });
+  return found.length ? found[0].label : id;
+}
+function filterTools(){
+  var input = $("#tool-search");
+  var rawQ = input.value.trim();
+  var tokens = rawQ ? searchTokens(rawQ) : [];
+  var searching = tokens.length > 0;
+  var restrictCat = searching && catChosenAfterSearch && activeCat !== "all";
+  var grid = $("#tools-grid"), results = $("#search-results"), status = $("#search-status"), noRes = $("#no-results");
+  var index = buildSearchIndex();
+  var matches = [], totalInSite = 0;
+  if (searching) {
+    var phrase = tokens.join(" ");
+    index.forEach(function(entry){
+      var s = scoreEntry(entry, tokens, phrase);
+      if (s >= 0) {
+        totalInSite++;
+        if (!restrictCat || entry.cat === activeCat) matches.push({ entry: entry, score: s });
+      }
+    });
+    matches.sort(function(a, b){ return (b.score - a.score) || (a.entry.order - b.entry.order); });
+  }
+  var matchSlugs = {};
+  matches.forEach(function(m){ matchSlugs[m.entry.slug] = true; });
+
+  /* Catálogo completo abaixo: filtrado igual à busca; sem resultado, volta inteiro para navegar */
+  var showWholeCatalog = !searching ? activeCat === "all" : matches.length === 0;
+  index.forEach(function(entry){
+    var ok;
+    if (!searching) ok = activeCat === "all" || entry.cat === activeCat;
+    else if (matches.length === 0) ok = true;
+    else ok = !!matchSlugs[entry.slug];
+    entry.card.style.display = ok ? "" : "none";
+  });
+  document.querySelectorAll(".cat-group").forEach(function(g){
+    var any = false;
+    g.querySelectorAll(".tool-card").forEach(function(c){ if (c.style.display !== "none") any = true; });
+    g.style.display = any ? "" : "none";
+  });
+  var nav = document.querySelector(".cat-nav");
+  if (nav) nav.style.display = showWholeCatalog ? "" : "none";
+
+  if (!searching) {
+    /* Grade de destaques do topo, filtrada só pela categoria */
+    grid.style.display = "";
+    grid.querySelectorAll(".tool-card").forEach(function(card){
+      card.style.display = (activeCat === "all" || card.dataset.cat === activeCat) ? "" : "none";
+    });
+    results.hidden = true; results.innerHTML = "";
+    status.hidden = true; status.innerHTML = "";
+    noRes.style.display = "none";
+    return;
+  }
+
+  /* Buscando: resultados de todas as 200 ferramentas logo abaixo da busca */
+  grid.style.display = "none";
+  if (matches.length === 0) {
+    results.hidden = true; results.innerHTML = "";
+    status.hidden = true; status.innerHTML = "";
+    noRes.innerHTML = "Nenhuma ferramenta encontrada para “<strong>" + escapeHtml(rawQ) + "</strong>”. " +
+      "Confira a escrita ou tente uma palavra mais simples, como “juntar”, “senha”, “foto” ou “calculadora”. " +
+      "O catálogo completo continua logo abaixo." +
+      '<div class="search-actions"><button type="button" class="search-btn" data-clear-search>Limpar busca e ver as 200 ferramentas</button></div>';
+    noRes.style.display = "block";
+    return;
+  }
+  noRes.style.display = "none";
+  results.innerHTML = "";
+  matches.forEach(function(m){
+    var clone = m.entry.card.cloneNode(true);
+    clone.style.display = "";
+    clone.removeAttribute("id");
+    results.appendChild(clone);
+  });
+  results.hidden = false;
+  var n = matches.length;
+  var label = n === 1 ? "1 ferramenta encontrada" : n + " ferramentas encontradas";
+  var scope = restrictCat
+    ? " para “" + escapeHtml(rawQ) + "” na categoria " + escapeHtml(catLabel(activeCat)) +
+      " (" + totalInSite + " no site inteiro)"
+    : " para “" + escapeHtml(rawQ) + "” em todo o site";
+  status.innerHTML = "<span><strong>" + label + "</strong>" + scope + "</span>" +
+    '<span class="search-actions">' +
+    (restrictCat ? '<button type="button" class="search-btn" data-search-all>Ver em todo o site</button>' : "") +
+    '<button type="button" class="search-btn" data-clear-search>Limpar busca</button></span>';
+  status.hidden = false;
+}
+
+document.addEventListener("click", function(e){
+  if (!e.target || !e.target.closest) return;
+  if (e.target.closest("[data-clear-search]")) clearSearch();
+  else if (e.target.closest("[data-search-all]")) {
+    activeCat = "all"; catChosenAfterSearch = false; syncChips(); filterTools();
+  }
+});
+
 /* Cada ferramenta tem sua própria página em assets/ferramentas/<página>.html */
 var TOOL_PAGES = {
   merge: "juntar-pdf.html",
@@ -1625,31 +2043,6 @@ function renderGrid(){
     b.innerHTML = '<span class="ic">' + ICONS[t.icon] + '</span><h3>' + t.name + '</h3><p>' + t.desc + '</p><span class="go">Usar ferramenta →</span>';
     grid.appendChild(b);
   });
-}
-function filterTools(){
-  var q = $("#tool-search").value.trim().toLowerCase();
-  var cat = "all";
-  document.querySelectorAll("#filters .chip").forEach(function(ch){
-    if (ch.getAttribute("aria-pressed") === "true") {
-      var found = CATEGORIES.filter(function(c){ return c.label === ch.textContent; });
-      if (found.length) cat = found[0].id;
-    }
-  });
-  var visible = 0;
-  document.querySelectorAll(".tool-card").forEach(function(card){
-    var nm = card.dataset.name || (card.textContent || "").toLowerCase();
-    var ok = (cat === "all" || card.dataset.cat === cat) && (!q || nm.indexOf(q) !== -1);
-    card.style.display = ok ? "" : "none"; if (ok) visible++;
-  });
-  /* Esconde o título da categoria quando nenhum cartão dela está visível */
-  document.querySelectorAll(".cat-group").forEach(function(g){
-    var any = false;
-    g.querySelectorAll(".tool-card").forEach(function(c){ if (c.style.display !== "none") any = true; });
-    g.style.display = any ? "" : "none";
-  });
-  var nav = document.querySelector(".cat-nav");
-  if (nav) nav.style.display = (cat === "all" && !q) ? "" : "none";
-  $("#no-results").style.display = visible ? "none" : "block";
 }
 
 /* ---------- Navegação ---------- */
@@ -2284,7 +2677,8 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   } catch (e) { /* AdSense ainda não ativado — espaços permanecem ocultos */ }
   renderFilters(); renderGrid();
-  $("#tool-search").addEventListener("input", filterTools);
+  $("#tool-search").addEventListener("input", onSearchInput);
+  $("#tool-search").addEventListener("keydown", function(e){ if (e.key === "Escape" && this.value) { e.preventDefault(); clearSearch(); } });
   $("#brand-home").addEventListener("click", function(e){ e.preventDefault(); goHome(); });
   document.querySelectorAll("[data-nav-home]").forEach(function(el){
     el.addEventListener("click", function(e){ e.preventDefault(); goHome(); });
