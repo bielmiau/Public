@@ -1,0 +1,191 @@
+/* ============================================================
+   Pronto PDF — manipulação fluida de arquivos/páginas (etapa 2)
+   Camada compartilhada das grades ordenáveis, no mesmo espírito
+   da etapa 1 (Juntar PDF): área de trabalho bem mais larga no
+   computador, grade mais densa sem encolher a prévia grande,
+   seleção múltipla de manipulação (anel verde + selo), número
+   de posição clicável, cartão fantasma ao arrastar e janelinhas
+   de mover/ordenar. Só entra nas páginas com grade ordenável
+   (body.pp-fluid, marcado pelo manipulacao-fluida.js).
+   ============================================================ */
+
+/* ---------- área de trabalho maior: ferramentas avulsas ----------
+   A grade (com barra de tamanho/seleção e caixa de informação)
+   ultrapassa a coluna de texto, que continua com largura de
+   leitura; o anúncio abaixo do cartão da ferramenta não muda. */
+@media (min-width:761px){
+  .pp-fluid-wrap{
+    position:relative;left:50%;transform:translateX(-50%);
+    width:min(1520px,calc(100vw - 48px));
+  }
+}
+/* ---------- área de trabalho maior: app principal ----------
+   Igual à etapa 1: workspace até 1560px e a barra lateral —
+   anúncio rotulado incluído, separado e sem imitar botão —
+   desce para uma fileira abaixo do painel. */
+@media (min-width:1021px){
+  body.pp-fluid-monolith.lv-side1 .workspace,
+  body.pp-fluid-monolith .workspace{
+    position:relative;left:50%;transform:translateX(-50%);
+    width:min(1560px,calc(100vw - 32px));
+    grid-template-columns:1fr;gap:18px;margin-top:18px;
+  }
+  body.pp-fluid-monolith.lv-side1 .workspace>.panel,
+  body.pp-fluid-monolith.lv-side1 .workspace>aside.side{grid-column:auto;grid-row:auto}
+  body.pp-fluid-monolith .workspace>.panel{padding:24px}
+  body.pp-fluid-monolith .workspace>aside.side{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+  body.pp-fluid-monolith .workspace>aside.side>*{flex:1 1 260px;min-width:0}
+  body.pp-fluid-monolith .workspace>aside.side>.ad-slot{flex:0 0 300px}
+  body.pp-fluid-monolith .workspace .actions,
+  body.pp-fluid-monolith .workspace .options,
+  body.pp-fluid-monolith .workspace .result{max-width:760px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:700px) and (max-width:1020px){
+  body.pp-fluid-monolith .workspace>aside.side{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+  body.pp-fluid-monolith .workspace>aside.side>*{flex:1 1 240px;min-width:0}
+  body.pp-fluid-monolith .workspace>aside.side>.ad-slot{flex:0 0 300px}
+}
+
+/* Barra de controles da grade de arquivos (app principal):
+   informação + trilho (+ / A↓Z) na mesma fileira, barra de
+   tamanho/seleção abaixo e a grade em largura total. */
+body.pp-fluid-monolith #mc-desk-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info rail" "toolbar toolbar" "desk desk";gap:10px 14px;align-items:center}
+body.pp-fluid-monolith #mc-info{grid-area:info;margin:0}
+body.pp-fluid-monolith #mc-desk-wrap .thumbs-toolbar{grid-area:toolbar;margin:0}
+body.pp-fluid-monolith #mc-rail{grid-area:rail;position:static;display:none;flex-direction:row;align-items:center;gap:10px}
+body.pp-fluid-monolith #filelist{grid-area:desk}
+body.pp-fluid-monolith #mc-desk-wrap #filelist{margin-top:0}
+
+/* Caixa de informação da grade (ferramentas avulsas) */
+.pp-fluid-info{display:none;align-items:flex-start;gap:9px;background:var(--accent-soft);border:1px solid var(--line);border-radius:16px;color:var(--ink-2);font-size:.88rem;line-height:1.5;padding:10px 14px;margin:0 0 12px}
+.pp-fluid-info.show{display:flex}
+.pp-fluid-info svg{flex:none;margin-top:1px;color:var(--accent)}
+
+/* ---------- grade mais densa, prévia grande mantida ----------
+   Grande: miniatura continua 210px de largura; o cartão só
+   perde o respiro lateral exagerado (300px -> 262px). */
+:is(#thumbs,#thumb-grid,#blank-thumbs,.pp-file-grid).pp-fluid-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(248px,100%),1fr));
+  gap:16px;padding:18px;align-items:stretch;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:24px;
+}
+:is(#thumbs,#thumb-grid,#blank-thumbs,.pp-file-grid).pp-fluid-grid.sz-medium{grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:14px;padding:16px}
+:is(#thumbs,#thumb-grid,#blank-thumbs,.pp-file-grid).pp-fluid-grid.sz-small{grid-template-columns:repeat(auto-fill,minmax(min(158px,100%),1fr));gap:12px;padding:14px}
+:is(#thumbs,#thumb-grid,#blank-thumbs,.pp-file-grid).pp-fluid-grid:empty{display:none}
+body.pp-fluid-monolith #filelist.mc-desk{grid-template-columns:repeat(auto-fill,minmax(min(248px,100%),1fr));gap:16px;padding:18px;min-height:0}
+body.pp-fluid-monolith #filelist.mc-desk.sz-medium{grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:14px;padding:16px;min-height:0}
+body.pp-fluid-monolith #filelist.mc-desk.sz-small{grid-template-columns:repeat(auto-fill,minmax(min(158px,100%),1fr));gap:12px;padding:14px;min-height:0}
+body.pp-fluid-monolith #filelist .mcard{max-width:262px;padding:16px 14px 42px;cursor:grab;touch-action:pan-y;-webkit-touch-callout:none}
+body.pp-fluid-monolith #filelist.sz-medium .mcard{max-width:218px;padding:14px 12px 40px}
+body.pp-fluid-monolith #filelist.sz-small .mcard{max-width:172px;padding:12px 10px 38px}
+body.pp-fluid-monolith #filelist .mc-ph{max-width:262px}
+body.pp-fluid-monolith #filelist.sz-medium .mc-ph{max-width:218px}
+body.pp-fluid-monolith #filelist.sz-small .mc-ph{max-width:172px}
+
+/* Cartões de página das ferramentas avulsas */
+:is(#thumbs,#blank-thumbs).pp-fluid-grid .thumb{max-width:262px;justify-self:center;width:100%;padding-bottom:52px;cursor:grab;touch-action:pan-y;-webkit-touch-callout:none}
+:is(#thumbs,#blank-thumbs).pp-fluid-grid.sz-medium .thumb{max-width:218px;padding-bottom:50px}
+:is(#thumbs,#blank-thumbs).pp-fluid-grid.sz-small .thumb{max-width:172px;padding-bottom:48px}
+/* Cartões de página do app principal (Excluir/Dividir): prévia
+   em largura cheia do cartão, como já era. */
+#thumb-grid:is(#thumbs,#blank-thumbs).pp-fluid-grid .thumb{max-width:262px;justify-self:center;width:100%;padding:0;overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-touch-callout:none}
+#thumb-grid:is(#thumbs,#blank-thumbs).pp-fluid-grid.sz-medium .thumb{max-width:218px}
+#thumb-grid:is(#thumbs,#blank-thumbs).pp-fluid-grid.sz-small .thumb{max-width:172px}
+#thumb-grid.pp-fluid-grid .thumb .zoom-btn{right:62px}
+#thumb-grid.pp-fluid-grid .thumb.removed::after{bottom:56px}
+:is(#thumbs,#thumb-grid,#blank-thumbs,.pp-file-grid).pp-fluid-grid .mc-ph{width:100%;max-width:262px;justify-self:center;height:auto;aspect-ratio:262/367;pointer-events:none}
+:is(#thumbs,#thumb-grid,#blank-thumbs,.pp-file-grid).pp-fluid-grid.sz-medium .mc-ph{max-width:218px}
+:is(#thumbs,#thumb-grid,#blank-thumbs,.pp-file-grid).pp-fluid-grid.sz-small .mc-ph{max-width:172px}
+
+@media (max-width:640px){
+  :is(#thumbs,#thumb-grid,#blank-thumbs,.pp-file-grid).pp-fluid-grid{padding:14px;gap:12px}
+  .pp-fluid-grid.sz-medium,:is(#thumbs,#thumb-grid,#blank-thumbs,.pp-file-grid).pp-fluid-grid.sz-small{gap:10px;padding:12px}
+  :is(#thumbs,#thumb-grid,#blank-thumbs,.pp-file-grid).pp-fluid-grid.sz-small{grid-template-columns:repeat(auto-fill,minmax(min(136px,100%),1fr))}
+  body.pp-fluid-monolith #filelist.mc-desk{padding:14px;gap:12px}
+  body.pp-fluid-monolith #filelist.mc-desk.sz-small{grid-template-columns:repeat(auto-fill,minmax(min(136px,100%),1fr));gap:10px;padding:12px}
+  .pp-fluid-info{font-size:.84rem}
+}
+
+/* ---------- seleção de manipulação (separada da marcação) ----------
+   Anel verde + selo de conferido no canto superior esquerdo.
+   Não confundir com a marcação da ferramenta (REMOVER no
+   Excluir/Remover em branco, .sel no Extrair/Girar), que
+   continua visível e intacta ao selecionar/arrastar. */
+.pp-check{position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:50%;display:none;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:.95rem;line-height:1;z-index:7;box-shadow:0 2px 8px rgba(16,22,19,.25);pointer-events:none}
+.pp-multi-sel{border-color:var(--accent)!important;box-shadow:0 0 0 3px var(--accent-soft),0 8px 20px rgba(16,22,19,.16)!important}
+.pp-multi-sel .pp-check{display:grid}
+.pp-multi-sel .pp-rot-chip,.pp-multi-sel .mc-rot{left:48px!important}
+:is(#thumbs,#thumb-grid,#blank-thumbs,.pp-file-grid,#filelist).pp-select-mode :is(.thumb,.mcard,.pp-fcard){cursor:pointer;touch-action:none}
+.pp-select-mode .pp-check{display:grid;background:var(--surface);color:transparent;border:2px solid var(--line-strong);box-shadow:none}
+.pp-select-mode .pp-multi-sel .pp-check{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* marcação de remoção bem visível também no Remover em branco */
+#blank-thumbs .thumb.removed{border-color:var(--brand)}
+#blank-thumbs .thumb.removed canvas{opacity:.25;filter:grayscale(1)}
+#blank-thumbs .thumb .pp-mark{position:absolute;right:8px;bottom:56px;background:var(--brand);color:#fff;font-size:.68rem;font-weight:800;border-radius:6px;padding:4px 8px;letter-spacing:.04em;display:none;z-index:5}
+#blank-thumbs .thumb.removed .pp-mark{display:block}
+
+/* Setinhas + número de posição clicável entre elas */
+.pp-fluid-grid .thumb .mv,#filelist .mc-arrows{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:7px;margin:0;z-index:5}
+.pp-pos{min-width:46px;height:32px;min-height:32px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.86rem;display:grid;place-items:center;padding:0 10px;cursor:pointer}
+.pp-pos:hover{border-color:var(--brand);color:var(--brand)}
+.pp-multi-sel .pp-pos{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
+.pp-arrow{width:44px;height:32px;min-height:32px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-3);display:grid;place-items:center;padding:0;font-size:.95rem;line-height:1;cursor:pointer}
+.pp-arrow:hover{color:var(--brand);border-color:var(--brand)}
+@media (pointer:coarse){
+  .pp-pos{min-width:52px;height:36px;min-height:36px}
+  .pp-arrow{height:36px;min-height:36px}
+}
+
+/* Controles de seleção + ordenar na barra da grade */
+.pp-selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.pp-selbar button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px;font-size:.88rem;cursor:pointer}
+.pp-selbar button:hover{border-color:var(--brand);color:var(--brand)}
+.pp-selbar button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pp-sel-count{font-weight:700;color:var(--accent-dark);font-size:.9rem;white-space:nowrap}
+.pp-sort-btn{font-family:"IBM Plex Mono",monospace!important;font-weight:800!important}
+@media (pointer:coarse){.pp-selbar button{min-height:44px}}
+
+/* Cartão fantasma que acompanha o ponteiro */
+.pp-ghost{position:fixed;left:0;top:0;z-index:210;pointer-events:none;margin:0!important;box-shadow:0 24px 48px rgba(16,22,19,.32)!important;opacity:.97;will-change:transform}
+.pp-ghost .mc-tip,.pp-ghost .mc-actions,.pp-ghost .mc-arrows,.pp-ghost .mv,
+.pp-ghost .pp-rot-btn,.pp-ghost .zoom-btn{display:none!important}
+.pp-ghost-count{position:absolute;top:-14px;right:-10px;background:var(--brand);color:#fff;font-weight:800;font-size:.82rem;border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px rgba(16,22,19,.3);white-space:nowrap;z-index:7}
+html.pp-dragging{scroll-behavior:auto}
+body.pp-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+
+/* Janelinhas (mover para a posição / ordenar) em vidro fosco */
+.pp-pop{position:absolute;z-index:80;width:min(330px,calc(100% - 16px));background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px rgba(16,22,19,.25);padding:16px;color:var(--ink)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pp-pop{-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}}
+.pp-pop h3{font-size:1rem;margin:0 0 6px}
+.pp-pop p{margin:0 0 12px;color:var(--ink-2);font-size:.9rem;line-height:1.5}
+.pp-pop .pp-pop-row{display:flex;gap:8px;align-items:center}
+.pp-pop input[type="number"]{flex:1;min-width:0;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:center;padding:8px}
+.pp-pop input[aria-invalid="true"]{border-color:#B3261E;outline:2px solid rgba(179,38,30,.35)}
+.pp-pop .pp-pop-go{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:800;min-height:48px;cursor:pointer}
+.pp-pop .pp-pop-cancel{background:transparent;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:12px 16px;font-weight:700;min-height:48px;cursor:pointer}
+.pp-pop .pp-pop-err{display:none;margin:10px 0 0;color:#B3261E;font-weight:700;font-size:.9rem}
+.pp-pop .pp-pop-err.show{display:block}
+.pp-sort-menu{display:flex;flex-direction:column;gap:4px}
+.pp-sort-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:12px;min-height:48px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.pp-sort-menu button:hover{background:var(--surface-2)}
+.pp-sort-menu button .pp-sort-check{width:20px;flex:none;color:var(--accent);font-weight:800;text-align:center}
+
+/* Grade de arquivos criada pela camada (fotos/áudios/conversões) */
+.pp-file-grid .pp-fcard{position:relative;width:100%;max-width:262px;justify-self:center;background:var(--surface-solid,var(--surface));border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;align-items:center;padding:16px 14px 52px;cursor:grab;touch-action:pan-y;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;text-align:center}
+.pp-file-grid.sz-medium .pp-fcard{max-width:218px}
+.pp-file-grid.sz-small .pp-fcard{max-width:172px}
+.pp-fcard .pp-fthumb{width:min(210px,100%);aspect-ratio:210/210;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.pp-fcard .pp-fthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pp-fcard .pp-fic{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.3rem;color:var(--brand);letter-spacing:.05em}
+.pp-fcard .pp-fname{margin-top:12px;font-size:.92rem;font-weight:600;color:var(--ink-2);max-width:100%;min-height:2.7em;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.pp-fcard .pp-fmeta{font-size:.8rem;color:var(--ink-3);margin-top:2px}
+.pp-fcard .pp-remove{position:absolute;top:10px;right:10px;width:40px;height:40px;min-height:40px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line-strong);color:var(--ink-2);display:grid;place-items:center;padding:0;cursor:pointer;z-index:6}
+.pp-fcard .pp-remove:hover{border-color:var(--brand);color:var(--brand)}
+@media (pointer:coarse){.pp-fcard .pp-remove{width:44px;height:44px;min-height:44px}}
+.pp-file-grid .pp-fcard .mv{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+/* rótulo da página original acima da fileira de setinhas (Excluir/Dividir) */
+#thumb-grid.pp-fluid-grid .thumb .pg{bottom:58px}
+/* toolbar criada pela camada nas grades de arquivos */
+.pp-fluid-wrap>.thumbs-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 12px}
+.pp-fluid-wrap>.thumbs-toolbar .thumbs-size{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pp-fluid-wrap>.thumbs-toolbar .pp-selbar{margin-left:auto}
