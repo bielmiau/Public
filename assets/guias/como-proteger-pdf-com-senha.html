@@ -7,14 +7,9 @@
 <title>Como proteger um PDF com senha (AES-256) — Pronto PDF</title>
 <meta name="description" content="Aprenda a proteger um PDF com senha usando criptografia AES-256, direto no navegador: senha de abertura, permissões de impressão e cópia, como criar uma senha forte e o que fazer se esquecer a senha." />
 <meta name="robots" content="index, follow" />
-<meta name="author" content="Pronto PDF" />
+<meta name="author" content="Gabriel Pires — Pronto PDF" />
 <link rel="canonical" href="https://prontopdf.com.br/assets/guias/como-proteger-pdf-com-senha.html" />
 <link rel="alternate" hreflang="pt-BR" href="https://prontopdf.com.br/assets/guias/como-proteger-pdf-com-senha.html" />
-<link rel="alternate" hreflang="en" href="https://prontopdf.com.br/assets/guias/como-proteger-pdf-com-senha.html" />
-<link rel="alternate" hreflang="es" href="https://prontopdf.com.br/assets/guias/como-proteger-pdf-com-senha.html" />
-<link rel="alternate" hreflang="fr" href="https://prontopdf.com.br/assets/guias/como-proteger-pdf-com-senha.html" />
-<link rel="alternate" hreflang="de" href="https://prontopdf.com.br/assets/guias/como-proteger-pdf-com-senha.html" />
-<link rel="alternate" hreflang="it" href="https://prontopdf.com.br/assets/guias/como-proteger-pdf-com-senha.html" />
 <link rel="alternate" hreflang="x-default" href="https://prontopdf.com.br/assets/guias/como-proteger-pdf-com-senha.html" />
 <meta property="og:type" content="article" />
 <meta property="og:locale" content="pt_BR" />
@@ -37,10 +32,10 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8490650242575358" crossorigin="anonymous"></script>
 <script>/* Anúncios personalizados só com aceite no aviso de cookies: sem aceite guardado, o AdSense trabalha em modo não personalizado. */(function(){var v=null;try{var m=document.cookie.match(/(?:^|; )prontopdf_cookie_consent=([^;]*)/);if(m)v=decodeURIComponent(m[1]);}catch(e){}if(!v){try{v=window.localStorage.getItem("prontopdf_cookie_consent");}catch(e){}}(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=(v==="accepted")?0:1;})();</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Como proteger um PDF com senha (AES-256)","description":"Aprenda a proteger um PDF com senha usando criptografia AES-256, direto no navegador: senha de abertura, permissões de impressão e cópia, como criar uma senha forte e o que fazer se esquecer a senha.","author":{"@type":"Organization","name":"Pronto PDF","url":"https://prontopdf.com.br/"},"publisher":{"@type":"Organization","name":"Pronto PDF","url":"https://prontopdf.com.br/"},"mainEntityOfPage":"https://prontopdf.com.br/assets/guias/como-proteger-pdf-com-senha.html","dateModified":"2026-12-06","inLanguage":"pt-BR"}
+{"@context":"https://schema.org","@type":"Article","headline":"Como proteger um PDF com senha (AES-256)","description":"Aprenda a proteger um PDF com senha usando criptografia AES-256, direto no navegador: senha de abertura, permissões de impressão e cópia, como criar uma senha forte e o que fazer se esquecer a senha.","author":{"@type":"Person","name":"Gabriel Pires","url":"https://prontopdf.com.br/assets/sobre.html"},"publisher":{"@type":"Organization","name":"Pronto PDF","url":"https://prontopdf.com.br/"},"mainEntityOfPage":"https://prontopdf.com.br/assets/guias/como-proteger-pdf-com-senha.html","datePublished":"2026-12-05","dateModified":"2026-12-11","inLanguage":"pt-BR"}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://prontopdf.com.br/"},{"@type":"ListItem","position":2,"name":"Guias e tutoriais","item":"https://prontopdf.com.br/#guias"},{"@type":"ListItem","position":3,"name":"Como proteger um PDF com senha (AES-256)","item":"https://prontopdf.com.br/assets/guias/como-proteger-pdf-com-senha.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://prontopdf.com.br/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://prontopdf.com.br/assets/guias.html"},{"@type":"ListItem","position":3,"name":"Como proteger um PDF com senha (AES-256)","item":"https://prontopdf.com.br/assets/guias/como-proteger-pdf-com-senha.html"}]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A senha de um PDF protegido com AES-256 pode ser quebrada?", "acceptedAnswer": {"@type": "Answer", "text": "Na prática, não — desde que a senha seja forte. O AES-256 é o padrão de criptografia usado por bancos e governos, e não há atalho conhecido para desfazê-lo. O único caminho de ataque é tentar senhas uma a uma, o que só funciona contra senhas curtas e óbvias, como datas e nomes. Com uma frase-senha longa e exclusiva, o arquivo está seguro."}}, {"@type": "Question", "name": "Qual a diferença entre senha de abertura e permissões do PDF?", "acceptedAnswer": {"@type": "Answer", "text": "A senha de abertura criptografa o arquivo: sem ela, ninguém nem sequer vê o conteúdo. As permissões são regras para depois da abertura — permitir ou bloquear impressão, cópia de texto e edição. Permissões sozinhas não criptografam nada e podem ser ignoradas por programas que não as respeitam; para impedir a leitura, a proteção de verdade é a senha de abertura."}}, {"@type": "Question", "name": "Esqueci a senha do PDF protegido. Consigo recuperar o arquivo?", "acceptedAnswer": {"@type": "Answer", "text": "Com AES-256, não há recuperação prática: não existe redefinição de senha nem suporte capaz de abrir o arquivo sem ela. A saída é o arquivo original sem senha, que deve ser guardado em local seguro no momento da proteção, junto com a senha registrada num gerenciador. Quem tem a senha pode removê-la com a ferramenta Desbloquear PDF; sem ela, nem isso."}}]}
@@ -220,6 +215,48 @@ table{max-width:100%}
   .cookie{max-height:calc(100dvh - 20px);overflow-y:auto}
 }
 </style>
+<style>.foot-grid{grid-template-columns:2fr 1fr 1fr 1fr}@media (max-width:1020px){.foot-grid{grid-template-columns:1fr 1fr}}@media (max-width:400px){.foot-grid{grid-template-columns:1fr}}</style>
+<style>.lang-select{background:#171D19;color:#F2F3EE;border:2px solid #2E3831;border-radius:4px;font:inherit;font-weight:600;font-size:.86rem;min-height:42px;padding:8px 10px;cursor:pointer}.brand .logo-img{width:38px;height:38px;border-radius:9px;flex:none;transform:rotate(-3deg)}footer.site .linklike{background:none;border:0;color:#C9D1C9;font:inherit;font-weight:600;padding:6px 0;cursor:pointer;min-height:44px;text-align:left}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:6px;font-weight:600;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}.toast.show{transform:translateX(-50%) translateY(0)}.cookie{position:fixed;left:14px;right:14px;bottom:14px;z-index:80;max-width:680px;margin:0 auto;background:var(--surface);border:2px solid var(--ink);border-radius:6px;box-shadow:var(--shadow);padding:18px;display:none}.cookie.show{display:block}.cookie p{margin:0 0 12px;font-size:.9rem;color:var(--ink-2)}.cookie .row{display:flex;gap:10px;flex-wrap:wrap}.cookie .btn{min-height:44px;padding:9px 18px;font-size:.88rem;box-shadow:none}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}</style>
+<style>@media (max-width:640px){.cookie{padding:12px}.cookie p{font-size:.84rem;line-height:1.45;margin:0 0 8px}.cookie .row{gap:8px;flex-wrap:nowrap}.cookie .row .btn{flex:1 1 0;min-height:48px;padding:8px 6px;font-size:.78rem;line-height:1.25}}</style>
+<style>
+/* Biblioteca de guias — tabelas, caixa do autor e navegação por tema */
+.guide-body table{width:100%;border-collapse:collapse;margin:18px 0 22px;background:var(--surface);border:2px solid var(--ink);border-radius:6px;overflow:hidden;font-size:.93rem}
+.guide-body caption{text-align:left;font-family:"Archivo",sans-serif;font-weight:800;padding:0 0 8px;color:var(--ink)}
+.guide-body th,.guide-body td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;color:var(--ink-2);line-height:1.5}
+.guide-body thead th{background:var(--surface-2);color:var(--ink);font-family:"Archivo",sans-serif;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.guide-body tbody th{color:var(--ink);font-weight:700}
+.guide-body tr:last-child th,.guide-body tr:last-child td{border-bottom:0}
+@media (max-width:640px){
+ .guide-body table,.guide-body tbody,.guide-body tr,.guide-body th,.guide-body td{display:block;width:100%}
+ .guide-body thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .guide-body tr{border-bottom:2px solid var(--line);padding:6px 0}
+ .guide-body tr:last-child{border-bottom:0}
+ .guide-body th,.guide-body td{border-bottom:0;padding:5px 12px}
+ .guide-body td::before{content:attr(data-th);display:block;font-family:"Archivo",sans-serif;font-weight:800;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:1px}
+}
+.author-box{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:2px solid var(--ink);border-radius:6px;padding:20px;margin-top:34px}
+.author-box .a-mark{width:48px;height:48px;flex:none;border-radius:6px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:900;font-size:1rem;transform:rotate(-3deg)}
+.author-box h2,.author-box h3{font-size:1rem;font-weight:900;margin:0 0 4px}
+.author-box p{margin:0;color:var(--ink-2);font-size:.93rem;line-height:1.6}
+.theme-nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.theme-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700;font-size:.88rem}
+.theme-nav a:hover{background:var(--yellow);color:#101613}
+.theme-sec{padding:40px 0 2px;scroll-margin-top:90px}
+.theme-sec>h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:900;letter-spacing:-.02em;text-transform:uppercase;margin-top:10px}
+.theme-sec>.sub{color:var(--ink-2);max-width:760px;margin:10px 0 0;line-height:1.65}
+.lib-intro{max-width:860px}
+.lib-intro p{color:var(--ink-2);line-height:1.7;margin:0 0 14px}
+.lib-intro strong{color:var(--ink)}
+.editorial-box{background:var(--accent-soft);border:2px solid var(--ink);border-radius:6px;padding:22px;margin-top:24px;max-width:860px}
+.editorial-box h2{font-size:1.12rem;font-weight:900;margin:0 0 10px}
+.editorial-box ul{margin:0;padding-left:20px;color:var(--ink-2);line-height:1.65}
+.editorial-box li{margin-bottom:7px}
+.editorial-box strong{color:var(--ink)}
+.lib-cta{background:var(--dark);color:#EEF1EA;border:2px solid var(--ink);border-radius:8px;box-shadow:var(--shadow);padding:28px 26px;margin-top:44px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.lib-cta h2{color:#fff;font-size:1.3rem;font-weight:900;margin:0 0 6px}
+.lib-cta p{color:#B9C2B9;margin:0;max-width:560px}
+@media (max-width:640px){.lib-cta .btn{width:100%}.author-box{flex-direction:column}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -228,10 +265,10 @@ table{max-width:100%}
     <a class="brand" href="../../index.html"><img class="logo-img" src="../logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a>
     <nav class="main" aria-label="Navegação principal">
       <a href="../../index.html#ferramentas">Ferramentas</a>
-      <a href="../../index.html#guias">Guias</a>
+      <a href="../guias.html">Guias</a>
       <a href="../../index.html#conhecimento">Central de conhecimento</a>
       <a href="../../index.html#faq">Perguntas frequentes</a>
-      <a href="../../index.html#sobre">Sobre</a>
+      <a href="../sobre.html">Sobre</a>
     </nav>
     <select id="lang-select-guide" class="lang-select" aria-label="Idioma / Language"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="de">DE</option><option value="it">IT</option></select>
     <span class="badge-free">Grátis · sem cadastro</span>
@@ -241,21 +278,31 @@ table{max-width:100%}
   <div class="wrap">
     <nav class="crumb" aria-label="Você está aqui">
       <a href="../../index.html">Início</a><span aria-hidden="true">›</span>
-      <a href="../../index.html#guias">Guias e tutoriais</a><span aria-hidden="true">›</span>
+      <a href="../guias.html">Guias e tutoriais</a><span aria-hidden="true">›</span>
       <span aria-current="page">Como proteger um PDF com senha (AES-256)</span>
     </nav>
     <article>
       <span class="sec-label">Tutorial · Segurança</span>
       <h1>Como proteger um PDF com senha (AES-256)</h1>
       <p class="lead">Um contrato, um exame, uma proposta com preços: há PDFs que podem circular, e há PDFs que só podem ser lidos por quem você autorizou. Proteger o documento com senha resolve isso na origem — o arquivo viaja criptografado e só abre para quem sabe a senha. Este guia mostra o passo a passo na ferramenta Proteger PDF do Pronto PDF, explica a diferença entre senha de abertura e permissões, ensina a criar uma senha que resiste de verdade e é honesto sobre o ponto sem volta: esquecer a senha.</p>
-      <div class="meta"><span>Leitura de 7 min</span><span>Atualizado em dezembro de 2026</span><span>Equipe Pronto PDF</span></div>
-      <nav class="toc" aria-label="Índice do guia"><h2>Neste guia</h2><ol><li><a href="#sec-1">O que a senha faz de verdade: criptografia AES-256</a></li><li><a href="#sec-2">Senha de abertura e permissões: não são a mesma coisa</a></li><li><a href="#sec-3">Passo a passo no Pronto PDF</a></li><li><a href="#sec-4">Como escolher uma senha forte (e onde guardar)</a></li><li><a href="#sec-5">Esqueci a senha. E agora?</a></li><li><a href="#sec-6">Erros comuns</a></li></ol></nav>
+      <div class="meta"><span>Por Gabriel Pires — Pronto PDF</span><span>Publicado em dezembro de 2026</span><span>Revisado em dezembro de 2026</span><span>Leitura de 8 min</span></div>
+      <nav class="toc" aria-label="Índice do guia"><h2>Neste guia</h2><ol><li><a href="#sec-1">O que a senha faz de verdade: criptografia AES-256</a></li><li><a href="#sec-2">Senha de abertura e permissões: não são a mesma coisa</a></li><li><a href="#sec-3">Passo a passo no Pronto PDF</a></li><li><a href="#sec-4">Como escolher uma senha forte (e onde guardar)</a></li><li><a href="#sec-5">Esqueci a senha. E agora?</a></li><li><a href="#sec-6">Erros comuns</a></li><li><a href="#sec-7">O plano B: nunca ficar de fora do próprio documento</a></li></ol></nav>
       <div class="ad-slot" role="complementary" aria-label="Publicidade"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8490650242575358" data-ad-slot="7627061072" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
-      <div class="guide-body"><h2 id="sec-1">O que a senha faz de verdade: criptografia AES-256</h2><p>Proteger um PDF com senha, na ferramenta <strong>Proteger PDF</strong> do Pronto PDF, não é colocar um cadeado decorativo na porta. O arquivo é <strong>criptografado com AES-256</strong>, o mesmo padrão de criptografia usado por bancos e governos: o conteúdo inteiro do documento — texto, imagens, metadados — é embaralhado matematicamente, e só a senha correta o desembaralha de volta. Sem ela, o arquivo é um conjunto de dados ilegíveis, e nem o melhor leitor de PDF mostra uma única página.</p><p>Isso vale para documentos que realmente pedem proteção ao circular por e-mail e WhatsApp: contratos, propostas com preços, exames e laudos, documentos pessoais, planilhas financeiras e qualquer arquivo que você não gostaria de ver aberto por quem recebeu por engano ou por quem teve o celular perdido. A senha não impede o arquivo de ser copiado ou encaminhado — ela garante que, copiado ou não, ele só abre para quem sabe a senha.</p><h2 id="sec-2">Senha de abertura e permissões: não são a mesma coisa</h2><ul><li><strong>Senha de abertura:</strong> é a senha principal, a que criptografa o arquivo. Sem ela, ninguém abre o documento — nem para ver, nem para imprimir, nem para copiar. É a proteção forte, e é a que o AES-256 garante.</li><li><strong>Permissões:</strong> são regras sobre o que pode ser feito depois de abrir: imprimir ou não, copiar texto e imagens ou não, preencher formulários, entre outras. Elas funcionam como um pedido que os leitores de PDF respeitam em graus diferentes — leitores sérios obedecem, mas permissões, sozinhas, <strong>não criptografam nada</strong>: um documento só com restrições, sem senha de abertura, pode ter as restrições ignoradas por programas que não as respeitam.</li></ul><p>A combinação certa para documentos sensíveis é: <strong>senha de abertura forte sempre</strong>, e permissões como complemento — por exemplo, permitir a impressão de um contrato já assinado, mas bloquear a cópia do texto de uma proposta comercial. Se a sua intenção é impedir a leitura, é a senha de abertura que faz o trabalho.</p><h2 id="sec-3">Passo a passo no Pronto PDF</h2><ol><li>Abra a ferramenta <strong>Proteger PDF</strong> — o botão ao final desta página leva direto para ela.</li><li>Selecione o PDF que você vai proteger. Confirme que é a <strong>versão final</strong> do documento: depois de criptografado, qualquer correção exige a senha ou o arquivo original.</li><li>Digite a senha de abertura e confirme digitando de novo, exatamente igual. Confira com o “olho” de mostrar senha, se disponível, porque um erro de digitação aqui vira um arquivo que nem você abre.</li><li>Se a ferramenta oferecer permissões, ajuste o que poderá ser feito após a abertura — imprimir, copiar texto — conforme o destino do documento.</li><li>Toque em <strong>Proteger com senha</strong> e baixe o arquivo protegido. Todo o processamento acontece no seu navegador: a senha que você digitou não é enviada para nenhum servidor.</li><li><strong>Teste antes de enviar:</strong> abra o arquivo baixado num leitor de PDF e confirme que ele pede a senha e abre com ela. Só depois compartilhe.</li></ol><div class="ad-slot" role="complementary" aria-label="Publicidade"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8490650242575358" data-ad-slot="7627061072" data-ad-format="auto" data-full-width-responsive="true"></ins></div><h2 id="sec-4">Como escolher uma senha forte (e onde guardar)</h2><p>A criptografia AES-256 é forte, mas a segurança real do arquivo é a força da senha: programas de quebra tentam senhas prováveis primeiro, e “123456”, datas de nascimento e nomes de familiares caem em segundos. Uma senha forte para documentos tem:</p><ul><li><strong>Comprimento:</strong> pelo menos 14 caracteres. Uma frase-senha como “cafe-com-leite-das-7h!” é longa, forte e muito mais fácil de lembrar do que símbolos aleatórios curtos.</li><li><strong>Variedade:</strong> mistura de letras maiúsculas e minúsculas, números e um ou dois símbolos.</li><li><strong>Exclusividade:</strong> nada de repetir a senha do e-mail ou do banco. Se precisar de uma senha aleatória de verdade, o <strong>Gerador de Senha</strong> do Pronto PDF cria uma na hora, no seu navegador.</li><li><strong>Um lugar seguro para guardar:</strong> um gerenciador de senhas (o do próprio celular ou navegador serve) ou, no mínimo, uma anotação física guardada — nunca um arquivo de texto ao lado do PDF protegido.</li></ul><p>E ao enviar: <strong>o arquivo e a senha nunca viajam pelo mesmo canal</strong>. Mande o PDF por e-mail e a senha por uma mensagem de WhatsApp, ou entregue a senha por telefone. Se os dois caírem nas mãos erradas juntos, a proteção não serviu de nada.</p><h2 id="sec-5">Esqueci a senha. E agora?</h2><p>Seja direto: com criptografia AES-256, <strong>não existe “recuperar senha” prático</strong>. Não há suporte para ligar, e-mail para redefinir nem botão de “esqueci minha senha” — a matemática foi desenhada justamente para que ninguém, nem o dono, entre sem a senha. Programas que prometem quebrar senhas de PDF tentam combinações uma a uma: funcionam, quando funcionam, apenas contra senhas curtas e óbvias, e podem levar de horas a nunca.</p><p>Por isso a prevenção é o guia inteiro em uma frase: <strong>guarde sempre o arquivo original sem senha</strong>, num lugar seguro e separado, e guarde a senha num gerenciador. Se você tem a senha e quer removê-la de um documento seu, a ferramenta <strong>Desbloquear PDF</strong> faz isso — mas ela também exige a senha atual, justamente porque desbloquear sem senha seria quebrar a proteção que este guia ensina a criar.</p><h2 id="sec-6">Erros comuns</h2><p>O erro clássico é <strong>enviar a senha no mesmo e-mail do arquivo</strong>, anulando a proteção. Depois vem <strong>proteger a versão errada</strong> do documento e descobrir o erro com o arquivo já criptografado e a senha esquecida. <strong>Senha fraca ou reutilizada</strong> é o terceiro: data de aniversário e nome do cachorro são as primeiras tentativas de qualquer quebra. Há também quem <strong>proteja e não teste</strong>: um erro de digitação na confirmação só aparece quando o destinatário tenta abrir — teste o arquivo baixado antes de enviar, sempre. E o erro sem volta: <strong>apagar o original sem senha</strong> confiando que “depois eu lembro”. Não confie na memória; confie no gerenciador de senhas e na cópia guardada.</p><div class="note"><p><strong>Privacidade:</strong> proteger o PDF no Pronto PDF acontece 100% no seu navegador. Nem o documento nem a senha digitada passam por servidores — a criptografia é feita no seu aparelho, e a senha não fica registrada em lugar nenhum do site.</p></div></div>
+      <div class="guide-body"><h2 id="sec-1">O que a senha faz de verdade: criptografia AES-256</h2><p>Proteger um PDF com senha, na ferramenta <strong>Proteger PDF</strong> do Pronto PDF, não é colocar um cadeado decorativo na porta. O arquivo é <strong>criptografado com AES-256</strong>, o mesmo padrão de criptografia usado por bancos e governos: o conteúdo inteiro do documento — texto, imagens, metadados — é embaralhado matematicamente, e só a senha correta o desembaralha de volta. Sem ela, o arquivo é um conjunto de dados ilegíveis, e nem o melhor leitor de PDF mostra uma única página.</p><p>Isso vale para documentos que realmente pedem proteção ao circular por e-mail e WhatsApp: contratos, propostas com preços, exames e laudos, documentos pessoais, planilhas financeiras e qualquer arquivo que você não gostaria de ver aberto por quem recebeu por engano ou por quem teve o celular perdido. A senha não impede o arquivo de ser copiado ou encaminhado — ela garante que, copiado ou não, ele só abre para quem sabe a senha.</p><h2 id="sec-2">Senha de abertura e permissões: não são a mesma coisa</h2><ul><li><strong>Senha de abertura:</strong> é a senha principal, a que criptografa o arquivo. Sem ela, ninguém abre o documento — nem para ver, nem para imprimir, nem para copiar. É a proteção forte, e é a que o AES-256 garante.</li><li><strong>Permissões:</strong> são regras sobre o que pode ser feito depois de abrir: imprimir ou não, copiar texto e imagens ou não, preencher formulários, entre outras. Elas funcionam como um pedido que os leitores de PDF respeitam em graus diferentes — leitores sérios obedecem, mas permissões, sozinhas, <strong>não criptografam nada</strong>: um documento só com restrições, sem senha de abertura, pode ter as restrições ignoradas por programas que não as respeitam.</li></ul><p>A combinação certa para documentos sensíveis é: <strong>senha de abertura forte sempre</strong>, e permissões como complemento — por exemplo, permitir a impressão de um contrato já assinado, mas bloquear a cópia do texto de uma proposta comercial. Se a sua intenção é impedir a leitura, é a senha de abertura que faz o trabalho.</p><h2 id="sec-3">Passo a passo no Pronto PDF</h2><ol><li>Abra a ferramenta <strong>Proteger PDF</strong> — o botão ao final desta página leva direto para ela.</li><li>Selecione o PDF que você vai proteger. Confirme que é a <strong>versão final</strong> do documento: depois de criptografado, qualquer correção exige a senha ou o arquivo original.</li><li>Digite a senha de abertura e confirme digitando de novo, exatamente igual. Confira com o “olho” de mostrar senha, se disponível, porque um erro de digitação aqui vira um arquivo que nem você abre.</li><li>Se a ferramenta oferecer permissões, ajuste o que poderá ser feito após a abertura — imprimir, copiar texto — conforme o destino do documento.</li><li>Toque em <strong>Proteger com senha</strong> e baixe o arquivo protegido. Todo o processamento acontece no seu navegador: a senha que você digitou não é enviada para nenhum servidor.</li><li><strong>Teste antes de enviar:</strong> abra o arquivo baixado num leitor de PDF e confirme que ele pede a senha e abre com ela. Só depois compartilhe.</li></ol><div class="ad-slot" role="complementary" aria-label="Publicidade"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8490650242575358" data-ad-slot="7627061072" data-ad-format="auto" data-full-width-responsive="true"></ins></div><h2 id="sec-4">Como escolher uma senha forte (e onde guardar)</h2><p>A criptografia AES-256 é forte, mas a segurança real do arquivo é a força da senha: programas de quebra tentam senhas prováveis primeiro, e “123456”, datas de nascimento e nomes de familiares caem em segundos. Uma senha forte para documentos tem:</p><ul><li><strong>Comprimento:</strong> pelo menos 14 caracteres. Uma frase-senha como “cafe-com-leite-das-7h!” é longa, forte e muito mais fácil de lembrar do que símbolos aleatórios curtos.</li><li><strong>Variedade:</strong> mistura de letras maiúsculas e minúsculas, números e um ou dois símbolos.</li><li><strong>Exclusividade:</strong> nada de repetir a senha do e-mail ou do banco. Se precisar de uma senha aleatória de verdade, o <strong>Gerador de Senha</strong> do Pronto PDF cria uma na hora, no seu navegador.</li><li><strong>Um lugar seguro para guardar:</strong> um gerenciador de senhas (o do próprio celular ou navegador serve) ou, no mínimo, uma anotação física guardada — nunca um arquivo de texto ao lado do PDF protegido.</li></ul><p>E ao enviar: <strong>o arquivo e a senha nunca viajam pelo mesmo canal</strong>. Mande o PDF por e-mail e a senha por uma mensagem de WhatsApp, ou entregue a senha por telefone. Se os dois caírem nas mãos erradas juntos, a proteção não serviu de nada.</p><h2 id="sec-5">Esqueci a senha. E agora?</h2><p>Seja direto: com criptografia AES-256, <strong>não existe “recuperar senha” prático</strong>. Não há suporte para ligar, e-mail para redefinir nem botão de “esqueci minha senha” — a matemática foi desenhada justamente para que ninguém, nem o dono, entre sem a senha. Programas que prometem quebrar senhas de PDF tentam combinações uma a uma: funcionam, quando funcionam, apenas contra senhas curtas e óbvias, e podem levar de horas a nunca.</p><p>Por isso a prevenção é o guia inteiro em uma frase: <strong>guarde sempre o arquivo original sem senha</strong>, num lugar seguro e separado, e guarde a senha num gerenciador. Se você tem a senha e quer removê-la de um documento seu, a ferramenta <strong>Desbloquear PDF</strong> faz isso — mas ela também exige a senha atual, justamente porque desbloquear sem senha seria quebrar a proteção que este guia ensina a criar.</p><h2 id="sec-6">Erros comuns</h2><p>O erro clássico é <strong>enviar a senha no mesmo e-mail do arquivo</strong>, anulando a proteção. Depois vem <strong>proteger a versão errada</strong> do documento e descobrir o erro com o arquivo já criptografado e a senha esquecida. <strong>Senha fraca ou reutilizada</strong> é o terceiro: data de aniversário e nome do cachorro são as primeiras tentativas de qualquer quebra. Há também quem <strong>proteja e não teste</strong>: um erro de digitação na confirmação só aparece quando o destinatário tenta abrir — teste o arquivo baixado antes de enviar, sempre. E o erro sem volta: <strong>apagar o original sem senha</strong> confiando que “depois eu lembro”. Não confie na memória; confie no gerenciador de senhas e na cópia guardada.</p><div class="note"><p><strong>Privacidade:</strong> proteger o PDF no Pronto PDF acontece 100% no seu navegador. Nem o documento nem a senha digitada passam por servidores — a criptografia é feita no seu aparelho, e a senha não fica registrada em lugar nenhum do site.</p></div><h2 id="sec-7">O plano B: nunca ficar de fora do próprio documento</h2>
+<p>Proteger bem é metade do trabalho; a outra metade é garantir que você nunca seja a pessoa trancada do lado de fora. Três hábitos resolvem: guarde o <strong>original sem senha</strong> num lugar seguro e separado, porque ele é a sua matriz; guarde a <strong>senha num gerenciador</strong> no momento em que a cria, não “depois”; e <strong>teste o arquivo protegido</strong> antes de enviar, abrindo o download com a senha.</p>
+<p>Se mesmo assim a senha se perder, as saídas reais — procurar onde ela foi guardada, voltar à cópia original, pedir o documento de novo — estão detalhadas, com os limites honestos de qualquer “recuperação”, no guia <a href="como-proteger-um-pdf-com-senha-e-o-que-fazer-se-esquecer-a-senha.html">Proteger um PDF com senha — e o que fazer se esquecer a senha</a>.</p>
+</div>
+      <aside class="author-box" aria-label="Sobre o autor">
+        <span class="a-mark" aria-hidden="true">GP</span>
+        <div>
+          <h3>Gabriel Pires — Pronto PDF</h3>
+          <p>Gabriel mantém o Pronto PDF e escreve os guias a partir do uso real das ferramentas do site: cada passo a passo é testado no navegador, com arquivos de exemplo, antes de ser publicado. Encontrou um erro ou um passo que mudou? Escreva para <a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a> que o guia é corrigido.</p>
+        </div>
+      </aside>
       <div class="cta">
         <div><h3>Pronto para colocar em prática?</h3>
         <p>Abra a ferramenta deste guia e faça agora, grátis e direto no seu navegador — sem cadastro e sem enviar o arquivo para servidores.</p></div>
-        <a class="btn" href="../../ferramentas/proteger-pdf.html">Abrir Proteger PDF</a>
+        <a class="btn" href="../ferramentas/proteger-pdf.html">Abrir Proteger PDF</a>
       </div>
       <div class="faq">
         <h2>Perguntas frequentes sobre este guia</h2>
@@ -265,8 +312,9 @@ table{max-width:100%}
     <div class="ad-slot" role="complementary" aria-label="Publicidade"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8490650242575358" data-ad-slot="7627061072" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
     <section class="related" aria-labelledby="rel-t">
       <span class="sec-label">Continue lendo</span>
-      <h2 id="rel-t">Outros guias, cada um em sua página</h2>
-      <div class="guide-grid"><a class="guide-card" href="como-assinar-pdf.html"><span class="g-tag">Tutorial · Assinar</span><h3>Como assinar um PDF: assinatura desenhada, digital e validade</h3><p>Desenhe sua assinatura na tela, use uma imagem dela ou entenda quando o documento exige certificado digital ICP-Brasil — e o que a lei brasileira diz sobre cada tipo.</p><span class="go">Ler o guia →</span></a><a class="guide-card" href="como-converter-pdf-para-word.html"><span class="g-tag">Tutorial · Converter</span><h3>Como converter PDF para Word e editar o documento</h3><p>Converta o PDF em .docx editável, saiba o que a conversão preserva, quando o resultado pede revisão e por que PDF escaneado precisa de OCR antes.</p><span class="go">Ler o guia →</span></a><a class="guide-card" href="seguranca-com-documentos-pdf.html"><span class="g-tag">Guia · Privacidade</span><h3>Segurança com documentos: por que processar no navegador muda tudo</h3><p>RG, CPF, contratos e exames são dados sensíveis. Entenda o risco de enviar documentos para servidores desconhecidos e como o processamento local no navegador protege você.</p><span class="go">Ler o guia →</span></a><a class="guide-card" href="como-juntar-pdf.html"><span class="g-tag">Tutorial · Organizar</span><h3>Como proteger um PDF com senha (AES-256)</h3><p>Aprenda a unir contratos, boletos, comprovantes e capítulos de apostila em um só PDF, na ordem certa, sem perder qualidade e sem enviar nada para servidores.</p><span class="go">Ler o guia →</span></a><a class="guide-card" href="como-dividir-e-excluir-paginas.html"><span class="g-tag">Tutorial · Organizar</span><h3>Como dividir um PDF e excluir páginas desnecessárias</h3><p>Extraia só as páginas que interessam, separe um documento página por página e remova folhas em branco ou duplicadas com a prévia visual em tamanho grande.</p><span class="go">Ler o guia →</span></a></div>
+      <h2 id="rel-t">Guias relacionados</h2>
+      <div class="guide-grid"><a class="guide-card" href="como-proteger-um-pdf-com-senha-e-o-que-fazer-se-esquecer-a-senha.html"><span class="g-tag">Guia · Segurança</span><h3>Proteger um PDF com senha — e o que fazer se esquecer a senha</h3><p>O passo a passo da proteção e a parte que ninguém conta: sem a senha, não há recuperação. Prevenção, cópia de segurança e as saídas reais quando ela some.</p><span class="go">Ler o guia →</span></a><a class="guide-card" href="documentos-sensiveis-o-que-nunca-enviar-para-sites.html"><span class="g-tag">Guia · Privacidade</span><h3>Segurança com documentos: o que nunca enviar para sites desconhecidos</h3><p>RG, exame, contrato e holerite não são “arquivos qualquer”. O que a LGPD protege, os sinais de um site arriscado e como reduzir o que você expõe.</p><span class="go">Ler o guia →</span></a><a class="guide-card" href="como-assinar-um-pdf-com-validade-juridica.html"><span class="g-tag">Guia · Assinar</span><h3>Como assinar um PDF com validade jurídica no Brasil</h3><p>Assinatura simples, a gratuita do gov.br e o certificado ICP-Brasil: o que a Lei 14.063/2020 diz, o que cada nível prova e como escolher sem pagar à toa.</p><span class="go">Ler o guia →</span></a><a class="guide-card" href="seguranca-com-documentos-pdf.html"><span class="g-tag">Guia · Privacidade</span><h3>Segurança com documentos: por que processar no navegador muda tudo</h3><p>Conversor comum recebe uma cópia do seu documento; processamento local, não. Entenda a diferença e como conferir você mesmo.</p><span class="go">Ler o guia →</span></a><a class="guide-card" href="como-juntar-pdf.html"><span class="g-tag">Tutorial · Organizar</span><h3>Como juntar vários PDFs em um único arquivo</h3><p>Quando um sistema pede “um único arquivo”, junte RG, comprovantes e anexos na ordem certa, sem perder qualidade e sem enviar nada para servidores.</p><span class="go">Ler o guia →</span></a></div>
+      <p style="margin-top:22px"><a href="../guias.html"><strong>Ver a biblioteca completa de guias →</strong></a></p>
     </section>
   </div>
 </main>
@@ -279,7 +327,7 @@ table{max-width:100%}
       </div>
       <div>
         <h4>Guias</h4>
-        <ul><li><a href="como-juntar-pdf.html">Como proteger um PDF com senha (AES-256)</a></li><li><a href="como-comprimir-pdf.html">Como comprimir PDF para enviar por e-mail e WhatsApp</a></li><li><a href="pdf-para-imagem-e-imagem-para-pdf.html">PDF para imagem e imagem para PDF: quando usar cada um</a></li><li><a href="como-dividir-e-excluir-paginas.html">Como dividir um PDF e excluir páginas desnecessárias</a></li><li><a href="girar-numerar-e-carimbar-pdf.html">Girar, numerar e carimbar: o acabamento do documento</a></li><li><a href="seguranca-com-documentos-pdf.html">Segurança com documentos: por que processar no navegador muda tudo</a></li><li><a href="como-assinar-pdf.html">Como assinar um PDF: assinatura desenhada, digital e validade</a></li><li><a href="como-converter-pdf-para-word.html">Como converter PDF para Word e editar o documento</a></li><li><a href="como-proteger-pdf-com-senha.html">Como proteger um PDF com senha (AES-256)</a></li></ul>
+        <ul><li><a href="../guias.html"><strong>Todos os guias — biblioteca completa</strong></a></li><li><a href="como-juntar-pdf.html">Como juntar vários PDFs em um único arquivo</a></li><li><a href="como-comprimir-pdf.html">Como comprimir PDF para enviar por e-mail e WhatsApp</a></li><li><a href="pdf-para-imagem-e-imagem-para-pdf.html">PDF para imagem e imagem para PDF: quando usar cada um</a></li><li><a href="como-dividir-e-excluir-paginas.html">Como dividir um PDF e excluir páginas desnecessárias</a></li><li><a href="girar-numerar-e-carimbar-pdf.html">Girar, numerar e carimbar: o acabamento do documento</a></li><li><a href="seguranca-com-documentos-pdf.html">Segurança com documentos: por que processar no navegador muda tudo</a></li><li><a href="como-assinar-pdf.html">Como assinar um PDF: assinatura desenhada, digital e validade</a></li><li><a href="como-converter-pdf-para-word.html">Como converter PDF para Word e editar o documento</a></li><li><a href="como-proteger-pdf-com-senha.html">Como proteger um PDF com senha (AES-256)</a></li></ul>
       </div>
       <div>
         <h4>O site</h4>
@@ -287,18 +335,61 @@ table{max-width:100%}
           <li><a href="../../index.html#ferramentas">Ferramentas PDF</a></li>
           <li><a href="../../index.html#conhecimento">Central de conhecimento</a></li>
           <li><a href="../../index.html#faq">Perguntas frequentes</a></li>
-          <li><a href="../../index.html#sobre">Sobre o Pronto PDF</a></li>
+          <li><a href="../sobre.html">Sobre o Pronto PDF</a></li>
           <li><a href="../politica-de-privacidade.html">Política de Privacidade</a></li>
           <li><a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a></li>
         </ul>
       </div>
-    </div>
+    <div>
+        <h4>Legal</h4>
+        <ul><li><a href="../contato.html">Contato</a></li><li><a href="../termos-de-uso.html">Termos de Uso</a></li><li><a href="../politica-de-cookies.html">Política de Cookies</a></li><li><a href="../publicidade-e-afiliados.html">Publicidade e afiliados</a></li><li><a href="../anuncie.html">Anuncie no Pronto PDF</a></li><li><button class="linklike" data-cookie-settings type="button">Configurações de cookies</button></li></ul>
+      </div>
+      </div>
     <div class="foot-bottom">
       <span>© 2026 Pronto PDF — prontopdf.com.br. Todos os direitos reservados.</span>
       <span>Feito para funcionar em qualquer dispositivo, direto no navegador.</span>
     </div>
   </div>
 </footer>
+
+<div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies">
+  <p>O Google e fornecedores terceiros usam cookies de publicidade (Google AdSense) para manter o site gratuito. Anúncios personalizados só com o seu aceite; sem ele, são não personalizados. Veja a <a href="../politica-de-privacidade.html" style="color:var(--brand);font-weight:700">Política de Privacidade</a> e a <a href="../politica-de-cookies.html" style="color:var(--brand);font-weight:700">Política de Cookies</a>.</p>
+  <div class="row">
+    <button class="btn" id="cookie-accept" type="button">Aceitar anúncios personalizados</button>
+    <button class="btn ghost" id="cookie-nonpersonalized" type="button">Só anúncios não personalizados</button>
+    <button class="btn ghost" id="cookie-decline" type="button">Recusar</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="alert"></div>
+
+<script>
+/* Aviso de cookies — mesma escolha do resto do site (cookie de consentimento
+   com path=/, guardado por 12 meses). */
+(function(){
+  var banner = document.getElementById("cookie-banner");
+  var CONSENT_KEY = "prontopdf_cookie_consent";
+  function getConsent(){
+    try { var m = document.cookie.match(new RegExp("(?:^|; )" + CONSENT_KEY + "=([^;]*)")); if (m) return decodeURIComponent(m[1]); } catch(e){}
+    try { return window.localStorage.getItem(CONSENT_KEY); } catch(e){ return null; }
+  }
+  function setConsent(v){
+    try { var exp = new Date(); exp.setFullYear(exp.getFullYear() + 1); document.cookie = CONSENT_KEY + "=" + encodeURIComponent(v) + "; expires=" + exp.toUTCString() + "; path=/; SameSite=Lax"; } catch(e){}
+    try { window.localStorage.setItem(CONSENT_KEY, v); } catch(e){}
+  }
+  function toast(msg){
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg; t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+  if (banner && !getConsent()) { setTimeout(function(){ banner.classList.add("show"); }, 1200); }
+  var ca = document.getElementById("cookie-accept"), cnp = document.getElementById("cookie-nonpersonalized"), cd = document.getElementById("cookie-decline");
+  if (ca) ca.addEventListener("click", function(){ setConsent("accepted"); banner.classList.remove("show"); toast("Preferência registrada. Obrigado!"); });
+  if (cnp) cnp.addEventListener("click", function(){ setConsent("nonpersonalized"); banner.classList.remove("show"); toast("Anúncios não personalizados ativados."); });
+  if (cd) cd.addEventListener("click", function(){ setConsent("declined"); banner.classList.remove("show"); toast("Cookies não essenciais recusados."); });
+  document.addEventListener("click", function(e){ var st = e.target && e.target.closest ? e.target.closest("[data-cookie-settings]") : null; if (st && banner) banner.classList.add("show"); });
+})();
+</script>
 
 <script>
 document.querySelectorAll("ins.adsbygoogle").forEach(function(ins){
@@ -324,7 +415,7 @@ window.addEventListener("scroll",function(){
 
 
 <style>.lang-select{background:#171D19;color:#F2F3EE;border:2px solid #2E3831;border-radius:4px;font:inherit;font-weight:600;font-size:.86rem;min-height:42px;padding:8px 10px;cursor:pointer}.brand .logo-img{width:38px;height:38px;border-radius:9px;flex:none;transform:rotate(-3deg)}</style>
-<script src="../i18n-long.js"></script>
+<script src="../idiomas-aviso.js"></script>
 <script>
 (function(){
   var T = {
@@ -341,6 +432,7 @@ window.addEventListener("scroll",function(){
   var orig = { nav: Array.prototype.map.call(navEls, function(a){ return a.textContent; }), badge: badge ? badge.textContent : "", related: relH ? relH.textContent : "", crumb: Array.prototype.map.call(crumbA, function(a){ return a.textContent; }) };
   var sel = document.getElementById("lang-select-guide");
   function apply(lang){
+    if (lang === "pt" || T[lang]) try { window.localStorage.setItem("prontopdf_lang", lang); } catch (e) {}
     var d = T[lang];
     navEls.forEach(function(a, i){ a.textContent = d ? d.nav[i] : orig.nav[i]; });
     if (badge) badge.textContent = d ? d.badge : orig.badge;
@@ -348,11 +440,12 @@ window.addEventListener("scroll",function(){
     if (d && crumbA.length >= 2) { crumbA[0].textContent = d.home; crumbA[1].textContent = d.guides; }
     else if (crumbA.length >= 2) { crumbA[0].textContent = orig.crumb[0]; crumbA[1].textContent = orig.crumb[1]; }
     document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
-    if (window.__longApply) window.__longApply(lang);
+    if (window.__ppLangNotice) window.__ppLangNotice(lang);
   }
   if (sel) {
-    var nav = ((navigator.language || "pt-BR") + "").toLowerCase().slice(0, 2);
-    var det = T[nav] ? nav : "pt";
+    var savedLang = null;
+    try { savedLang = window.localStorage.getItem("prontopdf_lang"); } catch (e) {}
+    var det = (savedLang === "pt" || T[savedLang]) ? savedLang : "pt";
     sel.value = det;
     if (det !== "pt") apply(det);
     sel.addEventListener("change", function(){ apply(sel.value); });
