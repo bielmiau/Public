@@ -218,7 +218,7 @@ table{max-width:100%}
 .mail-card p{margin:8px 0 0;color:var(--ink-2);font-size:.95rem}
 .cat-intro{color:var(--ink-2)}
 </style>
-</head>
+<style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <header class="site">
@@ -227,6 +227,8 @@ table{max-width:100%}
     <nav class="main" aria-label="Navegação principal">
       <a href="../index.html#ferramentas">Ferramentas</a>
       <a href="guias.html">Guias</a>
+      <a href="cursos-gratuitos.html">Cursos gratuitos</a>
+      <a href="receitas-praticas.html">Receitas práticas</a>
       <a href="../index.html#conhecimento">Central de conhecimento</a>
       <a href="../index.html#faq">Perguntas frequentes</a>
       <a href="sobre.html">Sobre</a>
@@ -299,6 +301,8 @@ table{max-width:100%}
         <ul>
           <li><a href="../index.html#ferramentas">Ferramentas PDF</a></li>
           <li><a href="guias.html">Guias e tutoriais</a></li>
+          <li><a href="cursos-gratuitos.html">Cursos gratuitos</a></li>
+          <li><a href="receitas-praticas.html">Receitas práticas</a></li>
           <li><a href="../index.html#conhecimento">Central de conhecimento</a></li>
           <li><a href="../index.html#faq">Perguntas frequentes</a></li>
           <li><a href="sobre.html">Sobre o Pronto PDF</a></li>
@@ -361,11 +365,11 @@ window.addEventListener("scroll",function(){
 <script>
 (function(){
   var T = {
-    en:{nav:["Tools","Guides","Knowledge center","FAQ","About"],badge:"Free · no sign-up",home:"Home"},
-    es:{nav:["Herramientas","Guías","Centro de conocimiento","Preguntas frecuentes","Acerca de"],badge:"Gratis · sin registro",home:"Inicio"},
-    fr:{nav:["Outils","Guides","Centre de connaissances","Questions fréquentes","À propos"],badge:"Gratuit · sans inscription",home:"Accueil"},
-    de:{nav:["Werkzeuge","Anleitungen","Wissenszentrum","Häufige Fragen","Über uns"],badge:"Kostenlos · ohne Anmeldung",home:"Start"},
-    it:{nav:["Strumenti","Guide","Centro di conoscenza","Domande frequenti","Chi siamo"],badge:"Gratis · senza registrazione",home:"Home"}
+    en:{nav:["Tools","Guides","Free courses","Practical recipes","Knowledge center","FAQ","About"],badge:"Free · no sign-up",home:"Home"},
+    es:{nav:["Herramientas","Guías","Cursos gratuitos","Recetas prácticas","Centro de conocimiento","Preguntas frecuentes","Acerca de"],badge:"Gratis · sin registro",home:"Inicio"},
+    fr:{nav:["Outils","Guides","Cours gratuits","Recettes pratiques","Centre de connaissances","Questions fréquentes","À propos"],badge:"Gratuit · sans inscription",home:"Accueil"},
+    de:{nav:["Werkzeuge","Anleitungen","Kostenlose Kurse","Praktische Rezepte","Wissenszentrum","Häufige Fragen","Über uns"],badge:"Kostenlos · ohne Anmeldung",home:"Start"},
+    it:{nav:["Strumenti","Guide","Corsi gratuiti","Ricette pratiche","Centro di conoscenza","Domande frequenti","Chi siamo"],badge:"Gratis · senza registrazione",home:"Home"}
   };
   var navEls = document.querySelectorAll("nav.main a");
   var badge = document.querySelector(".badge-free");
