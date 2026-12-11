@@ -11,11 +11,6 @@
 <meta name="theme-color" content="#101613" />
 <link rel="canonical" href="https://prontopdf.com.br/assets/ferramentas/calculadora-dias-uteis.html" />
 <link rel="alternate" hreflang="pt-BR" href="https://prontopdf.com.br/assets/ferramentas/calculadora-dias-uteis.html" />
-<link rel="alternate" hreflang="en" href="https://prontopdf.com.br/assets/ferramentas/calculadora-dias-uteis.html" />
-<link rel="alternate" hreflang="es" href="https://prontopdf.com.br/assets/ferramentas/calculadora-dias-uteis.html" />
-<link rel="alternate" hreflang="fr" href="https://prontopdf.com.br/assets/ferramentas/calculadora-dias-uteis.html" />
-<link rel="alternate" hreflang="de" href="https://prontopdf.com.br/assets/ferramentas/calculadora-dias-uteis.html" />
-<link rel="alternate" hreflang="it" href="https://prontopdf.com.br/assets/ferramentas/calculadora-dias-uteis.html" />
 <link rel="alternate" hreflang="x-default" href="https://prontopdf.com.br/assets/ferramentas/calculadora-dias-uteis.html" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
@@ -321,9 +316,9 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <a class="brand" href="../../index.html" aria-label="Pronto PDF — página inicial"><span class="mark">P!</span><span>Pronto<em>PDF</em></span></a>
 <nav class="main" aria-label="Navegação principal">
 <a href="../../index.html#ferramentas">Ferramentas</a>
-<a href="../../index.html#guias">Guias</a>
+<a href="../guias.html">Guias</a>
 <a href="../../index.html#faq">Perguntas frequentes</a>
-<a href="../../index.html#sobre">Sobre</a>
+<a href="../sobre.html">Sobre</a>
 </nav>
 <label class="lang-wrap"><span class="sr-only">Idioma / Language</span><select id="lang-select" class="lang-select" aria-label="Idioma / Language"><option value="pt">PT — Português</option><option value="en">EN — English</option><option value="es">ES — Español</option><option value="fr">FR — Français</option><option value="de">DE — Deutsch</option><option value="it">IT — Italiano</option></select></label>
 <span class="badge-free">100% grátis</span>
@@ -361,6 +356,41 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div><div class="lv-col-side">
 <section class="block lv-rel"><h2>Ferramentas relacionadas</h2><div class="rel"><a href="dias-entre-datas.html"><h3>Dias entre datas</h3><p>Conte dias corridos e úteis entre duas datas.</p></a><a href="calculadora-de-ferias.html"><h3>Calculadora de férias</h3><p>Estime o valor das suas férias com o terço constitucional.</p></a><a href="calculadora-de-idade.html"><h3>Calculadora de idade</h3><p>Descubra sua idade exata em anos, meses e dias.</p></a><a href="calculadora-de-horas.html"><h3>Calculadora de horas</h3><p>Some horas e minutos trabalhados.</p></a></div></section>
 </div></div>
+<style>
+.editorial-guia{max-width:920px;margin:0 auto;padding:44px 20px 10px}
+.editorial-guia h2{font-size:1.35rem;font-weight:900;line-height:1.3;margin:0 0 14px}
+.editorial-guia h3{font-size:1.05rem;font-weight:800;margin:26px 0 8px}
+.editorial-guia p{color:var(--ink-2,#444);line-height:1.7;margin:0 0 12px;max-width:820px}
+.editorial-guia ul,.editorial-guia ol{color:var(--ink-2,#444);line-height:1.7;margin:0 0 14px;padding-left:22px;max-width:820px}
+.editorial-guia li{margin:0 0 7px}
+.editorial-guia .ed-byline{margin-top:26px;padding-top:14px;border-top:2px solid var(--line,#ddd);font-size:.88rem;font-weight:700;color:var(--ink,#222)}
+</style>
+<section class="block editorial-guia" aria-label="Guia prático"><h2>Dias úteis sem errar o vencimento: contar e somar prazos</h2>
+<p>Contrato, prazo processual, entrega e SLA quase sempre falam em dias úteis — e contar no calendário de cabeça, pulando fins de semana e feriados, é receita para errar o vencimento por um ou dois dias. Esta calculadora faz as duas contas do dia a dia: quantos dias úteis existem entre duas datas e em que data cai um prazo de N dias úteis a partir de uma data inicial, descontando os feriados que você informar.</p>
+<h3>Situações reais</h3>
+<ul>
+<li><strong>Prazo de contrato ou entrega:</strong> “10 dias úteis a partir de hoje” cai em que dia, exatamente?</li>
+<li><strong>Planejar o mês:</strong> quantos dias úteis tem o mês para dimensionar equipe, produção ou aulas.</li>
+</ul>
+<h3>Como preencher</h3>
+<ol>
+<li>Escolha o tipo de conta: contar dias úteis entre duas datas ou somar dias úteis a uma data.</li>
+<li>Informe a data inicial e, conforme o modo, a data final ou a quantidade de dias úteis (negativo volta no tempo).</li>
+<li>Cole os feriados do período, um por linha, nos formatos AAAA-MM-DD ou DD/MM/AAAA. Como feriado municipal e estadual variam, a lista é sua — e é isso que torna a conta confiável para a sua cidade.</li>
+</ol>
+<h3>Como a conta é feita</h3>
+<p>Sábado e domingo nunca contam. No modo de contagem, a calculadora percorre cada dia do intervalo, incluindo as duas pontas, e soma apenas os dias de segunda a sexta que não estejam na sua lista de feriados — feriado que cai no fim de semana não desconta nada, porque aquele dia já não contava. No modo de somar, ela avança dia a dia a partir da data inicial, contando só os dias úteis, até completar a quantidade pedida: repare que a data inicial não entra na conta, como manda a lógica de prazo “a partir de”. Número negativo faz o caminho inverso, útil para achar a data-limite de início.</p>
+<h3>Exemplo passo a passo</h3>
+<p>Prazo de 10 dias úteis a partir de sexta-feira, 11 de dezembro de 2026, com o feriado de 25 de dezembro na lista. Contando só dias úteis e pulando o feriado: 14, 15, 16, 17 e 18 de dezembro são os cinco primeiros; 21, 22, 23 e 24, mais quatro; o dia 25 é feriado e 26–27 são fim de semana, então o décimo dia útil cai em <strong>segunda-feira, 28 de dezembro de 2026</strong>. Sem descontar o feriado, a conta errada apontaria 25 de dezembro — justamente o dia em que nada funciona. No modo de contagem, dezembro de 2026 inteiro, descontando o dia 25, tem 22 dias úteis em 31 dias corridos.</p>
+<h3>Erros comuns</h3>
+<ul>
+<li>Esquecer feriados municipais e pontos facultativos que a sua empresa ou órgão realmente observa.</li>
+<li>Contar a data inicial como primeiro dia do prazo, antecipando o vencimento em um dia.</li>
+<li>Usar a mesma regra para prazo judicial: processo tem contagem própria, com suspensões e regras do tribunal.</li>
+</ul>
+<p>O resultado depende da lista de feriados informada; a referência oficial é o calendário de feriados do seu município, estado e do órgão envolvido. Para prazos judiciais ou administrativos, confirme a regra de contagem aplicável — aqui a conta é de planejamento, não parecer jurídico.</p>
+<p class="ed-byline">Revisão de Gabriel Pires — Pronto PDF · Atualizado em dezembro de 2026</p>
+</section>
 <div class="ad-slot" aria-hidden="true"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8490650242575358" data-ad-slot="7627061072" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </main>
 <footer class="site"><div class="wrap">
@@ -374,18 +404,17 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </ul></div>
 <div><h4>O site</h4><ul>
 <li><a href="../../index.html#ferramentas">Todas as ferramentas</a></li>
-<li><a href="../../index.html#guias">Guias e tutoriais</a></li>
-<li><a href="../../index.html#sobre">Sobre o Pronto PDF</a></li>
+<li><a href="../guias.html">Guias e tutoriais</a></li>
+<li><a href="../sobre.html">Sobre o Pronto PDF</a></li>
 <li><a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a></li>
 </ul></div>
 <div><h4>Legal</h4><ul>
-<li><button class="linklike" data-modal="modal-privacidade" type="button">Política de Privacidade</button></li>
-<li><a href="../politica-de-privacidade.html">Política de Privacidade — página completa</a></li>
+<li><a href="../politica-de-privacidade.html">Política de Privacidade</a></li>
 <li><button class="linklike" id="cookie-settings" data-cookie-settings type="button">Configurações de cookies</button></li>
-<li><button class="linklike" data-modal="modal-termos" type="button">Termos de Uso</button></li>
-<li><button class="linklike" data-modal="modal-cookies" type="button">Política de Cookies</button></li>
-<li><button class="linklike" data-modal="modal-contato" type="button">Contato</button></li>
-</ul></div>
+<li><a href="../termos-de-uso.html">Termos de Uso</a></li>
+<li><a href="../politica-de-cookies.html">Política de Cookies</a></li>
+<li><a href="../contato.html">Contato</a></li>
+<li><a href="../publicidade-e-afiliados.html">Publicidade e afiliados</a></li><li><a href="../anuncie.html">Anuncie no Pronto PDF</a></li></ul></div>
 </div>
 <p class="fine">© 2026 Pronto PDF — prontopdf.com.br · Ferramentas gratuitas, sem cadastro e sem envio de arquivos.</p>
 </div></footer>
@@ -437,7 +466,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div>
 
 <div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies">
-  <p>O Google e fornecedores terceiros usam cookies de publicidade (Google AdSense) para manter o site gratuito. Anúncios personalizados só com o seu aceite; sem ele, são não personalizados. Veja a <a href="../politica-de-privacidade.html" style="color:var(--brand);font-weight:700">Política de Privacidade</a> e a <button class="linklike" data-modal="modal-cookies" type="button" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0;min-height:36px;cursor:pointer;font:inherit">Política de Cookies</button>.</p>
+  <p>O Google e fornecedores terceiros usam cookies de publicidade (Google AdSense) para manter o site gratuito. Anúncios personalizados só com o seu aceite; sem ele, são não personalizados. Veja a <a href="../politica-de-privacidade.html" style="color:var(--brand);font-weight:700">Política de Privacidade</a> e a <a href="../politica-de-cookies.html" style="color:var(--brand);font-weight:700">Política de Cookies</a>.</p>
   <div class="row">
     <button class="btn" id="cookie-accept" type="button">Aceitar anúncios personalizados</button>
     <button class="btn ghost" id="cookie-nonpersonalized" type="button">Só anúncios não personalizados</button>
@@ -500,7 +529,7 @@ $("#btn-process").addEventListener("click",function(){
 });
 
 </script>
-<script src="../i18n-long.js"></script>
+<script src="../idiomas-aviso.js"></script>
 <script>
 (function(){
   /* ===== Modais legais (Privacidade, Termos, Cookies, Contato, Sobre) ===== */
@@ -532,8 +561,8 @@ $("#btn-process").addEventListener("click",function(){
   }
   function trMsg(pt){
     var lang = window.__ppLang || "pt";
-    if (lang === "pt" || !window.LONG_I18N) return pt;
-    var t = window.LONG_I18N[pt];
+    if (lang === "pt" || !window.PP_UI_I18N) return pt;
+    var t = window.PP_UI_I18N[pt];
     return (t && t[lang]) ? t[lang] : pt;
   }
   if (banner && !getConsent()) { setTimeout(function(){ banner.classList.add("show"); }, 1200); }
@@ -543,9 +572,10 @@ $("#btn-process").addEventListener("click",function(){
   if (cnp) cnp.addEventListener("click", function(){ setConsent("nonpersonalized"); banner.classList.remove("show"); if (typeof toast === "function") toast(trMsg("Anúncios não personalizados ativados.")); });
   document.addEventListener("click", function(e){ var st = e.target && e.target.closest ? e.target.closest("#cookie-settings") : null; if (st && banner) banner.classList.add("show"); });
 
-  /* ===== Idiomas — seletor no cabeçalho + detecção automática.
-     O conteúdo longo é traduzido pelo motor de ../i18n-long.js (__longApply);
-     aqui traduzimos navegação, botões e migalhas pelo mesmo dicionário. ===== */
+  /* ===== Idiomas — seletor no cabeçalho, sem detecção automática:
+     português é o padrão e a escolha fica salva neste navegador.
+     Só a interface é traduzida; o conteúdo longo fica em português,
+     íntegro, com aviso discreto (idiomas-aviso.js). ===== */
   var LANGS = ["pt", "en", "es", "fr", "de", "it"];
   var store = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
   var plain = [];
@@ -558,23 +588,25 @@ $("#btn-process").addEventListener("click",function(){
       if (getO(el) === undefined) setO(el, el.textContent);
       var orig = getO(el);
       if (lang === "pt") { if (el.textContent !== orig) el.textContent = orig; return; }
-      var tr = window.LONG_I18N && window.LONG_I18N[norm(orig)];
+      var tr = window.PP_UI_I18N && window.PP_UI_I18N[norm(orig)];
       if (tr && tr[lang]) el.textContent = tr[lang];
     });
   }
   function applyLang(lang){
     if (LANGS.indexOf(lang) === -1) lang = "pt";
+    try { window.localStorage.setItem("prontopdf_lang", lang); } catch (e) {}
     window.__ppLang = lang;
     document.documentElement.lang = (lang === "pt") ? "pt-BR" : lang;
     var sel = document.getElementById("lang-select");
     if (sel) sel.value = lang;
     applyExtra(lang);
-    if (window.__longApply) window.__longApply(lang);
+    if (window.__ppLangNotice) window.__ppLangNotice(lang);
   }
   window.__ppApplyLang = applyLang;
   var sel0 = document.getElementById("lang-select");
-  var nav = ((navigator.language || "pt-BR") + "").toLowerCase().slice(0, 2);
-  var det = LANGS.indexOf(nav) !== -1 ? nav : "pt";
+  var savedLang = null;
+  try { savedLang = window.localStorage.getItem("prontopdf_lang"); } catch (e) {}
+  var det = LANGS.indexOf(savedLang) !== -1 ? savedLang : "pt";
   if (sel0) {
     sel0.value = det;
     sel0.addEventListener("change", function(){ applyLang(sel0.value); });
