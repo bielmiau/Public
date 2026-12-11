@@ -11,11 +11,6 @@
 <meta name="theme-color" content="#101613" />
 <link rel="canonical" href="https://prontopdf.com.br/assets/ferramentas/base64.html" />
 <link rel="alternate" hreflang="pt-BR" href="https://prontopdf.com.br/assets/ferramentas/base64.html" />
-<link rel="alternate" hreflang="en" href="https://prontopdf.com.br/assets/ferramentas/base64.html" />
-<link rel="alternate" hreflang="es" href="https://prontopdf.com.br/assets/ferramentas/base64.html" />
-<link rel="alternate" hreflang="fr" href="https://prontopdf.com.br/assets/ferramentas/base64.html" />
-<link rel="alternate" hreflang="de" href="https://prontopdf.com.br/assets/ferramentas/base64.html" />
-<link rel="alternate" hreflang="it" href="https://prontopdf.com.br/assets/ferramentas/base64.html" />
 <link rel="alternate" hreflang="x-default" href="https://prontopdf.com.br/assets/ferramentas/base64.html" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
@@ -321,9 +316,9 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <a class="brand" href="../../index.html" aria-label="Pronto PDF — página inicial"><span class="mark">P!</span><span>Pronto<em>PDF</em></span></a>
 <nav class="main" aria-label="Navegação principal">
 <a href="../../index.html#ferramentas">Ferramentas</a>
-<a href="../../index.html#guias">Guias</a>
+<a href="../guias.html">Guias</a>
 <a href="../../index.html#faq">Perguntas frequentes</a>
-<a href="../../index.html#sobre">Sobre</a>
+<a href="../sobre.html">Sobre</a>
 </nav>
 <label class="lang-wrap"><span class="sr-only">Idioma / Language</span><select id="lang-select" class="lang-select" aria-label="Idioma / Language"><option value="pt">PT — Português</option><option value="en">EN — English</option><option value="es">ES — Español</option><option value="fr">FR — Français</option><option value="de">DE — Deutsch</option><option value="it">IT — Italiano</option></select></label>
 <span class="badge-free">100% grátis</span>
@@ -358,6 +353,39 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div><div class="lv-col-side">
 <section class="block lv-rel"><h2>Ferramentas relacionadas</h2><div class="rel"><a href="formatador-json.html"><h3>Formatador de JSON</h3><p>Valide e formate JSON de APIs.</p></a><a href="gerador-de-senha.html"><h3>Gerador de senha forte</h3><p>Senhas aleatórias de verdade, com criptografia do navegador.</p></a><a href="gerador-qr-code.html"><h3>Gerador de QR Code</h3><p>Transforme textos e links em QR Code.</p></a><a href="conversor-de-texto.html"><h3>Conversor de texto</h3><p>Maiúsculas, minúsculas e outras transformações.</p></a></div></section>
 </div></div>
+<style>
+.editorial-guia{max-width:920px;margin:0 auto;padding:44px 20px 10px}
+.editorial-guia h2{font-size:1.35rem;font-weight:900;line-height:1.3;margin:0 0 14px}
+.editorial-guia h3{font-size:1.05rem;font-weight:800;margin:26px 0 8px}
+.editorial-guia p{color:var(--ink-2,#444);line-height:1.7;margin:0 0 12px;max-width:820px}
+.editorial-guia ul,.editorial-guia ol{color:var(--ink-2,#444);line-height:1.7;margin:0 0 14px;padding-left:22px;max-width:820px}
+.editorial-guia li{margin:0 0 7px}
+.editorial-guia .ed-byline{margin-top:26px;padding-top:14px;border-top:2px solid var(--line,#ddd);font-size:.88rem;font-weight:700;color:var(--ink,#222)}
+</style>
+<section class="block editorial-guia" aria-label="Guia prático"><h2>Base64 sem mistério: transportar texto onde só cabem caracteres comuns</h2>
+<p>Base64 aparece em lugares que a gente nem percebe: no anexo do e-mail, na chave de uma API, no token de login, na imagem embutida numa página. Ele transforma qualquer conteúdo numa sequência de letras, números, “+”, “/” e “=” — caracteres seguros para atravessar sistemas que só aceitam texto simples. Entender isso evita o erro clássico de tratar Base64 como se fosse senha.</p>
+<h3>Situações em que você vai usar</h3>
+<ul>
+<li><strong>Decodificar algo que chegou codificado:</strong> um trecho de log, um campo de banco de dados ou um parâmetro de URL que veio “embaralhado”.</li>
+<li><strong>Preparar um valor para uma integração:</strong> muitas APIs pedem credenciais ou arquivos em Base64 no cabeçalho da requisição.</li>
+<li><strong>Conferir um token:</strong> olhar o conteúdo legível de um código antes de colar num sistema.</li>
+<li><strong>Estudos e testes:</strong> verificar como acentos e emojis se comportam na codificação UTF-8.</li>
+</ul>
+<h3>Como funciona aqui</h3>
+<ol>
+<li>Digite ou cole o conteúdo no campo principal.</li>
+<li>Para transformar texto em código, clique em <strong>Codificar para Base64</strong>.</li>
+<li>Para o caminho inverso, cole o código e clique em <strong>Decodificar de Base64</strong>.</li>
+<li>Copie o resultado com o botão próprio. A conversão respeita UTF-8: acentos, cedilha e emojis voltam exatamente como entraram.</li>
+</ol>
+<h3>Exemplo de entrada e saída</h3>
+<p>Codificando o texto <em>Pronto PDF</em>, o resultado é <em>UHJvbnRvIFBERg==</em>. Repare nos dois sinais de igual no fim: são o preenchimento que completa o último bloco. Decodificando esse código, você recebe de volta <em>Pronto PDF</em>, sem perda nenhuma. O código ficou maior que o texto — 16 caracteres contra 10 — porque o Base64 infla o conteúdo em cerca de um terço. É o preço de representar qualquer dado só com caracteres seguros.</p>
+<h3>Erros comuns</h3>
+<p>Código cortado ao copiar é o campeão: sem o final completo, a decodificação falha ou entrega texto truncado. Outro tropeço é colar um código no formato “seguro para URL”, que troca “+” e “/” por “-” e “_” (é o caso dos tokens JWT): se a decodificação reclamar, confira se os caracteres foram trocados no caminho. E texto decodificado cheio de símbolos estranhos geralmente indica que o original não era texto, e sim um arquivo binário.</p>
+<h3>Limites honestos e privacidade</h3>
+<p>Base64 <strong>não é criptografia</strong>: qualquer pessoa decodifica em segundos, inclusive nesta página. Nunca use para “esconder” senha, documento ou dado pessoal. Para proteger de verdade, o caminho é senha forte e criptografia de verdade — e, para gerar uma, veja o <a href="gerador-de-senha.html">gerador de senha</a>. Se o que você quer embutir é uma figura, use a ferramenta de <a href="imagem-para-base64.html">imagem para Base64</a>. Todo o processo acontece no seu navegador: o texto colado não sai do aparelho nem fica guardado.</p>
+<p class="ed-byline">Conteúdo revisado por Gabriel Pires, do Pronto PDF · Dezembro de 2026</p>
+</section>
 <div class="ad-slot" aria-hidden="true"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8490650242575358" data-ad-slot="7627061072" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </main>
 <footer class="site"><div class="wrap">
@@ -371,18 +399,17 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </ul></div>
 <div><h4>O site</h4><ul>
 <li><a href="../../index.html#ferramentas">Todas as ferramentas</a></li>
-<li><a href="../../index.html#guias">Guias e tutoriais</a></li>
-<li><a href="../../index.html#sobre">Sobre o Pronto PDF</a></li>
+<li><a href="../guias.html">Guias e tutoriais</a></li>
+<li><a href="../sobre.html">Sobre o Pronto PDF</a></li>
 <li><a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a></li>
 </ul></div>
 <div><h4>Legal</h4><ul>
-<li><button class="linklike" data-modal="modal-privacidade" type="button">Política de Privacidade</button></li>
-<li><a href="../politica-de-privacidade.html">Política de Privacidade — página completa</a></li>
+<li><a href="../politica-de-privacidade.html">Política de Privacidade</a></li>
 <li><button class="linklike" id="cookie-settings" data-cookie-settings type="button">Configurações de cookies</button></li>
-<li><button class="linklike" data-modal="modal-termos" type="button">Termos de Uso</button></li>
-<li><button class="linklike" data-modal="modal-cookies" type="button">Política de Cookies</button></li>
-<li><button class="linklike" data-modal="modal-contato" type="button">Contato</button></li>
-</ul></div>
+<li><a href="../termos-de-uso.html">Termos de Uso</a></li>
+<li><a href="../politica-de-cookies.html">Política de Cookies</a></li>
+<li><a href="../contato.html">Contato</a></li>
+<li><a href="../publicidade-e-afiliados.html">Publicidade e afiliados</a></li><li><a href="../anuncie.html">Anuncie no Pronto PDF</a></li></ul></div>
 </div>
 <p class="fine">© 2026 Pronto PDF — prontopdf.com.br · Ferramentas gratuitas, sem cadastro e sem envio de arquivos.</p>
 </div></footer>
@@ -434,7 +461,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div>
 
 <div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies">
-  <p>O Google e fornecedores terceiros usam cookies de publicidade (Google AdSense) para manter o site gratuito. Anúncios personalizados só com o seu aceite; sem ele, são não personalizados. Veja a <a href="../politica-de-privacidade.html" style="color:var(--brand);font-weight:700">Política de Privacidade</a> e a <button class="linklike" data-modal="modal-cookies" type="button" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0;min-height:36px;cursor:pointer;font:inherit">Política de Cookies</button>.</p>
+  <p>O Google e fornecedores terceiros usam cookies de publicidade (Google AdSense) para manter o site gratuito. Anúncios personalizados só com o seu aceite; sem ele, são não personalizados. Veja a <a href="../politica-de-privacidade.html" style="color:var(--brand);font-weight:700">Política de Privacidade</a> e a <a href="../politica-de-cookies.html" style="color:var(--brand);font-weight:700">Política de Cookies</a>.</p>
   <div class="row">
     <button class="btn" id="cookie-accept" type="button">Aceitar anúncios personalizados</button>
     <button class="btn ghost" id="cookie-nonpersonalized" type="button">Só anúncios não personalizados</button>
@@ -504,7 +531,7 @@ $("#btn-copy").addEventListener("click",function(){navigator.clipboard&&navigato
 
 </script>
 
-<script src="../i18n-long.js"></script>
+<script src="../idiomas-aviso.js"></script>
 <script>
 (function(){
   /* ===== Modais legais (Privacidade, Termos, Cookies, Contato, Sobre) ===== */
@@ -536,8 +563,8 @@ $("#btn-copy").addEventListener("click",function(){navigator.clipboard&&navigato
   }
   function trMsg(pt){
     var lang = window.__ppLang || "pt";
-    if (lang === "pt" || !window.LONG_I18N) return pt;
-    var t = window.LONG_I18N[pt];
+    if (lang === "pt" || !window.PP_UI_I18N) return pt;
+    var t = window.PP_UI_I18N[pt];
     return (t && t[lang]) ? t[lang] : pt;
   }
   if (banner && !getConsent()) { setTimeout(function(){ banner.classList.add("show"); }, 1200); }
@@ -547,9 +574,10 @@ $("#btn-copy").addEventListener("click",function(){navigator.clipboard&&navigato
   if (cnp) cnp.addEventListener("click", function(){ setConsent("nonpersonalized"); banner.classList.remove("show"); if (typeof toast === "function") toast(trMsg("Anúncios não personalizados ativados.")); });
   document.addEventListener("click", function(e){ var st = e.target && e.target.closest ? e.target.closest("#cookie-settings") : null; if (st && banner) banner.classList.add("show"); });
 
-  /* ===== Idiomas — seletor no cabeçalho + detecção automática.
-     O conteúdo longo é traduzido pelo motor de ../i18n-long.js (__longApply);
-     aqui traduzimos navegação, botões e migalhas pelo mesmo dicionário. ===== */
+  /* ===== Idiomas — seletor no cabeçalho, sem detecção automática:
+     português é o padrão e a escolha fica salva neste navegador.
+     Só a interface é traduzida; o conteúdo longo fica em português,
+     íntegro, com aviso discreto (idiomas-aviso.js). ===== */
   var LANGS = ["pt", "en", "es", "fr", "de", "it"];
   var store = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
   var plain = [];
@@ -562,23 +590,25 @@ $("#btn-copy").addEventListener("click",function(){navigator.clipboard&&navigato
       if (getO(el) === undefined) setO(el, el.textContent);
       var orig = getO(el);
       if (lang === "pt") { if (el.textContent !== orig) el.textContent = orig; return; }
-      var tr = window.LONG_I18N && window.LONG_I18N[norm(orig)];
+      var tr = window.PP_UI_I18N && window.PP_UI_I18N[norm(orig)];
       if (tr && tr[lang]) el.textContent = tr[lang];
     });
   }
   function applyLang(lang){
     if (LANGS.indexOf(lang) === -1) lang = "pt";
+    try { window.localStorage.setItem("prontopdf_lang", lang); } catch (e) {}
     window.__ppLang = lang;
     document.documentElement.lang = (lang === "pt") ? "pt-BR" : lang;
     var sel = document.getElementById("lang-select");
     if (sel) sel.value = lang;
     applyExtra(lang);
-    if (window.__longApply) window.__longApply(lang);
+    if (window.__ppLangNotice) window.__ppLangNotice(lang);
   }
   window.__ppApplyLang = applyLang;
   var sel0 = document.getElementById("lang-select");
-  var nav = ((navigator.language || "pt-BR") + "").toLowerCase().slice(0, 2);
-  var det = LANGS.indexOf(nav) !== -1 ? nav : "pt";
+  var savedLang = null;
+  try { savedLang = window.localStorage.getItem("prontopdf_lang"); } catch (e) {}
+  var det = LANGS.indexOf(savedLang) !== -1 ? savedLang : "pt";
   if (sel0) {
     sel0.value = det;
     sel0.addEventListener("change", function(){ applyLang(sel0.value); });
