@@ -37,6 +37,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://prontopdf.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://prontopdf.com.br/#ferramentas"}, {"@type": "ListItem", "position": 3, "name": "PDF em escala de cinza", "item": "https://prontopdf.com.br/assets/ferramentas/pdf-escala-de-cinza.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <style>
 :root{--bg:#EFF0EB;--surface:#fff;--surface-2:#E7EAE1;--ink:#101613;--ink-2:#45514A;--ink-3:#6E7B72;--line:#D3D8CC;--brand:#E8490F;--brand-dark:#C53D0B;--brand-soft:#FDECE3;--accent:#0C5B4C;--accent-soft:#DDEEE7;--yellow:#FFC531;--ok:#0C5B4C;--ok-soft:#DDEEE7;--radius:6px;--shadow:6px 6px 0 rgba(16,22,19,.9)}
@@ -420,7 +421,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <section class="block lv-steps"><h2>Como usar</h2><div class="steps"><div class="step"><span class="num">PASSO 1</span><h3>Selecione o PDF</h3><p>Vale para documentos com fotos, gráficos e digitalizações coloridas.</p></div><div class="step"><span class="num">PASSO 2</span><h3>Escolha a qualidade</h3><p>Qualidade maior rende impressão melhor e arquivo maior; a equilibrada atende à maioria dos casos.</p></div><div class="step"><span class="num">PASSO 3</span><h3>Baixe o PDF em preto e branco</h3><p>Confira o tamanho final e imprima gastando só toner/preto.</p></div></div></section>
 <section class="pix-apoio" aria-labelledby="pix-apoio-t">
   <div class="pix-apoio-qr">
-    <img src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
+    <img loading="lazy" decoding="async" src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
     <span>Valor livre, você escolhe</span>
   </div>
   <div class="pix-apoio-txt">
@@ -565,8 +566,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
   </div>
 </div>
 <div class="toast" id="toast" role="alert"></div>
-<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="../bibliotecas-sob-demanda.js" data-pp-modo="pagina" data-pp-libs="pdf-lib,pdfjs"></script>
 <script>
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
