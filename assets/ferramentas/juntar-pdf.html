@@ -37,6 +37,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://prontopdf.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://prontopdf.com.br/#ferramentas"}, {"@type": "ListItem", "position": 3, "name": "Juntar PDF", "item": "https://prontopdf.com.br/assets/ferramentas/juntar-pdf.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <style>
 :root{
@@ -699,6 +700,100 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 }
 </style>
 <style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style><link rel="stylesheet" href="../pronto-visual.css" />
+<style id="pp-juntar-fluid-css">
+/* ===== Juntar PDF — manipulação fluida + área de trabalho maior (etapa 1) =====
+   Só esta página: a área de trabalho usa bem mais da tela no computador
+   (ultrapassa a coluna de texto, que continua com largura de leitura) e a
+   barra lateral — anúncio rotulado incluído, separado e sem imitar botão —
+   desce para uma fileira abaixo do painel, sem roubar espaço da grade. */
+@media (min-width:1021px){
+  body.lv-side1 .workspace,.workspace{
+    position:relative;left:50%;transform:translateX(-50%);
+    width:min(1560px,calc(100vw - 32px));
+    grid-template-columns:1fr;gap:18px;margin-top:18px;
+  }
+  body.lv-side1 .workspace>.panel,body.lv-side1 .workspace>aside.side{grid-column:auto;grid-row:auto}
+  .workspace>.panel{padding:24px}
+  .workspace>aside.side{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+  .workspace>aside.side>*{flex:1 1 260px;min-width:0}
+  .workspace>aside.side>.ad-slot{flex:0 0 300px}
+  .workspace .actions,.workspace .options,.workspace .result{max-width:760px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:700px) and (max-width:1020px){
+  .workspace>aside.side{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+  .workspace>aside.side>*{flex:1 1 240px;min-width:0}
+  .workspace>aside.side>.ad-slot{flex:0 0 300px}
+}
+/* Barra de controles da grade: informação + trilho (+ / A↓Z) na mesma
+   fileira, barra de tamanho/seleção abaixo e a grade em largura total —
+   sem a reserva lateral que encolhia a área de manipulação. */
+#mc-desk-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info rail" "toolbar toolbar" "desk desk";gap:10px 14px;align-items:center}
+#mc-info{grid-area:info;margin:0}
+#mc-desk-wrap .thumbs-toolbar{grid-area:toolbar;margin:0}
+#mc-rail{grid-area:rail;position:static;display:none;flex-direction:row;align-items:center;gap:10px}
+#filelist{grid-area:desk}
+#mc-desk-wrap #filelist{margin-top:0}
+/* Grade mais densa sem encolher a prévia: no Grande a miniatura continua
+   210×285; o cartão só perde o respiro lateral exagerado. */
+#filelist.mc-desk{grid-template-columns:repeat(auto-fill,minmax(min(248px,100%),1fr));gap:16px;padding:18px;min-height:0}
+#filelist.mc-desk.sz-medium{grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:14px;padding:16px}
+#filelist.mc-desk.sz-small{grid-template-columns:repeat(auto-fill,minmax(min(158px,100%),1fr));gap:12px;padding:14px}
+#filelist .mcard{max-width:262px;padding:16px 14px 42px;cursor:grab;touch-action:pan-y;-webkit-touch-callout:none}
+#filelist.sz-medium .mcard{max-width:218px;padding:14px 12px 40px}
+#filelist.sz-small .mcard{max-width:172px;padding:12px 10px 38px}
+#filelist .mc-ph{max-width:262px}
+#filelist.sz-medium .mc-ph{max-width:218px}
+#filelist.sz-small .mc-ph{max-width:172px}
+@media (max-width:640px){
+  #filelist.mc-desk{padding:14px;gap:12px}
+  #filelist.mc-desk.sz-small{grid-template-columns:repeat(auto-fill,minmax(min(136px,100%),1fr));gap:10px;padding:12px}
+  #mc-info{margin:0;font-size:.84rem}
+  #mc-desk-wrap .thumbs-toolbar{margin:0}
+}
+/* Seleção múltipla: anel verde + selo de conferido; no modo de seleção
+   todos os cartões mostram o círculo vazio para tocar. */
+#filelist .mc-check{position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:50%;display:none;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:.95rem;line-height:1;z-index:6;box-shadow:0 2px 8px rgba(16,22,19,.25);pointer-events:none}
+#filelist .mcard.mc-multi-sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 8px 20px rgba(16,22,19,.16)}
+#filelist .mcard.mc-multi-sel .mc-check{display:grid}
+#filelist .mcard.mc-multi-sel .mc-rot{left:48px}
+#mc-desk-wrap.mc-select-mode .mcard{cursor:pointer;touch-action:none}
+#mc-desk-wrap.mc-select-mode .mcard .mc-check{display:grid;background:var(--surface);color:transparent;border:2px solid var(--line-strong);box-shadow:none}
+#mc-desk-wrap.mc-select-mode .mcard.mc-multi-sel .mc-check{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* Número de posição clicável, entre as setinhas existentes. */
+#filelist .mc-pos{min-width:46px;height:28px;min-height:28px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.86rem;display:grid;place-items:center;padding:0 10px;cursor:pointer}
+#filelist .mc-pos:hover{border-color:var(--brand);color:var(--brand)}
+#filelist .mcard.mc-multi-sel .mc-pos{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
+@media (pointer:coarse){#filelist .mc-pos{min-width:52px;height:34px;min-height:34px}}
+/* Controles de seleção na barra (vidro, discretos). */
+.mc-selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.mc-selbar button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px;font-size:.88rem;cursor:pointer}
+.mc-selbar button:hover{border-color:var(--brand);color:var(--brand)}
+.mc-selbar button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.mc-sel-count{font-weight:700;color:var(--accent-dark);font-size:.9rem;white-space:nowrap}
+@media (pointer:coarse){.mc-selbar button{min-height:44px}}
+/* Cartão fantasma que acompanha o ponteiro + espaço aberto no destino. */
+.mc-ghost{position:fixed;left:0;top:0;z-index:210;pointer-events:none;margin:0!important;box-shadow:0 24px 48px rgba(16,22,19,.32)!important;opacity:.97;will-change:transform}
+.mc-ghost .mc-tip,.mc-ghost .mc-actions,.mc-ghost .mc-arrows{display:none!important}
+.mc-ghost-count{position:absolute;top:-14px;right:-10px;background:var(--brand);color:#fff;font-weight:800;font-size:.82rem;border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px rgba(16,22,19,.3);white-space:nowrap;z-index:7}
+html.mc-dragging{scroll-behavior:auto}
+body.mc-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+/* Janelinhas (mover para a posição / ordenar) em vidro fosco. */
+.mc-pop{position:absolute;z-index:80;width:min(330px,calc(100% - 16px));background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px rgba(16,22,19,.25);padding:16px;color:var(--ink)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mc-pop{-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}}
+.mc-pop h3{font-size:1rem;margin:0 0 6px}
+.mc-pop p{margin:0 0 12px;color:var(--ink-2);font-size:.9rem;line-height:1.5}
+.mc-pop .mc-pop-row{display:flex;gap:8px;align-items:center}
+.mc-pop input[type="number"]{flex:1;min-width:0;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:center;padding:8px}
+.mc-pop input[aria-invalid="true"]{border-color:#B3261E;outline:2px solid rgba(179,38,30,.35)}
+.mc-pop .mc-pop-go{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:800;min-height:48px;cursor:pointer}
+.mc-pop .mc-pop-cancel{background:transparent;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:12px 16px;font-weight:700;min-height:48px;cursor:pointer}
+.mc-pop .mc-pop-err{display:none;margin:10px 0 0;color:#B3261E;font-weight:700;font-size:.9rem}
+.mc-pop .mc-pop-err.show{display:block}
+.mc-sort-menu{display:flex;flex-direction:column;gap:4px}
+.mc-sort-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:12px 12px;min-height:48px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.mc-sort-menu button:hover{background:var(--surface-2)}
+.mc-sort-menu button .mc-sort-check{width:20px;flex:none;color:var(--accent);font-weight:800;text-align:center}
+</style>
 </head>
 <body class="lv-p8 lv-side1 lv-bh2 lv-bp1 lv-w2 lv-bi0 lv-aw1 lv-g0">
 <header class="site">
@@ -818,11 +913,12 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <h2 style="font-family:Archivo,sans-serif;font-size:1.18rem;font-weight:900;line-height:1.25;margin:8px 0 6px"><a href="../guias/como-juntar-pdf.html" style="color:var(--ink);text-decoration:none">Como juntar vários PDFs em um único arquivo</a></h2>
 <p style="margin:0 0 12px;color:var(--ink-2);line-height:1.6">Quando um sistema pede “um único arquivo”, junte RG, comprovantes e anexos na ordem certa, sem perder qualidade e sem enviar nada para servidores.</p>
 <p style="margin:0;display:flex;gap:18px;flex-wrap:wrap"><a href="../guias/como-juntar-pdf.html" style="font-weight:800">Ler o guia →</a><a href="../guias.html" style="font-weight:700;color:var(--ink-2)">Todos os guias</a></p>
+<p style="margin:12px 0 0;color:var(--ink-2);line-height:1.6">Para uma entrega formal, veja também <a href="../guias/como-organizar-documentos-em-pdf-para-imposto-de-renda-e-concurso.html" style="font-weight:800">como organizar documentos para imposto de renda, concurso e matrícula</a> e <a href="../guias/como-juntar-frente-e-verso-de-documento-em-um-pdf.html" style="font-weight:800">juntar frente e verso de um documento em um PDF só</a>.</p>
 </div>
 </aside>
 <section class="pix-apoio" aria-labelledby="pix-apoio-t">
   <div class="pix-apoio-qr">
-    <img src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
+    <img loading="lazy" decoding="async" src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
     <span>Valor livre, você escolhe</span>
   </div>
   <div class="pix-apoio-txt">
@@ -899,7 +995,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="../../index.html"><img class="logo-img" src="../logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a>
+        <a class="brand" href="../../index.html"><img loading="lazy" decoding="async" class="logo-img" src="../logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a>
         <p>O Pronto PDF (prontopdf.com.br) oferece ferramentas de PDF gratuitas que rodam 100% no seu navegador. Sem cadastro, sem servidor, sem enviar seus documentos para ninguém.</p>
       </div>
       <div><h4>Ferramentas</h4><ul><li><a href="juntar-pdf.html">Juntar PDF</a></li><li><a href="dividir-pdf.html">Dividir PDF</a></li><li><a href="excluir-paginas.html">Excluir páginas</a></li><li><a href="comprimir-pdf.html">Comprimir PDF</a></li><li><a href="pdf-para-imagem.html">PDF para imagem</a></li><li><a href="imagem-para-pdf.html">Imagem para PDF</a></li><li><a href="extrair-texto-do-pdf.html">Extrair texto do PDF</a></li><li><a href="texto-para-pdf.html">Texto para PDF</a></li><li><a href="girar-pdf.html">Girar PDF</a></li><li><a href="numeros-de-pagina.html">Números de página</a></li></ul></div>
@@ -1007,11 +1103,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
+<script src="../bibliotecas-sob-demanda.js" data-pp-modo="central" data-pp-qrcode="0"></script>
 <script>
 /* ============================================================
    CONFIGURAÇÃO DO SITE (proprietário)
@@ -2869,14 +2961,17 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script>
 /* ================= JUNTAR PDF — GRADE DE CARTÕES DOS ARQUIVOS =================
-   A lista vertical vira uma grade de cartões sobre uma área de trabalho
-   cinza-clara: cada cartão mostra a miniatura real da 1ª página e só o
-   nome do arquivo; tamanho e páginas aparecem num balão ao passar o
-   mouse. Botões circulares no canto do cartão: lupa (amplia no modal de
-   prévia que já existe), girar (90° por clique, aplicado no PDF gerado)
-   e X (remover). Clicar no cartão só seleciona (borda mais escura).
-   Arrastar mostra um espaço tracejado na cor da marca no destino.
-   Botão “+” com selo de quantidade e botão A↓Z no canto da área.
+   Grade de cartões sobre a área de trabalho: miniatura real da 1ª página,
+   nome do arquivo, balão com tamanho/páginas, botões circulares Zoom /
+   Girar (90° por clique, aplicado no PDF gerado) / Remover, setinhas e
+   número de posição clicável (mover direto para a posição digitada).
+   Manipulação fluida (etapa 1): arrastar com Pointer Events — o cartão
+   acompanha o ponteiro e os demais abrem espaço em tempo real (FLIP),
+   com rolagem automática nas bordas da janela; seleção múltipla com
+   Ctrl/Cmd+clique, Shift+clique (intervalo), toque longo ou botão
+   "Selecionar vários" no celular, arrastando o grupo inteiro na ordem;
+   ordenar por nome, data e tamanho nos dois sentidos pelo botão A↓Z.
+   A ordem visual dos cartões é exatamente a ordem do PDF gerado.
    Reaproveita o cache de miniaturas (__ppThumb*) e o modal de prévia. */
 var MC_ICON_ZOOM = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>';
 var MC_ICON_ROT = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-2.6-6.4M21 3v6h-6"/></svg>';
@@ -2894,15 +2989,25 @@ function __ppRotSet(f, r){
   __ppRotList.push({ f: f, r: r });
 }
 var mcSelIdx = -1;
+var mcAnchorIdx = -1;
+var mcSelectMode = false;
 var mcDrag = null;
+var mcPending = null;
+var mcSuppressClickUntil = 0;
+var mcSortKey = "";
 var mcDeskWrap = null, mcRail = null, mcCount = null, mcSortBtn = null, mcInfo = null;
+var mcSelBar = null, mcSelToggle = null, mcSelCount = null, mcSelClear = null, mcSelAll = null;
+var mcPop = null;
+var mcSelSet = (typeof Set !== "undefined") ? new Set() : null;
+var mcSelArr = [];
+function mcSelHas(f){ return mcSelSet ? mcSelSet.has(f) : mcSelArr.indexOf(f) !== -1; }
+function mcSelAdd(f){ if (mcSelSet) mcSelSet.add(f); else if (mcSelArr.indexOf(f) === -1) mcSelArr.push(f); }
+function mcSelDel(f){ if (mcSelSet) mcSelSet.delete(f); else { var i = mcSelArr.indexOf(f); if (i !== -1) mcSelArr.splice(i, 1); } }
+function mcSelClearAll(){ if (mcSelSet) mcSelSet.clear(); mcSelArr = []; }
+function mcSelSize(){ return mcSelSet ? mcSelSet.size : mcSelArr.length; }
+function mcSelInOrder(){ return state.files.filter(function(f){ return mcSelHas(f); }); }
+function mcReducedMotion(){ try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
 
-function mcCleanupDrag(){
-  if (!mcDrag) return;
-  if (mcDrag.ph && mcDrag.ph.parentNode) mcDrag.ph.parentNode.removeChild(mcDrag.ph);
-  if (mcDrag.card && mcDrag.card.parentNode) { mcDrag.card.style.display = ""; mcDrag.card.classList.remove("mc-dragging"); }
-  mcDrag = null;
-}
 function mcCardSync(){
   document.querySelectorAll("#filelist .mcard").forEach(function(row){
     var idx = parseInt(row.getAttribute("data-idx"), 10);
@@ -2921,21 +3026,362 @@ function mcCardSync(){
 var _ppThumbRefreshMc = __ppThumbRefresh;
 __ppThumbRefresh = function(){ _ppThumbRefreshMc(); mcCardSync(); };
 
+function mcUpdateSelUI(){
+  var n = mcSelSize();
+  if (mcSelCount) mcSelCount.textContent = n ? (n + (n === 1 ? " selecionado" : " selecionados")) : "";
+  if (mcSelClear) mcSelClear.style.display = n ? "" : "none";
+  if (mcSelAll) mcSelAll.style.display = (mcSelectMode && state.files.length > 1 && n < state.files.length) ? "" : "none";
+  if (mcSelToggle) {
+    mcSelToggle.setAttribute("aria-pressed", mcSelectMode ? "true" : "false");
+    mcSelToggle.textContent = mcSelectMode ? "Concluir seleção" : "Selecionar vários";
+  }
+  if (mcDeskWrap) mcDeskWrap.classList.toggle("mc-select-mode", mcSelectMode);
+  document.querySelectorAll("#filelist .mcard").forEach(function(card){
+    var idx = parseInt(card.getAttribute("data-idx"), 10);
+    var f = state.files[idx];
+    card.classList.toggle("mc-multi-sel", !!(f && mcSelHas(f)));
+    card.classList.toggle("mc-sel", idx === mcSelIdx);
+    var pos = card.querySelector(".mc-pos");
+    if (pos && f) {
+      var grupo = mcSelHas(f) && n > 1;
+      pos.title = grupo ? ("Mover os " + n + " selecionados para uma posição…") : "Mover para a posição…";
+      pos.setAttribute("aria-label", (grupo ? ("Mover os " + n + " arquivos selecionados") : ("Mover " + f.name)) + " para outra posição. Posição atual: " + (idx + 1) + " de " + state.files.length);
+    }
+  });
+}
+function mcSelectOnly(f, idx){ mcSelClearAll(); if (f) mcSelAdd(f); mcSelIdx = idx; mcAnchorIdx = idx; mcUpdateSelUI(); }
+function mcToggleSelect(f, idx){
+  if (mcSelHas(f)) mcSelDel(f); else mcSelAdd(f);
+  mcSelIdx = idx; mcAnchorIdx = idx; mcUpdateSelUI();
+}
+function mcRangeSelect(idx){
+  var a = (mcAnchorIdx >= 0 && mcAnchorIdx < state.files.length) ? mcAnchorIdx : idx;
+  var lo = Math.min(a, idx), hi = Math.max(a, idx);
+  mcSelClearAll();
+  for (var i = lo; i <= hi; i++) mcSelAdd(state.files[i]);
+  mcSelIdx = idx; mcUpdateSelUI();
+}
+
+/* ---------- Janelinhas: mover para a posição / ordenar ---------- */
+function mcClosePop(){
+  if (mcPop && mcPop.parentNode) mcPop.parentNode.removeChild(mcPop);
+  mcPop = null;
+  document.removeEventListener("pointerdown", mcPopOutside, true);
+}
+function mcPopOutside(e){ if (mcPop && !mcPop.contains(e.target)) mcClosePop(); }
+function mcOpenPop(anchorEl){
+  mcClosePop();
+  mcPop = document.createElement("div");
+  mcPop.className = "mc-pop";
+  mcPop.setAttribute("role", "dialog");
+  mcDeskWrap.appendChild(mcPop);
+  var wrapR = mcDeskWrap.getBoundingClientRect();
+  var aR = anchorEl.getBoundingClientRect();
+  var w = Math.min(330, wrapR.width - 16);
+  var left = aR.left - wrapR.left + aR.width / 2 - w / 2;
+  left = Math.max(8, Math.min(left, wrapR.width - w - 8));
+  mcPop.style.left = left + "px";
+  mcPop.style.top = (aR.bottom - wrapR.top + 10) + "px";
+  document.addEventListener("pointerdown", mcPopOutside, true);
+  return mcPop;
+}
+function mcMoveGroupTo(group, pos1){
+  var rest = state.files.filter(function(f){ return group.indexOf(f) === -1; });
+  var at = Math.max(0, Math.min(pos1 - 1, rest.length));
+  var before = state.files.slice();
+  state.files = rest.slice(0, at).concat(group).concat(rest.slice(at));
+  var changed = before.some(function(f, i){ return state.files[i] !== f; });
+  mcSelIdx = state.files.indexOf(group[0]);
+  mcAnchorIdx = mcSelIdx;
+  renderFiles();
+  if (changed) resetResult();
+  return at + 1;
+}
+function mcOpenMoveTo(f, idx, anchorEl){
+  var total = state.files.length;
+  var group = (mcSelHas(f) && mcSelSize() > 1) ? mcSelInOrder() : [f];
+  var pop = mcOpenPop(anchorEl);
+  var titulo = group.length > 1 ? ("Mover " + group.length + " selecionados") : "Mover para a posição";
+  var ajuda = group.length > 1
+    ? ("Os " + group.length + " arquivos selecionados vão juntos, mantendo a ordem entre eles. Digite a posição do primeiro do grupo, de 1 a " + total + ".")
+    : ("Digite a nova posição de “" + f.name + "”, de 1 a " + total + ". Os demais se reorganizam sozinhos.");
+  pop.setAttribute("aria-label", titulo);
+  pop.innerHTML = "<h3>" + titulo + "</h3><p>" + escapeHtml(ajuda) + "</p>" +
+    '<form class="mc-pop-row" novalidate><input type="number" inputmode="numeric" min="1" max="' + total + '" step="1" value="' + (idx + 1) + '" aria-label="Nova posição, de 1 a ' + total + '">' +
+    '<button type="submit" class="mc-pop-go">Mover</button>' +
+    '<button type="button" class="mc-pop-cancel">Cancelar</button></form>' +
+    '<p class="mc-pop-err" role="alert"></p>';
+  var input = pop.querySelector("input");
+  var err = pop.querySelector(".mc-pop-err");
+  pop.querySelector(".mc-pop-cancel").addEventListener("click", function(){ mcClosePop(); anchorEl.focus(); });
+  pop.querySelector("form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v = Number(input.value);
+    if (!input.value.trim() || !isFinite(v) || Math.floor(v) !== v || v < 1 || v > total) {
+      err.textContent = "Posição inválida: digite um número inteiro de 1 a " + total + ".";
+      err.classList.add("show");
+      input.setAttribute("aria-invalid", "true");
+      input.focus(); input.select();
+      return;
+    }
+    var destino = mcMoveGroupTo(group, v);
+    mcClosePop();
+    toast(group.length > 1
+      ? (group.length + " arquivos movidos para as posições " + destino + " a " + (destino + group.length - 1) + ".")
+      : ("Arquivo movido para a posição " + destino + " de " + total + "."));
+    var card = document.querySelector('#filelist .mcard[data-idx="' + (destino - 1) + '"]');
+    if (card) card.focus({ preventScroll: true });
+  });
+  input.addEventListener("keydown", function(ev){ if (ev.key === "Escape") { ev.stopPropagation(); mcClosePop(); anchorEl.focus(); } });
+  setTimeout(function(){ input.focus(); input.select(); }, 30);
+}
+var MC_SORTS = [
+  { key: "name-asc", label: "Nome — A a Z", toast: "Ordenado por nome, de A a Z." },
+  { key: "name-desc", label: "Nome — Z a A", toast: "Ordenado por nome, de Z a A." },
+  { key: "date-asc", label: "Data — mais antigos primeiro", toast: "Ordenado por data, mais antigos primeiro." },
+  { key: "date-desc", label: "Data — mais recentes primeiro", toast: "Ordenado por data, mais recentes primeiro." },
+  { key: "size-asc", label: "Tamanho — menor para o maior", toast: "Ordenado por tamanho, do menor para o maior." },
+  { key: "size-desc", label: "Tamanho — maior para o menor", toast: "Ordenado por tamanho, do maior para o menor." }
+];
+function mcApplySort(key){
+  var decorated = state.files.map(function(f, i){ return { f: f, i: i }; });
+  function byName(a, b){ return a.f.name.localeCompare(b.f.name, "pt-BR"); }
+  decorated.sort(function(a, b){
+    var d = 0;
+    if (key === "name-asc") d = byName(a, b);
+    else if (key === "name-desc") d = byName(b, a);
+    else if (key === "date-asc") d = ((a.f.lastModified || 0) - (b.f.lastModified || 0)) || byName(a, b);
+    else if (key === "date-desc") d = ((b.f.lastModified || 0) - (a.f.lastModified || 0)) || byName(a, b);
+    else if (key === "size-asc") d = (a.f.size - b.f.size) || byName(a, b);
+    else if (key === "size-desc") d = (b.f.size - a.f.size) || byName(a, b);
+    return d || (a.i - b.i);
+  });
+  state.files = decorated.map(function(x){ return x.f; });
+  mcSortKey = key;
+  var sel = mcSelInOrder();
+  mcSelIdx = sel.length ? state.files.indexOf(sel[0]) : -1;
+  mcAnchorIdx = mcSelIdx;
+  renderFiles();
+  resetResult();
+  var opt = MC_SORTS.filter(function(o){ return o.key === key; })[0];
+  if (opt) toast(opt.toast);
+}
+function mcOpenSortMenu(){
+  var pop = mcOpenPop(mcSortBtn);
+  pop.setAttribute("aria-label", "Ordenar arquivos");
+  var html = "<h3>Ordenar arquivos</h3><div class=\"mc-sort-menu\">";
+  MC_SORTS.forEach(function(o){
+    html += '<button type="button" data-sort="' + o.key + '"><span class="mc-sort-check" aria-hidden="true">' + (mcSortKey === o.key ? "✓" : "") + "</span>" + o.label + "</button>";
+  });
+  pop.innerHTML = html + "</div>";
+  pop.querySelectorAll("[data-sort]").forEach(function(btn){
+    btn.addEventListener("click", function(){ var k = btn.getAttribute("data-sort"); mcClosePop(); mcApplySort(k); mcSortBtn.focus({ preventScroll: true }); });
+  });
+  pop.addEventListener("keydown", function(ev){ if (ev.key === "Escape") { ev.stopPropagation(); mcClosePop(); mcSortBtn.focus(); } });
+  var first = pop.querySelector("[data-sort]");
+  if (first) setTimeout(function(){ first.focus({ preventScroll: true }); }, 30);
+}
+
+/* ---------- Arrastar com Pointer Events (suave, com FLIP) ---------- */
+function mcRemainingCards(){
+  var out = [];
+  document.querySelectorAll("#filelist .mcard").forEach(function(card){
+    var idx = parseInt(card.getAttribute("data-idx"), 10);
+    var f = state.files[idx];
+    if (f && mcDrag.group.indexOf(f) === -1) out.push({ card: card, file: f });
+  });
+  return out;
+}
+function mcInsertIndexAt(x, y, remaining){
+  if (!remaining.length) return 0;
+  var rows = [];
+  remaining.forEach(function(item, i){
+    var r = item.card.getBoundingClientRect();
+    var row = rows[rows.length - 1];
+    if (!row || Math.abs(r.top - row.top) > 4) { row = { top: r.top, bottom: r.bottom, items: [] }; rows.push(row); }
+    row.bottom = Math.max(row.bottom, r.bottom);
+    row.items.push({ i: i, r: r });
+  });
+  if (y < rows[0].top - 8) return 0;
+  var chosen = rows[rows.length - 1];
+  for (var k = 0; k < rows.length; k++) {
+    var next = rows[k + 1];
+    var limite = next ? (rows[k].bottom + next.top) / 2 : Infinity;
+    if (y <= limite) { chosen = rows[k]; break; }
+  }
+  for (var j = 0; j < chosen.items.length; j++) {
+    var it = chosen.items[j];
+    if (x < it.r.left + it.r.width / 2) return it.i;
+  }
+  return chosen.items[chosen.items.length - 1].i + 1;
+}
+function mcFlipMove(mutator){
+  var remaining = mcRemainingCards();
+  var before = remaining.map(function(item){ return item.card.getBoundingClientRect(); });
+  mutator(remaining);
+  if (mcReducedMotion()) return;
+  remaining.forEach(function(item, i){
+    var after = item.card.getBoundingClientRect();
+    var dx = before[i].left - after.left, dy = before[i].top - after.top;
+    if (!dx && !dy) return;
+    item.card.style.transition = "none";
+    item.card.style.transform = "translate(" + dx + "px," + dy + "px)";
+    void item.card.offsetWidth;
+    item.card.style.transition = "transform .18s ease";
+    item.card.style.transform = "";
+    setTimeout(function(){ item.card.style.transition = ""; }, 200);
+  });
+}
+function mcPlacePlaceholders(insertIdx){
+  var fl = document.getElementById("filelist");
+  mcFlipMove(function(remaining){
+    var ref = insertIdx < remaining.length ? remaining[insertIdx].card : null;
+    mcDrag.placeholders.forEach(function(ph){ fl.insertBefore(ph, ref); });
+  });
+  mcDrag.insertIdx = insertIdx;
+}
+function mcDragUpdate(x, y){
+  if (!mcDrag) return;
+  mcDrag.lastX = x; mcDrag.lastY = y;
+  mcDrag.ghost.style.transform = "translate(" + (x - mcDrag.offX) + "px," + (y - mcDrag.offY) + "px) rotate(2deg) scale(1.02)";
+  var idx = mcInsertIndexAt(x, y, mcRemainingCards());
+  if (idx !== mcDrag.insertIdx) mcPlacePlaceholders(idx);
+}
+function mcAutoScrollLoop(){
+  if (!mcDrag) return;
+  var header = document.querySelector("header.site");
+  var topEdge = (header ? header.getBoundingClientRect().height : 0) + 92;
+  var bottomEdge = window.innerHeight - 96;
+  var dy = 0;
+  if (mcDrag.lastY < topEdge) dy = -Math.ceil(28 * Math.min(1, (topEdge - mcDrag.lastY) / 92));
+  else if (mcDrag.lastY > bottomEdge) dy = Math.ceil(28 * Math.min(1, (mcDrag.lastY - bottomEdge) / 96));
+  if (dy) {
+    var antes = window.scrollY;
+    window.scrollBy(0, dy);
+    if (window.scrollY !== antes) mcDragUpdate(mcDrag.lastX, mcDrag.lastY);
+  }
+  mcDrag.raf = requestAnimationFrame(mcAutoScrollLoop);
+}
+function mcStartDrag(pending, e){
+  var f = pending.file;
+  var group = (mcSelHas(f) && mcSelSize() > 1) ? mcSelInOrder() : [f];
+  if (group.length === 1 && !mcSelHas(f)) mcSelectOnly(f, pending.idx);
+  var fl = document.getElementById("filelist");
+  var leadCard = pending.card;
+  var leadRect = leadCard.getBoundingClientRect();
+  var cardsByFile = {};
+  document.querySelectorAll("#filelist .mcard").forEach(function(card){
+    var idx = parseInt(card.getAttribute("data-idx"), 10);
+    if (state.files[idx]) cardsByFile[idx] = card;
+  });
+  var groupCards = group.map(function(gf){ return cardsByFile[state.files.indexOf(gf)]; }).filter(Boolean);
+  var heights = groupCards.map(function(c){ return c.getBoundingClientRect().height; });
+  mcDrag = {
+    group: group, placeholders: [], ghost: null, insertIdx: -1,
+    offX: e.clientX - leadRect.left, offY: e.clientY - leadRect.top,
+    lastX: e.clientX, lastY: e.clientY, raf: 0, pointerId: pending.pointerId
+  };
+  group.forEach(function(gf, i){
+    var ph = document.createElement("div");
+    ph.className = "mc-ph";
+    ph.setAttribute("aria-hidden", "true");
+    ph.style.height = heights[i] + "px";
+    mcDrag.placeholders.push(ph);
+  });
+  var restBeforeLead = state.files.slice(0, state.files.indexOf(group[0])).filter(function(x){ return group.indexOf(x) === -1; }).length;
+  mcFlipMove(function(remaining){
+    var ref = restBeforeLead < remaining.length ? remaining[restBeforeLead].card : null;
+    mcDrag.placeholders.forEach(function(ph){ fl.insertBefore(ph, ref); });
+    groupCards.forEach(function(c){ c.style.display = "none"; });
+  });
+  mcDrag.insertIdx = restBeforeLead;
+  var ghost = leadCard.cloneNode(true);
+  ghost.classList.add("mc-ghost");
+  ghost.classList.remove("mc-sel");
+  ghost.style.display = "";
+  ghost.style.width = leadRect.width + "px";
+  ghost.removeAttribute("data-idx");
+  ghost.removeAttribute("tabindex");
+  if (group.length > 1) {
+    var badge = document.createElement("span");
+    badge.className = "mc-ghost-count";
+    badge.textContent = group.length + " arquivos";
+    ghost.appendChild(badge);
+  }
+  document.body.appendChild(ghost);
+  mcDrag.ghost = ghost;
+  document.documentElement.classList.add("mc-dragging");
+  document.body.classList.add("mc-dragging");
+  mcClosePop();
+  mcDragUpdate(e.clientX, e.clientY);
+  mcDrag.raf = requestAnimationFrame(mcAutoScrollLoop);
+}
+function mcFinishDrag(cancelled){
+  if (!mcDrag) return;
+  var drag = mcDrag;
+  mcDrag = null;
+  cancelAnimationFrame(drag.raf);
+  document.documentElement.classList.remove("mc-dragging");
+  document.body.classList.remove("mc-dragging");
+  mcSuppressClickUntil = Date.now() + 400;
+  var ghostRect = drag.ghost ? drag.ghost.getBoundingClientRect() : null;
+  if (drag.ghost && drag.ghost.parentNode) drag.ghost.parentNode.removeChild(drag.ghost);
+  if (!cancelled) {
+    var rest = state.files.filter(function(f){ return drag.group.indexOf(f) === -1; });
+    var at = Math.max(0, Math.min(drag.insertIdx, rest.length));
+    var before = state.files.slice();
+    state.files = rest.slice(0, at).concat(drag.group).concat(rest.slice(at));
+    var changed = before.some(function(f, i){ return state.files[i] !== f; });
+    mcSelIdx = state.files.indexOf(drag.group[0]);
+    mcAnchorIdx = mcSelIdx;
+    renderFiles();
+    if (changed) resetResult();
+    if (ghostRect && !mcReducedMotion()) {
+      var card = document.querySelector('#filelist .mcard[data-idx="' + mcSelIdx + '"]');
+      if (card) {
+        var r = card.getBoundingClientRect();
+        var dx = ghostRect.left - r.left, dy = ghostRect.top - r.top;
+        if (dx || dy) {
+          card.style.transition = "none";
+          card.style.transform = "translate(" + dx + "px," + dy + "px)";
+          card.style.zIndex = "5";
+          void card.offsetWidth;
+          card.style.transition = "transform .2s ease";
+          card.style.transform = "";
+          setTimeout(function(){ card.style.transition = ""; card.style.zIndex = ""; }, 220);
+        }
+      }
+    }
+  } else {
+    renderFiles();
+  }
+}
+function mcCancelPending(){
+  if (mcPending && mcPending.longTimer) clearTimeout(mcPending.longTimer);
+  mcPending = null;
+}
+
+/* ---------- Grade de cartões ---------- */
 renderFiles = function(){
   var wrap = $("#filelist"); if (!wrap) return;
+  mcClosePop();
+  /* seleção só de arquivos que ainda existem */
+  (mcSelSet ? Array.from(mcSelSet) : mcSelArr.slice()).forEach(function(f){
+    if (state.files.indexOf(f) === -1) mcSelDel(f);
+  });
   wrap.innerHTML = "";
   var multi = state.files.length > 1;
   state.files.forEach(function(f, i){
     var ext = (f.name.split(".").pop() || "").toUpperCase().slice(0, 4) || "PDF";
     var card = document.createElement("div");
-    card.className = "fileitem mcard" + (i === mcSelIdx ? " mc-sel" : "");
+    card.className = "fileitem mcard" + (i === mcSelIdx ? " mc-sel" : "") + (mcSelHas(f) ? " mc-multi-sel" : "");
     card.setAttribute("data-idx", String(i));
-    card.setAttribute("draggable", "true");
     card.setAttribute("tabindex", "0");
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", "Arquivo " + (i + 1) + " de " + state.files.length + ": " + f.name + ". Clique para selecionar; arraste para reordenar.");
     card.innerHTML =
       '<span class="mc-tip" aria-hidden="true"></span>' +
+      '<span class="mc-check" aria-hidden="true">✓</span>' +
       '<span class="mc-rot" style="display:none"></span>' +
       '<span class="mc-actions">' +
         '<button type="button" class="mc-btn mc-zoom" title="Ampliar (Zoom)" aria-label="Ampliar a primeira página de ' + escapeHtml(f.name) + '">' + MC_ICON_ZOOM + '</button>' +
@@ -2951,16 +3397,21 @@ renderFiles = function(){
       arrows.className = "mc-arrows";
       arrows.innerHTML =
         '<button type="button" class="mc-arrow mc-up" title="Mover para trás" aria-label="Mover ' + escapeHtml(f.name) + ' para trás">←</button>' +
+        '<button type="button" class="mc-pos" title="Mover para a posição…">' + (i + 1) + '</button>' +
         '<button type="button" class="mc-arrow mc-dn" title="Mover para frente" aria-label="Mover ' + escapeHtml(f.name) + ' para frente">→</button>';
       arrows.querySelector(".mc-up").addEventListener("click", function(ev){
         ev.stopPropagation();
         var ix = state.files.indexOf(f);
-        if (ix > 0) { var t1 = state.files[ix - 1]; state.files[ix - 1] = state.files[ix]; state.files[ix] = t1; mcSelIdx = ix - 1; renderFiles(); }
+        if (ix > 0) { var t1 = state.files[ix - 1]; state.files[ix - 1] = state.files[ix]; state.files[ix] = t1; mcSelIdx = ix - 1; mcAnchorIdx = mcSelIdx; renderFiles(); resetResult(); }
       });
       arrows.querySelector(".mc-dn").addEventListener("click", function(ev){
         ev.stopPropagation();
         var ix = state.files.indexOf(f);
-        if (ix !== -1 && ix < state.files.length - 1) { var t2 = state.files[ix + 1]; state.files[ix + 1] = state.files[ix]; state.files[ix] = t2; mcSelIdx = ix + 1; renderFiles(); }
+        if (ix !== -1 && ix < state.files.length - 1) { var t2 = state.files[ix + 1]; state.files[ix + 1] = state.files[ix]; state.files[ix] = t2; mcSelIdx = ix + 1; mcAnchorIdx = mcSelIdx; renderFiles(); resetResult(); }
+      });
+      arrows.querySelector(".mc-pos").addEventListener("click", function(ev){
+        ev.stopPropagation();
+        mcOpenMoveTo(f, state.files.indexOf(f), ev.currentTarget);
       });
       card.appendChild(arrows);
     }
@@ -2970,34 +3421,31 @@ renderFiles = function(){
       ev.stopPropagation();
       var ix = state.files.indexOf(f);
       if (ix !== -1) state.files.splice(ix, 1);
+      mcSelDel(f);
       if (mcSelIdx === ix) mcSelIdx = -1; else if (mcSelIdx > ix) mcSelIdx--;
+      if (mcAnchorIdx === ix) mcAnchorIdx = -1; else if (mcAnchorIdx > ix) mcAnchorIdx--;
       renderFiles(); resetResult();
     });
-    card.addEventListener("click", function(){
-      mcSelIdx = state.files.indexOf(f);
-      wrap.querySelectorAll(".mcard").forEach(function(c){ c.classList.remove("mc-sel"); });
-      card.classList.add("mc-sel");
+    card.addEventListener("click", function(ev){
+      if (Date.now() < mcSuppressClickUntil) return;
+      if (ev.target.closest && ev.target.closest("button")) return;
+      var idx = state.files.indexOf(f);
+      if (ev.shiftKey) mcRangeSelect(idx);
+      else if (ev.ctrlKey || ev.metaKey || mcSelectMode) mcToggleSelect(f, idx);
+      else mcSelectOnly(f, idx);
     });
     card.addEventListener("keydown", function(ev){
-      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); card.click(); }
-    });
-    card.addEventListener("dragstart", function(e){
-      mcDrag = { from: state.files.indexOf(f), card: card, ph: document.createElement("div"), dropped: false };
-      mcDrag.ph.className = "mc-ph"; mcDrag.ph.setAttribute("aria-hidden", "true");
-      try { e.dataTransfer.setData("text/plain", String(mcDrag.from)); } catch (err) {}
-      try { e.dataTransfer.effectAllowed = "move"; } catch (err) {}
-      card.classList.add("mc-dragging");
-      setTimeout(function(){
-        if (!mcDrag || mcDrag.card !== card || !card.parentNode) return;
-        card.parentNode.insertBefore(mcDrag.ph, card);
-        card.style.display = "none";
-      }, 0);
-    });
-    card.addEventListener("dragend", function(){
-      if (!mcDrag) return;
-      var wasDropped = mcDrag.dropped;
-      mcCleanupDrag();
-      if (!wasDropped) renderFiles();
+      var idx = state.files.indexOf(f);
+      if ((ev.ctrlKey || ev.metaKey) && (ev.key === "a" || ev.key === "A")) {
+        ev.preventDefault();
+        state.files.forEach(function(x){ mcSelAdd(x); });
+        mcUpdateSelUI();
+      } else if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        if (ev.shiftKey) mcRangeSelect(idx);
+        else if (ev.ctrlKey || ev.metaKey || mcSelectMode) mcToggleSelect(f, idx);
+        else mcSelectOnly(f, idx);
+      }
     });
     wrap.appendChild(card);
     if (__ppIsPreviewable(f) && !__ppThumbGet(f)) __ppThumbSet(f, { status: "pending", pages: 0, dataUrl: "" });
@@ -3022,6 +3470,8 @@ renderFiles = function(){
   if (mcCount) mcCount.textContent = String(state.files.length);
   if (mcSortBtn) mcSortBtn.style.display = multi ? "" : "none";
   if (mcInfo) mcInfo.style.display = multi ? "flex" : "none";
+  if (mcSelBar) mcSelBar.style.display = multi ? "flex" : "none";
+  mcUpdateSelUI();
   __ppThumbRefresh();
   __ppThumbQueue();
 };
@@ -3056,8 +3506,10 @@ processors.merge = function(){
     .then(function(bytes){ deliver(new Blob([bytes], { type: "application/pdf" }), "PDF COMPLETO.pdf"); });
 };
 
-/* Área de trabalho: trilho com “+” (selo de quantidade) e A↓Z, caixa de
-   informação e destino de arrastar — montados uma única vez. */
+/* Área de trabalho: trilho com “+” (selo de quantidade) e A↓Z (menu de
+   ordenação), caixa de informação, controles de seleção e destinos de
+   arrastar (interno com Pointer Events; arquivos externos por HTML5) —
+   montados uma única vez. */
 (function mcBuildChrome(){
   var fl = document.getElementById("filelist");
   if (!fl || !fl.parentNode) return;
@@ -3067,7 +3519,7 @@ processors.merge = function(){
   mcDeskWrap.appendChild(fl);
   mcInfo = document.createElement("div");
   mcInfo.id = "mc-info";
-  mcInfo.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><span>Para mudar a ordem dos seus PDFs, arraste e solte os arquivos como quiser.</span>';
+  mcInfo.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><span>Arraste os cartões para reordenar — perto da borda, a página rola sozinha. <strong>Ctrl+clique</strong> ou <strong>toque longo</strong> seleciona vários para arrastar juntos; clique no <strong>número</strong> do cartão para mover direto para uma posição.</span>';
   mcDeskWrap.insertBefore(mcInfo, fl);
   mcRail = document.createElement("div");
   mcRail.id = "mc-rail";
@@ -3082,32 +3534,119 @@ processors.merge = function(){
   add.addEventListener("click", function(){ var inp = document.getElementById("file-input"); if (inp) inp.click(); });
   mcSortBtn = document.createElement("button");
   mcSortBtn.type = "button"; mcSortBtn.id = "mc-sort";
-  mcSortBtn.title = "Ordenar por nome (A–Z)";
-  mcSortBtn.setAttribute("aria-label", "Ordenar arquivos por nome, de A a Z");
+  mcSortBtn.title = "Ordenar arquivos (nome, data ou tamanho)";
+  mcSortBtn.setAttribute("aria-label", "Ordenar arquivos por nome, data ou tamanho");
+  mcSortBtn.setAttribute("aria-haspopup", "dialog");
   mcSortBtn.textContent = "A↓Z";
-  mcSortBtn.addEventListener("click", function(){
-    state.files.sort(function(a, b){ return a.name.localeCompare(b.name, "pt-BR"); });
-    mcSelIdx = -1; renderFiles(); resetResult();
-  });
-  mcRail.appendChild(add);
+  mcSortBtn.addEventListener("click", function(){ mcOpenSortMenu(); });
   mcRail.appendChild(mcSortBtn);
+  mcRail.appendChild(add);
   mcDeskWrap.appendChild(mcRail);
-  /* Arrastar cartões: posiciona o indicador tracejado no destino */
-  mcDeskWrap.addEventListener("dragover", function(e){
+  /* Controles de seleção dentro da barra "Tamanho da visão" (viaja com ela) */
+  var tb = document.querySelector("#thumbs .thumbs-toolbar");
+  if (tb) {
+    mcSelBar = document.createElement("span");
+    mcSelBar.className = "mc-selbar";
+    mcSelBar.style.display = "none";
+    mcSelCount = document.createElement("span");
+    mcSelCount.className = "mc-sel-count";
+    mcSelCount.setAttribute("aria-live", "polite");
+    mcSelAll = document.createElement("button");
+    mcSelAll.type = "button"; mcSelAll.textContent = "Todos";
+    mcSelAll.style.display = "none";
+    mcSelAll.addEventListener("click", function(){
+      state.files.forEach(function(x){ mcSelAdd(x); });
+      mcUpdateSelUI();
+    });
+    mcSelClear = document.createElement("button");
+    mcSelClear.type = "button"; mcSelClear.textContent = "Limpar";
+    mcSelClear.style.display = "none";
+    mcSelClear.addEventListener("click", function(){
+      mcSelClearAll(); mcSelIdx = -1; mcAnchorIdx = -1; mcUpdateSelUI();
+    });
+    mcSelToggle = document.createElement("button");
+    mcSelToggle.type = "button";
+    mcSelToggle.textContent = "Selecionar vários";
+    mcSelToggle.setAttribute("aria-pressed", "false");
+    mcSelToggle.addEventListener("click", function(){
+      mcSelectMode = !mcSelectMode;
+      mcUpdateSelUI();
+      if (mcSelectMode) toast("Toque nos cartões para selecionar vários. Arraste um selecionado para mover o grupo.");
+    });
+    mcSelBar.appendChild(mcSelCount);
+    mcSelBar.appendChild(mcSelAll);
+    mcSelBar.appendChild(mcSelClear);
+    mcSelBar.appendChild(mcSelToggle);
+    tb.appendChild(mcSelBar);
+  }
+  /* Início do gesto: mouse/pen arrasta ao mover; toque arrasta no modo de
+     seleção, e o toque longo entra no modo já selecionando o cartão. */
+  fl.addEventListener("pointerdown", function(e){
+    if (mcDrag || mcPending) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    var card = e.target && e.target.closest ? e.target.closest(".mcard") : null;
+    if (!card || !fl.contains(card)) return;
+    if (e.target.closest("button, input, a, select, textarea")) return;
+    var idx = parseInt(card.getAttribute("data-idx"), 10);
+    var f = state.files[idx];
+    if (!f || state.files.length < 2) return;
+    mcPending = {
+      pointerId: e.pointerId, type: e.pointerType, card: card, file: f, idx: idx,
+      startX: e.clientX, startY: e.clientY, longFired: false, longTimer: 0
+    };
+    if (e.pointerType === "touch" && !mcSelectMode) {
+      mcPending.longTimer = setTimeout(function(){
+        if (!mcPending || mcPending.card !== card) return;
+        mcPending.longFired = true;
+        mcSelectMode = true;
+        if (!mcSelHas(f)) mcSelAdd(f);
+        mcSelIdx = idx; mcAnchorIdx = idx;
+        mcUpdateSelUI();
+        mcSuppressClickUntil = Date.now() + 600;
+        try { if (navigator.vibrate) navigator.vibrate(15); } catch (err) {}
+        toast("Cartão selecionado. Toque em outros para juntar, ou arraste para mover o grupo.");
+      }, 380);
+    }
+  });
+  fl.addEventListener("contextmenu", function(e){
+    if (e.target && e.target.closest && e.target.closest(".mcard")) e.preventDefault();
+  });
+  window.addEventListener("pointermove", function(e){
     if (mcDrag) {
-      if (e.target === mcDrag.ph || (e.target && e.target.closest && e.target.closest("#mc-rail"))) { e.preventDefault(); try { e.dataTransfer.dropEffect = "move"; } catch (err) {} return; }
+      if (e.pointerId !== mcDrag.pointerId) return;
       e.preventDefault();
-      try { e.dataTransfer.dropEffect = "move"; } catch (err) {}
-      var t = e.target && e.target.closest ? e.target.closest(".mcard") : null;
-      if (t && t !== mcDrag.card && fl.contains(t)) {
-        var r = t.getBoundingClientRect();
-        var ref = ((e.clientX - r.left) < r.width / 2) ? t : t.nextSibling;
-        if (ref !== mcDrag.ph && mcDrag.ph.nextSibling !== ref) fl.insertBefore(mcDrag.ph, ref);
-      } else if (!t && e.target !== mcInfo && (!e.target || !e.target.closest || !e.target.closest(".thumbs-toolbar"))) {
-        if (mcDrag.ph.parentNode !== fl || fl.lastElementChild !== mcDrag.ph) fl.appendChild(mcDrag.ph);
-      }
+      mcDragUpdate(e.clientX, e.clientY);
       return;
     }
+    if (!mcPending || e.pointerId !== mcPending.pointerId) return;
+    var dx = e.clientX - mcPending.startX, dy = e.clientY - mcPending.startY;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (mcPending.type === "touch" && !mcSelectMode && !mcPending.longFired) {
+      if (dist > 12) mcCancelPending(); /* virou rolagem da página */
+      return;
+    }
+    var limite = mcPending.type === "touch" ? 10 : 6;
+    if (dist > limite) {
+      var pending = mcPending;
+      mcCancelPending();
+      mcStartDrag(pending, e);
+    }
+  }, { passive: false });
+  function mcPointerEnd(e, cancelled){
+    if (mcDrag && e.pointerId === mcDrag.pointerId) { mcFinishDrag(cancelled); return; }
+    if (mcPending && e.pointerId === mcPending.pointerId) {
+      if (mcPending.longFired) mcSuppressClickUntil = Date.now() + 400;
+      mcCancelPending();
+    }
+  }
+  window.addEventListener("pointerup", function(e){ mcPointerEnd(e, false); });
+  window.addEventListener("pointercancel", function(e){ mcPointerEnd(e, true); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && mcDrag) mcFinishDrag(true);
+  });
+  /* Arquivos externos arrastados para a área (HTML5). O arrastar interno
+     não usa mais HTML5, então nada aqui reordena cartões. */
+  mcDeskWrap.addEventListener("dragover", function(e){
     if (e.dataTransfer && e.dataTransfer.types && Array.prototype.indexOf.call(e.dataTransfer.types, "Files") !== -1) {
       e.preventDefault();
       mcDeskWrap.classList.add("mc-dragover");
@@ -3115,29 +3654,6 @@ processors.merge = function(){
   });
   mcDeskWrap.addEventListener("dragleave", function(e){ if (e.target === mcDeskWrap) mcDeskWrap.classList.remove("mc-dragover"); });
   mcDeskWrap.addEventListener("drop", function(e){
-    /* Reordenar interno vem ANTES dos arquivos externos: um arrastar que
-       começa na miniatura pode chegar com Files (a própria imagem em PNG)
-       e isso nunca pode virar um arquivo novo na lista. */
-    if (mcDrag) {
-      e.preventDefault();
-      mcDeskWrap.classList.remove("mc-dragover");
-      var from = mcDrag.from;
-      var target = 0, node = fl.firstElementChild;
-      while (node) {
-        if (node === mcDrag.ph) break;
-        if (node.classList && node.classList.contains("mcard") && node !== mcDrag.card) target++;
-        node = node.nextElementSibling;
-      }
-      mcDrag.dropped = true;
-      if (from > -1 && from < state.files.length) {
-        var moved = state.files.splice(from, 1)[0];
-        state.files.splice(target, 0, moved);
-        mcSelIdx = target;
-      }
-      mcCleanupDrag();
-      renderFiles(); resetResult();
-      return;
-    }
     if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
       e.preventDefault();
       mcDeskWrap.classList.remove("mc-dragover");
