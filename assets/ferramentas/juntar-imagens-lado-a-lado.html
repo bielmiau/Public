@@ -311,6 +311,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </style>
 <style id="pp-palette">/* Paleta exclusiva desta página: ardosia */:root{--brand:#3D5A80;--brand-dark:#2F4767;--brand-soft:#E3EAF3;--accent:#BC4B26;--accent-soft:#F9E7DC;--ok:#BC4B26;--ok-soft:#F9E7DC}@media (prefers-color-scheme:dark){:root{--brand:#7FA8D9;--brand-dark:#7FA8D9;--brand-soft:#182636;--accent:#E87A4A;--accent-soft:#38200F;--ok:#E87A4A;--ok-soft:#38200F}}</style>
 <style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style><link rel="stylesheet" href="../pronto-visual.css" />
+<link rel="stylesheet" href="../manipulacao-fluida.css" />
 </head>
 <body class="lv-p9 lv-h1 lv-c0 lv-w2 lv-s1 lv-a1 lv-f0 lv-r0 lv-g2 lv-o4 lv-rail0">
 <header class="site"><div class="wrap header-in">
@@ -365,7 +366,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <section class="block lv-steps"><h2>Como usar</h2><div class="steps"><div class="step"><span class="num">PASSO 1</span><h3>Selecione duas ou mais imagens</h3><p>Na ordem em que devem aparecer na montagem.</p></div><div class="step"><span class="num">PASSO 2</span><h3>Escolha a disposição</h3><p>Lado a lado para comparações, empilhadas para sequências verticais.</p></div><div class="step"><span class="num">PASSO 3</span><h3>Baixe a imagem combinada</h3><p>Em PNG, com as proporções originais preservadas.</p></div></div></section>
 <section class="pix-apoio" aria-labelledby="pix-apoio-t">
   <div class="pix-apoio-qr">
-    <img src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
+    <img loading="lazy" decoding="async" src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
     <span>Valor livre, você escolhe</span>
   </div>
   <div class="pix-apoio-txt">
@@ -566,6 +567,7 @@ bindDrop("file-input","dz",function(files){
   $("#file-info").innerHTML=list.map(function(f){return '<div class="fi"><span>'+f.name.replace(/</g,"&lt;")+'</span><span class="mono">'+fmtSize(f.size)+'</span></div>'}).join("");
   list.forEach(function(f,i){
     var url=URL.createObjectURL(f); var im=new Image();
+    im._file=f;
     im.onload=function(){ imgs[i]=im; done++; if(done===list.length)$("#btn-process").disabled=false; };
     im.src=url;
   });
@@ -681,5 +683,6 @@ $("#btn-process").addEventListener("click",function(){
 <script src="../analytics.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
 <script src="../pix-apoio.js" defer></script>
+<script src="../manipulacao-fluida.js" defer></script>
 </body>
 </html>
