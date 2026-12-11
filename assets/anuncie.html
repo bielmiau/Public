@@ -34,7 +34,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <style>
 :root{--bg:#EFF0EB;--surface:#fff;--surface-2:#E7EAE1;--ink:#101613;--ink-2:#45514A;--ink-3:#6E7B72;--line:#D3D8CC;--brand:#E8490F;--brand-dark:#C53D0B;--accent:#0C5B4C;--accent-soft:#DDEEE7;--yellow:#FFC531;--dark:#101613;--warn-soft:#FFF3D6;--shadow:6px 6px 0 rgba(16,22,19,.9)}
 @media (prefers-color-scheme:dark){:root{--bg:#0D110F;--surface:#161B18;--surface-2:#1D2320;--ink:#F2F3EE;--ink-2:#C4CCC5;--ink-3:#93A198;--line:#2B332D;--brand:#FF6A35;--brand-dark:#FF6A35;--accent:#35B98F;--accent-soft:#143227;--warn-soft:#33290F;--shadow:6px 6px 0 rgba(0,0,0,.55)}}
@@ -218,7 +218,8 @@ table{max-width:100%}
 .mail-card p{margin:8px 0 0;color:var(--ink-2);font-size:.95rem}
 .cat-intro{color:var(--ink-2)}
 </style>
-<style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style></head>
+<style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style><link rel="stylesheet" href="pronto-visual.css" />
+</head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <header class="site">
@@ -232,6 +233,7 @@ table{max-width:100%}
       <a href="../index.html#conhecimento">Central de conhecimento</a>
       <a href="../index.html#faq">Perguntas frequentes</a>
       <a href="sobre.html">Sobre</a>
+    <a class="nav-pix" href="apoie-o-projeto.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.8-9.2C.6 8.6 2.6 5 6.1 5c2 0 3.4 1.1 4.2 2.3h3.4C14.5 6.1 15.9 5 17.9 5c3.5 0 5.5 3.6 3.9 6.8C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1 0)"/></svg>Apoie via Pix</a>
     </nav>
     <select id="lang-select-guide" class="lang-select" aria-label="Idioma / Language"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="de">DE</option><option value="it">IT</option></select>
     <span class="badge-free">Grátis · sem cadastro</span>
