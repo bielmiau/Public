@@ -257,7 +257,7 @@ table{max-width:100%}
 .lib-cta p{color:#B9C2B9;margin:0;max-width:560px}
 @media (max-width:640px){.lib-cta .btn{width:100%}.author-box{flex-direction:column}}
 </style>
-</head>
+<style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <header class="site">
@@ -266,6 +266,8 @@ table{max-width:100%}
     <nav class="main" aria-label="Navegação principal">
       <a href="../../index.html#ferramentas">Ferramentas</a>
       <a href="../guias.html">Guias</a>
+      <a href="../cursos-gratuitos.html">Cursos gratuitos</a>
+      <a href="../receitas-praticas.html">Receitas práticas</a>
       <a href="../../index.html#conhecimento">Central de conhecimento</a>
       <a href="../../index.html#faq">Perguntas frequentes</a>
       <a href="../sobre.html">Sobre</a>
@@ -360,7 +362,9 @@ table{max-width:100%}
       </div>
       <div>
         <h4>Guias</h4>
-        <ul><li><a href="../guias.html"><strong>Todos os guias — biblioteca completa</strong></a></li><li><a href="como-juntar-pdf.html">Como juntar vários PDFs em um único arquivo</a></li><li><a href="como-comprimir-pdf.html">Como comprimir PDF para enviar por e-mail e WhatsApp</a></li><li><a href="pdf-para-imagem-e-imagem-para-pdf.html">PDF para imagem e imagem para PDF: quando usar cada um</a></li><li><a href="como-dividir-e-excluir-paginas.html">Como dividir um PDF e excluir páginas desnecessárias</a></li><li><a href="girar-numerar-e-carimbar-pdf.html">Girar, numerar e carimbar: o acabamento do documento</a></li><li><a href="seguranca-com-documentos-pdf.html">Segurança com documentos: por que processar no navegador muda tudo</a></li></ul>
+        <ul><li><a href="../guias.html"><strong>Todos os guias — biblioteca completa</strong></a></li>
+          <li><a href="../cursos-gratuitos.html">Cursos gratuitos</a></li>
+          <li><a href="../receitas-praticas.html">Receitas práticas</a></li><li><a href="como-juntar-pdf.html">Como juntar vários PDFs em um único arquivo</a></li><li><a href="como-comprimir-pdf.html">Como comprimir PDF para enviar por e-mail e WhatsApp</a></li><li><a href="pdf-para-imagem-e-imagem-para-pdf.html">PDF para imagem e imagem para PDF: quando usar cada um</a></li><li><a href="como-dividir-e-excluir-paginas.html">Como dividir um PDF e excluir páginas desnecessárias</a></li><li><a href="girar-numerar-e-carimbar-pdf.html">Girar, numerar e carimbar: o acabamento do documento</a></li><li><a href="seguranca-com-documentos-pdf.html">Segurança com documentos: por que processar no navegador muda tudo</a></li></ul>
       </div>
       <div>
         <h4>O site</h4>
@@ -451,11 +455,11 @@ window.addEventListener("scroll",function(){
 <script>
 (function(){
   var T = {
-    en:{nav:["Tools","Guides","Knowledge center","FAQ","About"],badge:"Free · no sign-up",related:"Other guides, each on its own page",home:"Home",guides:"Guides and tutorials"},
-    es:{nav:["Herramientas","Guías","Centro de conocimiento","Preguntas frecuentes","Acerca de"],badge:"Gratis · sin registro",related:"Otras guías, cada una en su página",home:"Inicio",guides:"Guías y tutoriales"},
-    fr:{nav:["Outils","Guides","Centre de connaissances","Questions fréquentes","À propos"],badge:"Gratuit · sans inscription",related:"Autres guides, chacun sur sa page",home:"Accueil",guides:"Guides et tutoriels"},
-    de:{nav:["Werkzeuge","Anleitungen","Wissenszentrum","Häufige Fragen","Über uns"],badge:"Kostenlos · ohne Anmeldung",related:"Weitere Anleitungen, jede auf eigener Seite",home:"Start",guides:"Anleitungen und Tutorials"},
-    it:{nav:["Strumenti","Guide","Centro di conoscenza","Domande frequenti","Chi siamo"],badge:"Gratis · senza registrazione",related:"Altre guide, ognuna nella sua pagina",home:"Home",guides:"Guide e tutorial"}
+    en:{nav:["Tools","Guides","Free courses","Practical recipes","Knowledge center","FAQ","About"],badge:"Free · no sign-up",related:"Other guides, each on its own page",home:"Home",guides:"Guides and tutorials"},
+    es:{nav:["Herramientas","Guías","Cursos gratuitos","Recetas prácticas","Centro de conocimiento","Preguntas frecuentes","Acerca de"],badge:"Gratis · sin registro",related:"Otras guías, cada una en su página",home:"Inicio",guides:"Guías y tutoriales"},
+    fr:{nav:["Outils","Guides","Cours gratuits","Recettes pratiques","Centre de connaissances","Questions fréquentes","À propos"],badge:"Gratuit · sans inscription",related:"Autres guides, chacun sur sa page",home:"Accueil",guides:"Guides et tutoriels"},
+    de:{nav:["Werkzeuge","Anleitungen","Kostenlose Kurse","Praktische Rezepte","Wissenszentrum","Häufige Fragen","Über uns"],badge:"Kostenlos · ohne Anmeldung",related:"Weitere Anleitungen, jede auf eigener Seite",home:"Start",guides:"Anleitungen und Tutorials"},
+    it:{nav:["Strumenti","Guide","Corsi gratuiti","Ricette pratiche","Centro di conoscenza","Domande frequenti","Chi siamo"],badge:"Gratis · senza registrazione",related:"Altre guide, ognuna nella sua pagina",home:"Home",guides:"Guide e tutorial"}
   };
   var navEls = document.querySelectorAll("nav.main a");
   var badge = document.querySelector(".badge-free");
