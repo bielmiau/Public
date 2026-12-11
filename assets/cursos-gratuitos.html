@@ -30,9 +30,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Os cursos são realmente gratuitos?","acceptedAnswer":{"@type":"Answer","text":"Os cursos listados foram conferidos nas páginas oficiais em 11 de dezembro de 2026 e apareciam como gratuitos. Mesmo assim, condições podem mudar: antes de se inscrever, confirme preço, prazo e certificado na página da instituição."}},{"@type":"Question","name":"O Pronto PDF emite o certificado?","acceptedAnswer":{"@type":"Answer","text":"Não. O Pronto PDF apenas organiza e explica as opções. A inscrição, as aulas, a avaliação e o certificado são responsabilidade da instituição que oferece o curso."}},{"@type":"Question","name":"Preciso pagar para receber o certificado?","acceptedAnswer":{"@type":"Answer","text":"Nos cursos marcados como “com certificado confirmado”, a fonte oficial informava certificado gratuito ou incluído na oferta conferida. Quando isso não estava claro, a ficha diz para conferir na fonte e o filtro de certificado não inclui o curso."}},{"@type":"Question","name":"Vocês pedem meus dados para inscrição?","acceptedAnswer":{"@type":"Answer","text":"Não. Nenhuma ficha de curso do Pronto PDF pede CPF, senha ou dados pessoais. O botão leva para a página oficial da instituição, onde você decide se quer criar conta e se inscrever."}},{"@type":"Question","name":"Com que frequência a lista é revisada?","acceptedAnswer":{"@type":"Answer","text":"A arquitetura foi preparada para revisão periódica: cada curso tem data de verificação, status e catálogo-fonte em JSON. Cursos vencidos ou alterados devem ser atualizados ou retirados nas revisões."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../assets/conteudo.css" />
-<style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style></head>
+<style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style><link rel="stylesheet" href="pronto-visual.css" />
+</head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <header class="site"><div class="wrap header-in">
@@ -45,7 +46,8 @@
 <a href="../index.html#conhecimento">Central de conhecimento</a>
 <a href="../index.html#faq">Perguntas frequentes</a>
 <a href="../assets/sobre.html">Sobre</a>
-</nav>
+<a class="nav-pix" href="apoie-o-projeto.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.8-9.2C.6 8.6 2.6 5 6.1 5c2 0 3.4 1.1 4.2 2.3h3.4C14.5 6.1 15.9 5 17.9 5c3.5 0 5.5 3.6 3.9 6.8C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1 0)"/></svg>Apoie via Pix</a>
+    </nav>
 <select id="lang-select-guide" class="lang-select" aria-label="Idioma / Language"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="de">DE</option><option value="it">IT</option></select>
 <span class="badge-free">Grátis · sem cadastro</span>
 </div></header>
@@ -196,6 +198,23 @@
 <section class="detail-section" aria-labelledby="faq-cursos"><span class="sec-label">Dúvidas frequentes</span><h2 id="faq-cursos">Perguntas sobre os cursos gratuitos</h2><div class="faq-list"><details><summary>Os cursos são realmente gratuitos?</summary><p>Os cursos listados foram conferidos nas páginas oficiais em 11 de dezembro de 2026 e apareciam como gratuitos. Mesmo assim, condições podem mudar: antes de se inscrever, confirme preço, prazo e certificado na página da instituição.</p></details><details><summary>O Pronto PDF emite o certificado?</summary><p>Não. O Pronto PDF apenas organiza e explica as opções. A inscrição, as aulas, a avaliação e o certificado são responsabilidade da instituição que oferece o curso.</p></details><details><summary>Preciso pagar para receber o certificado?</summary><p>Nos cursos marcados como “com certificado confirmado”, a fonte oficial informava certificado gratuito ou incluído na oferta conferida. Quando isso não estava claro, a ficha diz para conferir na fonte e o filtro de certificado não inclui o curso.</p></details><details><summary>Vocês pedem meus dados para inscrição?</summary><p>Não. Nenhuma ficha de curso do Pronto PDF pede CPF, senha ou dados pessoais. O botão leva para a página oficial da instituição, onde você decide se quer criar conta e se inscrever.</p></details><details><summary>Com que frequência a lista é revisada?</summary><p>A arquitetura foi preparada para revisão periódica: cada curso tem data de verificação, status e catálogo-fonte em JSON. Cursos vencidos ou alterados devem ser atualizados ou retirados nas revisões.</p></details></div></section>
 <div class="lib-cta"><div><h2>Precisa organizar documentos do estudo?</h2><p>Use as ferramentas do Pronto PDF para juntar certificados, comprimir PDFs e converter arquivos direto no navegador.</p></div><a class="btn" href="../index.html#ferramentas">Ver ferramentas gratuitas</a></div>
 
+<section class="pix-apoio" aria-labelledby="pix-apoio-t">
+  <div class="pix-apoio-qr">
+    <img src="pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
+    <span>Valor livre, você escolhe</span>
+  </div>
+  <div class="pix-apoio-txt">
+    <span class="pix-apoio-tag">Apoio voluntário</span>
+    <h2 id="pix-apoio-t">Apoie o projeto via Pix</h2>
+    <p>O Pronto PDF é <strong>100% gratuito para todo mundo</strong> e continua assim. Se as ferramentas ajudaram você e quiser contribuir com os custos do projeto, qualquer valor via Pix ajuda — apoiar é opcional e não libera nenhuma vantagem ou recurso premium.</p>
+    <p class="pix-apoio-rec">Recebedor: <strong>Gabriel Pires Passos</strong> · Porto Nacional - TO · Nubank</p>
+    <div class="pix-apoio-acoes">
+      <button type="button" class="pix-apoio-btn" data-pix-copy="00020126580014br.gov.bcb.pix013651c407f8-fbee-4bc2-8e7d-d3b193b22c995204000053039865802BR5920GABRIEL PIRES PASSOS6014PORTO NACIONAL62070503***6304F584">Copiar código Pix</button>
+      <a class="pix-apoio-link" href="apoie-o-projeto.html">Conhecer a página de apoio</a>
+    </div>
+    <p class="pix-apoio-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
 </div></main>
 <footer class="site"><div class="wrap"><div class="foot-grid">
 <div class="foot-brand"><a class="brand" href="../index.html"><img class="logo-img" src="../assets/logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a><p>O Pronto PDF (prontopdf.com.br) oferece ferramentas gratuitas que rodam no seu navegador, guias, cursos gratuitos verificados e receitas práticas originais.</p></div>
@@ -259,5 +278,6 @@ window.addEventListener("scroll",function(){
 <script src="../assets/idiomas-aviso.js"></script>
 <script src="../assets/analytics.js" defer></script>
 <script src="../assets/adblock-aviso.js" defer></script>
+<script src="pix-apoio.js" defer></script>
 </body>
 </html>
