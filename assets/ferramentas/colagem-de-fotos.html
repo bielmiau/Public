@@ -312,6 +312,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </style>
 <style id="pp-palette">/* Paleta exclusiva desta página: original */:root{--brand:#E8490F;--brand-dark:#C53D0B;--brand-soft:#FDECE3;--accent:#0C5B4C;--accent-soft:#DDEEE7;--ok:#0C5B4C;--ok-soft:#DDEEE7}@media (prefers-color-scheme:dark){:root{--brand:#FF6A35;--brand-dark:#FF6A35;--brand-soft:#38200F;--accent:#35B98F;--accent-soft:#143227;--ok:#35B98F;--ok-soft:#143227}}</style>
 <style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style><link rel="stylesheet" href="../pronto-visual.css" />
+<link rel="stylesheet" href="../manipulacao-fluida.css" />
 </head>
 <body class="lv-p0 lv-h0 lv-c0 lv-w0 lv-s1 lv-a0 lv-f0 lv-r1 lv-g1 lv-o3 lv-rail1">
 <header class="site"><div class="wrap header-in">
@@ -345,7 +346,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <div class="field"><label>Cor do fundo e das bordas</label><select id="g-bg"><option value="#ffffff">Branco</option><option value="#101613">Preto</option><option value="#EFF0EB">Cinza claro</option><option value="#E8490F">Laranja</option></select></div>
 </div>
 <button class="btn" id="btn-process" type="button" disabled>Montar a colagem</button>
-<p class="kbd-note">Cada foto é cortada em quadrado (preenchendo a célula, sem distorcer) e a grade sai em alta resolução: 600 px por célula. A ordem das fotos é a ordem em que foram selecionadas.</p>
+<p class="kbd-note">Cada foto é cortada em quadrado (preenchendo a célula, sem distorcer) e a grade sai em alta resolução: 600 px por célula. Arraste os cartões para mudar a ordem das fotos na colagem.</p>
 <div class="progress" id="progress"><i id="progress-bar"></i></div>
 <p class="status" id="status" role="status"></p>
 <div class="result" id="result">
@@ -373,7 +374,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div><div class="lv-col-side">
 <section class="pix-apoio" aria-labelledby="pix-apoio-t">
   <div class="pix-apoio-qr">
-    <img src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
+    <img loading="lazy" decoding="async" src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
     <span>Valor livre, você escolhe</span>
   </div>
   <div class="pix-apoio-txt">
@@ -565,9 +566,12 @@ function addFiles(fs){
   var files=Array.prototype.slice.call(fs).filter(function(f){return f.type.indexOf("image/")===0});
   if(!files.length){toast("Selecione arquivos de imagem válidos.",true);return}
   var pending=files.length;
-  files.forEach(function(f){
+  var base=imgs.length;
+  files.forEach(function(f,i){
     var url=URL.createObjectURL(f);var im=new Image();
-    im.onload=function(){imgs.push(im);if(--pending===0)refreshInfo()};
+    im._file=f;
+    /* ordem de seleção preservada (a grade de manipulação reordena imgs) */
+    im.onload=function(){imgs[base+i]=im;if(--pending===0)refreshInfo()};
     im.onerror=function(){if(--pending===0)refreshInfo()};
     im.src=url;
   });
@@ -682,5 +686,6 @@ $("#btn-process").addEventListener("click",function(){
 <script src="../analytics.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
 <script src="../pix-apoio.js" defer></script>
+<script src="../manipulacao-fluida.js" defer></script>
 </body>
 </html>
