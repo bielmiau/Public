@@ -9,7 +9,8 @@ document.querySelectorAll("[data-catalog]").forEach(function(root){
  function apply(){
   var q=norm(search?search.value:""), a=area?area.value:"all", onlyCert=cert?cert.checked:false, mt=maxTime?parseInt(maxTime.value,10):0;
   var visible=cards.filter(function(card){
-   var okQ=!q||norm(card.getAttribute("data-search-text")).indexOf(q)>-1;
+   var hay=norm(card.getAttribute("data-search-text"));
+   var okQ=!q||q.split(/\s+/).filter(Boolean).every(function(t){return hay.indexOf(t)>-1;});
    var cats=(card.getAttribute("data-categories")||"").split(" ");
    var okA=a==="all"||cats.indexOf(a)>-1;
    var okC=!onlyCert||card.getAttribute("data-certificate")==="true";
