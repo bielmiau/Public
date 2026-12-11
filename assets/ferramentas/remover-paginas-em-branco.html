@@ -37,6 +37,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://prontopdf.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://prontopdf.com.br/#ferramentas"}, {"@type": "ListItem", "position": 3, "name": "Remover páginas em branco do PDF", "item": "https://prontopdf.com.br/assets/ferramentas/remover-paginas-em-branco.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <style>
 :root{--bg:#EFF0EB;--surface:#fff;--surface-2:#E7EAE1;--ink:#101613;--ink-2:#45514A;--ink-3:#6E7B72;--line:#D3D8CC;--brand:#E8490F;--brand-dark:#C53D0B;--brand-soft:#FDECE3;--accent:#0C5B4C;--accent-soft:#DDEEE7;--yellow:#FFC531;--ok:#0C5B4C;--ok-soft:#DDEEE7;--radius:6px;--shadow:6px 6px 0 rgba(16,22,19,.9)}
@@ -311,6 +312,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </style>
 <style id="pp-palette">/* Paleta exclusiva desta página: grafite */:root{--brand:#37424A;--brand-dark:#2A333A;--brand-soft:#E6EAEC;--accent:#A87B0A;--accent-soft:#F7ECD2;--ok:#A87B0A;--ok-soft:#F7ECD2}@media (prefers-color-scheme:dark){:root{--brand:#9FB3BF;--brand-dark:#9FB3BF;--brand-soft:#1E262B;--accent:#E3A81C;--accent-soft:#38300F;--ok:#E3A81C;--ok-soft:#38300F}}</style>
 <style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style><link rel="stylesheet" href="../pronto-visual.css" />
+<link rel="stylesheet" href="../manipulacao-fluida.css" />
 </head>
 <body class="lv-p6 lv-h5 lv-c3 lv-w0 lv-s2 lv-a1 lv-f1 lv-r2 lv-g2 lv-o3 lv-rail0">
 <header class="site"><div class="wrap header-in">
@@ -341,7 +343,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <p class="kbd-note">Como funciona a detecção: uma página é considerada em branco quando não tem nenhum texto extraível e nenhuma imagem. Você confere a lista e as miniaturas antes de gerar o PDF limpo — nada é removido sem a sua confirmação.</p>
 <button class="btn" id="btn-process" type="button" disabled>Procurar páginas em branco</button>
 <div class="out" id="blank-out"></div>
-<div class="thumbs" id="blank-thumbs" style="display:none" aria-label="Pré-visualização das páginas detectadas como em branco"></div>
+<div class="thumbs" id="blank-thumbs" style="display:none" aria-label="Páginas do documento: as em branco vêm marcadas para remover; arraste para mudar a ordem"></div>
 <button class="btn" id="btn-generate" type="button" style="display:none;margin-top:14px">Gerar PDF sem as páginas em branco</button>
 <div class="progress" id="progress"><i id="progress-bar"></i></div>
 <p class="status" id="status" role="status"></p>
@@ -416,7 +418,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <div class="ad-slot" aria-hidden="true"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-8490650242575358" data-ad-slot="1252069467"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 <section class="pix-apoio" aria-labelledby="pix-apoio-t">
   <div class="pix-apoio-qr">
-    <img src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
+    <img loading="lazy" decoding="async" src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
     <span>Valor livre, você escolhe</span>
   </div>
   <div class="pix-apoio-txt">
@@ -517,8 +519,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
   </div>
 </div>
 <div class="toast" id="toast" role="alert"></div>
-<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="../bibliotecas-sob-demanda.js" data-pp-modo="pagina" data-pp-libs="pdf-lib,pdfjs"></script>
 <script>
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
@@ -607,11 +608,34 @@ function isBlankPage(page){
     return true;
   }).catch(function(){ return false; });
 }
+/* Grade com TODAS as páginas (manipulação fluida): as em branco vêm
+   marcadas REMOVER; tocar alterna manter/remover e arrastar muda a
+   ordem do PDF limpo, que sai exatamente na ordem visual da grade. */
+function blankOrderChanged(){
+  var o=window.__ppFluidOrder;
+  return !!o&&o.length>0&&o.some(function(p,i){return p!==i});
+}
+window.__ppBlankSync=function(){
+  var n=pdfJsDoc?pdfJsDoc.numPages:0;
+  var btn=$("#btn-generate");
+  if(btn){
+    var show=blankPages.length>0||blankOrderChanged();
+    btn.style.display=show?"inline-flex":"none";
+    btn.textContent=blankPages.length?"Gerar PDF sem as páginas em branco":"Gerar PDF na ordem da grade";
+  }
+  var out=$("#blank-out");
+  if(out&&n){
+    out.textContent=blankPages.length
+      ? ("Páginas marcadas para remover: "+blankPages.slice().sort(function(a,b){return a-b}).map(function(x){return x+1}).join(", ")+" — de um total de "+n+" páginas. Toque numa página marcada para mantê-la, ou numa página comum para removê-la. Nada foi removido ainda: confira a grade e gere o PDF limpo.")
+      : ("Nenhuma página marcada para remover — de um total de "+n+" páginas. Toque numa página para marcá-la, ou arraste os cartões para mudar a ordem.");
+  }
+};
 function renderBlankThumbs(done){
   var box=$("#blank-thumbs"); if(!box){ done(); return; }
   box.innerHTML=""; box.style.display="grid";
+  window.__ppFluidOrder=[];
   var seq=Promise.resolve();
-  blankPages.forEach(function(idx){
+  for(var idx=0;idx<pdfJsDoc.numPages;idx++)(function(idx){
     seq=seq.then(function(){
       return pdfJsDoc.getPage(idx+1).then(function(page){
         var base=page.getViewport({scale:1});
@@ -620,14 +644,28 @@ function renderBlankThumbs(done){
         var ctx=cv.getContext("2d");
         ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,cv.width,cv.height);
         return page.render({canvasContext:ctx,viewport:vp}).promise.then(function(){
-          var d=document.createElement("div"); d.className="thumb";
+          var d=document.createElement("div");
+          d.className="thumb"+(blankPages.indexOf(idx)!==-1?" removed":"");
+          d.dataset.page=String(idx);
+          d.setAttribute("tabindex","0");
+          d.setAttribute("role","button");
+          d.setAttribute("aria-pressed",blankPages.indexOf(idx)!==-1?"true":"false");
           d.appendChild(cv);
           var lab=document.createElement("div"); lab.className="n"; lab.textContent="Página "+(idx+1);
-          d.appendChild(lab); box.appendChild(d);
+          d.appendChild(lab);
+          var mark=document.createElement("span"); mark.className="pp-mark"; mark.textContent="REMOVER";
+          d.appendChild(mark);
+          d.addEventListener("click",function(){
+            var pos=blankPages.indexOf(idx);
+            if(pos!==-1){blankPages.splice(pos,1);d.classList.remove("removed");d.setAttribute("aria-pressed","false");}
+            else{blankPages.push(idx);d.classList.add("removed");d.setAttribute("aria-pressed","true");}
+            window.__ppBlankSync();
+          });
+          box.appendChild(d);
         });
       }).catch(function(){});
     });
-  });
+  })(idx);
   seq.then(done);
 }
 $("#btn-process").addEventListener("click",function(){
@@ -636,17 +674,16 @@ $("#btn-process").addEventListener("click",function(){
   setP(5,"Analisando as páginas…");
   function next(){
     if(i>=n){
-      if(blankPages.length){
-        setP(96,"Preparando a pré-visualização…");
-        renderBlankThumbs(function(){
-          hideP();
-          $("#blank-out").textContent="Páginas em branco detectadas: "+blankPages.map(function(x){return x+1}).join(", ")+" — de um total de "+n+" páginas. Confira as miniaturas abaixo: nada foi removido ainda. Se estiver tudo certo, gere o PDF limpo.";
-          $("#btn-generate").style.display="inline-flex";
-        });
-      } else { hideP();
-        $("#blank-out").textContent="Nenhuma página em branco foi encontrada neste documento.";
-        $("#btn-generate").style.display="none";
-      }
+      setP(96,"Preparando a pré-visualização…");
+      renderBlankThumbs(function(){
+        hideP();
+        if(!blankPages.length){
+          $("#blank-out").textContent="Nenhuma página em branco foi encontrada neste documento. A grade abaixo mostra todas as páginas: toque para marcar alguma para remover, ou arraste para mudar a ordem.";
+          $("#btn-generate").style.display="none";
+        } else {
+          window.__ppBlankSync();
+        }
+      });
       return;
     }
     pdfJsDoc.getPage(i+1).then(function(page){
@@ -660,9 +697,12 @@ $("#btn-process").addEventListener("click",function(){
   next();
 });
 $("#btn-generate").addEventListener("click",function(){
-  if(!pdfDocLib||!blankPages.length)return;
+  if(!pdfDocLib||(!blankPages.length&&!blankOrderChanged()))return;
   setP(50,"Gerando o PDF limpo…");
-  var keep=[]; for(var i=0;i<pdfDocLib.getPageCount();i++){ if(blankPages.indexOf(i)===-1) keep.push(i); }
+  var ordem=(window.__ppFluidOrder&&window.__ppFluidOrder.length===pdfDocLib.getPageCount())
+    ? window.__ppFluidOrder.slice()
+    : Array.from({length:pdfDocLib.getPageCount()},function(_,i){return i});
+  var keep=ordem.filter(function(i){return blankPages.indexOf(i)===-1});
   if(!keep.length){ hideP(); toast("Todas as páginas parecem estar em branco — nada para gerar.",true); return; }
   PDFLib.PDFDocument.create().then(function(out){
     return out.copyPages(pdfDocLib,keep).then(function(pages){
@@ -1342,5 +1382,6 @@ scan();
 
 <script src="../pix-apoio.js" defer></script>
 <script src="../girar-paginas.js" defer></script>
+<script src="../manipulacao-fluida.js" defer></script>
 </body>
 </html>
