@@ -37,6 +37,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://prontopdf.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "https://prontopdf.com.br/#ferramentas"}, {"@type": "ListItem", "position": 3, "name": "PDF para Word", "item": "https://prontopdf.com.br/assets/ferramentas/pdf-para-word.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <style>
 :root{
@@ -819,11 +820,12 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <h2 style="font-family:Archivo,sans-serif;font-size:1.18rem;font-weight:900;line-height:1.25;margin:8px 0 6px"><a href="../guias/como-converter-pdf-para-word.html" style="color:var(--ink);text-decoration:none">Como converter PDF para Word e editar o documento</a></h2>
 <p style="margin:0 0 12px;color:var(--ink-2);line-height:1.6">O que a conversão preserva, o que pode mudar de lugar e por que PDF escaneado precisa de OCR antes de virar .docx editável.</p>
 <p style="margin:0;display:flex;gap:18px;flex-wrap:wrap"><a href="../guias/como-converter-pdf-para-word.html" style="font-weight:800">Ler o guia →</a><a href="../guias.html" style="font-weight:700;color:var(--ink-2)">Todos os guias</a></p>
+<p style="margin:12px 0 0;color:var(--ink-2);line-height:1.6">Também pode ajudar: <a href="../guias/como-editar-texto-de-um-pdf.html" style="font-weight:800">editar o texto de um PDF: o que dá para fazer e o que não dá</a>.</p>
 </div>
 </aside>
 <section class="pix-apoio" aria-labelledby="pix-apoio-t">
   <div class="pix-apoio-qr">
-    <img src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
+    <img loading="lazy" decoding="async" src="../pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
     <span>Valor livre, você escolhe</span>
   </div>
   <div class="pix-apoio-txt">
@@ -901,7 +903,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="../../index.html"><img class="logo-img" src="../logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a>
+        <a class="brand" href="../../index.html"><img loading="lazy" decoding="async" class="logo-img" src="../logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a>
         <p>O Pronto PDF (prontopdf.com.br) oferece ferramentas de PDF gratuitas que rodam 100% no seu navegador. Sem cadastro, sem servidor, sem enviar seus documentos para ninguém.</p>
       </div>
       <div><h4>Ferramentas</h4><ul><li><a href="juntar-pdf.html">Juntar PDF</a></li><li><a href="dividir-pdf.html">Dividir PDF</a></li><li><a href="excluir-paginas.html">Excluir páginas</a></li><li><a href="comprimir-pdf.html">Comprimir PDF</a></li><li><a href="pdf-para-imagem.html">PDF para imagem</a></li><li><a href="imagem-para-pdf.html">Imagem para PDF</a></li><li><a href="extrair-texto-do-pdf.html">Extrair texto do PDF</a></li><li><a href="texto-para-pdf.html">Texto para PDF</a></li><li><a href="girar-pdf.html">Girar PDF</a></li><li><a href="numeros-de-pagina.html">Números de página</a></li></ul></div>
@@ -1009,11 +1011,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
+<script src="../bibliotecas-sob-demanda.js" data-pp-modo="central" data-pp-qrcode="0"></script>
 <script>
 /* ============================================================
    CONFIGURAÇÃO DO SITE (proprietário)
