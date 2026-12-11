@@ -30,9 +30,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"As receitas são copiadas de outros sites?","acceptedAnswer":{"@type":"Answer","text":"Não. As receitas foram escritas para o Pronto PDF, com quantidades e passos organizados para uso doméstico. Pratos clássicos têm muitas versões; aqui a redação, as dicas e as substituições são próprias."}},{"@type":"Question","name":"Posso ajustar as porções?","acceptedAnswer":{"@type":"Answer","text":"Sim. Cada receita tem botões para aumentar ou diminuir porções e recalcula as quantidades na tela. Temperos fortes, sal e pimenta devem ser ajustados pelo paladar, porque nem tudo escala de forma perfeita."}},{"@type":"Question","name":"As receitas têm foto do prato?","acceptedAnswer":{"@type":"Answer","text":"Não usamos fotos copiadas nem fingimos que ilustração é foto. Os cartões usam elementos visuais próprios e a página da receita identifica a ilustração como ilustração."}},{"@type":"Question","name":"Vocês informam calorias?","acceptedAnswer":{"@type":"Answer","text":"Não informamos calorias precisas porque marcas, cortes e tamanhos de porção mudam o resultado. Quando houver preocupação de saúde, procure orientação profissional."}},{"@type":"Question","name":"Como a lista de receitas vai crescer?","acceptedAnswer":{"@type":"Answer","text":"Novas receitas entram com ficha completa, catálogo-fonte em JSON, ingredientes mensuráveis, conservação, alergênicos e revisão de coerência culinária."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../assets/conteudo.css" />
-<style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style></head>
+<style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style><link rel="stylesheet" href="pronto-visual.css" />
+</head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <header class="site"><div class="wrap header-in">
@@ -45,7 +46,8 @@
 <a href="../index.html#conhecimento">Central de conhecimento</a>
 <a href="../index.html#faq">Perguntas frequentes</a>
 <a href="../assets/sobre.html">Sobre</a>
-</nav>
+<a class="nav-pix" href="apoie-o-projeto.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.8-9.2C.6 8.6 2.6 5 6.1 5c2 0 3.4 1.1 4.2 2.3h3.4C14.5 6.1 15.9 5 17.9 5c3.5 0 5.5 3.6 3.9 6.8C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1 0)"/></svg>Apoie via Pix</a>
+    </nav>
 <select id="lang-select-guide" class="lang-select" aria-label="Idioma / Language"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="de">DE</option><option value="it">IT</option></select>
 <span class="badge-free">Grátis · sem cadastro</span>
 </div></header>
@@ -195,6 +197,23 @@
 <section class="detail-section" aria-labelledby="faq-receitas"><span class="sec-label">Dúvidas frequentes</span><h2 id="faq-receitas">Perguntas sobre as receitas práticas</h2><div class="faq-list"><details><summary>As receitas são copiadas de outros sites?</summary><p>Não. As receitas foram escritas para o Pronto PDF, com quantidades e passos organizados para uso doméstico. Pratos clássicos têm muitas versões; aqui a redação, as dicas e as substituições são próprias.</p></details><details><summary>Posso ajustar as porções?</summary><p>Sim. Cada receita tem botões para aumentar ou diminuir porções e recalcula as quantidades na tela. Temperos fortes, sal e pimenta devem ser ajustados pelo paladar, porque nem tudo escala de forma perfeita.</p></details><details><summary>As receitas têm foto do prato?</summary><p>Não usamos fotos copiadas nem fingimos que ilustração é foto. Os cartões usam elementos visuais próprios e a página da receita identifica a ilustração como ilustração.</p></details><details><summary>Vocês informam calorias?</summary><p>Não informamos calorias precisas porque marcas, cortes e tamanhos de porção mudam o resultado. Quando houver preocupação de saúde, procure orientação profissional.</p></details><details><summary>Como a lista de receitas vai crescer?</summary><p>Novas receitas entram com ficha completa, catálogo-fonte em JSON, ingredientes mensuráveis, conservação, alergênicos e revisão de coerência culinária.</p></details></div></section>
 <div class="lib-cta"><div><h2>Precisa converter medidas de cozinha?</h2><p>Use o conversor de medidas do Pronto PDF para transformar xícaras, colheres, gramas e mililitros sem fazer conta de cabeça.</p></div><a class="btn" href="ferramentas/conversor-de-medidas-de-cozinha.html">Abrir conversor de medidas</a></div>
 
+<section class="pix-apoio" aria-labelledby="pix-apoio-t">
+  <div class="pix-apoio-qr">
+    <img src="pix-qr.svg" width="216" height="216" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
+    <span>Valor livre, você escolhe</span>
+  </div>
+  <div class="pix-apoio-txt">
+    <span class="pix-apoio-tag">Apoio voluntário</span>
+    <h2 id="pix-apoio-t">Apoie o projeto via Pix</h2>
+    <p>O Pronto PDF é <strong>100% gratuito para todo mundo</strong> e continua assim. Se as ferramentas ajudaram você e quiser contribuir com os custos do projeto, qualquer valor via Pix ajuda — apoiar é opcional e não libera nenhuma vantagem ou recurso premium.</p>
+    <p class="pix-apoio-rec">Recebedor: <strong>Gabriel Pires Passos</strong> · Porto Nacional - TO · Nubank</p>
+    <div class="pix-apoio-acoes">
+      <button type="button" class="pix-apoio-btn" data-pix-copy="00020126580014br.gov.bcb.pix013651c407f8-fbee-4bc2-8e7d-d3b193b22c995204000053039865802BR5920GABRIEL PIRES PASSOS6014PORTO NACIONAL62070503***6304F584">Copiar código Pix</button>
+      <a class="pix-apoio-link" href="apoie-o-projeto.html">Conhecer a página de apoio</a>
+    </div>
+    <p class="pix-apoio-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
 </div></main>
 <footer class="site"><div class="wrap"><div class="foot-grid">
 <div class="foot-brand"><a class="brand" href="../index.html"><img class="logo-img" src="../assets/logo.svg" alt="" width="38" height="38" />Pronto&nbsp;<em>PDF</em></a><p>O Pronto PDF (prontopdf.com.br) oferece ferramentas gratuitas que rodam no seu navegador, guias, cursos gratuitos verificados e receitas práticas originais.</p></div>
@@ -258,5 +277,6 @@ window.addEventListener("scroll",function(){
 <script src="../assets/idiomas-aviso.js"></script>
 <script src="../assets/analytics.js" defer></script>
 <script src="../assets/adblock-aviso.js" defer></script>
+<script src="pix-apoio.js" defer></script>
 </body>
 </html>
