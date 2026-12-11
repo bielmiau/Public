@@ -11,11 +11,6 @@
 <meta name="theme-color" content="#101613" />
 <link rel="canonical" href="https://prontopdf.com.br/assets/ferramentas/recortar-pdf.html" />
 <link rel="alternate" hreflang="pt-BR" href="https://prontopdf.com.br/assets/ferramentas/recortar-pdf.html" />
-<link rel="alternate" hreflang="en" href="https://prontopdf.com.br/assets/ferramentas/recortar-pdf.html" />
-<link rel="alternate" hreflang="es" href="https://prontopdf.com.br/assets/ferramentas/recortar-pdf.html" />
-<link rel="alternate" hreflang="fr" href="https://prontopdf.com.br/assets/ferramentas/recortar-pdf.html" />
-<link rel="alternate" hreflang="de" href="https://prontopdf.com.br/assets/ferramentas/recortar-pdf.html" />
-<link rel="alternate" hreflang="it" href="https://prontopdf.com.br/assets/ferramentas/recortar-pdf.html" />
 <link rel="alternate" hreflang="x-default" href="https://prontopdf.com.br/assets/ferramentas/recortar-pdf.html" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
@@ -316,40 +311,50 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </style>
 <style id="pp-palette">/* Paleta exclusiva desta página: teal */:root{--brand:#0E7C7B;--brand-dark:#0A5F5E;--brand-soft:#DFF2F1;--accent:#C6502A;--accent-soft:#FBE7DD;--ok:#C6502A;--ok-soft:#FBE7DD}@media (prefers-color-scheme:dark){:root{--brand:#35B5B3;--brand-dark:#35B5B3;--brand-soft:#0F2E2D;--accent:#FF8A5C;--accent-soft:#38200F;--ok:#FF8A5C;--ok-soft:#38200F}}</style>
 <style id="pp-cards-css">
-/* ===== Grade de páginas em cartões (padrão do Juntar PDF) =====
+/* ===== Grade de páginas em cartões (mesma escala do Juntar PDF) =====
    Cartão branco com a miniatura real da página centralizada e margem
    branca ao redor, número legível abaixo, balão ao passar o mouse e
-   borda escura no azulejo selecionado — nas cores e fontes do Pronto PDF. */
-#thumbs{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;background:#E8EAE4;border:1.5px solid var(--line);border-radius:8px;padding:24px;margin:16px 0}
+   borda escura no azulejo selecionado — nas cores e fontes do Pronto PDF.
+   Grande: cartão 300px, página 210px · Médio: 240px, 165px ·
+   Pequeno: 185px, 128px (proporção da página preservada). */
+#thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px;align-items:stretch;background:#E8EAE4;border:1.5px solid var(--line);border-radius:8px;padding:24px;margin:16px 0}
 @media (prefers-color-scheme:dark){#thumbs{background:#141816}}
+:root[data-theme="dark"] #thumbs{background:#141816}
+:root[data-theme="light"] #thumbs{background:#E8EAE4}
 #thumbs:empty{display:none}
-#thumbs .thumb{position:relative;flex:none;width:200px;height:258px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;box-shadow:0 2px 8px rgba(16,22,19,.10);display:flex;flex-direction:column;align-items:center;padding:16px 12px 32px;cursor:pointer;user-select:none;-webkit-user-select:none;text-align:center}
+#thumbs.sz-medium{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px}
+#thumbs.sz-small{grid-template-columns:repeat(auto-fill,minmax(min(185px,100%),1fr));gap:12px}
+#thumbs .thumb{position:relative;width:100%;max-width:300px;justify-self:center;height:auto;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;box-shadow:0 2px 8px rgba(16,22,19,.10);display:flex;flex-direction:column;align-items:center;padding:20px 16px 18px;cursor:pointer;user-select:none;-webkit-user-select:none;text-align:center}
 #thumbs .thumb:hover{box-shadow:0 8px 20px rgba(16,22,19,.16)}
 #thumbs .thumb.sel{border-color:var(--ink);background:var(--surface);box-shadow:0 8px 20px rgba(16,22,19,.18)}
 #thumbs .thumb:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-#thumbs .thumb canvas{width:128px;height:172px;max-width:none;object-fit:contain;display:block;background:#fff;border:1px solid var(--line);border-radius:3px;flex:none}
-#thumbs .thumb .n{margin-top:11px;font-family:inherit;font-size:.82rem;font-weight:500;color:var(--ink-3);text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;line-height:1.35}
-#thumbs .mc-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(3px);background:#101613;color:#F2F3EE;font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;padding:6px 11px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:7;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+#thumbs .thumb canvas{width:min(210px,100%);height:auto;aspect-ratio:210/297;max-width:100%;object-fit:contain;display:block;background:#fff;border:1px solid var(--line);border-radius:3px;flex:none}
+#thumbs .thumb .n{margin-top:12px;font-family:inherit;font-size:.92rem;font-weight:600;color:var(--ink-2);text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;line-height:1.35}
+#thumbs .mc-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(3px);background:#101613;color:#F2F3EE;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;padding:7px 12px;border-radius:4px;white-space:normal;text-align:center;width:max-content;max-width:min(92vw,300px);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:7;box-shadow:0 4px 12px rgba(0,0,0,.28)}
 #thumbs .mc-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#101613}
 #thumbs .thumb:hover .mc-tip,#thumbs .thumb:focus-within .mc-tip{opacity:1;transform:translateX(-50%) translateY(0)}
-@media (max-width:640px){#thumbs{padding:18px 16px;gap:12px}}
-/* Seletor "Tamanho da visão" da grade (padrão do Reordenar páginas):
+#thumbs .thumb .mv{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:7px;margin:0}
+#thumbs .thumb .mv button{width:44px;height:32px;min-width:44px;min-height:32px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-3);display:grid;place-items:center;padding:0;font-size:.95rem;line-height:1;opacity:.75}
+#thumbs .thumb .mv button:hover{opacity:1;color:var(--brand);border-color:var(--brand)}
+#thumbs .mc-ph{width:100%;max-width:300px;justify-self:center;height:auto;aspect-ratio:300/367;border:2.5px dashed var(--brand);border-radius:8px;background:var(--brand-soft);pointer-events:none}
+#thumbs.sz-medium .thumb{max-width:240px;padding:16px 14px 16px}
+#thumbs.sz-medium .thumb canvas{width:min(165px,100%)}
+#thumbs.sz-medium .thumb .n{font-size:.88rem;margin-top:10px}
+#thumbs.sz-medium .mc-ph{max-width:240px;aspect-ratio:240/297}
+#thumbs.sz-small .thumb{max-width:185px;padding:14px 12px 14px}
+#thumbs.sz-small .thumb canvas{width:min(128px,100%)}
+#thumbs.sz-small .thumb .n{font-size:.84rem;margin-top:9px}
+#thumbs.sz-small .mc-ph{max-width:185px;aspect-ratio:185/234}
+@media (max-width:640px){#thumbs{padding:18px 14px;gap:12px}#thumbs.sz-medium,#thumbs.sz-small{gap:10px}}
+@media (pointer:coarse){#thumbs .thumb .mv button{width:44px;height:36px;min-height:36px}}
+/* Seletor "Tamanho da visão" da grade:
    barra .thumbs-toolbar + classes sz-medium/sz-small na grade. */
 .thumbs-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:6px}
 .thumbs-size{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .thumbs-size>span{font-size:.84rem;font-weight:700;color:var(--ink-2)}
 .thumbs-size button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:4px;padding:8px 14px;font-weight:700;min-height:40px;font-size:.88rem}
 .thumbs-size button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-#thumbs.sz-medium{gap:14px}
-#thumbs.sz-medium .thumb{width:156px;height:212px;padding:12px 10px 30px}
-#thumbs.sz-medium .thumb canvas{width:98px;height:134px}
-#thumbs.sz-medium .mc-ph{width:156px;height:212px}
-#thumbs.sz-medium .thumb .n{font-size:.78rem}
-#thumbs.sz-small{gap:10px}
-#thumbs.sz-small .thumb{width:120px;height:172px;padding:10px 8px 28px}
-#thumbs.sz-small .thumb canvas{width:74px;height:102px}
-#thumbs.sz-small .mc-ph{width:120px;height:172px}
-#thumbs.sz-small .thumb .n{font-size:.72rem;margin-top:8px}
+@media (pointer:coarse){.thumbs-size button{min-height:44px}}
 </style>
 </head>
 <body class="lv-p7 lv-h4 lv-c0 lv-w0 lv-s2 lv-a1 lv-f1 lv-r2 lv-g0 lv-o0 lv-rail1">
@@ -357,9 +362,9 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <a class="brand" href="../../index.html" aria-label="Pronto PDF — página inicial"><span class="mark">P!</span><span>Pronto<em>PDF</em></span></a>
 <nav class="main" aria-label="Navegação principal">
 <a href="../../index.html#ferramentas">Ferramentas</a>
-<a href="../../index.html#guias">Guias</a>
+<a href="../guias.html">Guias</a>
 <a href="../../index.html#faq">Perguntas frequentes</a>
-<a href="../../index.html#sobre">Sobre</a>
+<a href="../sobre.html">Sobre</a>
 </nav>
 <label class="lang-wrap"><span class="sr-only">Idioma / Language</span><select id="lang-select" class="lang-select" aria-label="Idioma / Language"><option value="pt">PT — Português</option><option value="en">EN — English</option><option value="es">ES — Español</option><option value="fr">FR — Français</option><option value="de">DE — Deutsch</option><option value="it">IT — Italiano</option></select></label>
 <span class="badge-free">100% grátis</span>
@@ -408,10 +413,50 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <h3>Exemplo prático</h3>
 <p>Exemplo prático: você selecione o PDF, defina os cortes e baixe o PDF recortado — e fica com um novo PDF pronto para baixar — o arquivo original não é alterado, sem instalar nada.</p>
 </section>
+<aside class="guide-related" aria-label="Guia relacionado" style="margin:34px 0 8px">
+<div style="background:var(--surface);border:2px solid var(--ink);border-radius:6px;padding:20px 22px">
+<span style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Guia relacionado</span>
+<h2 style="font-family:Archivo,sans-serif;font-size:1.18rem;font-weight:900;line-height:1.25;margin:8px 0 6px"><a href="../guias/girar-numerar-e-carimbar-pdf.html" style="color:var(--ink);text-decoration:none">Girar, numerar e carimbar: o acabamento do documento</a></h2>
+<p style="margin:0 0 12px;color:var(--ink-2);line-height:1.6">Página deitada, documento sem numeração e minuta sem identificação têm conserto rápido — e uma ordem certa para fazer os três.</p>
+<p style="margin:0;display:flex;gap:18px;flex-wrap:wrap"><a href="../guias/girar-numerar-e-carimbar-pdf.html" style="font-weight:800">Ler o guia →</a><a href="../guias.html" style="font-weight:700;color:var(--ink-2)">Todos os guias</a></p>
+</div>
+</aside>
 <section class="block faq lv-faq"><h2>Perguntas frequentes</h2><details><summary>O conteúdo cortado é apagado para sempre?</summary><p>O recorte redefine a área visível da página. Alguns leitores avançados conseguem ver além da área de corte, então não use o recorte para esconder informações sigilosas — para isso, gere um novo documento só com o que pode ser visto, por exemplo com PDF para imagem.</p></details><details><summary>Posso recortar páginas diferentes de jeitos diferentes?</summary><p>Nesta ferramenta o recorte é uniforme para o documento inteiro, o que atende à maioria dos casos (margens e faixas de scanner). Para uma página específica, divida o PDF, recorte a parte e junte de novo.</p></details><details><summary>Por que usar porcentagem e não centímetros?</summary><p>Porque documentos misturam tamanhos de folha. A porcentagem aplica a mesma proporção em qualquer página, sem você precisar saber as medidas exatas de cada uma.</p></details><details><summary>Qual é o resultado final de Recortar PDF (cortar margens)?</summary><p>O resultado é um novo PDF pronto para baixar — o arquivo original não é alterado.</p></details><details><summary>Preciso me preocupar com algum limite ao usar Recortar PDF (cortar margens)?</summary><p>O limite prático é a memória do seu aparelho, porque o processamento é local e sem upload. Arquivos enormes ou com centenas de páginas podem demorar em celulares simples; PDFs com senha de abertura precisam ser desbloqueados antes.</p></details></section>
 </div><div class="lv-col-side">
 <section class="block lv-rel"><h2>Ferramentas relacionadas</h2><div class="rel"><a href="redimensionar-paginas-pdf.html"><h3>Redimensionar páginas do PDF</h3><p>Padronize as folhas em A4, A5, Carta ou Ofício.</p></a><a href="comprimir-pdf.html"><h3>Comprimir PDF</h3><p>Reduza o tamanho do PDF para enviar por e-mail ou WhatsApp.</p></a><a href="pdf-escala-de-cinza.html"><h3>PDF em escala de cinza</h3><p>Converta as páginas para preto e branco e reduza o arquivo.</p></a><a href="dividir-pdf.html"><h3>Dividir PDF</h3><p>Separe o PDF em partes ou página por página.</p></a></div></section>
 </div></div>
+<style>
+.editorial-guia{max-width:920px;margin:0 auto;padding:44px 20px 10px}
+.editorial-guia h2{font-size:1.35rem;font-weight:900;line-height:1.3;margin:0 0 14px}
+.editorial-guia h3{font-size:1.05rem;font-weight:800;margin:26px 0 8px}
+.editorial-guia p{color:var(--ink-2,#444);line-height:1.7;margin:0 0 12px;max-width:820px}
+.editorial-guia ul,.editorial-guia ol{color:var(--ink-2,#444);line-height:1.7;margin:0 0 14px;padding-left:22px;max-width:820px}
+.editorial-guia li{margin:0 0 7px}
+.editorial-guia .ed-byline{margin-top:26px;padding-top:14px;border-top:2px solid var(--line,#ddd);font-size:.88rem;font-weight:700;color:var(--ink,#222)}
+</style>
+<section class="block editorial-guia" aria-label="Guia prático"><h2>Recortar margens: tirar a moldura que o scanner deixou</h2>
+<p>Digitalização costuma vir com sobras: faixa preta do scanner, borda branca larga, rodapé com número antigo, cabeçalho de um sistema que não interessa mais. Recortar ajusta a área visível de cada página em porcentagem, de forma uniforme no documento inteiro — o mesmo corte serve para todas as folhas, mesmo que elas tenham tamanhos levemente diferentes.</p>
+<h3>Como funciona, na prática</h3>
+<ol>
+<li>Selecione o PDF e confira o total de páginas e a miniatura da primeira.</li>
+<li>Informe a porcentagem a cortar de cada lado: topo, base, esquerda e direita, separadamente. Para tirar uma faixa de scanner na esquerda, por exemplo, 4% ou 5% costumam bastar.</li>
+<li>Processe e baixe. Confira o resultado página a página — principalmente as que têm conteúdo perto das bordas.</li>
+<li>Se cortou demais, repita a partir do arquivo original com valores menores. O original nunca é alterado.</li>
+</ol>
+<h3>Cenários reais</h3>
+<ul>
+<li><strong>Livro digitalizado com margem enorme:</strong> o texto ocupa metade da página e fica pequeno no celular; cortar 12% de cada lado amplia a leitura sem tocar no conteúdo.</li>
+<li><strong>Documento com numeração antiga errada:</strong> cortar a faixa inferior remove os números velhos antes de numerar de novo.</li>
+<li><strong>Slides exportados com moldura:</strong> a faixa ao redor some e a apresentação aproveita a tela inteira.</li>
+<li><strong>Faixas pretas de scanner:</strong> bordas escuras que gastam tinta na impressão e poluem o arquivo.</li>
+</ul>
+<h3>Exemplo com números</h3>
+<p>Uma apostila de 48 páginas digitalizada em A4 tinha margens brancas de cerca de 3 cm em cada lado. Cortando 10% da esquerda e da direita e 6% do topo e da base, a área de texto passou a ocupar quase toda a página: no celular, a fonte aparente cresceu o suficiente para ler sem zoom. O tamanho do arquivo quase não mudou (de 6,1 MB para 6,0 MB), porque o recorte muda a área visível, não apaga as imagens por baixo.</p>
+<h3>O cuidado que pouca gente conhece</h3>
+<p>Recortar redefine a caixa de corte da página — o conteúdo cortado pode continuar existindo dentro do arquivo, apenas fora da área visível. Por isso, <strong>nunca use o recorte para esconder informação sigilosa</strong>: um leitor avançado pode enxergar além do corte. Para compartilhar só um trecho com segurança, gere um documento novo só com o que pode ser visto, por exemplo convertendo as páginas com <a href="pdf-para-imagem.html">PDF para imagem</a> e montando um arquivo limpo. Outro limite: o corte é uniforme. Se uma única página precisa de tratamento diferente, separe-a com <a href="extrair-paginas-pdf.html">Extrair páginas</a>, recorte e junte de volta. E se o problema é o contrário — falta de margem para encadernar — a ferramenta certa é <a href="adicionar-margens-pdf.html">Adicionar margens</a>.</p>
+<p>Tudo acontece no navegador, sem upload: apostilas, contratos e documentos internos são recortados sem sair do seu aparelho.</p>
+<p class="ed-byline">Conteúdo revisado por Gabriel Pires — Pronto PDF · Atualizado em dezembro de 2026</p>
+</section>
 <div class="ad-slot" aria-hidden="true"><span class="ad-label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8490650242575358" data-ad-slot="7627061072" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </main>
 <footer class="site"><div class="wrap">
@@ -425,18 +470,17 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </ul></div>
 <div><h4>O site</h4><ul>
 <li><a href="../../index.html#ferramentas">Todas as ferramentas</a></li>
-<li><a href="../../index.html#guias">Guias e tutoriais</a></li>
-<li><a href="../../index.html#sobre">Sobre o Pronto PDF</a></li>
+<li><a href="../guias.html">Guias e tutoriais</a></li>
+<li><a href="../sobre.html">Sobre o Pronto PDF</a></li>
 <li><a href="mailto:trabalhogabrielpires@gmail.com">trabalhogabrielpires@gmail.com</a></li>
 </ul></div>
 <div><h4>Legal</h4><ul>
-<li><button class="linklike" data-modal="modal-privacidade" type="button">Política de Privacidade</button></li>
-<li><a href="../politica-de-privacidade.html">Política de Privacidade — página completa</a></li>
+<li><a href="../politica-de-privacidade.html">Política de Privacidade</a></li>
 <li><button class="linklike" id="cookie-settings" data-cookie-settings type="button">Configurações de cookies</button></li>
-<li><button class="linklike" data-modal="modal-termos" type="button">Termos de Uso</button></li>
-<li><button class="linklike" data-modal="modal-cookies" type="button">Política de Cookies</button></li>
-<li><button class="linklike" data-modal="modal-contato" type="button">Contato</button></li>
-</ul></div>
+<li><a href="../termos-de-uso.html">Termos de Uso</a></li>
+<li><a href="../politica-de-cookies.html">Política de Cookies</a></li>
+<li><a href="../contato.html">Contato</a></li>
+<li><a href="../publicidade-e-afiliados.html">Publicidade e afiliados</a></li><li><a href="../anuncie.html">Anuncie no Pronto PDF</a></li></ul></div>
 </div>
 <p class="fine">© 2026 Pronto PDF — prontopdf.com.br · Ferramentas gratuitas, sem cadastro e sem envio de arquivos.</p>
 </div></footer>
@@ -488,7 +532,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </div>
 
 <div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies">
-  <p>O Google e fornecedores terceiros usam cookies de publicidade (Google AdSense) para manter o site gratuito. Anúncios personalizados só com o seu aceite; sem ele, são não personalizados. Veja a <a href="../politica-de-privacidade.html" style="color:var(--brand);font-weight:700">Política de Privacidade</a> e a <button class="linklike" data-modal="modal-cookies" type="button" style="background:none;border:0;color:var(--brand);font-weight:700;padding:0;min-height:36px;cursor:pointer;font:inherit">Política de Cookies</button>.</p>
+  <p>O Google e fornecedores terceiros usam cookies de publicidade (Google AdSense) para manter o site gratuito. Anúncios personalizados só com o seu aceite; sem ele, são não personalizados. Veja a <a href="../politica-de-privacidade.html" style="color:var(--brand);font-weight:700">Política de Privacidade</a> e a <a href="../politica-de-cookies.html" style="color:var(--brand);font-weight:700">Política de Cookies</a>.</p>
   <div class="row">
     <button class="btn" id="cookie-accept" type="button">Aceitar anúncios personalizados</button>
     <button class="btn ghost" id="cookie-nonpersonalized" type="button">Só anúncios não personalizados</button>
@@ -576,7 +620,7 @@ function renderThumbs(){
     });
     wrap.appendChild(d);
     pdfJsDoc.getPage(pi+1).then(function(page){
-      var vp=page.getViewport({scale:1});var sc=124/vp.width;var v2=page.getViewport({scale:sc*2});
+      var vp=page.getViewport({scale:1});var sc=220/vp.width;var v2=page.getViewport({scale:sc*2});
       var cv=d.querySelector("canvas");cv.width=v2.width;cv.height=v2.height;cv.style.aspectRatio=v2.width+"/"+v2.height;
       page.render({canvasContext:cv.getContext("2d"),viewport:v2});
     });
@@ -605,7 +649,7 @@ $("#btn-process").addEventListener("click",function(){
 
 </script>
 
-<script src="../i18n-long.js"></script>
+<script src="../idiomas-aviso.js"></script>
 <script>
 (function(){
   /* ===== Modais legais (Privacidade, Termos, Cookies, Contato, Sobre) ===== */
@@ -637,8 +681,8 @@ $("#btn-process").addEventListener("click",function(){
   }
   function trMsg(pt){
     var lang = window.__ppLang || "pt";
-    if (lang === "pt" || !window.LONG_I18N) return pt;
-    var t = window.LONG_I18N[pt];
+    if (lang === "pt" || !window.PP_UI_I18N) return pt;
+    var t = window.PP_UI_I18N[pt];
     return (t && t[lang]) ? t[lang] : pt;
   }
   if (banner && !getConsent()) { setTimeout(function(){ banner.classList.add("show"); }, 1200); }
@@ -648,9 +692,10 @@ $("#btn-process").addEventListener("click",function(){
   if (cnp) cnp.addEventListener("click", function(){ setConsent("nonpersonalized"); banner.classList.remove("show"); if (typeof toast === "function") toast(trMsg("Anúncios não personalizados ativados.")); });
   document.addEventListener("click", function(e){ var st = e.target && e.target.closest ? e.target.closest("#cookie-settings") : null; if (st && banner) banner.classList.add("show"); });
 
-  /* ===== Idiomas — seletor no cabeçalho + detecção automática.
-     O conteúdo longo é traduzido pelo motor de ../i18n-long.js (__longApply);
-     aqui traduzimos navegação, botões e migalhas pelo mesmo dicionário. ===== */
+  /* ===== Idiomas — seletor no cabeçalho, sem detecção automática:
+     português é o padrão e a escolha fica salva neste navegador.
+     Só a interface é traduzida; o conteúdo longo fica em português,
+     íntegro, com aviso discreto (idiomas-aviso.js). ===== */
   var LANGS = ["pt", "en", "es", "fr", "de", "it"];
   var store = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
   var plain = [];
@@ -663,23 +708,25 @@ $("#btn-process").addEventListener("click",function(){
       if (getO(el) === undefined) setO(el, el.textContent);
       var orig = getO(el);
       if (lang === "pt") { if (el.textContent !== orig) el.textContent = orig; return; }
-      var tr = window.LONG_I18N && window.LONG_I18N[norm(orig)];
+      var tr = window.PP_UI_I18N && window.PP_UI_I18N[norm(orig)];
       if (tr && tr[lang]) el.textContent = tr[lang];
     });
   }
   function applyLang(lang){
     if (LANGS.indexOf(lang) === -1) lang = "pt";
+    try { window.localStorage.setItem("prontopdf_lang", lang); } catch (e) {}
     window.__ppLang = lang;
     document.documentElement.lang = (lang === "pt") ? "pt-BR" : lang;
     var sel = document.getElementById("lang-select");
     if (sel) sel.value = lang;
     applyExtra(lang);
-    if (window.__longApply) window.__longApply(lang);
+    if (window.__ppLangNotice) window.__ppLangNotice(lang);
   }
   window.__ppApplyLang = applyLang;
   var sel0 = document.getElementById("lang-select");
-  var nav = ((navigator.language || "pt-BR") + "").toLowerCase().slice(0, 2);
-  var det = LANGS.indexOf(nav) !== -1 ? nav : "pt";
+  var savedLang = null;
+  try { savedLang = window.localStorage.getItem("prontopdf_lang"); } catch (e) {}
+  var det = LANGS.indexOf(savedLang) !== -1 ? savedLang : "pt";
   if (sel0) {
     sel0.value = det;
     sel0.addEventListener("change", function(){ applyLang(sel0.value); });
