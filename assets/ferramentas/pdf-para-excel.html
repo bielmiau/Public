@@ -701,6 +701,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 }
 </style>
 <style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style><link rel="stylesheet" href="../pronto-visual.css" />
+<script>try{var t=localStorage.getItem("prontopdf_tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body class="lv-p3 lv-side1 lv-bh0 lv-bp2 lv-w2 lv-bi1 lv-aw0 lv-g2">
 <header class="site">
@@ -2311,16 +2312,9 @@ renderFiles = function(){
     });
   });
 };
-/* ---------- Modo escuro manual ---------- */
+/* ---------- Recentes (o botão de tema fica em assets/tema.js) ---------- */
 document.addEventListener("DOMContentLoaded", function(){
   renderRecent();
-  var btn = document.getElementById("theme-toggle");
-  if (btn) btn.addEventListener("click", function(){
-    var root = document.documentElement;
-    var cur = root.getAttribute("data-theme");
-    if (!cur) cur = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-    root.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
-  });
 });
 /* ---------- Auxiliares das ferramentas novas ---------- */
 function pdfPageLines(file){
@@ -3144,6 +3138,7 @@ renderFiles = function(){
 
 <script src="../analytics.js" defer></script>
 <script src="../cabecalho-rolagem.js" defer></script>
+<script src="../tema.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
 <script src="../pix-apoio.js" defer></script>
 <script src="../girar-paginas.js" defer></script>
