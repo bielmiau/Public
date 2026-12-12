@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-11",
+  "atualizado_em": "2026-12-12",
   "responsavel": "Gabriel Pires — Pronto PDF",
   "receitas": [
     {
@@ -16,7 +16,9 @@
       "rendimento_porcoes": 4,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/frango-crocante-air-fryer.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/frango-crocante-air-fryer.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/frango-crocante-air-fryer.png",
+      "calorias_estimadas_por_porcao": 280
     },
     {
       "slug": "batata-rustica-air-fryer",
@@ -32,7 +34,9 @@
       "rendimento_porcoes": 4,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/batata-rustica-air-fryer.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/batata-rustica-air-fryer.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/batata-rustica-air-fryer.png",
+      "calorias_estimadas_por_porcao": 200
     },
     {
       "slug": "peixe-empanado-air-fryer",
@@ -47,7 +51,9 @@
       "rendimento_porcoes": 4,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/peixe-empanado-air-fryer.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/peixe-empanado-air-fryer.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/peixe-empanado-air-fryer.png",
+      "calorias_estimadas_por_porcao": 260
     },
     {
       "slug": "legumes-assados-air-fryer",
@@ -63,7 +69,9 @@
       "rendimento_porcoes": 4,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/legumes-assados-air-fryer.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/legumes-assados-air-fryer.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/legumes-assados-air-fryer.png",
+      "calorias_estimadas_por_porcao": 110
     },
     {
       "slug": "bolo-cenoura-liquidificador",
@@ -78,7 +86,9 @@
       "rendimento_porcoes": 12,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-cenoura-liquidificador.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-cenoura-liquidificador.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/bolo-cenoura-liquidificador.png",
+      "calorias_estimadas_por_porcao": 370
     },
     {
       "slug": "bolo-banana-aveia",
@@ -94,7 +104,9 @@
       "rendimento_porcoes": 10,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-banana-aveia.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-banana-aveia.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/bolo-banana-aveia.png",
+      "calorias_estimadas_por_porcao": 230
     },
     {
       "slug": "bolo-chocolate-simples",
@@ -109,7 +121,9 @@
       "rendimento_porcoes": 12,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-chocolate-simples.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-chocolate-simples.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/bolo-chocolate-simples.png",
+      "calorias_estimadas_por_porcao": 340
     },
     {
       "slug": "bolo-laranja-simples",
@@ -125,7 +139,9 @@
       "rendimento_porcoes": 10,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-laranja-simples.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-laranja-simples.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/bolo-laranja-simples.png",
+      "calorias_estimadas_por_porcao": 380
     },
     {
       "slug": "frango-desfiado-pressao",
@@ -141,7 +157,9 @@
       "rendimento_porcoes": 6,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/frango-desfiado-pressao.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/frango-desfiado-pressao.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/frango-desfiado-pressao.png",
+      "calorias_estimadas_por_porcao": 190
     },
     {
       "slug": "estrogonofe-frango-simples",
@@ -156,7 +174,9 @@
       "rendimento_porcoes": 5,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/estrogonofe-frango-simples.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/estrogonofe-frango-simples.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/estrogonofe-frango-simples.png",
+      "calorias_estimadas_por_porcao": 290
     },
     {
       "slug": "frango-xadrez-caseiro",
@@ -171,7 +191,9 @@
       "rendimento_porcoes": 4,
       "dificuldade": "Média",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/frango-xadrez-caseiro.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/frango-xadrez-caseiro.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/frango-xadrez-caseiro.png",
+      "calorias_estimadas_por_porcao": 290
     },
     {
       "slug": "sopa-frango-legumes",
@@ -187,7 +209,9 @@
       "rendimento_porcoes": 6,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/sopa-frango-legumes.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/sopa-frango-legumes.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/sopa-frango-legumes.png",
+      "calorias_estimadas_por_porcao": 190
     },
     {
       "slug": "marmita-frango-arroz-feijao-legumes",
@@ -203,7 +227,9 @@
       "rendimento_porcoes": 5,
       "dificuldade": "Média",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/marmita-frango-arroz-feijao-legumes.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/marmita-frango-arroz-feijao-legumes.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/marmita-frango-arroz-feijao-legumes.png",
+      "calorias_estimadas_por_porcao": 630
     },
     {
       "slug": "marmita-carne-moida-batata-doce",
@@ -218,7 +244,9 @@
       "rendimento_porcoes": 5,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/marmita-carne-moida-batata-doce.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/marmita-carne-moida-batata-doce.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/marmita-carne-moida-batata-doce.png",
+      "calorias_estimadas_por_porcao": 580
     },
     {
       "slug": "salada-pote-grao-de-bico",
@@ -234,7 +262,9 @@
       "rendimento_porcoes": 4,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/salada-pote-grao-de-bico.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/salada-pote-grao-de-bico.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/salada-pote-grao-de-bico.png",
+      "calorias_estimadas_por_porcao": 270
     },
     {
       "slug": "omelete-forno-legumes",
@@ -250,7 +280,9 @@
       "rendimento_porcoes": 6,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/omelete-forno-legumes.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/omelete-forno-legumes.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/omelete-forno-legumes.png",
+      "calorias_estimadas_por_porcao": 180
     },
     {
       "slug": "arroz-temperado-uma-panela",
@@ -266,7 +298,9 @@
       "rendimento_porcoes": 5,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/arroz-temperado-uma-panela.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/arroz-temperado-uma-panela.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/arroz-temperado-uma-panela.png",
+      "calorias_estimadas_por_porcao": 330
     },
     {
       "slug": "macarrao-alho-oleo-brocolis",
@@ -282,7 +316,9 @@
       "rendimento_porcoes": 4,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/macarrao-alho-oleo-brocolis.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/macarrao-alho-oleo-brocolis.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/macarrao-alho-oleo-brocolis.png",
+      "calorias_estimadas_por_porcao": 570
     },
     {
       "slug": "lentilha-temperada",
@@ -298,7 +334,9 @@
       "rendimento_porcoes": 6,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/lentilha-temperada.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/lentilha-temperada.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/lentilha-temperada.png",
+      "calorias_estimadas_por_porcao": 260
     },
     {
       "slug": "panqueca-banana-tres-ingredientes",
@@ -314,7 +352,9 @@
       "rendimento_porcoes": 2,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/panqueca-banana-tres-ingredientes.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/panqueca-banana-tres-ingredientes.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/panqueca-banana-tres-ingredientes.png",
+      "calorias_estimadas_por_porcao": 330
     },
     {
       "slug": "sanduiche-atum-cenoura",
@@ -329,7 +369,9 @@
       "rendimento_porcoes": 4,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/sanduiche-atum-cenoura.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/sanduiche-atum-cenoura.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/sanduiche-atum-cenoura.png",
+      "calorias_estimadas_por_porcao": 320
     },
     {
       "slug": "tapioca-queijo-tomate",
@@ -345,7 +387,9 @@
       "rendimento_porcoes": 2,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/tapioca-queijo-tomate.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/tapioca-queijo-tomate.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/tapioca-queijo-tomate.png",
+      "calorias_estimadas_por_porcao": 270
     },
     {
       "slug": "bolinho-arroz-forno",
@@ -360,7 +404,9 @@
       "rendimento_porcoes": 6,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolinho-arroz-forno.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolinho-arroz-forno.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/bolinho-arroz-forno.png",
+      "calorias_estimadas_por_porcao": 230
     },
     {
       "slug": "mousse-maracuja-copinho",
@@ -375,7 +421,9 @@
       "rendimento_porcoes": 6,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/mousse-maracuja-copinho.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/mousse-maracuja-copinho.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/mousse-maracuja-copinho.png",
+      "calorias_estimadas_por_porcao": 350
     },
     {
       "slug": "salada-frutas-hortela",
@@ -391,7 +439,9 @@
       "rendimento_porcoes": 6,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/salada-frutas-hortela.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/salada-frutas-hortela.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/salada-frutas-hortela.png",
+      "calorias_estimadas_por_porcao": 150
     },
     {
       "slug": "brigadeiro-colher",
@@ -406,7 +456,9 @@
       "rendimento_porcoes": 6,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/brigadeiro-colher.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/brigadeiro-colher.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/brigadeiro-colher.png",
+      "calorias_estimadas_por_porcao": 280
     },
     {
       "slug": "escondidinho-de-frango-simples",
@@ -421,7 +473,9 @@
       "rendimento_porcoes": 6,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/escondidinho-de-frango-simples.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/escondidinho-de-frango-simples.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/escondidinho-de-frango-simples.png",
+      "calorias_estimadas_por_porcao": 410
     },
     {
       "slug": "arroz-de-forno-com-legumes",
@@ -437,7 +491,9 @@
       "rendimento_porcoes": 6,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/arroz-de-forno-com-legumes.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/arroz-de-forno-com-legumes.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/arroz-de-forno-com-legumes.png",
+      "calorias_estimadas_por_porcao": 310
     },
     {
       "slug": "feijao-carioca-temperado",
@@ -452,7 +508,9 @@
       "rendimento_porcoes": 8,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/feijao-carioca-temperado.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/feijao-carioca-temperado.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/feijao-carioca-temperado.png",
+      "calorias_estimadas_por_porcao": 250
     },
     {
       "slug": "bolo-de-fuba-simples",
@@ -467,7 +525,9 @@
       "rendimento_porcoes": 12,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-de-fuba-simples.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-de-fuba-simples.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/bolo-de-fuba-simples.png",
+      "calorias_estimadas_por_porcao": 330
     },
     {
       "slug": "pate-de-frango-para-sanduiche",
@@ -483,7 +543,9 @@
       "rendimento_porcoes": 8,
       "dificuldade": "Muito fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/pate-de-frango-para-sanduiche.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/pate-de-frango-para-sanduiche.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/pate-de-frango-para-sanduiche.png",
+      "calorias_estimadas_por_porcao": 230
     },
     {
       "slug": "salada-de-macarrao-com-legumes",
@@ -499,7 +561,9 @@
       "rendimento_porcoes": 6,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/salada-de-macarrao-com-legumes.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/salada-de-macarrao-com-legumes.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/salada-de-macarrao-com-legumes.png",
+      "calorias_estimadas_por_porcao": 330
     },
     {
       "slug": "couve-flor-gratinada-simples",
@@ -514,7 +578,9 @@
       "rendimento_porcoes": 4,
       "dificuldade": "Fácil",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/couve-flor-gratinada-simples.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/couve-flor-gratinada-simples.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/couve-flor-gratinada-simples.png",
+      "calorias_estimadas_por_porcao": 240
     },
     {
       "slug": "pudim-de-leite-simples",
@@ -529,7 +595,9 @@
       "rendimento_porcoes": 10,
       "dificuldade": "Média",
       "data_publicacao": "2026-12-11",
-      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/pudim-de-leite-simples.html"
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/pudim-de-leite-simples.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/pudim-de-leite-simples.png",
+      "calorias_estimadas_por_porcao": 270
     }
   ]
 }
