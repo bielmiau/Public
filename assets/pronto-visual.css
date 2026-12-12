@@ -1070,3 +1070,41 @@ nav.main a.nav-orcamento:hover{background:var(--brand);color:#fff}
   .brand{font-size:.9rem}
   .lang-select,.header-in .lang-select{width:134px;max-width:134px;font-size:.78rem;padding:8px 7px}
 }
+
+/* ---------- cabeçalho que some ao descer e volta ao subir ----------
+   O cabeçalho segue sticky e ocupando o mesmo espaço no fluxo (o conteúdo
+   não pula); só o visual desliza para cima com a classe .cabecalho-oculto,
+   aplicada por assets/cabecalho-rolagem.js. Sem JS, fica visível. */
+header.site,body>header:not(.site){
+  transition:transform .32s ease;
+}
+/* página 404: o cabeçalho simples também fica fixo no topo, como o resto */
+body>header:not(.site){
+  position:sticky;top:0;z-index:50;
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);
+  backdrop-filter:blur(16px) saturate(1.5);
+}
+header.site.cabecalho-oculto,body>header:not(.site).cabecalho-oculto{
+  transform:translateY(calc(-100% - 4px));
+  pointer-events:none;
+}
+/* Foco de TECLADO dentro do cabeçalho traz a barra de volta na hora;
+   foco de mouse/toque (ex.: botão de tema ou seletor de idioma
+   recém-clicados) NÃO trava a barra escondida. O <select> fica fora do
+   :has porque alguns navegadores casam :focus-visible nele mesmo no
+   clique; para ele vale a classe .cabecalho-foco-teclado, que o JS
+   (assets/cabecalho-rolagem.js) só aplica quando o foco veio do teclado
+   — e que também é a reserva onde não há suporte a :has. */
+header.site.cabecalho-oculto:has(:focus-visible:not(select)),
+body>header:not(.site).cabecalho-oculto:has(:focus-visible:not(select)),
+header.site.cabecalho-oculto.cabecalho-foco-teclado,
+body>header:not(.site).cabecalho-oculto.cabecalho-foco-teclado{
+  transform:none;
+  pointer-events:auto;
+}
+@media (prefers-reduced-motion:reduce){
+  header.site,body>header:not(.site){transition:none}
+}
+@media print{
+  header.site,body>header:not(.site){transform:none!important;pointer-events:auto}
+}
