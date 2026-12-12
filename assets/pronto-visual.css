@@ -1015,3 +1015,55 @@ em,code{overflow-wrap:anywhere}
 #mc-add .mc-badge,.mc-badge{background:var(--amber);color:#3A2A00;border:0}
 main>.pix-apoio{width:calc(100% - 40px);max-width:1180px;margin-left:auto;margin-right:auto}
 @media (max-width:640px){main>.pix-apoio{width:calc(100% - 32px)}}
+
+/* ---------- aba Faça um orçamento ---------- */
+header.site .wrap{max-width:1400px}
+nav.main{flex-wrap:wrap;justify-content:flex-end}
+nav.main a.nav-orcamento{
+  background:var(--brand-soft);color:var(--brand-dark);
+  border:1px solid var(--line);font-weight:700;white-space:nowrap;
+}
+nav.main a.nav-orcamento:hover{background:var(--brand);color:#fff}
+:root[data-theme="dark"] nav.main a.nav-orcamento{color:var(--brand)}
+:root[data-theme="dark"] nav.main a.nav-orcamento:hover{color:#fff}
+@media (prefers-color-scheme:dark){
+  nav.main a.nav-orcamento{color:var(--brand)}
+  :root[data-theme="light"] nav.main a.nav-orcamento{color:var(--brand-dark)}
+}
+@media (min-width:1521px){
+  nav.main a{padding-left:10px;padding-right:10px}
+}
+/* telas médias: menu vira a segunda linha, sem apertar selo/idioma */
+@media (max-width:1260px) and (min-width:901px){
+  .header-in{flex-wrap:wrap;row-gap:4px;padding-top:10px;padding-bottom:12px;min-height:0}
+  nav.main{display:flex;order:10;flex:1 1 100%;margin-left:0;justify-content:flex-start}
+  .lang-wrap{margin-left:auto}
+}
+@media (max-width:480px){
+  nav.main a{padding:9px 8px;font-size:.88rem}
+}
+/* celular: marca + idioma completo + tema na mesma linha, sem truncar */
+@media (max-width:640px){
+  .header-in{gap:8px}
+  .brand{font-size:.95rem;gap:6px}
+  .brand .logo-img,.brand .mark{width:32px;height:32px}
+  .lang-wrap{margin-left:auto;flex:none}
+  .lang-select,.header-in .lang-select{
+    width:146px;max-width:146px;font-size:.82rem;padding:8px 9px;
+  }
+  .theme-btn{width:38px;height:38px;min-height:38px;flex:none}
+}
+@media (max-width:640px){
+  .header-in>.lang-select{margin-left:auto;flex:none}
+}
+@media (max-width:640px){
+  header.site .wrap{padding-left:14px;padding-right:14px}
+  .brand{font-size:.92rem}
+  .lang-select,.header-in .lang-select{width:138px;max-width:138px}
+}
+@media (max-width:640px){
+  header.site .wrap{padding-left:10px;padding-right:10px}
+  .header-in{gap:6px}
+  .brand{font-size:.9rem}
+  .lang-select,.header-in .lang-select{width:134px;max-width:134px;font-size:.78rem;padding:8px 7px}
+}
