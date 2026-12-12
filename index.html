@@ -577,6 +577,7 @@ table{max-width:100%}
 <style>/* Banner de cookies compacto no celular: texto e botões menores, sem cobrir as ferramentas */
 @media (max-width:640px){.cookie{padding:12px}.cookie p{font-size:.84rem;line-height:1.45;margin:0 0 8px}.cookie .row{gap:8px;flex-wrap:nowrap}.cookie .row .btn{flex:1 1 0;min-height:48px;padding:8px 6px;font-size:.78rem;line-height:1.25}}</style>
 <style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style><link rel="stylesheet" href="assets/pronto-visual.css" />
+<script>try{var t=localStorage.getItem("prontopdf_tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body>
 
@@ -3121,16 +3122,9 @@ renderFiles = function(){
     });
   });
 };
-/* ---------- Modo escuro manual ---------- */
+/* ---------- Recentes (o botão de tema fica em assets/tema.js) ---------- */
 document.addEventListener("DOMContentLoaded", function(){
   renderRecent();
-  var btn = document.getElementById("theme-toggle");
-  if (btn) btn.addEventListener("click", function(){
-    var root = document.documentElement;
-    var cur = root.getAttribute("data-theme");
-    if (!cur) cur = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-    root.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
-  });
 });
 /* ---------- Auxiliares das ferramentas novas ---------- */
 function pdfPageLines(file){
@@ -4330,6 +4324,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="assets/analytics.js" defer></script>
 <script src="assets/cabecalho-rolagem.js" defer></script>
+<script src="assets/tema.js" defer></script>
 <script src="assets/adblock-aviso.js" defer></script>
 <script src="assets/pix-apoio.js" defer></script>
 <script src="assets/girar-paginas.js" defer></script>
