@@ -1108,3 +1108,30 @@ body>header:not(.site).cabecalho-oculto.cabecalho-foco-teclado{
 @media print{
   header.site,body>header:not(.site){transform:none!important;pointer-events:auto}
 }
+
+/* ---------- botão de tema em todas as páginas (assets/tema.js) ----------
+   O botão nunca encolhe no cabeçalho; na 404 (cabeçalho simples, sem
+   selo) ele fica entre a marca e o menu, empurrado para a direita,
+   para no celular o menu continuar na segunda linha sem transbordar.
+   color-scheme acompanha a escolha manual, para campos, seletores e
+   barras de rolagem nativos combinarem com o tema mesmo quando ele é
+   o contrário da preferência do sistema. */
+.theme-btn{flex:none}
+body>header:not(.site)>.theme-btn{margin-left:auto}
+body>header:not(.site) nav.main{margin-left:0}
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+/* vermelho de erro/remover legível sobre a superfície escura
+   (o #B3261E das páginas do orçamento e das janelinhas de mover
+   some no fundo escuro); no claro, nada muda. A prévia A4 do
+   orçamento e as miniaturas de PDF seguem brancas, como papel. */
+/* a folha A4 da prévia é papel branco nos dois temas: o texto dela
+   não pode herdar a cor clara dos parágrafos do painel escuro */
+.orc-sheet p,.orc-sheet strong{color:inherit}
+:root[data-theme="dark"] .orc-item .oi-remove,
+:root[data-theme="dark"] .mc-pop .mc-pop-err{color:#FF9E94}
+@media (prefers-color-scheme:dark){
+  .orc-item .oi-remove,.mc-pop .mc-pop-err{color:#FF9E94}
+  :root[data-theme="light"] .orc-item .oi-remove,
+  :root[data-theme="light"] .mc-pop .mc-pop-err{color:#B3261E}
+}
