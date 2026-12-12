@@ -640,6 +640,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </style>
 <style id="pp-palette">/* Paleta exclusiva desta página: couro */:root{--brand:#8A5A2B;--brand-dark:#6F4720;--brand-soft:#F3E9DA;--accent:#3E6B34;--accent-soft:#E3EDDC;--ok:#3E6B34;--ok-soft:#E3EDDC}@media (prefers-color-scheme:dark){:root{--brand:#C98F4E;--brand-dark:#C98F4E;--brand-soft:#2E2110;--accent:#7FB069;--accent-soft:#1C2B14;--ok:#7FB069;--ok-soft:#1C2B14}}:root[data-theme="light"]{--brand:#8A5A2B;--brand-dark:#6F4720;--brand-soft:#F3E9DA;--accent:#3E6B34;--accent-soft:#E3EDDC;--ok:#3E6B34;--ok-soft:#E3EDDC}:root[data-theme="dark"]{--brand:#C98F4E;--brand-dark:#C98F4E;--brand-soft:#2E2110;--accent:#7FB069;--accent-soft:#1C2B14;--ok:#7FB069;--ok-soft:#1C2B14}</style>
 <style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style><link rel="stylesheet" href="../pronto-visual.css" />
+<script>try{var t=localStorage.getItem("prontopdf_tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body class="lv-p8 lv-side0 lv-bh2 lv-bp1 lv-w0 lv-bi1 lv-aw1 lv-g1">
 
@@ -2430,16 +2431,9 @@ renderFiles = function(){
     });
   });
 };
-/* ---------- Modo escuro manual ---------- */
+/* ---------- Recentes (o botão de tema fica em assets/tema.js) ---------- */
 document.addEventListener("DOMContentLoaded", function(){
   renderRecent();
-  var btn = document.getElementById("theme-toggle");
-  if (btn) btn.addEventListener("click", function(){
-    var root = document.documentElement;
-    var cur = root.getAttribute("data-theme");
-    if (!cur) cur = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-    root.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
-  });
 });
 /* ---------- Auxiliares das ferramentas novas ---------- */
 function pdfPageLines(file){
@@ -3512,6 +3506,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script src="../analytics.js" defer></script>
 <script src="../cabecalho-rolagem.js" defer></script>
+<script src="../tema.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
 <script src="../pix-apoio.js" defer></script>
 </body>
