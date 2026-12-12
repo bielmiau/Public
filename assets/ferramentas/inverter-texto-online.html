@@ -311,6 +311,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 </style>
 <style id="pp-palette">/* Paleta exclusiva desta página: teal */:root{--brand:#0E7C7B;--brand-dark:#0A5F5E;--brand-soft:#DFF2F1;--accent:#C6502A;--accent-soft:#FBE7DD;--ok:#C6502A;--ok-soft:#FBE7DD}@media (prefers-color-scheme:dark){:root{--brand:#35B5B3;--brand-dark:#35B5B3;--brand-soft:#0F2E2D;--accent:#FF8A5C;--accent-soft:#38200F;--ok:#FF8A5C;--ok-soft:#38200F}}</style>
 <style>/* menu com cursos e receitas sem truncar selo/idioma */.header-in>.brand,.header-in>.badge-free,.header-in>.lang-wrap,.header-in>.lang-select{flex:none}nav.main{flex-wrap:wrap}</style><link rel="stylesheet" href="../pronto-visual.css" />
+<script>try{var t=localStorage.getItem("prontopdf_tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body class="lv-p7 lv-h0 lv-c2 lv-w2 lv-s2 lv-a1 lv-f0 lv-r0 lv-g0 lv-o4 lv-rail0">
 <header class="site"><div class="wrap header-in">
@@ -326,6 +327,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <a class="nav-pix" href="../apoie-o-projeto.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.8-9.2C.6 8.6 2.6 5 6.1 5c2 0 3.4 1.1 4.2 2.3h3.4C14.5 6.1 15.9 5 17.9 5c3.5 0 5.5 3.6 3.9 6.8C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1 0)"/></svg>Apoie via Pix</a>
     </nav>
 <label class="lang-wrap"><span class="sr-only">Idioma / Language</span><select id="lang-select" class="lang-select" aria-label="Idioma / Language"><option value="pt">PT — Português</option><option value="en">EN — English</option><option value="es">ES — Español</option><option value="fr">FR — Français</option><option value="de">DE — Deutsch</option><option value="it">IT — Italiano</option></select></label>
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Alternar modo escuro" title="Alternar modo escuro"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
 <span class="badge-free">100% grátis</span>
 </div></header>
 <main class="wrap">
@@ -647,6 +649,7 @@ $("#btn-copy").addEventListener("click",function(){
 
 <script src="../analytics.js" defer></script>
 <script src="../cabecalho-rolagem.js" defer></script>
+<script src="../tema.js" defer></script>
 <script src="../adblock-aviso.js" defer></script>
 <script src="../pix-apoio.js" defer></script>
 </body>
