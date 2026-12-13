@@ -1135,3 +1135,341 @@ body>header:not(.site) nav.main{margin-left:0}
   :root[data-theme="light"] .orc-item .oi-remove,
   :root[data-theme="light"] .mc-pop .mc-pop-err{color:#B3261E}
 }
+
+/* ============================================================
+   Responsivo de verdade (2026-12) — camada final compartilhada.
+   Vale para o site inteiro porque esta folha é a última em todas
+   as páginas. O botão de menu e o atalho de orçamento são
+   criados por assets/cabecalho-rolagem.js; sem JavaScript, o
+   cabeçalho continua como antes (menu visível, quebrando linha).
+   ============================================================ */
+
+/* guardas gerais: nada estoura a largura da tela */
+html,body{overflow-x:clip}
+img,video,iframe,canvas,svg{max-width:100%}
+.ad-slot{max-width:100%;overflow:hidden}
+a[href^="mailto:"]{overflow-wrap:anywhere}
+footer.site a{overflow-wrap:anywhere}
+.foot-grid>*,footer.site .cols>*{min-width:0}
+.foot-word{max-width:100%;overflow:hidden}
+
+header.site{padding:0}
+@media (min-width:1101px){
+  header.site .header-in{padding-top:0;padding-bottom:0;min-height:66px}
+  body>header:not(.site){padding-top:10px;padding-bottom:10px}
+}
+
+/* botão de tema: 44px em todas as páginas, inclusive a 404 */
+.theme-btn,.header-in .theme-btn,body>header>.theme-btn{
+  width:44px;height:44px;min-height:44px;flex:none;
+}
+
+/* seletor de idioma: nome completo onde cabe, sigla curta onde
+   não cabe (a troca do texto é feita no cabecalho-rolagem.js) */
+.lang-select,.header-in .lang-select{width:auto;max-width:178px;flex:none}
+.lang-wrap{flex:none}
+html.pp-lang-curto .lang-select,html.pp-lang-curto .header-in .lang-select{
+  width:72px;max-width:72px;padding-left:11px;padding-right:6px;
+}
+
+/* botão de menu (hambúrguer) e atalho de orçamento: só aparecem
+   nas larguras em que o menu recolhe */
+.pp-menu-btn{
+  display:none;width:44px;height:44px;min-height:44px;flex:none;
+  place-items:center;border-radius:999px;cursor:pointer;padding:0;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+}
+.pp-menu-btn:hover{border-color:var(--brand);color:var(--brand)}
+.pp-menu-btn{position:relative}
+.pp-menu-btn .pp-bar{position:absolute;left:50%;top:50%;width:19px;height:2.4px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%);transition:transform .22s ease,opacity .22s ease}
+.pp-menu-btn .pp-bar:nth-child(1){margin-top:-7px}
+.pp-menu-btn .pp-bar:nth-child(3){margin-top:7px}
+header.pp-menu-aberto .pp-menu-btn .pp-bar:nth-child(1){margin-top:0;transform:translate(-50%,-50%) rotate(45deg)}
+header.pp-menu-aberto .pp-menu-btn .pp-bar:nth-child(2){opacity:0}
+header.pp-menu-aberto .pp-menu-btn .pp-bar:nth-child(3){margin-top:0;transform:translate(-50%,-50%) rotate(-45deg)}
+.pp-orc-cta{
+  display:none;align-items:center;justify-content:center;white-space:nowrap;
+  background:var(--brand-soft);color:var(--brand-dark);border:1px solid var(--line);
+  font-weight:700;font-size:.92rem;text-decoration:none;border-radius:999px;
+  padding:10px 16px;min-height:44px;margin-left:auto;
+}
+.pp-orc-cta:hover{background:var(--brand);color:#fff}
+:root[data-theme="dark"] .pp-orc-cta{color:var(--brand)}
+:root[data-theme="dark"] .pp-orc-cta:hover{color:#fff}
+@media (prefers-color-scheme:dark){
+  .pp-orc-cta{color:var(--brand)}
+  :root[data-theme="light"] .pp-orc-cta{color:var(--brand-dark)}
+}
+
+/* ---------- telas largas: navegação completa numa linha só ---------- */
+@media (min-width:1101px){
+  header.site .header-in{flex-wrap:nowrap}
+  header.site nav.main{
+    flex-wrap:nowrap;flex:1 1 auto;min-width:0;margin-left:auto;justify-content:flex-end;
+  }
+  header.site nav.main a{white-space:nowrap}
+  body>header:not(.site){flex-wrap:nowrap}
+  body>header:not(.site) nav.main{flex-wrap:nowrap;margin-left:auto;min-width:0}
+  body>header:not(.site) nav.main a{white-space:nowrap}
+  /* o selo "Grátis" só volta quando há largura de sobra para ele */
+  .badge-free{display:none}
+}
+@media (min-width:1101px) and (max-width:1320px){
+  .header-in{gap:10px}
+  .brand{font-size:1.05rem}
+  .brand .logo-img,.brand .mark{width:34px;height:34px}
+  header.site nav.main a{padding:8px 8px;font-size:.87rem}
+  body>header:not(.site) nav.main a{padding:8px 8px;font-size:.9rem}
+}
+@media (min-width:1600px){
+  header.site .wrap{max-width:1560px}
+  .badge-free{display:inline-flex;align-items:center;flex:none}
+}
+
+/* ---------- até 1100px: uma linha + menu recolhível ---------- */
+@media (max-width:1100px){
+  html.pp-nav-js .pp-menu-btn{display:grid}
+  html.pp-nav-js header.site .header-in{
+    flex-wrap:nowrap;gap:8px;min-height:60px;
+    padding-top:8px;padding-bottom:8px;
+  }
+  html.pp-nav-js header.site .wrap{padding-left:14px;padding-right:14px}
+  html.pp-nav-js .brand{
+    font-size:1rem;gap:7px;flex:0 1 auto;min-width:0;
+    overflow:hidden;white-space:nowrap;
+  }
+  html.pp-nav-js .brand .logo-img,html.pp-nav-js .brand .mark{width:34px;height:34px;flex:none}
+  html.pp-nav-js .lang-wrap,html.pp-nav-js .header-in>.lang-select{margin-left:auto}
+  /* painel do menu flutua logo abaixo da barra, sem empurrar a página */
+  html.pp-nav-js header.site nav.main,html.pp-nav-js body>header:not(.site) nav.main{
+    display:none;position:absolute;top:calc(100% + 8px);left:12px;right:12px;
+    width:auto;margin:0;padding:10px;gap:4px;grid-template-columns:1fr;
+    max-height:calc(100dvh - 88px);overflow-y:auto;z-index:60;
+    background:var(--surface-solid);border:1px solid var(--line);
+    border-radius:20px;box-shadow:var(--shadow);
+  }
+  html.pp-nav-js header.site.pp-menu-aberto nav.main,
+  html.pp-nav-js body>header:not(.site).pp-menu-aberto nav.main{display:grid}
+  html.pp-nav-js header.site nav.main a,html.pp-nav-js body>header:not(.site) nav.main a{
+    display:flex;align-items:center;justify-content:flex-start;flex:none;
+    min-height:48px;padding:12px 14px;font-size:.98rem;white-space:normal;
+    border-radius:14px;color:var(--ink);
+  }
+  html.pp-nav-js header.site nav.main a:hover,
+  html.pp-nav-js body>header:not(.site) nav.main a:hover{background:var(--surface-2)}
+  html.pp-nav-js header.site nav.main a[href$="#utilidades"],
+  html.pp-nav-js header.site nav.main a[href$="#como-funciona"],
+  html.pp-nav-js header.site nav.main a[href$="#faq"],
+  html.pp-nav-js header.site nav.main a[href$="#conhecimento"]{display:none}
+  html.pp-nav-js header.site nav.main a.nav-orcamento,
+  html.pp-nav-js body>header:not(.site) nav.main a.nav-orcamento{
+    justify-content:center;background:var(--brand-soft);color:var(--brand-dark);
+  }
+  html.pp-nav-js header.site nav.main a.nav-pix{justify-content:center;margin-left:0}
+  /* menu aberto nunca some no meio do uso */
+  header.site.pp-menu-aberto.cabecalho-oculto,
+  body>header:not(.site).pp-menu-aberto.cabecalho-oculto{
+    transform:none;pointer-events:auto;
+  }
+  /* 404: mesmo comportamento no cabeçalho simples */
+  html.pp-nav-js body>header:not(.site){
+    display:flex;flex-wrap:nowrap;align-items:center;gap:8px;
+    padding:8px 14px;min-height:60px;
+  }
+  html.pp-nav-js body>header:not(.site)>a:first-child{
+    min-width:0;overflow:hidden;white-space:nowrap;
+  }
+  html.pp-nav-js body>header:not(.site)>.theme-btn{margin-left:auto}
+}
+@media (min-width:520px) and (max-width:1100px){
+  html.pp-nav-js header.site nav.main,
+  html.pp-nav-js body>header:not(.site) nav.main{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  html.pp-nav-js header.site nav.main a.nav-orcamento,
+  html.pp-nav-js header.site nav.main a.nav-pix,
+  html.pp-nav-js body>header:not(.site) nav.main a.nav-orcamento{grid-column:1/-1}
+}
+/* "Faça um orçamento" visível na barra quando cabe sem apertar */
+@media (min-width:600px) and (max-width:1100px){
+  html.pp-nav-js .pp-orc-cta{display:inline-flex}
+  html.pp-nav-js header.site nav.main a.nav-orcamento,
+  html.pp-nav-js body>header:not(.site) nav.main a.nav-orcamento{display:none}
+  html.pp-nav-js .lang-wrap,html.pp-nav-js .header-in>.lang-select{margin-left:0}
+  html.pp-nav-js body>header:not(.site)>.theme-btn{margin-left:0}
+}
+@media (max-width:480px){
+  html.pp-nav-js header.site .header-in{gap:6px}
+  html.pp-nav-js .brand{font-size:.95rem;gap:6px}
+  html.pp-nav-js .brand .logo-img,html.pp-nav-js .brand .mark{width:32px;height:32px}
+}
+@media (max-width:380px){
+  html.pp-nav-js header.site .wrap{padding-left:10px;padding-right:10px}
+  html.pp-nav-js .brand{font-size:.9rem}
+}
+
+/* ---------- busca da página inicial: fluida, posição estável ---------- */
+.tools-head{flex-direction:column;align-items:stretch;justify-content:flex-start}
+.searchbox{
+  width:100%;max-width:640px;min-width:0;flex:none;align-self:flex-start;
+}
+.searchbox input{min-width:0;width:100%}
+.searchbox input::placeholder{font-size:.94rem}
+
+/* ---------- grades de cartões: 2 colunas já no celular ---------- */
+@media (min-width:360px) and (max-width:760px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media (max-width:359px){
+  .grid{grid-template-columns:1fr}
+}
+@media (min-width:380px) and (max-width:760px){
+  .guide-grid,.catalog-grid,.related-grid,.rel{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  }
+}
+@media (max-width:379px){
+  .guide-grid,.catalog-grid,.related-grid,.rel{grid-template-columns:1fr}
+}
+@media (min-width:480px) and (max-width:760px){
+  .glossary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .know-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  a.tool-card{padding:16px;border-radius:18px}
+  .tool-card .ic{width:42px;height:42px;border-radius:13px}
+  .tool-card h3{font-size:.99rem;margin-top:10px;line-height:1.3;overflow-wrap:break-word}
+  .tool-card p{font-size:.9rem;line-height:1.5}
+  .tool-card .go{font-size:.87rem}
+  .know-card,a.guide-card,.guide-card{padding:18px}
+  .card-body{padding:16px;gap:8px}
+  .card-body h3{font-size:1.03rem}
+  .card-body p{font-size:.92rem}
+  .card-visual{min-height:72px;padding:14px}
+  .rel a{padding:16px}
+  .cat-group{margin-top:34px}
+}
+
+/* ---------- rodapé compacto no celular ---------- */
+@media (max-width:1020px){
+  .foot-grid,footer.site .cols{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;
+  }
+  .foot-brand{grid-column:1/-1}
+}
+@media (max-width:640px){
+  footer.site{padding:44px 0 26px;margin-top:64px}
+  .foot-grid,footer.site .cols{gap:24px 18px}
+  .foot-grid h4,footer.site h4{margin-bottom:10px}
+  .foot-grid a,footer.site a{padding:6px 0;font-size:.94rem}
+}
+@media (max-width:400px){
+  .foot-grid,footer.site .cols{gap:22px 16px}
+  .foot-grid a,footer.site a{font-size:.92rem}
+  .foot-word{font-size:2.1rem;margin-top:22px}
+}
+
+/* ---------- banner de cookies compacto no celular ---------- */
+@media (max-width:640px){
+  .cookie{
+    left:10px;right:10px;padding:14px 16px;border-radius:20px;
+    max-height:calc(100dvh - 20px);overflow-y:auto;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  }
+  .cookie p{font-size:.88rem;line-height:1.5;margin:0 0 12px}
+  .cookie .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cookie .row .btn{
+    flex:none;width:100%;min-height:48px;padding:9px 10px;
+    font-size:.88rem;line-height:1.3;white-space:normal;
+  }
+  .cookie .row .btn:first-child{grid-column:1/-1}
+}
+@media (min-width:380px) and (max-width:640px){
+  .cookie .row{grid-template-columns:1.25fr 1.25fr .7fr}
+  .cookie .row .btn:first-child{grid-column:auto}
+  .cookie .row .btn{font-size:.84rem;padding:8px 8px}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .cookie{max-height:calc(100dvh - 16px);overflow-y:auto}
+  .cookie p{margin-bottom:8px}
+}
+
+/* ---------- componente de resultado / recentes sem estourar ---------- */
+.recent-item{flex-wrap:wrap;min-width:0}
+.recent-item .r-name{min-width:0}
+.recent-item .r-meta{
+  white-space:normal;overflow-wrap:anywhere;min-width:0;flex:1 1 auto;
+}
+.result p,.result strong,.fileitem .fi-name,.file-list .fi .fi-name{
+  overflow-wrap:anywhere;min-width:0;
+}
+.fileitem,.file-list .fi{min-width:0}
+.fileitem>*,.file-list .fi>*{min-width:0}
+
+/* ============================================================
+   Orçamento em etapas (assets/orcamento-etapas.js monta a
+   estrutura a partir do formulário existente; sem JavaScript,
+   o formulário longo continua funcionando como antes).
+   ============================================================ */
+.orc-layout.orc-wizard-layout{grid-template-columns:minmax(0,1fr)}
+.orc-wizard-layout .orc-form-col{max-width:880px;margin:0 auto;width:100%}
+.orc-wiz-head{margin:0 0 20px;scroll-margin-top:84px}
+.orc-wiz-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px 14px;flex-wrap:wrap;margin-bottom:10px;
+}
+.orc-wiz-passo{font-weight:700;color:var(--ink);font-size:.98rem}
+.orc-wiz-passo .orc-wiz-nome{color:var(--ink-2);font-weight:600}
+.orc-wiz-total{
+  background:var(--accent-soft);color:var(--accent-dark);border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+:root[data-theme="dark"] .orc-wiz-total{color:var(--accent)}
+@media (prefers-color-scheme:dark){
+  .orc-wiz-total{color:var(--accent)}
+  :root[data-theme="light"] .orc-wiz-total{color:var(--accent-dark)}
+}
+.orc-wiz-bar{display:flex;gap:6px}
+.orc-wiz-seg{
+  flex:1 1 0;height:22px;border:0;background:transparent;cursor:pointer;
+  padding:8px 0;position:relative;
+}
+.orc-wiz-seg::before{
+  content:"";position:absolute;left:0;right:0;top:8px;height:6px;
+  border-radius:999px;background:var(--surface-2);border:1px solid var(--line);
+}
+.orc-wiz-seg.feito::before{background:var(--accent);border-color:var(--accent)}
+.orc-wiz-seg.atual::before{background:var(--brand);border-color:var(--brand)}
+.orc-wiz-seg:disabled{cursor:default}
+.orc-step[hidden]{display:none}
+.orc-step>.orc-h:first-child{margin-top:0}
+.orc-step h2:focus,.orc-step h3:focus{outline:none}
+.orc-wiz-nav{
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px;
+}
+.orc-wiz-nav .btn{min-height:54px;font-size:1.02rem;padding-left:16px;padding-right:16px;white-space:nowrap}
+.orc-wiz-nav .btn[hidden]{display:none}
+.orc-wiz-continuar{flex:1 1 220px;max-width:340px;margin-left:auto}
+.orc-wiz-voltar{flex:0 1 auto}
+.orc-wiz-aviso{
+  background:var(--warn-soft);border:1px solid var(--line);border-radius:16px;
+  padding:14px 16px;color:var(--ink);font-weight:600;margin:16px 0 0;line-height:1.55;
+}
+.orc-step .orc-preview-col{position:static;max-width:760px;margin:0 auto}
+.orc-step .orc-acts{justify-content:center;margin-top:22px}
+.orc-step .orc-acts .btn{min-height:56px;font-size:1.05rem}
+.orc-step .result .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.orc-step .result .acts .btn{min-height:54px}
+#o-rascunho-nota{margin:10px 0 0}
+@media (max-width:640px){
+  .orc-wiz-nav .btn{flex:1 1 0}
+  .orc-wiz-continuar{max-width:none;margin-left:0}
+  .orc-step .orc-acts .btn{flex:1 1 100%}
+  .orc-step .result .acts .btn{flex:1 1 100%}
+  .orc-sheet{font-size:3.05cqw;padding:6.5% 6%}
+  .orc-item{grid-template-columns:minmax(0,64px) minmax(0,1fr) auto}
+  .orc-item .oi-total{overflow-wrap:anywhere;white-space:normal}
+  .orc-totais .row{flex-wrap:wrap}
+  .orc-desc-ctrl{flex-wrap:wrap;justify-content:flex-end}
+}
