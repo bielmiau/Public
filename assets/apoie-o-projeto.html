@@ -223,7 +223,7 @@ table{max-width:100%}
 /* ===== Apoio via Pix ===== */
 .pix-card{background:var(--surface);border:2px solid var(--ink);border-radius:6px;box-shadow:var(--shadow);padding:24px;margin:22px 0;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
 .pix-qr{text-align:center}
-.pix-qr canvas{display:block;width:min(280px,100%);height:auto;background:#fff;border:2px solid var(--ink);border-radius:6px;margin:0 auto}
+.pix-qr img{display:block;width:min(280px,100%);max-width:280px;height:auto;background:#fff;border:2px solid var(--ink);border-radius:6px;margin:0 auto}
 .pix-qr p{margin:10px 0 0;font-size:.86rem;color:var(--ink-2)}
 .pix-info{min-width:0}
 .pix-info h3{font-size:1.05rem;font-weight:800;margin:0 0 10px}
@@ -285,7 +285,7 @@ table{max-width:100%}
 <p>A contribuição é feita via <strong>Pix</strong>, no valor que você quiser, uma única vez ou quando der vontade — sem assinatura, sem cobrança recorrente e sem cadastro. O valor vai para os custos do projeto: domínio, hospedagem e desenvolvimento de novas ferramentas e guias.</p>
 <div class="pix-card">
 <div class="pix-qr">
-<canvas id="pix-qr" width="290" height="290" role="img" aria-label="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco."></canvas>
+<img src="pix-qr.svg" width="280" height="280" alt="QR Code Pix para apoiar o Pronto PDF. Recebedor: Gabriel Pires Passos, banco Nubank. Valor livre, escolhido por você no aplicativo do seu banco." />
 <p>Aponte a câmera do aplicativo do seu banco para o QR Code e escolha o valor que quiser.</p>
 </div>
 <div class="pix-info">
@@ -468,34 +468,12 @@ window.addEventListener("scroll",function(){
 <script src="adblock-aviso.js" defer></script>
 
 <script>
-/* QR Code Pix gerado no navegador com a biblioteca local do site.
+/* Botões de copiar o Pix. O QR Code é a imagem estática pix-qr.svg
+   (mesma dos blocos Pix do resto do site), sem depender de JavaScript.
    Payload BR Code de valor livre (sem valor fixo): quem apoia escolhe
    o valor no aplicativo do banco. */
 (function(){
   var PAYLOAD = "00020126580014br.gov.bcb.pix013651c407f8-fbee-4bc2-8e7d-d3b193b22c995204000053039865802BR5920GABRIEL PIRES PASSOS6014PORTO NACIONAL62070503***6304F584";
-  var canvas = document.getElementById("pix-qr");
-  if (canvas && window.qrcode) {
-    try {
-      var qr = qrcode(0, "M");
-      qr.addData(PAYLOAD);
-      qr.make();
-      var n = qr.getModuleCount();
-      var quiet = 4; /* margem (quiet zone) em módulos */
-      var scale = Math.max(4, Math.floor(580 / (n + quiet * 2)));
-      var size = (n + quiet * 2) * scale;
-      canvas.width = size;
-      canvas.height = size;
-      var ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, size, size);
-      ctx.fillStyle = "#000000";
-      for (var r = 0; r < n; r++) {
-        for (var c = 0; c < n; c++) {
-          if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
-        }
-      }
-    } catch (e) { /* o código copia e cola e a chave continuam disponíveis abaixo */ }
-  }
   function copiar(texto, botao, rotulo) {
     function ok() {
       botao.textContent = "Copiado \u2713";
