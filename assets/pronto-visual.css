@@ -803,7 +803,7 @@ section.related h2{font-weight:700;text-transform:none;letter-spacing:-.024em}
 .pix-qr p{max-width:280px;margin-left:auto;margin-right:auto}
 .pix-info{min-width:0}
 @media (max-width:760px){.pix-card{grid-template-columns:1fr}.pix-qr{justify-self:center}}
-.pix-qr canvas{background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px}
+.pix-qr img{display:block;width:min(280px,100%);max-width:280px;height:auto;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px}
 .pix-field textarea,.pix-field input{border:1px solid var(--line-strong);border-radius:14px;background:var(--surface-solid)}
 .pix-field label,.pix-recebedor dt{font-family:"Public Sans",sans-serif;letter-spacing:0;text-transform:none;font-size:.88rem}
 
