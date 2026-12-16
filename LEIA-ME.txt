@@ -27,9 +27,9 @@ O QUE VEM NESTE ZIP:
   em 6 etapas) e as 4 páginas de orçamento por profissão
 - assets/guias/ — 30 guias em páginas separadas
 - assets/cursos-gratuitos.html (central de cursos) e assets/cursos/ —
-  34 cursos gratuitos verificados nas fontes oficiais, mais 3 guias da seção
+  39 cursos gratuitos verificados nas fontes oficiais, mais 3 guias da seção
 - assets/receitas-praticas.html (central de receitas) e assets/receitas/ —
-  34 receitas práticas originais, mais 3 guias da seção
+  37 receitas práticas originais, mais 3 guias da seção
 - assets/dados/cursos.json e assets/dados/receitas.json (base de dados
   das duas seções, para busca, filtros e crescimento semanal)
 - sitemap.xml com 321 URLs
