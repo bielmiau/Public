@@ -271,6 +271,7 @@ table{max-width:100%}
       <a href="../guias.html">Guias</a>
       <a href="../cursos-gratuitos.html">Cursos gratuitos</a>
       <a href="../receitas-praticas.html">Receitas práticas</a>
+      <a href="../blog.html">Blog</a>
       <a href="../../index.html#conhecimento">Central de conhecimento</a>
       <a href="../../index.html#faq">Perguntas frequentes</a>
       <a href="../sobre.html">Sobre</a>
@@ -388,7 +389,7 @@ table{max-width:100%}
         <ul><li><a href="../guias.html"><strong>Todos os guias — biblioteca completa</strong></a></li>
           <li><a href="../faca-um-orcamento.html">Faça um orçamento</a></li>
           <li><a href="../cursos-gratuitos.html">Cursos gratuitos</a></li>
-          <li><a href="../receitas-praticas.html">Receitas práticas</a></li><li><a href="como-juntar-pdf.html">Como juntar vários PDFs em um único arquivo</a></li><li><a href="como-comprimir-pdf.html">Como comprimir PDF para enviar por e-mail e WhatsApp</a></li><li><a href="pdf-para-imagem-e-imagem-para-pdf.html">PDF para imagem e imagem para PDF: quando usar cada um</a></li><li><a href="como-dividir-e-excluir-paginas.html">Como dividir um PDF e excluir páginas desnecessárias</a></li><li><a href="girar-numerar-e-carimbar-pdf.html">Girar, numerar e carimbar: o acabamento do documento</a></li><li><a href="seguranca-com-documentos-pdf.html">Segurança com documentos: por que processar no navegador muda tudo</a></li></ul>
+          <li><a href="../receitas-praticas.html">Receitas práticas</a></li><li><a href="../blog.html">Blog do Pronto PDF</a></li><li><a href="como-juntar-pdf.html">Como juntar vários PDFs em um único arquivo</a></li><li><a href="como-comprimir-pdf.html">Como comprimir PDF para enviar por e-mail e WhatsApp</a></li><li><a href="pdf-para-imagem-e-imagem-para-pdf.html">PDF para imagem e imagem para PDF: quando usar cada um</a></li><li><a href="como-dividir-e-excluir-paginas.html">Como dividir um PDF e excluir páginas desnecessárias</a></li><li><a href="girar-numerar-e-carimbar-pdf.html">Girar, numerar e carimbar: o acabamento do documento</a></li><li><a href="seguranca-com-documentos-pdf.html">Segurança com documentos: por que processar no navegador muda tudo</a></li></ul>
       </div>
       <div>
         <h4>O site</h4>
@@ -480,11 +481,11 @@ window.addEventListener("scroll",function(){
 <script>
 (function(){
   var T = {
-    en:{nav:["Tools","Guides","Free courses","Practical recipes","Knowledge center","FAQ","About"],badge:"Free · no sign-up",related:"Other guides, each on its own page",home:"Home",guides:"Guides and tutorials"},
-    es:{nav:["Herramientas","Guías","Cursos gratuitos","Recetas prácticas","Centro de conocimiento","Preguntas frecuentes","Acerca de"],badge:"Gratis · sin registro",related:"Otras guías, cada una en su página",home:"Inicio",guides:"Guías y tutoriales"},
-    fr:{nav:["Outils","Guides","Cours gratuits","Recettes pratiques","Centre de connaissances","Questions fréquentes","À propos"],badge:"Gratuit · sans inscription",related:"Autres guides, chacun sur sa page",home:"Accueil",guides:"Guides et tutoriels"},
-    de:{nav:["Werkzeuge","Anleitungen","Kostenlose Kurse","Praktische Rezepte","Wissenszentrum","Häufige Fragen","Über uns"],badge:"Kostenlos · ohne Anmeldung",related:"Weitere Anleitungen, jede auf eigener Seite",home:"Start",guides:"Anleitungen und Tutorials"},
-    it:{nav:["Strumenti","Guide","Corsi gratuiti","Ricette pratiche","Centro di conoscenza","Domande frequenti","Chi siamo"],badge:"Gratis · senza registrazione",related:"Altre guide, ognuna nella sua pagina",home:"Home",guides:"Guide e tutorial"}
+    en:{nav:["Tools","Make a quote","Guides","Free courses","Practical recipes","Blog","Knowledge center","FAQ","About","Support via Pix"],badge:"Free · no sign-up",related:"Other guides, each on its own page",home:"Home",guides:"Guides and tutorials"},
+    es:{nav:["Herramientas","Haz un presupuesto","Guías","Cursos gratuitos","Recetas prácticas","Blog","Centro de conocimiento","Preguntas frecuentes","Acerca de","Apoya vía Pix"],badge:"Gratis · sin registro",related:"Otras guías, cada una en su página",home:"Inicio",guides:"Guías y tutoriales"},
+    fr:{nav:["Outils","Faites un devis","Guides","Cours gratuits","Recettes pratiques","Blog","Centre de connaissances","Questions fréquentes","À propos","Soutenir via Pix"],badge:"Gratuit · sans inscription",related:"Autres guides, chacun sur sa page",home:"Accueil",guides:"Guides et tutoriels"},
+    de:{nav:["Werkzeuge","Angebot erstellen","Anleitungen","Kostenlose Kurse","Praktische Rezepte","Blog","Wissenszentrum","Häufige Fragen","Über uns","Via Pix unterstützen"],badge:"Kostenlos · ohne Anmeldung",related:"Weitere Anleitungen, jede auf eigener Seite",home:"Start",guides:"Anleitungen und Tutorials"},
+    it:{nav:["Strumenti","Fai un preventivo","Guide","Corsi gratuiti","Ricette pratiche","Blog","Centro di conoscenza","Domande frequenti","Chi siamo","Sostieni via Pix"],badge:"Gratis · senza registrazione",related:"Altre guide, ognuna nella sua pagina",home:"Home",guides:"Guide e tutorial"}
   };
   var navEls = document.querySelectorAll("nav.main a");
   var badge = document.querySelector(".badge-free");
@@ -495,7 +496,7 @@ window.addEventListener("scroll",function(){
   function apply(lang){
     if (lang === "pt" || T[lang]) try { window.localStorage.setItem("prontopdf_lang", lang); } catch (e) {}
     var d = T[lang];
-    navEls.forEach(function(a, i){ a.textContent = d ? d.nav[i] : orig.nav[i]; });
+    navEls.forEach(function(a, i){ var v = d ? d.nav[i] : orig.nav[i]; if (v == null) return; var svg = a.querySelector("svg"); a.textContent = v; if (svg) a.insertBefore(svg, a.firstChild); });
     if (badge) badge.textContent = d ? d.badge : orig.badge;
     if (relH) relH.textContent = d ? d.related : orig.related;
     if (d && crumbA.length >= 2) { crumbA[0].textContent = d.home; crumbA[1].textContent = d.guides; }
