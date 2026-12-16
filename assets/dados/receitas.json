@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-12",
+  "atualizado_em": "2026-12-16",
   "responsavel": "Gabriel Pires — Pronto PDF",
   "receitas": [
     {
@@ -598,6 +598,57 @@
       "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/pudim-de-leite-simples.html",
       "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/pudim-de-leite-simples.png",
       "calorias_estimadas_por_porcao": 270
+    },
+    {
+      "slug": "cuscuz-de-milho-com-queijo",
+      "titulo": "Cuscuz de milho com queijo",
+      "categorias": [
+        "lanches",
+        "poucos-ingredientes",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 12,
+      "tempo_total_minutos": 27,
+      "rendimento_porcoes": 4,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-16",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/cuscuz-de-milho-com-queijo.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/cuscuz-de-milho-com-queijo.png"
+    },
+    {
+      "slug": "frango-assado-com-batatas-air-fryer",
+      "titulo": "Frango assado com batatas na air fryer",
+      "categorias": [
+        "air-fryer",
+        "frango",
+        "marmita"
+      ],
+      "tempo_preparo_minutos": 15,
+      "tempo_cozimento_minutos": 35,
+      "tempo_total_minutos": 50,
+      "rendimento_porcoes": 4,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-16",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/frango-assado-com-batatas-air-fryer.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/frango-assado-com-batatas-air-fryer.png"
+    },
+    {
+      "slug": "arroz-doce-cremoso-simples",
+      "titulo": "Arroz doce cremoso simples",
+      "categorias": [
+        "sobremesas",
+        "poucos-ingredientes",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 10,
+      "tempo_cozimento_minutos": 35,
+      "tempo_total_minutos": 45,
+      "rendimento_porcoes": 8,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-16",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/arroz-doce-cremoso-simples.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/arroz-doce-cremoso-simples.png"
     }
   ]
 }
