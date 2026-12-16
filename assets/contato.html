@@ -232,6 +232,7 @@ table{max-width:100%}
       <a href="guias.html">Guias</a>
       <a href="cursos-gratuitos.html">Cursos gratuitos</a>
       <a href="receitas-praticas.html">Receitas práticas</a>
+      <a href="blog.html">Blog</a>
       <a href="../index.html#conhecimento">Central de conhecimento</a>
       <a href="../index.html#faq">Perguntas frequentes</a>
       <a href="sobre.html">Sobre</a>
@@ -376,11 +377,11 @@ window.addEventListener("scroll",function(){
 <script>
 (function(){
   var T = {
-    en:{nav:["Tools","Guides","Free courses","Practical recipes","Knowledge center","FAQ","About"],badge:"Free · no sign-up",home:"Home"},
-    es:{nav:["Herramientas","Guías","Cursos gratuitos","Recetas prácticas","Centro de conocimiento","Preguntas frecuentes","Acerca de"],badge:"Gratis · sin registro",home:"Inicio"},
-    fr:{nav:["Outils","Guides","Cours gratuits","Recettes pratiques","Centre de connaissances","Questions fréquentes","À propos"],badge:"Gratuit · sans inscription",home:"Accueil"},
-    de:{nav:["Werkzeuge","Anleitungen","Kostenlose Kurse","Praktische Rezepte","Wissenszentrum","Häufige Fragen","Über uns"],badge:"Kostenlos · ohne Anmeldung",home:"Start"},
-    it:{nav:["Strumenti","Guide","Corsi gratuiti","Ricette pratiche","Centro di conoscenza","Domande frequenti","Chi siamo"],badge:"Gratis · senza registrazione",home:"Home"}
+    en:{nav:["Tools","Make a quote","Guides","Free courses","Practical recipes","Blog","Knowledge center","FAQ","About","Support via Pix"],badge:"Free · no sign-up",home:"Home"},
+    es:{nav:["Herramientas","Haz un presupuesto","Guías","Cursos gratuitos","Recetas prácticas","Blog","Centro de conocimiento","Preguntas frecuentes","Acerca de","Apoya vía Pix"],badge:"Gratis · sin registro",home:"Inicio"},
+    fr:{nav:["Outils","Faites un devis","Guides","Cours gratuits","Recettes pratiques","Blog","Centre de connaissances","Questions fréquentes","À propos","Soutenir via Pix"],badge:"Gratuit · sans inscription",home:"Accueil"},
+    de:{nav:["Werkzeuge","Angebot erstellen","Anleitungen","Kostenlose Kurse","Praktische Rezepte","Blog","Wissenszentrum","Häufige Fragen","Über uns","Via Pix unterstützen"],badge:"Kostenlos · ohne Anmeldung",home:"Start"},
+    it:{nav:["Strumenti","Fai un preventivo","Guide","Corsi gratuiti","Ricette pratiche","Blog","Centro di conoscenza","Domande frequenti","Chi siamo","Sostieni via Pix"],badge:"Gratis · senza registrazione",home:"Home"}
   };
   var navEls = document.querySelectorAll("nav.main a");
   var badge = document.querySelector(".badge-free");
@@ -390,7 +391,7 @@ window.addEventListener("scroll",function(){
   function apply(lang){
     if (lang === "pt" || T[lang]) try { window.localStorage.setItem("prontopdf_lang", lang); } catch (e) {}
     var d = T[lang];
-    navEls.forEach(function(a, i){ a.textContent = d ? d.nav[i] : orig.nav[i]; });
+    navEls.forEach(function(a, i){ var v = d ? d.nav[i] : orig.nav[i]; if (v == null) return; var svg = a.querySelector("svg"); a.textContent = v; if (svg) a.insertBefore(svg, a.firstChild); });
     if (badge) badge.textContent = d ? d.badge : orig.badge;
     if (d && crumbA.length >= 1) { crumbA[0].textContent = d.home; }
     else if (crumbA.length >= 1) { crumbA[0].textContent = orig.crumb[0]; }
