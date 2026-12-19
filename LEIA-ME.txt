@@ -22,9 +22,10 @@ O QUE VEM NESTE ZIP:
 - 404.html (página de erro útil) e .nojekyll (publicação estática sem Jekyll)
 - ads.txt, sitemap.xml, robots.txt, CNAME (na raiz, como o AdSense e o Google pedem)
 - googlec5eca0bd15eb3378.html (arquivo de verificação do Google Search Console, na raiz)
-- assets/ferramentas/ — 200 ferramentas, cada uma em sua própria página,
-  mais assets/faca-um-orcamento.html (Faça um orçamento, a 201ª ferramenta,
-  em 6 etapas) e as 4 páginas de orçamento por profissão
+- assets/ferramentas/ — 201 ferramentas, cada uma em sua própria página
+  (incluindo o Editar PDF), mais assets/faca-um-orcamento.html (Faça um
+  orçamento, em 6 etapas), totalizando 202 ferramentas, e as 4 páginas
+  de orçamento por profissão
 - assets/guias/ — 30 guias em páginas separadas
 - assets/cursos-gratuitos.html (central de cursos) e assets/cursos/ —
   39 cursos gratuitos verificados nas fontes oficiais, mais 3 guias da seção
@@ -32,7 +33,7 @@ O QUE VEM NESTE ZIP:
   37 receitas práticas originais, mais 3 guias da seção
 - assets/dados/cursos.json e assets/dados/receitas.json (base de dados
   das duas seções, para busca, filtros e crescimento semanal)
-- sitemap.xml com 321 URLs
+- sitemap.xml com 307 URLs
 - Páginas institucionais: Sobre, Contato, Termos de Uso, Política de
   Privacidade, Política de Cookies, Anuncie, Publicidade e afiliados
   e Apoie o projeto
@@ -41,8 +42,9 @@ O QUE VEM NESTE ZIP:
 - assets/analytics.js (Google Analytics 4, ID G-C2HK5DST57, com Modo de
   Consentimento ligado ao banner de cookies)
 
-AdSense já configurado nas páginas (exceto Gerador de CPF/CNPJ e
-Desbloquear PDF, sem código de anúncio):
+AdSense já configurado nas páginas, no máximo 3 anúncios por página
+(exceto Gerador de CPF/CNPJ, Desbloquear PDF e Validador de cartão de
+crédito, sem código de anúncio):
 editor ca-pub-8490650242575358, slot In-feed 4601975317 (página inicial)
 e slots Display 1252069467 (retângulo 300x250, barra lateral) e 7627061072
 (leaderboard responsivo) nas demais páginas.
