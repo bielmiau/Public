@@ -337,8 +337,8 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <div class="tool-card">
 
 <div class="grid3">
-<div class="field"><label>Capital inicial (R$)</label><input type="number" id="j-cap" min="0" step="0.01" value="5000" /></div>
-<div class="field"><label>Taxa de juros (%)</label><input type="number" id="j-taxa" min="0" step="0.01" value="2" /></div>
+<div class="field"><label>Capital inicial (R$)</label><input type="text" inputmode="decimal" id="j-cap" value="5000" /></div>
+<div class="field"><label>Taxa de juros (%)</label><input type="text" inputmode="decimal" id="j-taxa" value="2" /></div>
 <div class="field"><label>Período da taxa</label><select id="j-per"><option value="mes">ao mês</option><option value="ano">ao ano</option></select></div>
 </div>
 <div class="grid2">
@@ -512,6 +512,44 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <script>
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
+/* Aceita "1.234,56", "1234,56", "1234.56" e "1.234" (milhar). Vazio/inválido -> null (nunca zero silencioso). */
+function parseNum(v){
+  if(v===null||v===undefined)return null;
+  var s=(""+v).trim().replace(/\s+/g,"").replace(/^R\$/i,"");
+  if(!s)return null;
+  var neg=false;
+  if(s.charAt(0)==="-"){neg=true;s=s.slice(1)}else if(s.charAt(0)==="+")s=s.slice(1);
+  if(!/^[0-9.,]+$/.test(s))return null;
+  var temVirgula=s.indexOf(",")>-1,temPonto=s.indexOf(".")>-1;
+  if(temVirgula&&temPonto){
+    if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
+    else s=s.replace(/,/g,"");
+  }else if(temVirgula){
+    if(s.split(",").length>2)return null;
+    s=s.replace(",",".");
+  }else if(temPonto&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return null;
+  var n=parseFloat(s);
+  return isNaN(n)||!isFinite(n)?null:(neg?-n:n);
+}
+function campoNum(id,rotulo){
+  var e=document.getElementById(id),v=e?parseNum(e.value):null;
+  if(v===null){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número válido (ex.: 1.500,00).",true);if(e)e.focus()}
+  return v;
+}
+function campoNumOpcional(id,rotulo){
+  var e=document.getElementById(id);
+  if(!e||!(""+e.value).trim())return 0;
+  var v=parseNum(e.value);
+  if(v===null){toast("O campo \u201c"+rotulo+"\u201d está inválido \u2014 use um número como 1.500,00 ou deixe vazio.",true);e.focus()}
+  return v;
+}
+function campoInteiro(id,rotulo){
+  var e=document.getElementById(id),s=e?(""+e.value).trim():"";
+  if(!/^[+-]?\d+$/.test(s)){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número inteiro válido.",true);if(e)e.focus();return null}
+  return parseInt(s,10);
+}
+function limparSaida(sel){var e=document.querySelector(sel);if(e)e.innerHTML=""}
 function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1).replace(".",",")+" KB";return (b/1048576).toFixed(2).replace(".",",")+" MB"}
 function setP(p,t){var pr=$("#progress");if(pr){pr.classList.add("show");$("#progress-bar").style.width=p+"%"}var st=$("#status");if(st){st.classList.add("show");st.textContent=t||""}}
 function hideP(){var pr=$("#progress");if(pr)pr.classList.remove("show");var st=$("#status");if(st)st.classList.remove("show")}
@@ -555,12 +593,16 @@ function bindDrop(inputId,dzId,onFiles){
 
 function BRL(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 $("#btn-calc").addEventListener("click",function(){
-  var C=parseFloat($("#j-cap").value)||0, taxa=parseFloat($("#j-taxa").value)||0;
-  var per=$("#j-per").value, tempo=parseFloat($("#j-tempo").value)||0, uni=$("#j-uni").value;
-  if(C<=0||tempo<=0){toast("Informe capital e tempo maiores que zero.",true);return}
+  var C=campoNum("j-cap","Capital inicial (R$)"), taxa=campoNum("j-taxa","Taxa de juros (%)");
+  var per=$("#j-per").value, tempo=campoInteiro("j-tempo","Tempo"), uni=$("#j-uni").value;
+  if(C===null||taxa===null||tempo===null){limparSaida("#t-out");return}
+  if(C<=0){toast("O campo \u201cCapital inicial (R$)\u201d precisa ser maior que zero.",true);limparSaida("#t-out");return}
+  if(taxa<0){toast("O campo \u201cTaxa de juros (%)\u201d não pode ser negativo.",true);limparSaida("#t-out");return}
+  if(tempo<=0){toast("O campo \u201cTempo\u201d precisa ser maior que zero.",true);limparSaida("#t-out");return}
   var meses = uni==="ano"?tempo*12:tempo;
   var iMes = per==="ano"?(taxa/100)/12:(taxa/100);
   var J=C*iMes*meses, M=C+J;
+  if(!isFinite(M)||M>1e15){toast("Valores grandes demais: o montante estourou o cálculo. Confira capital, taxa e tempo.",true);limparSaida("#t-out");return}
   var h='<div class="out" style="white-space:normal"><div class="big-num">'+BRL(M)+' <span style="font-size:1rem">de montante final</span></div><table class="data"><tbody>';
   h+="<tr><td>Capital inicial</td><td>"+BRL(C)+"</td></tr>";
   h+="<tr><td>Taxa convertida</td><td>"+(iMes*100).toFixed(4).replace(".",",")+"% ao mês</td></tr>";
