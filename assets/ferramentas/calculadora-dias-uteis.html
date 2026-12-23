@@ -520,7 +520,45 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <script>
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
-function num(v){ v=(v||"").toString().replace(/\./g,"").replace(",","."); var n=parseFloat(v); return isNaN(n)?null:n; }
+/* Aceita "1.234,56", "1234,56", "1234.56" e "1.234" (milhar). Vazio/inválido -> null (nunca zero silencioso). */
+function parseNum(v){
+  if(v===null||v===undefined)return null;
+  var s=(""+v).trim().replace(/\s+/g,"").replace(/^R\$/i,"");
+  if(!s)return null;
+  var neg=false;
+  if(s.charAt(0)==="-"){neg=true;s=s.slice(1)}else if(s.charAt(0)==="+")s=s.slice(1);
+  if(!/^[0-9.,]+$/.test(s))return null;
+  var temVirgula=s.indexOf(",")>-1,temPonto=s.indexOf(".")>-1;
+  if(temVirgula&&temPonto){
+    if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
+    else s=s.replace(/,/g,"");
+  }else if(temVirgula){
+    if(s.split(",").length>2)return null;
+    s=s.replace(",",".");
+  }else if(temPonto&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return null;
+  var n=parseFloat(s);
+  return isNaN(n)||!isFinite(n)?null:(neg?-n:n);
+}
+function campoNum(id,rotulo){
+  var e=document.getElementById(id),v=e?parseNum(e.value):null;
+  if(v===null){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número válido (ex.: 1.500,00).",true);if(e)e.focus()}
+  return v;
+}
+function campoNumOpcional(id,rotulo){
+  var e=document.getElementById(id);
+  if(!e||!(""+e.value).trim())return 0;
+  var v=parseNum(e.value);
+  if(v===null){toast("O campo \u201c"+rotulo+"\u201d está inválido \u2014 use um número como 1.500,00 ou deixe vazio.",true);e.focus()}
+  return v;
+}
+function campoInteiro(id,rotulo){
+  var e=document.getElementById(id),s=e?(""+e.value).trim():"";
+  if(!/^[+-]?\d+$/.test(s)){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número inteiro válido.",true);if(e)e.focus();return null}
+  return parseInt(s,10);
+}
+function limparSaida(sel){var e=document.querySelector(sel);if(e)e.innerHTML=""}
+function num(v){return parseNum(v)}
 function numBR(v){ var n=num(v); return n===null?null:n; }
 function fmtBR(n,d){ return n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}); }
 
@@ -532,28 +570,32 @@ document.querySelectorAll("#seg-bd button").forEach(function(b){
     $("#bd-days-wrap").style.display=bdMode==="add"?"":"none";
   });
 });
-function parseDate(v){ if(!v)return null; var p=v.split("-"); if(p.length!==3)return null; return new Date(+p[0],+p[1]-1,+p[2]); }
+function parseDate(v){ if(!v)return null; var p=v.split("-"); if(p.length!==3)return null; var d=new Date(+p[0],+p[1]-1,+p[2]); if(isNaN(d.getTime())||d.getFullYear()!==+p[0]||d.getMonth()!==+p[1]-1||d.getDate()!==+p[2])return null; return d; }
 function fmtD(d){ return d.toLocaleDateString("pt-BR"); }
 function holidays(){
-  var set={};
+  var set={},invalidas=[];
   ($("#bd-holidays").value||"").split(/\n/).forEach(function(l){
     l=l.trim(); if(!l)return;
     var m=l.match(/^(\d{4})-(\d{2})-(\d{2})$/); var m2=l.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-    if(m)set[m[1]+"-"+m[2]+"-"+m[3]]=1;
-    else if(m2)set[m2[3]+"-"+m2[2]+"-"+m2[1]]=1;
+    if(m&&parseDate(l))set[m[1]+"-"+m[2]+"-"+m[3]]=1;
+    else if(m2&&parseDate(m2[3]+"-"+m2[2]+"-"+m2[1]))set[m2[3]+"-"+m2[2]+"-"+m2[1]]=1;
+    else invalidas.push(l);
   });
+  if(invalidas.length)throw new Error("Feriados não reconhecidos: "+invalidas.join(", ")+". Use um por linha, no formato AAAA-MM-DD ou DD/MM/AAAA.");
   return set;
 }
 function key(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function isBiz(d,hol){ var w=d.getDay(); return w!==0&&w!==6&&!hol[key(d)]; }
 $("#btn-process").addEventListener("click",function(){
   var start=parseDate($("#bd-start").value);
-  if(!start){toast("Informe a data inicial.",true);return;}
-  var hol=holidays();
+  if(!start){toast("Preencha o campo \u201cData inicial\u201d com uma data válida.",true);limparSaida("#bd-out");return;}
+  var hol;
+  try{hol=holidays()}catch(e){toast(e.message,true);limparSaida("#bd-out");return}
   if(bdMode==="count"){
     var end=parseDate($("#bd-end").value);
-    if(!end){toast("Informe a data final.",true);return;}
+    if(!end){toast("Preencha o campo \u201cData final\u201d com uma data válida.",true);limparSaida("#bd-out");return;}
     if(end<start){var t=start;start=end;end=t;}
+    if(Math.round((end-start)/86400000)>73000){toast("Período grande demais: o limite é cerca de 200 anos entre as datas.",true);limparSaida("#bd-out");return}
     var cur=new Date(start), biz=0, total=0, holCount=0;
     while(cur<=end){
       total++;
@@ -563,8 +605,9 @@ $("#btn-process").addEventListener("click",function(){
     }
     $("#bd-out").textContent="De "+fmtD(start)+" a "+fmtD(end)+": "+biz+" dias úteis, "+total+" dias corridos no total"+(holCount?(", com "+holCount+" feriado(s) em dia de semana descontado(s)"):"")+".";
   } else {
-    var n=parseInt($("#bd-days").value,10);
-    if(isNaN(n)){toast("Informe a quantidade de dias úteis.",true);return;}
+    var n=campoInteiro("bd-days","Dias úteis a somar");
+    if(n===null){limparSaida("#bd-out");return}
+    if(Math.abs(n)>36500){toast("Quantidade grande demais: o limite é 36.500 dias úteis (cerca de 140 anos). Você pediu "+n.toLocaleString("pt-BR")+".",true);limparSaida("#bd-out");return}
     var cur2=new Date(start), step=n>=0?1:-1, rest=Math.abs(n);
     while(rest>0){ cur2.setDate(cur2.getDate()+step); if(isBiz(cur2,hol))rest--; }
     $("#bd-out").textContent=n+" dias úteis a partir de "+fmtD(start)+" cai em "+fmtD(cur2)+" ("+cur2.toLocaleDateString("pt-BR",{weekday:"long"})+").";
