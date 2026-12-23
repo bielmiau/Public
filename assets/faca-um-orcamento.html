@@ -471,7 +471,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <button class="btn ghost" id="o-logo-remover" type="button" hidden>Remover</button>
 </div>
 </div>
-<input type="file" id="o-logo" accept="image/png,image/jpeg,image/webp" class="sr-only" aria-label="Enviar sua logo em PNG, JPG ou WebP" />
+<input type="file" id="o-logo" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" class="sr-only" aria-label="Enviar sua logo em PNG, JPG ou WebP" />
 <p class="orc-note" id="o-logo-nota">Opcional: sem logo, o documento sai limpo só com o seu nome. Com logo, ela aparece no cabeçalho junto do nome da empresa. PNG, JPG ou WebP, sem distorcer.</p>
 </div>
 
@@ -812,7 +812,7 @@ function bindDrop(inputId,dzId,onFiles){
   ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("drag")})});
   dz.addEventListener("drop",function(e){var f=e.dataTransfer.files;if(f.length)onFiles(f)});
 }
-function num(v){ if(v===null||v===undefined)return null; v=(""+v).replace(/\./g,"").replace(",","."); var n=parseFloat(v); return isNaN(n)?null:n; }
+function num(v){ if(v===null||v===undefined)return null; var s=(""+v).trim().replace(/\s+/g,""); if(!s)return null; var temVirgula=s.indexOf(",")>-1,temPonto=s.indexOf(".")>-1; if(temVirgula&&temPonto)s=s.replace(/\./g,"").replace(",","."); else if(temVirgula)s=s.replace(",","."); else if(temPonto&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,""); var n=parseFloat(s); return isNaN(n)?null:n; }
 function fmtBR(n,d){ return n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}); }
 function money(n){ return "R$ "+fmtBR(n,2); }
 function pad(n,l){ n=String(n); while(n.length<(l||2))n="0"+n; return n; }
@@ -1071,30 +1071,62 @@ function definirLogo(dataUrl){
 }
 function processarLogo(file){
   if(!file)return;
-  if(!/^image\/(png|jpeg|webp)$/.test(file.type)){
-    toast("Envie a logo em PNG, JPG ou WebP.",true);return;
+  var nome=file.name||"logo";
+  var LIMITE_LOGO=10*1024*1024;
+  if(file.size>LIMITE_LOGO){
+    toast("A logo \u201c"+nome+"\u201d tem "+fmtSize(file.size)+" e passa do limite de 10 MB. Reduza a imagem e envie de novo.",true);return;
   }
-  var reader=new FileReader();
-  reader.onload=function(){
-    var dataUrl=reader.result;
-    var img=new Image();
-    img.onload=function(){
-      var precisaConverter=file.type==="image/webp"||img.naturalWidth>900||img.naturalHeight>900||dataUrl.length>1800000;
-      if(!precisaConverter){definirLogo(dataUrl);atualizar();return;}
-      /* Reduz e converte para PNG: cabe no PDF e no rascunho. */
-      var escala=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight));
-      var canvas=document.createElement("canvas");
-      canvas.width=Math.max(1,Math.round(img.naturalWidth*escala));
-      canvas.height=Math.max(1,Math.round(img.naturalHeight*escala));
-      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-      definirLogo(canvas.toDataURL("image/png"));
-      atualizar();
+  var ext=(nome.split(".").pop()||"").toLowerCase();
+  var mimeOk=/^image\/(png|jpeg|jpg|webp)$/.test(file.type||"");
+  var extOk=["png","jpg","jpeg","webp"].indexOf(ext)>-1;
+  var mimeVazioOuGenerico=!file.type||file.type==="application/octet-stream";
+  if(!mimeOk&&!(extOk&&mimeVazioOuGenerico)){
+    toast("A logo \u201c"+nome+"\u201d não é PNG, JPG ou WebP. Envie a logo em um desses formatos.",true);return;
+  }
+  function detectarTipo(bytes){
+    if(bytes.length>=8&&bytes[0]===0x89&&bytes[1]===0x50&&bytes[2]===0x4E&&bytes[3]===0x47)return"image/png";
+    if(bytes.length>=3&&bytes[0]===0xFF&&bytes[1]===0xD8&&bytes[2]===0xFF)return"image/jpeg";
+    if(bytes.length>=12&&bytes[0]===0x52&&bytes[1]===0x49&&bytes[2]===0x46&&bytes[3]===0x46&&bytes[8]===0x57&&bytes[9]===0x45&&bytes[10]===0x42&&bytes[11]===0x50)return"image/webp";
+    return"";
+  }
+  file.slice(0,16).arrayBuffer().then(function(buf){
+    var tipo=detectarTipo(new Uint8Array(buf));
+    if(!tipo){
+      toast("O arquivo \u201c"+nome+"\u201d não parece ser uma imagem PNG, JPG ou WebP válida. Confira o arquivo e envie de novo.",true);return;
+    }
+    var reader=new FileReader();
+    reader.onload=function(){
+      var dataUrl=reader.result;
+      /* MIME vazio/genérico: monta o data URL com o tipo detectado no conteúdo. */
+      if(typeof dataUrl==="string"&&dataUrl.indexOf("data:"+tipo+";")!==0){
+        var virgula=dataUrl.indexOf(",");
+        if(virgula>-1)dataUrl="data:"+tipo+";base64"+dataUrl.slice(virgula);
+      }
+      var img=new Image();
+      img.onload=function(){
+        var precisaConverter=tipo==="image/webp"||img.naturalWidth>900||img.naturalHeight>900||dataUrl.length>1800000;
+        if(!precisaConverter){definirLogo(dataUrl);atualizar();return;}
+        /* Reduz e converte para PNG: cabe no PDF e no rascunho. */
+        try{
+          var escala=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight));
+          var canvas=document.createElement("canvas");
+          canvas.width=Math.max(1,Math.round(img.naturalWidth*escala));
+          canvas.height=Math.max(1,Math.round(img.naturalHeight*escala));
+          canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+          definirLogo(canvas.toDataURL("image/png"));
+          atualizar();
+        }catch(e){
+          toast("Não consegui preparar a logo \u201c"+nome+"\u201d. Tente uma imagem menor, em PNG ou JPG.",true);
+        }
+      };
+      img.onerror=function(){toast("Não consegui ler a logo \u201c"+nome+"\u201d. O arquivo pode estar corrompido — tente outro arquivo.",true)};
+      img.src=dataUrl;
     };
-    img.onerror=function(){toast("Não consegui ler essa imagem. Tente outro arquivo.",true)};
-    img.src=dataUrl;
-  };
-  reader.onerror=function(){toast("Não consegui ler essa imagem. Tente outro arquivo.",true)};
-  reader.readAsDataURL(file);
+    reader.onerror=function(){toast("Não consegui ler a logo \u201c"+nome+"\u201d. Tente selecionar o arquivo de novo.",true)};
+    reader.readAsDataURL(file);
+  }).catch(function(){
+    toast("Não consegui ler a logo \u201c"+nome+"\u201d. Tente selecionar o arquivo de novo.",true);
+  });
 }
 
 /* ---------- desconto ---------- */
@@ -1146,16 +1178,19 @@ function gerarPDF(){
       pdf.embedFont(PDFLib.StandardFonts.HelveticaBold)
     ]).then(function(fontes){
       var font=fontes[0],bold=fontes[1];
-      var logoPromise=Promise.resolve(null);
+      var logoPromise=Promise.resolve(null),logoFalhou=false;
       if(logoDataUrl){
-        var base64=logoDataUrl.split(",")[1]||"";
-        var bin=atob(base64),bytes=new Uint8Array(bin.length);
-        for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-        logoPromise=(logoDataUrl.indexOf("image/jpeg")>-1||logoDataUrl.indexOf("image/jpg")>-1)
-          ?pdf.embedJpg(bytes):pdf.embedPng(bytes);
-        logoPromise=logoPromise.catch(function(){return null});
+        try{
+          var base64=logoDataUrl.split(",")[1]||"";
+          var bin=atob(base64),bytes=new Uint8Array(bin.length);
+          for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+          logoPromise=(logoDataUrl.indexOf("image/jpeg")>-1||logoDataUrl.indexOf("image/jpg")>-1)
+            ?pdf.embedJpg(bytes):pdf.embedPng(bytes);
+          logoPromise=logoPromise.catch(function(){logoFalhou=true;return null});
+        }catch(e){logoFalhou=true;logoPromise=Promise.resolve(null)}
       }
       return logoPromise.then(function(logo){
+        window.__orcLogoFalhou=logoFalhou;
         var W=595.28,H=841.89,M=48,LARG=W-2*M;
         var ink=PDFLib.rgb(0.09,0.10,0.10),grey=PDFLib.rgb(0.38,0.40,0.40),
             brand=PDFLib.rgb(0.91,0.29,0.06),linha=PDFLib.rgb(0.88,0.88,0.87),
@@ -1323,8 +1358,9 @@ function gerarPDF(){
   }).then(function(bytes){
     showResult(new Blob([bytes],{type:"application/pdf"}),slugCliente(cliente||clienteEmpresa),
       "Total de "+money(calc.total)+(venc&&venc.dias>0?" · válido até "+dataBR(venc.data):"")+". Envie para o cliente pelo WhatsApp ou e-mail.");
-  }).catch(function(){
-    hideP();toast("Algo deu errado ao gerar o orçamento. Confira os campos e tente de novo.",true);
+    if(window.__orcLogoFalhou){window.__orcLogoFalhou=false;toast("O PDF foi gerado SEM a logo: não foi possível embutir a imagem enviada. Envie a logo em PNG ou JPG e gere de novo para ela aparecer.",true)}
+  }).catch(function(e){
+    hideP();toast("Não foi possível gerar o orçamento. Causa provável: logo muito grande/corrompida ou texto com caractere especial (emoji/símbolo) — remova a logo ou simplifique os textos e tente de novo."+(e&&e.message?" (detalhe: "+String(e.message).slice(0,120)+")":""),true);
   });
 }
 
