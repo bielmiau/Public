@@ -585,7 +585,7 @@ function loadInto(file,slot){
     if(slot==="A"){docA=doc;fileA=file;$("#file-info").innerHTML='<div class="fi"><span>'+file.name.replace(/</g,"&lt;")+'</span><span class="mono">'+doc.getPageCount()+' página(s)</span></div>'}
     else{docB=doc;fileB=file;$("#file-info2").innerHTML='<div class="fi"><span>'+file.name.replace(/</g,"&lt;")+'</span><span class="mono">'+doc.getPageCount()+' página(s)</span></div>'}
     if(docA&&docB)$("#btn-process").disabled=false;
-  }).catch(function(){toast("Não foi possível ler este PDF. Ele pode estar protegido ou corrompido.",true)});
+  }).catch(function(){toast("Não foi possível ler este PDF agora. Se ele tiver senha de abertura, desbloqueie antes; senão, tente de novo — às vezes o arquivo ainda estava baixando no aparelho.",true)});
 }
 bindDrop("file-input","dz",function(fs){loadInto(fs[0],"A")});
 bindDrop("file-input2","dz2",function(fs){loadInto(fs[0],"B")});
