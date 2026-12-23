@@ -337,7 +337,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <div class="tool-card">
 
 <div class="grid3">
-<div class="field"><label>Salário bruto mensal (R$)</label><input type="number" id="r-sal" min="0" step="0.01" value="3000" /></div>
+<div class="field"><label>Salário bruto mensal (R$)</label><input type="text" inputmode="decimal" id="r-sal" value="3000" /></div>
 <div class="field"><label>Data de admissão</label><input type="date" id="r-adm" value="2024-01-15" /></div>
 <div class="field"><label>Data do desligamento</label><input type="date" id="r-des" value="2026-06-20" /></div>
 </div>
@@ -346,7 +346,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <div class="field"><label>Aviso prévio</label><select id="r-aviso"><option value="indenizado">Indenizado</option><option value="trabalhado">Trabalhado</option><option value="nao">Não se aplica / dispensado</option></select></div>
 <div class="field"><label>Férias vencidas (dias não gozados)</label><input type="number" id="r-fvenc" min="0" max="30" step="1" value="0" /></div>
 </div>
-<div class="field"><label>Saldo do FGTS (R$) — opcional, para estimar a multa</label><input type="number" id="r-fgts" min="0" step="0.01" placeholder="Ex.: 8500 — se vazio, estimamos pelos depósitos de 8%" /></div>
+<div class="field"><label>Saldo do FGTS (R$) — opcional, para estimar a multa</label><input type="text" inputmode="decimal" id="r-fgts" placeholder="Ex.: 8500 — se vazio, estimamos pelos depósitos de 8%" /></div>
 <button class="btn" id="btn-calc" type="button">Calcular rescisão estimada</button>
 <div id="t-out"></div>
 <p class="kbd-note">Estimativa com as regras gerais da CLT, sem descontos de INSS/IRRF sobre as verbas e sem adicionais individuais (horas extras habituais, comissões, periculosidade). Valores oficiais saem no TRCT da empresa — em caso de dúvida, procure o sindicato ou um advogado trabalhista.</p>
@@ -516,6 +516,44 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <script>
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
+/* Aceita "1.234,56", "1234,56", "1234.56" e "1.234" (milhar). Vazio/inválido -> null (nunca zero silencioso). */
+function parseNum(v){
+  if(v===null||v===undefined)return null;
+  var s=(""+v).trim().replace(/\s+/g,"").replace(/^R\$/i,"");
+  if(!s)return null;
+  var neg=false;
+  if(s.charAt(0)==="-"){neg=true;s=s.slice(1)}else if(s.charAt(0)==="+")s=s.slice(1);
+  if(!/^[0-9.,]+$/.test(s))return null;
+  var temVirgula=s.indexOf(",")>-1,temPonto=s.indexOf(".")>-1;
+  if(temVirgula&&temPonto){
+    if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
+    else s=s.replace(/,/g,"");
+  }else if(temVirgula){
+    if(s.split(",").length>2)return null;
+    s=s.replace(",",".");
+  }else if(temPonto&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return null;
+  var n=parseFloat(s);
+  return isNaN(n)||!isFinite(n)?null:(neg?-n:n);
+}
+function campoNum(id,rotulo){
+  var e=document.getElementById(id),v=e?parseNum(e.value):null;
+  if(v===null){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número válido (ex.: 1.500,00).",true);if(e)e.focus()}
+  return v;
+}
+function campoNumOpcional(id,rotulo){
+  var e=document.getElementById(id);
+  if(!e||!(""+e.value).trim())return 0;
+  var v=parseNum(e.value);
+  if(v===null){toast("O campo \u201c"+rotulo+"\u201d está inválido \u2014 use um número como 1.500,00 ou deixe vazio.",true);e.focus()}
+  return v;
+}
+function campoInteiro(id,rotulo){
+  var e=document.getElementById(id),s=e?(""+e.value).trim():"";
+  if(!/^[+-]?\d+$/.test(s)){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número inteiro válido.",true);if(e)e.focus();return null}
+  return parseInt(s,10);
+}
+function limparSaida(sel){var e=document.querySelector(sel);if(e)e.innerHTML=""}
 function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1).replace(".",",")+" KB";return (b/1048576).toFixed(2).replace(".",",")+" MB"}
 function setP(p,t){var pr=$("#progress");if(pr){pr.classList.add("show");$("#progress-bar").style.width=p+"%"}var st=$("#status");if(st){st.classList.add("show");st.textContent=t||""}}
 function hideP(){var pr=$("#progress");if(pr)pr.classList.remove("show");var st=$("#status");if(st)st.classList.remove("show")}
@@ -568,9 +606,13 @@ function monthsProp(start,end,minDays){
   return m;
 }
 $("#btn-calc").addEventListener("click",function(){
-  var sal=parseFloat($("#r-sal").value)||0, adm=pd($("#r-adm").value), des=pd($("#r-des").value);
+  var sal=campoNum("r-sal","Salário bruto mensal (R$)"), adm=pd($("#r-adm").value), des=pd($("#r-des").value);
   var motivo=$("#r-motivo").value, aviso=$("#r-aviso").value;
-  if(sal<=0||!adm||!des||des<adm){toast("Confira salário e datas: o desligamento precisa ser depois da admissão.",true);return}
+  if(sal===null){limparSaida("#t-out");return}
+  if(sal<=0){toast("O campo \u201cSalário bruto mensal (R$)\u201d precisa ser maior que zero.",true);limparSaida("#t-out");return}
+  if(!adm||isNaN(adm.getTime())){toast("Preencha o campo \u201cData de admissão\u201d com uma data válida.",true);limparSaida("#t-out");return}
+  if(!des||isNaN(des.getTime())){toast("Preencha o campo \u201cData do desligamento\u201d com uma data válida.",true);limparSaida("#t-out");return}
+  if(des<adm){toast("A data do desligamento precisa ser depois da admissão.",true);limparSaida("#t-out");return}
   var rows=[], total=0;
   function add(label,val,note){ if(val>0.004){ rows.push([label,val,note||""]); total+=val; } }
   var diasSaldo=Math.min(30,des.getDate());
@@ -592,9 +634,12 @@ $("#btn-calc").addEventListener("click",function(){
     var mF=monthsProp(baseF,des,15);
     add("Férias proporcionais + 1/3 ("+mF+"/12)", sal/12*mF*4/3);
   }
-  var fvenc=parseFloat($("#r-fvenc").value)||0;
+  var fvenc=campoInteiro("r-fvenc","Férias vencidas (dias não gozados)");
+  if(fvenc===null||fvenc<0||fvenc>30){if(fvenc!==null)toast("O campo \u201cFérias vencidas (dias não gozados)\u201d vai de 0 a 30.",true);limparSaida("#t-out");return}
   if(fvenc>0) add("Férias vencidas + 1/3 ("+fvenc+" dias)", sal/30*fvenc*4/3);
-  var fgtsIn=parseFloat($("#r-fgts").value);
+  var fgtsTxt=$("#r-fgts").value.trim();
+  var fgtsIn=fgtsTxt?parseNum(fgtsTxt):NaN;
+  if(fgtsTxt&&(fgtsIn===null||fgtsIn<0)){toast("O campo \u201cSaldo do FGTS (R$)\u201d está inválido — use um número como 8.500,00 ou deixe vazio para estimar.",true);limparSaida("#t-out");return}
   var totalMonths=Math.max(1,Math.round((des-adm)/86400000/30.44));
   var fgtsBase = fgtsIn>0?fgtsIn:sal*0.08*totalMonths;
   var multaPct = motivo==="semjusta"?0.40 : motivo==="acordo"?0.20 : 0;
