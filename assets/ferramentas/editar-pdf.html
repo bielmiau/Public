@@ -1111,7 +1111,7 @@ function loadPdf(file){
     if(err&&(err.name==="PasswordException"||/password/i.test(err.message||""))){
       toast(tr("Este PDF está protegido por senha. Desbloqueie antes na ferramenta Desbloquear PDF."),true);
     }else{
-      toast(tr("Não foi possível ler este PDF. Ele pode estar protegido ou corrompido."),true);
+      toast(tr("Não foi possível ler este PDF agora. Se ele tiver senha de abertura, desbloqueie antes; senão, tente de novo — às vezes o arquivo ainda estava baixando no aparelho."),true);
     }
   });
 }
