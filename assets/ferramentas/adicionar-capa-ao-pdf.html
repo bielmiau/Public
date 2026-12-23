@@ -590,7 +590,7 @@ function loadPdf(file){
     $("#file-info").innerHTML='<div class="fi"><span>'+file.name.replace(/</g,"&lt;")+'</span><span class="mono">'+doc.getPageCount()+' página(s) · '+fmtSize(file.size)+'</span></div>';
     var b=$("#btn-process"); if(b)b.disabled=false;
     if(window.__onPdfReady)window.__onPdfReady(doc);
-  }).catch(function(){toast("Não foi possível ler este PDF. Ele pode estar protegido ou corrompido.",true)});
+  }).catch(function(){toast("Não foi possível ler este PDF agora. Se ele tiver senha de abertura, desbloqueie antes; senão, tente de novo — às vezes o arquivo ainda estava baixando no aparelho.",true)});
 }
 bindDrop("file-input","dz",function(fs){loadPdf(fs[0])});
 function baseName(){return (pdfFile?pdfFile.name:"documento").replace(/\.[^.]+$/,"")}
