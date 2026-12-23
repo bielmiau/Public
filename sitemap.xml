@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://prontopdf.com.br/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://prontopdf.com.br/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://prontopdf.com.br/assets/ferramentas/juntar-pdf.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://prontopdf.com.br/assets/ferramentas/dividir-pdf.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://prontopdf.com.br/assets/ferramentas/excluir-paginas.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -212,8 +212,8 @@
   <url><loc>https://prontopdf.com.br/assets/publicidade-e-afiliados.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://prontopdf.com.br/assets/anuncie.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://prontopdf.com.br/assets/apoie-o-projeto.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://prontopdf.com.br/assets/cursos-gratuitos.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://prontopdf.com.br/assets/receitas-praticas.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prontopdf.com.br/assets/cursos-gratuitos.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prontopdf.com.br/assets/receitas-praticas.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://prontopdf.com.br/assets/cursos/empreende-ai-sebrae.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://prontopdf.com.br/assets/cursos/avaliando-vendas-negocio-sebrae.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://prontopdf.com.br/assets/cursos/ferramentas-marketing-digital-sebrae.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -307,4 +307,12 @@
   <url><loc>https://prontopdf.com.br/assets/receitas/frango-assado-com-batatas-air-fryer.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://prontopdf.com.br/assets/receitas/arroz-doce-cremoso-simples.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://prontopdf.com.br/assets/ferramentas/editar-pdf.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://prontopdf.com.br/assets/cursos/excel-na-pratica-fundacao-bradesco.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prontopdf.com.br/assets/cursos/fluencia-ia-fundacao-bradesco.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prontopdf.com.br/assets/cursos/introducao-a-ciberseguranca-cisco.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prontopdf.com.br/assets/cursos/gestao-do-tempo-e-produtividade-enap.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prontopdf.com.br/assets/cursos/comunicacao-com-poder-e-impacto-santander.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prontopdf.com.br/assets/receitas/pao-de-queijo-de-frigideira.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prontopdf.com.br/assets/receitas/carne-moida-soltinha-para-marmita.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prontopdf.com.br/assets/receitas/bolo-gelado-de-coco-simples.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
