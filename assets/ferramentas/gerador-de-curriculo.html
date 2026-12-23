@@ -614,7 +614,8 @@ $("#btn-process").addEventListener("click",function(){
     +"</main>";
   var html="<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><title>Currículo — "+esc2(name)+"</title><style>"+css+"</style></head><body>"+body+"</body></html>";
   var blob=new Blob([html],{type:"text/html"});
-  showResult(blob,"curriculo-"+name.toLowerCase().replace(/[^a-z0-9]+/gi,"-")+".html","Abra o arquivo e use Imprimir → Salvar como PDF para ter o currículo em PDF.");
+  var slug=name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60).replace(/-+$/,"");
+  showResult(blob,slug?"curriculo-"+slug+".html":"curriculo.html","Abra o arquivo e use Imprimir → Salvar como PDF para ter o currículo em PDF.");
 });
 
 </script>
