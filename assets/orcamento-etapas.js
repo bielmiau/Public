@@ -198,7 +198,16 @@
       function (linha) {
         var desc = linha.querySelector(".oi-in-desc");
         var unit = linha.querySelector(".oi-in-unit");
-        var valor = unit ? parseFloat(unit.value.replace(/\./g, "").replace(",", ".")) : 0;
+        var valor = unit ? (function (s) {
+          s = ("" + s).trim().replace(/\s+/g, "");
+          if (!s) return 0;
+          var temVirgula = s.indexOf(",") > -1, temPonto = s.indexOf(".") > -1;
+          if (temVirgula && temPonto) s = s.replace(/\./g, "").replace(",", ".");
+          else if (temVirgula) s = s.replace(",", ".");
+          else if (temPonto && /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+          var n = parseFloat(s);
+          return isNaN(n) ? 0 : n;
+        })(unit.value) : 0;
         if (desc && desc.value.trim() && valor > 0) achou = true;
       }
     );
