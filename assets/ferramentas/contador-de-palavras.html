@@ -1332,7 +1332,7 @@ var TOOLS = [
   { id:"organize", cat:"organizar", name:"Excluir páginas", desc:"Veja as miniaturas e remova as páginas que não quer manter.", icon:"organize", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Gerar PDF sem as páginas marcadas", tips:["Toque nas miniaturas para marcar as páginas que serão removidas.","As páginas não marcadas mantêm a ordem original."] },
   { id:"compress", cat:"otimizar", name:"Comprimir PDF", desc:"Reduza o tamanho do PDF para enviar por e-mail ou WhatsApp.", icon:"compress", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Comprimir PDF", tips:["A otimização sem perdas reorganiza o arquivo mantendo a qualidade.","A compressão forte reduz muito o tamanho e é ideal para PDFs com fotos e digitalizações.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
   { id:"pdf2img", cat:"converter", name:"PDF para imagem", desc:"Transforme cada página do PDF em imagem JPG ou PNG de alta qualidade.", icon:"pdf2img", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Converter páginas em imagens", tips:["PNG preserva textos e linhas com mais nitidez; JPG gera arquivos menores.","Com várias páginas, o resultado é um ZIP com todas as imagens.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
-  { id:"img2pdf", cat:"converter", name:"Imagem para PDF", desc:"Converta fotos e imagens JPG ou PNG em um único PDF.", icon:"img2pdf", accept:".jpg,.jpeg,.png,image/jpeg,image/png", acceptLabel:"imagens JPG ou PNG", multiple:true, cta:"Criar PDF com as imagens", tips:["Perfeito para transformar fotos de documentos em um PDF só.","No modo A4, as imagens são centralizadas na folha com margens.","Toque na miniatura da foto para ampliar."] },
+  { id:"img2pdf", cat:"converter", name:"Imagem para PDF", desc:"Converta fotos e imagens JPG, PNG, WebP ou GIF em um único PDF.", icon:"img2pdf", accept:".jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,image/heic,image/heif", acceptLabel:"imagens JPG, PNG, WebP, GIF ou BMP", multiple:true, cta:"Criar PDF com as imagens", tips:["Perfeito para transformar fotos de documentos em um PDF só.","No modo A4, as imagens são centralizadas na folha com margens.","WebP, GIF e BMP são convertidos automaticamente. Foto HEIC depende do navegador: se não abrir, converta para JPG antes.","Toque na miniatura da foto para ampliar."] },
   { id:"extract", cat:"converter", name:"Extrair texto do PDF", desc:"Copie o texto de PDFs com camada de texto para um arquivo .txt.", icon:"extract", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Extrair texto", tips:["Funciona com PDFs que possuem texto selecionável.","PDFs que são apenas imagens digitalizadas não contêm texto extraível.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
   { id:"create", cat:"converter", name:"Texto para PDF", desc:"Digite ou cole um texto e gere um PDF formatado na hora.", icon:"create", accept:"", acceptLabel:"", multiple:false, cta:"Gerar PDF do texto", tips:["Quebras de linha do texto são respeitadas no documento.","Ideal para recibos simples, cartas e anotações."] },
   { id:"rotate", cat:"editar", name:"Girar PDF", desc:"Gire todas as páginas em 90°, 180° ou 270° e salve o resultado.", icon:"rotate", accept:".pdf,application/pdf", acceptLabel:"1 arquivo PDF", multiple:false, cta:"Girar e salvar PDF", tips:["A rotação é aplicada a todas as páginas do documento.","Útil para corrigir digitalizações deitadas ou invertidas.","Toque na miniatura do arquivo para ver a primeira página em tela cheia."] },
@@ -1571,13 +1571,12 @@ function openPagePreview(pageNum, thumbEl, canvasEl){
   $("#modal-page-preview").classList.add("open");
 }
 function buildThumbs(){
-  if (!window.pdfjsLib) { toast("A prévia das páginas não pôde ser carregada. Verifique sua conexão.", true); return; }
+  if (!window.pdfjsLib && !window.ProntoPDFBibliotecas) { toast("A prévia das páginas não pôde ser carregada. Verifique sua conexão.", true); return; }
   var grid = $("#thumb-grid"); grid.innerHTML = ""; state.removedPages = {}; thumbTotalPages = 0; updateThumbsCount();
   $("#thumbs").classList.add("show");
   var file = state.files[0];
-  file.arrayBuffer().then(function(buf){
-    return pdfjsLib.getDocument({ data: buf }).promise;
-  }).then(function(pdf){
+  if (!file) return;
+  ppAbrirPdfJs(file).then(function(pdf){
     thumbTotalPages = pdf.numPages; updateThumbsCount();
     var chain = Promise.resolve();
     for (var p = 1; p <= pdf.numPages; p++) {
@@ -1611,7 +1610,21 @@ function buildThumbs(){
       })(p);
     }
     return chain;
-  }).catch(function(){ toast("Não foi possível gerar as miniaturas deste PDF.", true); });
+  }).catch(function(err){
+    if (err && err.ppTipo === "senha") {
+      try {
+        var entrada = (typeof __ppThumbGet === "function") ? __ppThumbGet(file) : null;
+        if (entrada) { entrada.status = "locked"; __ppThumbRefresh(); }
+      } catch (e) {}
+      toast("“" + file.name + "” está protegido por senha de abertura. Desbloqueie ele antes, na ferramenta Desbloquear PDF, para ver as miniaturas e excluir páginas.", true);
+    } else if (err && err.ppTipo === "leitura") {
+      toast("Não consegui ler “" + file.name + "” agora — ele pode ainda estar baixando no aparelho. Espere um instante e selecione o arquivo de novo.", true);
+    } else if (err && err.ppTipo === "timeout") {
+      toast("Demorou demais para abrir “" + file.name + "”. Selecione o arquivo de novo para tentar outra vez.", true);
+    } else {
+      toast("Não foi possível gerar as miniaturas de “" + file.name + "”. Confira se o arquivo abre normalmente no seu aparelho.", true);
+    }
+  });
 }
 </script>
 <script>
@@ -1645,6 +1658,11 @@ function triggerDownload(){
   return true;
 }
 function deliver(blob, filename, infoText){
+  if (!blob || !blob.size) {
+    toast("O resultado ficou vazio e não foi gerado. Toque para tentar de novo; se repetir, confira o arquivo de origem.", true);
+    hideProgress();
+    return;
+  }
   if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
   state.resultBlob = blob; state.resultName = filename;
   state.resultUrl = URL.createObjectURL(blob);
@@ -1675,6 +1693,149 @@ function ppLerArquivo(file, tentativa){
         .then(function(){ return ppLerArquivo(file, tentativa + 1); });
     }
     throw (err && err.ppTipo) ? err : ppErroPdf("leitura", file, err);
+  });
+}
+function ppErroMensagem(file, mensagem){
+  var e = ppErroPdf("mensagem", file); e.ppMensagem = mensagem; return e;
+}
+function ppComTimeout(promessa, ms, file){
+  return new Promise(function(resolve, reject){
+    var pronto = false;
+    var timer = setTimeout(function(){
+      if (!pronto) { pronto = true; reject(ppErroPdf("timeout", file)); }
+    }, ms);
+    Promise.resolve(promessa).then(function(v){
+      if (!pronto) { pronto = true; clearTimeout(timer); resolve(v); }
+    }, function(err){
+      if (!pronto) { pronto = true; clearTimeout(timer); reject(err); }
+    });
+  });
+}
+function ppMapearErroPdfJs(err, file){
+  if (err && err.ppTipo) { err.ppArquivo = err.ppArquivo || (file && file.name) || ""; return err; }
+  if (err && err.name === "PasswordException") return ppErroPdf("senha", file, err);
+  if (err && (err.name === "InvalidPDFException" || err.name === "MissingPDFException")) return ppErroPdf("nao-pdf", file, err);
+  return ppErroPdf("parse", file, err);
+}
+/* Abertura de PDF pelo pdf.js para os processadores diretos (PDF para
+   imagem/Word/Excel, extrair texto, OCR, compressão raster/alvo e
+   miniaturas do Excluir páginas): leitura com as tentativas de
+   ppLerArquivo, senha de abertura virando erro tipado "senha" com o nome
+   do arquivo e prazo máximo para o worker não travar a tela para sempre. */
+function ppAbrirPdfJs(file){
+  var espera = (!window.pdfjsLib && window.ProntoPDFBibliotecas)
+    ? window.ProntoPDFBibliotecas.carregar(["pdfjs"]) : Promise.resolve();
+  return espera.catch(function(err){ throw ppErroPdf("biblioteca", file, err); })
+  .then(function(){
+    if (!window.pdfjsLib) throw ppErroPdf("biblioteca", file);
+    return ppLerArquivo(file);
+  }).then(function(buf){
+    var cab = new Uint8Array(buf.slice(0, Math.min(1024, buf.byteLength)));
+    var texto = "";
+    for (var i = 0; i < cab.length; i++) texto += String.fromCharCode(cab[i]);
+    if (texto.indexOf("%PDF-") === -1) throw ppErroPdf("nao-pdf", file);
+    var tarefa = pdfjsLib.getDocument({ data: buf });
+    return ppComTimeout(tarefa.promise, 60000, file).catch(function(err){
+      if (err && err.ppTipo === "timeout" && tarefa.destroy) { try { tarefa.destroy(); } catch (e) {} }
+      throw ppMapearErroPdfJs(err, file);
+    });
+  });
+}
+/* Carga para o Proteger PDF: PDF comum e PDF só com restrições (senha de
+   usuário vazia, que decifra de verdade com password:"") protegem
+   normalmente; PDF com senha de abertura recebe mensagem clara. Não usar
+   ignoreEncryption aqui: ele carregaria o conteúdo ainda cifrado. */
+function ppCarregarParaProteger(file){
+  var espera = (window.ProntoPDFBibliotecas && !window.PDFLib)
+    ? window.ProntoPDFBibliotecas.carregar(["pdf-lib"]).then(function(){ initLibs(); })
+    : Promise.resolve();
+  return espera.catch(function(err){ throw ppErroPdf("biblioteca", file, err); })
+  .then(function(){
+    if (!initLibs()) throw ppErroPdf("biblioteca", file);
+    return ppLerArquivo(file);
+  }).then(function(buf){
+    var cab = new Uint8Array(buf.slice(0, Math.min(1024, buf.byteLength)));
+    var texto = "";
+    for (var i = 0; i < cab.length; i++) texto += String.fromCharCode(cab[i]);
+    if (texto.indexOf("%PDF-") === -1) throw ppErroPdf("nao-pdf", file);
+    return PD.load(buf).catch(function(err){
+      if (!err || !/encrypt/i.test(String(err.message || err))) throw ppErroPdf("parse", file, err);
+      return PD.load(buf, { password: "" }).catch(function(){
+        throw ppErroMensagem(file, "“" + file.name + "” já está protegido por senha de abertura. Desbloqueie ele antes, na ferramenta Desbloquear PDF, e depois proteja de novo com a nova senha.");
+      });
+    });
+  });
+}
+/* Imagem para PDF: o formato é farejado pelo conteúdo (magic bytes), não
+   pelo nome/MIME — PNG renomeado para .jpg entra como PNG. O que o
+   navegador decodifica (WebP, GIF, BMP, AVIF, HEIC no Safari etc.) é
+   convertido via canvas antes de embutir; o que não decodifica vira erro
+   por arquivo, com nome e causa, sem derrubar as imagens boas do lote. */
+function ppFarejarImagem(ab){
+  var b = new Uint8Array(ab.slice(0, Math.min(512, ab.byteLength)));
+  function txt(i, n){ var s = ""; for (var k = i; k < i + n && k < b.length; k++) s += String.fromCharCode(b[k]); return s; }
+  if (b.length >= 8 && b[0] === 0x89 && txt(1, 3) === "PNG") return "png";
+  if (b.length >= 3 && b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return "jpeg";
+  if (txt(0, 4) === "GIF8") return "gif";
+  if (txt(0, 4) === "RIFF" && txt(8, 4) === "WEBP") return "webp";
+  if (txt(0, 2) === "BM") return "bmp";
+  if (txt(4, 4) === "ftyp") {
+    var marca = txt(8, 4);
+    if (/^(heic|heix|hevc|hevx|heim|heis|mif1|mif2|msf1)$/.test(marca)) return "heic";
+    if (marca === "avif" || marca === "avis") return "avif";
+  }
+  if ((b[0] === 0x49 && b[1] === 0x49 && b[2] === 0x2A && b[3] === 0x00) ||
+      (b[0] === 0x4D && b[1] === 0x4D && b[2] === 0x00 && b[3] === 0x2A)) return "tiff";
+  if (/<svg[\s>]/i.test(txt(0, b.length))) return "svg";
+  if (txt(0, 5) === "%PDF-") return "pdf";
+  return "";
+}
+function ppConverterImagemCanvas(file, ab, formato){
+  return new Promise(function(resolve, reject){
+    var url;
+    try { url = URL.createObjectURL(new Blob([ab], { type: file.type || "application/octet-stream" })); }
+    catch (e) { reject(e); return; }
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) throw new Error("imagem sem dimensões");
+        var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+        var ctx = cv.getContext("2d");
+        if (formato === "jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
+        ctx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        cv.toBlob(function(blob){
+          if (!blob || !blob.size) { reject(new Error("conversão vazia")); return; }
+          blob.arrayBuffer().then(resolve, reject);
+        }, formato === "jpeg" ? "image/jpeg" : "image/png", 0.92);
+      } catch (e) { URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      reject(new Error("o navegador não conseguiu decodificar a imagem"));
+    };
+    img.src = url;
+  });
+}
+function ppEmbedImagem(out, file){
+  return ppLerArquivo(file).then(function(ab){
+    var fmt = ppFarejarImagem(ab);
+    function falhaFinal(){
+      if (fmt === "heic") return ppErroMensagem(file, "“" + file.name + "” está em formato HEIC, que este navegador não consegue abrir. Converta a foto para JPG ou PNG (no iPhone: Ajustes > Câmera > Formatos > Mais Compatível, ou compartilhe a foto como JPG) e tente de novo.");
+      var rotulo = fmt ? " (" + fmt.toUpperCase() + ")" : "";
+      return ppErroMensagem(file, "Não consegui abrir “" + file.name + "”" + rotulo + " — o formato não é reconhecido neste navegador ou o arquivo está danificado. Converta para JPG ou PNG e tente de novo.");
+    }
+    function viaCanvas(){
+      var alvo = (fmt === "gif" || fmt === "bmp" || fmt === "svg") ? "png" : "jpeg";
+      return ppConverterImagemCanvas(file, ab, alvo).then(function(convertido){
+        return alvo === "png" ? out.embedPng(convertido) : out.embedJpg(convertido);
+      }).catch(function(){ throw falhaFinal(); });
+    }
+    if (fmt === "png") return out.embedPng(ab).catch(function(){ return viaCanvas(); });
+    if (fmt === "jpeg") return out.embedJpg(ab).catch(function(){ return viaCanvas(); });
+    if (fmt === "pdf") throw ppErroMensagem(file, "“" + file.name + "” é um PDF, não uma imagem — para juntar PDFs, use a ferramenta Juntar PDF.");
+    return viaCanvas();
   });
 }
 function loadPdf(file){
@@ -1799,7 +1960,7 @@ var processors = {
     }
     var quality = parseFloat(state.segValues["comp-quality"] || "0.7");
     setProgress(10, "Reconstruindo páginas como imagens otimizadas…");
-    return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+    return ppAbrirPdfJs(file)
     .then(function(pdf){
       return PD.create().then(function(out){
         var chain = Promise.resolve();
@@ -1846,7 +2007,7 @@ var processors = {
     var scale = parseFloat(state.segValues["img-scale"] || "2.5");
     var mime = format === "png" ? "image/png" : "image/jpeg";
     setProgress(10, "Lendo o PDF…");
-    return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+    return ppAbrirPdfJs(file)
     .then(function(pdf){
       var blobs = [];
       var chain = Promise.resolve();
@@ -1882,37 +2043,52 @@ var processors = {
   img2pdf: function(){
     setProgress(20, "Montando o PDF com " + state.files.length + " imagem(ns)…");
     var mode = state.segValues["page-mode"] || "fit";
+    var falhas = [], adicionadas = 0;
     return PD.create().then(function(out){
       var chain = Promise.resolve();
       state.files.forEach(function(f, idx){
         chain = chain.then(function(){
           setProgress(20 + Math.round(70 * (idx + 1) / state.files.length), "Adicionando " + f.name + "…");
-          return f.arrayBuffer().then(function(ab){
-            var isPng = f.type === "image/png" || /\.png$/i.test(f.name);
-            var embed = isPng ? out.embedPng(ab) : out.embedJpg(ab);
-            return embed.then(function(img){
-              if (mode === "a4") {
-                var W = 595.28, H = 841.89, m = 36;
-                var s = Math.min((W - 2 * m) / img.width, (H - 2 * m) / img.height);
-                var w = img.width * s, h = img.height * s;
-                var pg = out.addPage([W, H]);
-                pg.drawImage(img, { x: (W - w) / 2, y: (H - h) / 2, width: w, height: h });
-              } else {
-                var pg2 = out.addPage([img.width, img.height]);
-                pg2.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
-              }
-            });
+          return ppEmbedImagem(out, f).then(function(img){
+            if (mode === "a4") {
+              var W = 595.28, H = 841.89, m = 36;
+              var s = Math.min((W - 2 * m) / img.width, (H - 2 * m) / img.height);
+              var w = img.width * s, h = img.height * s;
+              var pg = out.addPage([W, H]);
+              pg.drawImage(img, { x: (W - w) / 2, y: (H - h) / 2, width: w, height: h });
+            } else {
+              var pg2 = out.addPage([img.width, img.height]);
+              pg2.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+            }
+            adicionadas++;
+          }).catch(function(err){
+            /* Erro por arquivo, com nome e causa, sem derrubar o lote. */
+            if (err && err.ppMensagem) falhas.push(err.ppMensagem);
+            else if (err && err.ppTipo === "leitura") falhas.push("Não consegui ler “" + f.name + "” agora — ele pode ainda estar baixando no aparelho.");
+            else falhas.push("Não consegui adicionar “" + f.name + "” — o arquivo pode estar danificado ou em formato não suportado neste navegador.");
           });
         });
       });
-      return chain.then(function(){ return out.save(); });
-    }).then(function(bytes){ deliver(new Blob([bytes], { type: "application/pdf" }), "imagens-em-pdf.pdf"); });
+      return chain.then(function(){
+        if (!adicionadas) throw ppErroMensagem(state.files[0], falhas.join(" ") || "Nenhuma imagem pôde ser adicionada. Confira os arquivos e tente de novo.");
+        return out.save();
+      });
+    }).then(function(bytes){
+      var blob = new Blob([bytes], { type: "application/pdf" });
+      if (falhas.length) {
+        deliver(blob, "imagens-em-pdf.pdf",
+          adicionadas + " imagem(ns) no PDF · " + fmtSize(blob.size) + " · Não entraram: " + falhas.join(" "));
+        toast("O PDF foi gerado, mas " + falhas.length + " arquivo(s) não entraram. Veja o aviso no resultado.", true);
+      } else {
+        deliver(blob, "imagens-em-pdf.pdf");
+      }
+    });
   },
 
   extract: function(){
     var file = state.files[0];
     setProgress(25, "Extraindo o texto…");
-    return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+    return ppAbrirPdfJs(file)
     .then(function(pdf){
       var parts = []; var chain = Promise.resolve();
       for (var i = 1; i <= pdf.numPages; i++) {
@@ -2123,7 +2299,9 @@ document.addEventListener("DOMContentLoaded", function(){
       console.error(err);
       var nome = (err && err.ppArquivo) ? "\u201C" + err.ppArquivo + "\u201D" : "o arquivo";
       var msg;
-      if (err && err.ppTipo === "senha") msg = nome + " está protegido por senha de abertura. Desbloqueie ele antes, na ferramenta Desbloquear PDF, e tente de novo.";
+      if (err && err.ppMensagem) msg = err.ppMensagem;
+      else if (err && err.ppTipo === "senha") msg = nome + " está protegido por senha de abertura. Desbloqueie ele antes, na ferramenta Desbloquear PDF, e tente de novo.";
+      else if (err && err.ppTipo === "timeout") msg = "Demorou demais para abrir " + nome + ". Toque para tentar de novo; se repetir, feche outras abas e tente com o arquivo já baixado no aparelho.";
       else if (err && err.ppTipo === "nao-pdf") msg = nome + " não parece ser um PDF válido. Confira se selecionou o arquivo certo e tente de novo.";
       else if (err && err.ppTipo === "leitura") msg = "Não consegui ler " + nome + " agora \u2014 ele pode ainda estar baixando no aparelho. Espere um instante e toque para tentar de novo.";
       else if (err && err.ppTipo === "biblioteca") msg = "A biblioteca da ferramenta não carregou. Verifique sua conexão e toque para tentar de novo.";
@@ -2280,8 +2458,8 @@ renderOptions = function(){
     h += "</div>";
   } else if (t.id === "unlock") {
     h = "<h3>Opções</h3><div class='opt-grid'>";
-    h += fieldHtml("unlock-pass", "Senha atual do PDF (se houver)", '<input type="password" id="unlock-pass" autocomplete="current-password" placeholder="Deixe em branco se for só restrição">', true);
-    h += '<div class="field full"><label>O arquivo gerado é uma cópia sem senha. Use apenas em documentos seus ou com autorização.</label></div>';
+    h += fieldHtml("unlock-pass", "Senha atual do PDF (obrigatória)", '<input type="password" id="unlock-pass" autocomplete="current-password" placeholder="Digite a senha atual do documento">', true);
+    h += '<div class="field full"><label>A senha é obrigatória: sem a senha atual correta, a ferramenta não desbloqueia o PDF nem remove restrições de impressão e cópia. O arquivo gerado é uma cópia sem senha. Use apenas em documentos seus ou com autorização.</label></div>';
     h += "</div>";
   } else if (t.id === "sign") {
     h = "<h3>Opções</h3><div class='opt-grid'>";
@@ -2400,6 +2578,7 @@ function pushHistory(outName, size){
 /* ---------- Entrega: histórico + botão de prévia ---------- */
 var _deliver3 = deliver;
 deliver = function(blob, filename, infoText){
+  if (!blob || !blob.size) { _deliver3(blob, filename, infoText); return; }
   _deliver3(blob, filename, infoText);
   try {
     pushHistory(filename, blob.size);
@@ -2463,7 +2642,7 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 /* ---------- Auxiliares das ferramentas novas ---------- */
 function pdfPageLines(file){
-  return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+  return ppAbrirPdfJs(file)
   .then(function(pdf){
     var pages = []; var chain = Promise.resolve();
     for (var i = 1; i <= pdf.numPages; i++) {
@@ -2486,7 +2665,7 @@ function pdfPageLines(file){
   });
 }
 function strongRenderPdf(file, quality, scale){
-  return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+  return ppAbrirPdfJs(file)
   .then(function(pdf){
     return PD.create().then(function(out){
       var chain = Promise.resolve();
@@ -2609,7 +2788,7 @@ Object.assign(processors, {
     var file = state.files[0];
     var restricted = (state.segValues["prot-perm"] || "total") === "restrito";
     setProgress(35, "Criptografando com AES-256…");
-    return file.arrayBuffer().then(function(buf){ return PD.load(buf); }).then(function(doc){
+    return ppCarregarParaProteger(file).then(function(doc){
       if (typeof doc.encrypt !== "function") { toast("A criptografia não está disponível neste navegador.", true); hideProgress(); return null; }
       doc.encrypt({
         userPassword: p1, ownerPassword: p1, algorithm: "AES-256",
@@ -2626,23 +2805,19 @@ Object.assign(processors, {
   unlock: function(){
     var file = state.files[0];
     var pwd = val("unlock-pass");
-    setProgress(35, "Removendo a senha…");
-    return file.arrayBuffer().then(function(buf){
-      var attempts = [];
-      if (pwd) attempts.push(function(){ return PD.load(buf, { password: pwd }); });
-      attempts.push(function(){ return PD.load(buf, { ignoreEncryption: true }); });
-      attempts.push(function(){ return PD.load(buf, { password: "" }); });
-      var chain = Promise.reject(new Error("start"));
-      attempts.forEach(function(fn){ chain = chain.catch(function(){ return fn(); }); });
-      return chain.catch(function(){
-        toast("Não foi possível abrir o PDF. Confira se a senha atual está correta.", true);
-        throw new Error("unlock failed");
-      });
+    if (!pwd) { toast("Informe a senha atual do PDF. Sem a senha correta, o documento não pode ser desbloqueado.", true); hideProgress(); return Promise.resolve(); }
+    setProgress(35, "Verificando a senha e removendo a proteção…");
+    return ppLerArquivo(file).then(function(buf){
+      return PD.load(buf, { password: pwd });
     }).then(function(doc){
       return doc.save().then(function(bytes){
         deliver(new Blob([bytes], { type: "application/pdf" }), baseName(file.name) + "-desbloqueado.pdf",
           "Cópia sem senha gerada · " + doc.getPageCount() + " página(s) · " + fmtSize(bytes.length));
       });
+    }).catch(function(err){
+      if (err && err.ppTipo === "leitura") toast("Não consegui ler “" + file.name + "” agora — ele pode ainda estar baixando no aparelho. Espere um instante e toque para tentar de novo.", true);
+      else toast("Não foi possível abrir o PDF. Confira se a senha atual está correta — sem ela, nada é desbloqueado.", true);
+      hideProgress();
     });
   },
   sign: function(){
@@ -2676,7 +2851,7 @@ Object.assign(processors, {
   pdf2xlsx: function(){
     var file = state.files[0];
     setProgress(15, "Lendo as páginas e reconstruindo as tabelas…");
-    return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+    return ppAbrirPdfJs(file)
     .then(function(pdf){
       var pagesRows = []; var chain = Promise.resolve();
       for (var i = 1; i <= pdf.numPages; i++) {
@@ -2748,13 +2923,13 @@ Object.assign(processors, {
     var worker = null;
     function getWorker(){
       if (worker) return Promise.resolve(worker);
-      return Tesseract.createWorker(lang, 1, {
+      return ppComTimeout(Tesseract.createWorker(lang, 1, {
         logger: function(m){
           if (m.status === "recognizing text") setProgress(Math.min(92, 10 + Math.round(m.progress * 80)), "Reconhecendo o texto… " + Math.round(m.progress * 100) + "%");
         }
-      }).then(function(w){ worker = w; return w; });
+      }), 180000, file).then(function(w){ worker = w; return w; });
     }
-    return file.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: buf }).promise; })
+    return ppAbrirPdfJs(file)
     .then(function(pdf){
       return PD.create().then(function(outDoc){
         return outDoc.embedFont(Fonts.Helvetica).then(function(font){
@@ -2769,7 +2944,7 @@ Object.assign(processors, {
                   var cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
                   var ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
                   return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){
-                    return getWorker().then(function(w){ return w.recognize(cv); }).then(function(result){
+                    return getWorker().then(function(w){ return ppComTimeout(w.recognize(cv), 180000, file).catch(function(err){ if (err && err.ppTipo === "timeout") { try { w.terminate(); } catch (e) {} if (worker === w) worker = null; } throw err; }); }).then(function(result){
                       var data = result.data || {};
                       texts.push("----- Página " + pn + " -----\n" + (data.text || ""));
                       if (outMode !== "txt") {
@@ -3284,11 +3459,11 @@ var UI_I18N = {
   it: { nav_tools:"Strumenti", nav_quote:"Fai un preventivo", nav_utils:"Utilità", nav_how:"Come funziona", nav_guides:"Guide", nav_courses:"Corsi gratuiti", nav_recipes:"Ricette pratiche", nav_blog:"Blog", nav_faq:"Domande frequenti", nav_know:"Centro di conoscenza", nav_about:"Chi siamo", badge:"Gratis · senza registrazione", tools_h:"Strumenti PDF", tools_p:"Scegli uno strumento per iniziare. Niente da installare.", search_ph:"Cerca strumento… es.: unisci, comprimi", how_h:"Come funziona", priv_h:"I tuoi file non lasciano mai questo dispositivo", faq_h:"Domande frequenti", guides_h:"Impara a lavorare con i PDF", detail_h:"Ogni strumento, spiegato", know_h:"Articoli sui documenti digitali", cmp_h:"Pronto PDF, convertitori comuni e programmi installati", gloss_h:"Termini PDF spiegati in modo semplice", back:"← Tutti gli strumenti", tips_h:"Utile sapere", others_h:"Altri strumenti", recent_h:"Recenti in questa sessione", recent_p:"Gli ultimi file elaborati compaiono qui — solo in questa scheda, finché la pagina è aperta. Niente viene salvato sul dispositivo né inviato a server.", result_h:"Pronto! Il tuo file è stato generato", pick:"Seleziona file", dz_title:"Trascina qui i tuoi file", dz_none:"Nessun file necessario", foot_tools:"Strumenti popolari", foot_site:"Il sito", foot_guides:"Guide in pagine separate", foot_legal:"Legale", rights:"© 2026 Pronto PDF — prontopdf.com.br. Tutti i diritti riservati.", made:"Fatto per funzionare su qualsiasi dispositivo, direttamente nel browser.", preview:"Anteprima", download:"Scarica file", share:"Condividi / salva", again:"Elabora un altro file", process_generic:"Elabora" }
 };
 var TOOLS_I18N = {
-  en: { merge:["Merge PDF","Combine several PDFs into a single file, in the order you choose.","Merge PDFs"], split:["Split PDF","Extract a page range or separate each page into its own PDF.","Split PDF"], organize:["Remove pages","See the thumbnails and remove the pages you don't want to keep.","Generate PDF without the marked pages"], compress:["Compress PDF","Reduce the PDF size for email or WhatsApp — including to a target size you choose.","Compress PDF"], pdf2img:["PDF to image","Turn each PDF page into a high-quality JPG or PNG image.","Convert pages to images"], img2pdf:["Image to PDF","Convert JPG or PNG photos and images into a single PDF.","Create PDF from images"], extract:["Extract text from PDF","Copy the text of PDFs with a text layer into a .txt file.","Extract text"], create:["Text to PDF","Type or paste text and generate a formatted PDF instantly.","Generate PDF from text"], rotate:["Rotate PDF","Rotate all pages by 90°, 180° or 270° and save the result.","Rotate and save PDF"], pagenum:["Page numbers","Add automatic numbering to every page of the PDF.","Add numbers"], watermark:["Watermark","Stamp a text such as “CONFIDENTIAL” on every page.","Apply watermark"], info:["PDF information","See pages, size, title, author and dates of the document.","Analyze PDF"], pdf2word:["PDF to Word","Convert the PDF into an editable Word document (.docx), with text organized by page.","Convert to Word"], word2pdf:["Word to PDF","Convert Word documents (.docx) into a formatted A4 PDF.","Convert to PDF"], protect:["Protect PDF with password","Encrypt the PDF with a password (AES-256) and control printing and copying.","Protect with password"], unlock:["Unlock PDF","Remove the password from your own PDF by entering the current password.","Remove password"], sign:["Sign PDF","Draw your signature or type your name and place it on the document, with a live preview.","Apply signature"], pdf2xlsx:["PDF to Excel","Extract the PDF tables into an Excel spreadsheet (.xlsx), one sheet per page.","Convert to Excel"], ocr:["OCR — scanned PDF to text","Recognize the text of scanned PDFs (page photos) and generate text or a searchable PDF.","Recognize text (OCR)"] },
-  es: { merge:["Unir PDF","Combina varios PDF en un solo archivo, en el orden que quieras.","Unir PDFs"], split:["Dividir PDF","Extrae un intervalo de páginas o separa cada página en un PDF.","Dividir PDF"], organize:["Eliminar páginas","Mira las miniaturas y elimina las páginas que no quieres conservar.","Generar PDF sin las páginas marcadas"], compress:["Comprimir PDF","Reduce el tamaño del PDF para correo o WhatsApp — incluso hasta un tamaño objetivo que elijas.","Comprimir PDF"], pdf2img:["PDF a imagen","Convierte cada página del PDF en imagen JPG o PNG de alta calidad.","Convertir páginas en imágenes"], img2pdf:["Imagen a PDF","Convierte fotos e imágenes JPG o PNG en un solo PDF.","Crear PDF con las imágenes"], extract:["Extraer texto del PDF","Copia el texto de PDFs con capa de texto a un archivo .txt.","Extraer texto"], create:["Texto a PDF","Escribe o pega un texto y genera un PDF con formato al instante.","Generar PDF del texto"], rotate:["Girar PDF","Gira todas las páginas 90°, 180° o 270° y guarda el resultado.","Girar y guardar PDF"], pagenum:["Números de página","Añade numeración automática a todas las páginas del PDF.","Añadir números"], watermark:["Marca de agua","Estampa un texto como “CONFIDENCIAL” en todas las páginas.","Aplicar marca de agua"], info:["Información del PDF","Consulta páginas, tamaño, título, autor y fechas del documento.","Analizar PDF"], pdf2word:["PDF a Word","Convierte el PDF en un documento Word editable (.docx), con el texto organizado por páginas.","Convertir a Word"], word2pdf:["Word a PDF","Convierte documentos Word (.docx) en un PDF A4 con formato.","Convertir a PDF"], protect:["Proteger PDF con contraseña","Cifra el PDF con contraseña (AES-256) y controla impresión y copia.","Proteger con contraseña"], unlock:["Desbloquear PDF","Quita la contraseña de tu propio PDF indicando la contraseña actual.","Quitar la contraseña"], sign:["Firmar PDF","Dibuja tu firma o escribe tu nombre y colócala en el documento, con vista previa en vivo.","Aplicar firma"], pdf2xlsx:["PDF a Excel","Extrae las tablas del PDF a una hoja de Excel (.xlsx), una pestaña por página.","Convertir a Excel"], ocr:["OCR — PDF escaneado a texto","Reconoce el texto de PDFs escaneados (foto de página) y genera texto o un PDF con búsqueda.","Reconocer texto (OCR)"] },
-  fr: { merge:["Fusionner PDF","Combinez plusieurs PDF en un seul fichier, dans l'ordre de votre choix.","Fusionner les PDF"], split:["Diviser PDF","Extrayez une plage de pages ou séparez chaque page en un PDF.","Diviser le PDF"], organize:["Supprimer des pages","Affichez les vignettes et supprimez les pages à ne pas conserver.","Générer le PDF sans les pages marquées"], compress:["Compresser PDF","Réduisez la taille du PDF pour l'e-mail ou WhatsApp — y compris jusqu'à une taille cible.","Compresser le PDF"], pdf2img:["PDF en image","Transformez chaque page du PDF en image JPG ou PNG de haute qualité.","Convertir les pages en images"], img2pdf:["Image en PDF","Convertissez des photos et images JPG ou PNG en un seul PDF.","Créer un PDF avec les images"], extract:["Extraire le texte du PDF","Copiez le texte des PDF dotés d'une couche de texte dans un fichier .txt.","Extraire le texte"], create:["Texte en PDF","Saisissez ou collez un texte et générez un PDF formaté instantanément.","Générer le PDF du texte"], rotate:["Pivoter PDF","Faites pivoter toutes les pages de 90°, 180° ou 270° et enregistrez.","Pivoter et enregistrer"], pagenum:["Numéros de page","Ajoutez une numérotation automatique à toutes les pages du PDF.","Ajouter les numéros"], watermark:["Filigrane","Apposez un texte comme « CONFIDENTIEL » sur toutes les pages.","Appliquer le filigrane"], info:["Informations du PDF","Consultez pages, taille, titre, auteur et dates du document.","Analyser le PDF"], pdf2word:["PDF en Word","Convertissez le PDF en document Word modifiable (.docx), texte organisé par page.","Convertir en Word"], word2pdf:["Word en PDF","Convertissez des documents Word (.docx) en PDF A4 formaté.","Convertir en PDF"], protect:["Protéger le PDF par mot de passe","Chiffrez le PDF avec un mot de passe (AES-256) et contrôlez impression et copie.","Protéger par mot de passe"], unlock:["Déverrouiller le PDF","Retirez le mot de passe de votre PDF en saisissant le mot de passe actuel.","Retirer le mot de passe"], sign:["Signer le PDF","Dessinez votre signature ou tapez votre nom et placez-la sur le document, avec aperçu en direct.","Appliquer la signature"], pdf2xlsx:["PDF en Excel","Extrayez les tableaux du PDF vers un classeur Excel (.xlsx), une feuille par page.","Convertir en Excel"], ocr:["OCR — PDF numérisé en texte","Reconnaissez le texte des PDF numérisés (photo de page) et générez du texte ou un PDF interrogeable.","Reconnaître le texte (OCR)"] },
-  de: { merge:["PDF zusammenfügen","Mehrere PDFs in der gewünschten Reihenfolge zu einer Datei verbinden.","PDFs zusammenfügen"], split:["PDF teilen","Einen Seitenbereich extrahieren oder jede Seite als eigenes PDF trennen.","PDF teilen"], organize:["Seiten löschen","Miniaturen ansehen und nicht benötigte Seiten entfernen.","PDF ohne markierte Seiten erstellen"], compress:["PDF komprimieren","PDF-Größe für E-Mail oder WhatsApp reduzieren — auch auf eine Zielgröße Ihrer Wahl.","PDF komprimieren"], pdf2img:["PDF zu Bild","Jede PDF-Seite in ein hochwertiges JPG- oder PNG-Bild umwandeln.","Seiten in Bilder umwandeln"], img2pdf:["Bild zu PDF","JPG- oder PNG-Fotos und Bilder in ein einziges PDF umwandeln.","PDF aus Bildern erstellen"], extract:["Text aus PDF extrahieren","Text aus PDFs mit Textebene in eine .txt-Datei kopieren.","Text extrahieren"], create:["Text zu PDF","Text eingeben oder einfügen und sofort ein formatiertes PDF erstellen.","PDF aus Text erstellen"], rotate:["PDF drehen","Alle Seiten um 90°, 180° oder 270° drehen und speichern.","Drehen und speichern"], pagenum:["Seitenzahlen","Automatische Nummerierung auf allen Seiten des PDFs hinzufügen.","Nummern hinzufügen"], watermark:["Wasserzeichen","Einen Text wie „VERTRAULICH“ auf alle Seiten stempeln.","Wasserzeichen anwenden"], info:["PDF-Informationen","Seiten, Größe, Titel, Autor und Daten des Dokuments ansehen.","PDF analysieren"], pdf2word:["PDF zu Word","PDF in ein bearbeitbares Word-Dokument (.docx) umwandeln, Text nach Seiten geordnet.","In Word umwandeln"], word2pdf:["Word zu PDF","Word-Dokumente (.docx) in ein formatiertes A4-PDF umwandeln.","In PDF umwandeln"], protect:["PDF mit Passwort schützen","PDF mit Passwort verschlüsseln (AES-256) und Drucken und Kopieren steuern.","Mit Passwort schützen"], unlock:["PDF entsperren","Passwort Ihres eigenen PDFs mit dem aktuellen Passwort entfernen.","Passwort entfernen"], sign:["PDF unterschreiben","Unterschrift zeichnen oder Namen tippen und mit Live-Vorschau ins Dokument setzen.","Unterschrift anwenden"], pdf2xlsx:["PDF zu Excel","Tabellen aus dem PDF in eine Excel-Tabelle (.xlsx) extrahieren, ein Blatt pro Seite.","In Excel umwandeln"], ocr:["OCR — gescanntes PDF zu Text","Text gescannter PDFs (Seitenfotos) erkennen und Text oder ein durchsuchbares PDF erstellen.","Text erkennen (OCR)"] },
-  it: { merge:["Unisci PDF","Unisci più PDF in un unico file, nell'ordine che preferisci.","Unisci i PDF"], split:["Dividi PDF","Estrai un intervallo di pagine o separa ogni pagina in un PDF.","Dividi PDF"], organize:["Elimina pagine","Guarda le miniature ed elimina le pagine da non conservare.","Genera PDF senza le pagine segnate"], compress:["Comprimi PDF","Riduci la dimensione del PDF per e-mail o WhatsApp — anche fino a una dimensione obiettivo.","Comprimi PDF"], pdf2img:["PDF in immagine","Trasforma ogni pagina del PDF in immagine JPG o PNG di alta qualità.","Converti pagine in immagini"], img2pdf:["Immagine in PDF","Converti foto e immagini JPG o PNG in un unico PDF.","Crea PDF con le immagini"], extract:["Estrai testo dal PDF","Copia il testo dei PDF con livello di testo in un file .txt.","Estrai testo"], create:["Testo in PDF","Digita o incolla un testo e genera subito un PDF formattato.","Genera PDF dal testo"], rotate:["Ruota PDF","Ruota tutte le pagine di 90°, 180° o 270° e salva il risultato.","Ruota e salva PDF"], pagenum:["Numeri di pagina","Aggiungi la numerazione automatica a tutte le pagine del PDF.","Aggiungi numeri"], watermark:["Filigrana","Applica un testo come “RISERVATO” su tutte le pagine.","Applica filigrana"], info:["Informazioni sul PDF","Vedi pagine, dimensione, titolo, autore e date del documento.","Analizza PDF"], pdf2word:["PDF in Word","Converti il PDF in un documento Word modificabile (.docx), con testo organizzato per pagina.","Converti in Word"], word2pdf:["Word in PDF","Converti documenti Word (.docx) in un PDF A4 formattato.","Converti in PDF"], protect:["Proteggi PDF con password","Cifra il PDF con password (AES-256) e controlla stampa e copia.","Proteggi con password"], unlock:["Sblocca PDF","Rimuovi la password dal tuo PDF inserendo la password attuale.","Rimuovi la password"], sign:["Firma PDF","Disegna la tua firma o digita il nome e applicala al documento, con anteprima dal vivo.","Applica firma"], pdf2xlsx:["PDF in Excel","Estrai le tabelle del PDF in un foglio Excel (.xlsx), un foglio per pagina.","Converti in Excel"], ocr:["OCR — PDF scansionato in testo","Riconosci il testo dei PDF scansionati (foto di pagina) e genera testo o un PDF ricercabile.","Riconosci testo (OCR)"] }
+  en: { merge:["Merge PDF","Combine several PDFs into a single file, in the order you choose.","Merge PDFs"], split:["Split PDF","Extract a page range or separate each page into its own PDF.","Split PDF"], organize:["Remove pages","See the thumbnails and remove the pages you don't want to keep.","Generate PDF without the marked pages"], compress:["Compress PDF","Reduce the PDF size for email or WhatsApp — including to a target size you choose.","Compress PDF"], pdf2img:["PDF to image","Turn each PDF page into a high-quality JPG or PNG image.","Convert pages to images"], img2pdf:["Image to PDF","Convert JPG, PNG, WebP or GIF photos and images into a single PDF.","Create PDF from images"], extract:["Extract text from PDF","Copy the text of PDFs with a text layer into a .txt file.","Extract text"], create:["Text to PDF","Type or paste text and generate a formatted PDF instantly.","Generate PDF from text"], rotate:["Rotate PDF","Rotate all pages by 90°, 180° or 270° and save the result.","Rotate and save PDF"], pagenum:["Page numbers","Add automatic numbering to every page of the PDF.","Add numbers"], watermark:["Watermark","Stamp a text such as “CONFIDENTIAL” on every page.","Apply watermark"], info:["PDF information","See pages, size, title, author and dates of the document.","Analyze PDF"], pdf2word:["PDF to Word","Convert the PDF into an editable Word document (.docx), with text organized by page.","Convert to Word"], word2pdf:["Word to PDF","Convert Word documents (.docx) into a formatted A4 PDF.","Convert to PDF"], protect:["Protect PDF with password","Encrypt the PDF with a password (AES-256) and control printing and copying.","Protect with password"], unlock:["Unlock PDF","Remove the password from your own PDF by entering the current password.","Remove password"], sign:["Sign PDF","Draw your signature or type your name and place it on the document, with a live preview.","Apply signature"], pdf2xlsx:["PDF to Excel","Extract the PDF tables into an Excel spreadsheet (.xlsx), one sheet per page.","Convert to Excel"], ocr:["OCR — scanned PDF to text","Recognize the text of scanned PDFs (page photos) and generate text or a searchable PDF.","Recognize text (OCR)"] },
+  es: { merge:["Unir PDF","Combina varios PDF en un solo archivo, en el orden que quieras.","Unir PDFs"], split:["Dividir PDF","Extrae un intervalo de páginas o separa cada página en un PDF.","Dividir PDF"], organize:["Eliminar páginas","Mira las miniaturas y elimina las páginas que no quieres conservar.","Generar PDF sin las páginas marcadas"], compress:["Comprimir PDF","Reduce el tamaño del PDF para correo o WhatsApp — incluso hasta un tamaño objetivo que elijas.","Comprimir PDF"], pdf2img:["PDF a imagen","Convierte cada página del PDF en imagen JPG o PNG de alta calidad.","Convertir páginas en imágenes"], img2pdf:["Imagen a PDF","Convierte fotos e imágenes JPG, PNG, WebP o GIF en un solo PDF.","Crear PDF con las imágenes"], extract:["Extraer texto del PDF","Copia el texto de PDFs con capa de texto a un archivo .txt.","Extraer texto"], create:["Texto a PDF","Escribe o pega un texto y genera un PDF con formato al instante.","Generar PDF del texto"], rotate:["Girar PDF","Gira todas las páginas 90°, 180° o 270° y guarda el resultado.","Girar y guardar PDF"], pagenum:["Números de página","Añade numeración automática a todas las páginas del PDF.","Añadir números"], watermark:["Marca de agua","Estampa un texto como “CONFIDENCIAL” en todas las páginas.","Aplicar marca de agua"], info:["Información del PDF","Consulta páginas, tamaño, título, autor y fechas del documento.","Analizar PDF"], pdf2word:["PDF a Word","Convierte el PDF en un documento Word editable (.docx), con el texto organizado por páginas.","Convertir a Word"], word2pdf:["Word a PDF","Convierte documentos Word (.docx) en un PDF A4 con formato.","Convertir a PDF"], protect:["Proteger PDF con contraseña","Cifra el PDF con contraseña (AES-256) y controla impresión y copia.","Proteger con contraseña"], unlock:["Desbloquear PDF","Quita la contraseña de tu propio PDF indicando la contraseña actual.","Quitar la contraseña"], sign:["Firmar PDF","Dibuja tu firma o escribe tu nombre y colócala en el documento, con vista previa en vivo.","Aplicar firma"], pdf2xlsx:["PDF a Excel","Extrae las tablas del PDF a una hoja de Excel (.xlsx), una pestaña por página.","Convertir a Excel"], ocr:["OCR — PDF escaneado a texto","Reconoce el texto de PDFs escaneados (foto de página) y genera texto o un PDF con búsqueda.","Reconocer texto (OCR)"] },
+  fr: { merge:["Fusionner PDF","Combinez plusieurs PDF en un seul fichier, dans l'ordre de votre choix.","Fusionner les PDF"], split:["Diviser PDF","Extrayez une plage de pages ou séparez chaque page en un PDF.","Diviser le PDF"], organize:["Supprimer des pages","Affichez les vignettes et supprimez les pages à ne pas conserver.","Générer le PDF sans les pages marquées"], compress:["Compresser PDF","Réduisez la taille du PDF pour l'e-mail ou WhatsApp — y compris jusqu'à une taille cible.","Compresser le PDF"], pdf2img:["PDF en image","Transformez chaque page du PDF en image JPG ou PNG de haute qualité.","Convertir les pages en images"], img2pdf:["Image en PDF","Convertissez des photos et images JPG, PNG, WebP ou GIF en un seul PDF.","Créer un PDF avec les images"], extract:["Extraire le texte du PDF","Copiez le texte des PDF dotés d'une couche de texte dans un fichier .txt.","Extraire le texte"], create:["Texte en PDF","Saisissez ou collez un texte et générez un PDF formaté instantanément.","Générer le PDF du texte"], rotate:["Pivoter PDF","Faites pivoter toutes les pages de 90°, 180° ou 270° et enregistrez.","Pivoter et enregistrer"], pagenum:["Numéros de page","Ajoutez une numérotation automatique à toutes les pages du PDF.","Ajouter les numéros"], watermark:["Filigrane","Apposez un texte comme « CONFIDENTIEL » sur toutes les pages.","Appliquer le filigrane"], info:["Informations du PDF","Consultez pages, taille, titre, auteur et dates du document.","Analyser le PDF"], pdf2word:["PDF en Word","Convertissez le PDF en document Word modifiable (.docx), texte organisé par page.","Convertir en Word"], word2pdf:["Word en PDF","Convertissez des documents Word (.docx) en PDF A4 formaté.","Convertir en PDF"], protect:["Protéger le PDF par mot de passe","Chiffrez le PDF avec un mot de passe (AES-256) et contrôlez impression et copie.","Protéger par mot de passe"], unlock:["Déverrouiller le PDF","Retirez le mot de passe de votre PDF en saisissant le mot de passe actuel.","Retirer le mot de passe"], sign:["Signer le PDF","Dessinez votre signature ou tapez votre nom et placez-la sur le document, avec aperçu en direct.","Appliquer la signature"], pdf2xlsx:["PDF en Excel","Extrayez les tableaux du PDF vers un classeur Excel (.xlsx), une feuille par page.","Convertir en Excel"], ocr:["OCR — PDF numérisé en texte","Reconnaissez le texte des PDF numérisés (photo de page) et générez du texte ou un PDF interrogeable.","Reconnaître le texte (OCR)"] },
+  de: { merge:["PDF zusammenfügen","Mehrere PDFs in der gewünschten Reihenfolge zu einer Datei verbinden.","PDFs zusammenfügen"], split:["PDF teilen","Einen Seitenbereich extrahieren oder jede Seite als eigenes PDF trennen.","PDF teilen"], organize:["Seiten löschen","Miniaturen ansehen und nicht benötigte Seiten entfernen.","PDF ohne markierte Seiten erstellen"], compress:["PDF komprimieren","PDF-Größe für E-Mail oder WhatsApp reduzieren — auch auf eine Zielgröße Ihrer Wahl.","PDF komprimieren"], pdf2img:["PDF zu Bild","Jede PDF-Seite in ein hochwertiges JPG- oder PNG-Bild umwandeln.","Seiten in Bilder umwandeln"], img2pdf:["Bild zu PDF","JPG-, PNG-, WebP- oder GIF-Fotos und Bilder in ein einziges PDF umwandeln.","PDF aus Bildern erstellen"], extract:["Text aus PDF extrahieren","Text aus PDFs mit Textebene in eine .txt-Datei kopieren.","Text extrahieren"], create:["Text zu PDF","Text eingeben oder einfügen und sofort ein formatiertes PDF erstellen.","PDF aus Text erstellen"], rotate:["PDF drehen","Alle Seiten um 90°, 180° oder 270° drehen und speichern.","Drehen und speichern"], pagenum:["Seitenzahlen","Automatische Nummerierung auf allen Seiten des PDFs hinzufügen.","Nummern hinzufügen"], watermark:["Wasserzeichen","Einen Text wie „VERTRAULICH“ auf alle Seiten stempeln.","Wasserzeichen anwenden"], info:["PDF-Informationen","Seiten, Größe, Titel, Autor und Daten des Dokuments ansehen.","PDF analysieren"], pdf2word:["PDF zu Word","PDF in ein bearbeitbares Word-Dokument (.docx) umwandeln, Text nach Seiten geordnet.","In Word umwandeln"], word2pdf:["Word zu PDF","Word-Dokumente (.docx) in ein formatiertes A4-PDF umwandeln.","In PDF umwandeln"], protect:["PDF mit Passwort schützen","PDF mit Passwort verschlüsseln (AES-256) und Drucken und Kopieren steuern.","Mit Passwort schützen"], unlock:["PDF entsperren","Passwort Ihres eigenen PDFs mit dem aktuellen Passwort entfernen.","Passwort entfernen"], sign:["PDF unterschreiben","Unterschrift zeichnen oder Namen tippen und mit Live-Vorschau ins Dokument setzen.","Unterschrift anwenden"], pdf2xlsx:["PDF zu Excel","Tabellen aus dem PDF in eine Excel-Tabelle (.xlsx) extrahieren, ein Blatt pro Seite.","In Excel umwandeln"], ocr:["OCR — gescanntes PDF zu Text","Text gescannter PDFs (Seitenfotos) erkennen und Text oder ein durchsuchbares PDF erstellen.","Text erkennen (OCR)"] },
+  it: { merge:["Unisci PDF","Unisci più PDF in un unico file, nell'ordine che preferisci.","Unisci i PDF"], split:["Dividi PDF","Estrai un intervallo di pagine o separa ogni pagina in un PDF.","Dividi PDF"], organize:["Elimina pagine","Guarda le miniature ed elimina le pagine da non conservare.","Genera PDF senza le pagine segnate"], compress:["Comprimi PDF","Riduci la dimensione del PDF per e-mail o WhatsApp — anche fino a una dimensione obiettivo.","Comprimi PDF"], pdf2img:["PDF in immagine","Trasforma ogni pagina del PDF in immagine JPG o PNG di alta qualità.","Converti pagine in immagini"], img2pdf:["Immagine in PDF","Converti foto e immagini JPG, PNG, WebP o GIF in un unico PDF.","Crea PDF con le immagini"], extract:["Estrai testo dal PDF","Copia il testo dei PDF con livello di testo in un file .txt.","Estrai testo"], create:["Testo in PDF","Digita o incolla un testo e genera subito un PDF formattato.","Genera PDF dal testo"], rotate:["Ruota PDF","Ruota tutte le pagine di 90°, 180° o 270° e salva il risultato.","Ruota e salva PDF"], pagenum:["Numeri di pagina","Aggiungi la numerazione automatica a tutte le pagine del PDF.","Aggiungi numeri"], watermark:["Filigrana","Applica un testo come “RISERVATO” su tutte le pagine.","Applica filigrana"], info:["Informazioni sul PDF","Vedi pagine, dimensione, titolo, autore e date del documento.","Analizza PDF"], pdf2word:["PDF in Word","Converti il PDF in un documento Word modificabile (.docx), con testo organizzato per pagina.","Converti in Word"], word2pdf:["Word in PDF","Converti documenti Word (.docx) in un PDF A4 formattato.","Converti in PDF"], protect:["Proteggi PDF con password","Cifra il PDF con password (AES-256) e controlla stampa e copia.","Proteggi con password"], unlock:["Sblocca PDF","Rimuovi la password dal tuo PDF inserendo la password attuale.","Rimuovi la password"], sign:["Firma PDF","Disegna la tua firma o digita il nome e applicala al documento, con anteprima dal vivo.","Applica firma"], pdf2xlsx:["PDF in Excel","Estrai le tabelle del PDF in un foglio Excel (.xlsx), un foglio per pagina.","Converti in Excel"], ocr:["OCR — PDF scansionato in testo","Riconosci il testo dei PDF scansionati (foto di pagina) e genera testo o un PDF ricercabile.","Riconosci testo (OCR)"] }
 };
 var I18N_RULES = [
   ["nav.main a", ["nav_tools","nav_quote","nav_utils","nav_how","nav_guides","nav_courses","nav_recipes","nav_blog","nav_faq","nav_know","nav_about"]],
