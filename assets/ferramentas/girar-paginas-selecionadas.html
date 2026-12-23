@@ -580,12 +580,120 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <script src="../bibliotecas-sob-demanda.js" data-pp-modo="pagina" data-pp-libs="pdf-lib,pdfjs"></script>
 <script>
 var $=function(s){return document.querySelector(s)};
+/* ===== Leitura honesta de arquivo: nova tentativa + causa nomeada =====
+   Falha passageira de leitura (arquivo ainda baixando/sincronizando no
+   aparelho) nao pode virar acusacao de PDF corrompido: le de novo ate
+   3 vezes, conferindo leitura parcial (byteLength < size), antes de
+   julgar. A mensagem de erro nomeia o arquivo e a causa conhecida:
+   senha de abertura, leitura transitória ou arquivo que nao e PDF. */
+function ppErroLeitura(file,causa){var e=new Error("falha de leitura");e.ppTipo="leitura";e.ppFile=file||null;if(causa)e.cause=causa;return e}
+function ppReadFile(file){
+  var tentativas=0;
+  function tentar(){
+    tentativas++;
+    return file.arrayBuffer().then(function(buf){
+      if(file.size&&buf.byteLength<file.size)throw ppErroLeitura(file);
+      return buf;
+    }).catch(function(e){
+      if(tentativas<3)return new Promise(function(r){setTimeout(r,350*tentativas)}).then(tentar);
+      if(e&&e.ppTipo)throw e;
+      throw ppErroLeitura(file,e);
+    });
+  }
+  return tentar();
+}
+function ppNome(f){return f?(f.name||String(f)):"o arquivo"}
+function ppCausa(err){
+  if(!err)return "";
+  if(err.ppTipo)return err.ppTipo;
+  var m=String(err.message||err),n=err.name||"";
+  if(n==="PasswordException"||/password|encrypted|NEEDS PASSWORD/i.test(m))return "senha";
+  if(n==="NotReadableError"||/could not be read|not readable/i.test(m))return "leitura";
+  if(n==="InvalidPDFException"||/invalid pdf|failed to parse|no pdf header|missing.*xref|invalid.*structure|not a pdf/i.test(m))return "naopdf";
+  return "";
+}
+function ppErrMsg(file,err){
+  var nome="\u201c"+ppNome(file||(err&&err.ppFile))+"\u201d",c=ppCausa(err);
+  if(c==="senha")return "Não foi possível abrir "+nome+": ele está protegido por senha de abertura. Desbloqueie antes, na ferramenta Desbloquear PDF, e tente de novo.";
+  if(c==="naopdf")return nome+" não parece ser um PDF válido \u2014 pode ser outro tipo de arquivo com nome de PDF, ou estar incompleto. Confira o arquivo e selecione de novo.";
+  if(c==="leitura")return "Não foi possível ler "+nome+" agora \u2014 às vezes o arquivo ainda está baixando ou sincronizando no aparelho. Espere um instante e selecione ele de novo.";
+  if(c==="imagem"&&err.message)return err.message;
+  return "Não foi possível ler "+nome+" agora. Se ele tiver senha de abertura, desbloqueie antes; senão, selecione ele de novo \u2014 às vezes o arquivo ainda estava baixando no aparelho.";
+}
+function ppProcMsg(file,err,base){
+  var c=ppCausa(err),msg=base+(file?(" de \u201c"+ppNome(file)+"\u201d"):"")+".";
+  if(c==="senha")msg+=" Causa provável: o PDF está protegido por senha de abertura \u2014 desbloqueie antes, na ferramenta Desbloquear PDF.";
+  else if(c==="leitura")msg+=" Causa provável: falha passageira de leitura do arquivo \u2014 selecione ele de novo e tente outra vez.";
+  else if(c==="naopdf")msg+=" Causa provável: o arquivo não é um PDF válido ou está incompleto.";
+  else if(c==="imagem"&&err.message)msg+=" "+err.message;
+  else msg+=" Tente de novo; se repetir, selecione o arquivo outra vez.";
+  return msg;
+}
+function ppAssertPdf(buf,file){
+  var u=new Uint8Array(buf),lim=Math.min(u.length,1024),ok=false,i;
+  for(i=0;i+4<lim;i++){if(u[i]===37&&u[i+1]===80&&u[i+2]===68&&u[i+3]===70&&u[i+4]===45){ok=true;break}}
+  if(!ok){var e=new Error("nao e PDF");e.ppTipo="naopdf";e.ppFile=file||null;throw e}
+  return buf;
+}
+/* Falha ao ler arquivo novo: nada do anterior pode ser processado em
+   silencio \u2014 desabilita o botao, limpa informacao/resultado/grade
+   e zera o documento guardado. */
+function ppClearState(){
+  ["btn-process","btn-compare","btn-generate"].forEach(function(id){var b=document.getElementById(id);if(b)b.disabled=true});
+  var fi=document.getElementById("file-info");if(fi)fi.innerHTML="";
+  var r=document.getElementById("result");if(r)r.classList.remove("show");
+  var th=document.getElementById("thumbs");if(th)th.innerHTML="";
+  var sc=document.getElementById("sel-count");if(sc)sc.textContent="0";
+  ["pdfFile","pdfDoc","pdfDocLib","pdfJsDoc","jsDoc","pdfBuf","pdfBytes","baseBuf","docA","fileA"].forEach(function(n){if(n in window)window[n]=null});
+  ["pageOrder","outlineEntries","blankPages","fields"].forEach(function(n){if(n in window&&Array.isArray(window[n]))window[n]=[]});
+  if("selected" in window)window.selected={};
+  ["pageCount","baseCount","pdfCount"].forEach(function(n){if(n in window)window[n]=0});
+}
+/* Imagem secundaria (capa/logo/assinatura): o tipo vem dos bytes
+   (magic bytes), nao do nome/MIME; WebP/GIF e afins sao convertidos
+   via canvas antes do embed. So diz "carregada" depois de decodificar
+   de verdade; o erro nomeia a imagem. */
+function ppErroImagem(file){var e=new Error("Não foi possível usar a imagem \u201c"+ppNome(file)+"\u201d: ela não pôde ser lida como imagem (PNG, JPG, WebP ou GIF). Confira o arquivo e selecione outra.");e.ppTipo="imagem";e.ppFile=file||null;return e}
+function ppSniffImage(u){
+  if(u.length>8&&u[0]===0x89&&u[1]===0x50&&u[2]===0x4E&&u[3]===0x47&&u[4]===0x0D&&u[5]===0x0A)return "png";
+  if(u.length>3&&u[0]===0xFF&&u[1]===0xD8&&u[2]===0xFF)return "jpg";
+  return "";
+}
+function ppDecodeImage(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){URL.revokeObjectURL(url);if(img.naturalWidth&&img.naturalHeight)res(img);else rej(ppErroImagem(file))};
+    img.onerror=function(){URL.revokeObjectURL(url);rej(ppErroImagem(file))};
+    img.src=url;
+  });
+}
+function ppLoadImage(file){
+  return ppReadFile(file).then(function(buf){
+    var tipo=ppSniffImage(new Uint8Array(buf));
+    return ppDecodeImage(file).then(function(img){
+      if(tipo)return {bytes:buf,type:tipo,file:file,width:img.naturalWidth,height:img.naturalHeight};
+      var cv=document.createElement("canvas");cv.width=img.naturalWidth;cv.height=img.naturalHeight;
+      cv.getContext("2d").drawImage(img,0,0);
+      return new Promise(function(res,rej){
+        cv.toBlob(function(b){
+          if(!b){rej(ppErroImagem(file));return}
+          b.arrayBuffer().then(function(png){res({bytes:png,type:"png",file:file,width:cv.width,height:cv.height})},function(){rej(ppErroImagem(file))});
+        },"image/png");
+      });
+    });
+  });
+}
+function ppEmbedImage(doc,prep){
+  var p=prep.type==="png"?doc.embedPng(prep.bytes):doc.embedJpg(prep.bytes);
+  return p.catch(function(){throw ppErroImagem(prep.file)});
+}
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
 function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1).replace(".",",")+" KB";return (b/1048576).toFixed(2).replace(".",",")+" MB"}
 function setP(p,t){var pr=$("#progress");if(pr){pr.classList.add("show");$("#progress-bar").style.width=p+"%"}var st=$("#status");if(st){st.classList.add("show");st.textContent=t||""}}
 function hideP(){var pr=$("#progress");if(pr)pr.classList.remove("show");var st=$("#status");if(st)st.classList.remove("show")}
 var resultBlob=null,resultName="";
 function showResult(blob,name,extra){
+  if(!blob||!blob.size){hideP();toast("O resultado saiu vazio e não foi gerado. Tente de novo; se repetir, selecione o arquivo outra vez.",true);return}
   resultBlob=blob;resultName=name;
   if(window._rurl)URL.revokeObjectURL(window._rurl);
   window._rurl=URL.createObjectURL(blob);
@@ -616,7 +724,7 @@ function bindDrop(inputId,dzId,onFiles){
   var inp=document.getElementById(inputId),dz=document.getElementById(dzId);
   if(!inp||!dz)return;
   dz.addEventListener("click",function(e){if(e.target!==inp)inp.click()});
-  inp.addEventListener("change",function(){if(inp.files.length)onFiles(inp.files)});
+  inp.addEventListener("change",function(){if(inp.files.length){var fs=Array.prototype.slice.call(inp.files);inp.value="";onFiles(fs)}});
   ["dragover","dragenter"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("drag")})});
   ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("drag")})});
   dz.addEventListener("drop",function(e){var f=e.dataTransfer.files;if(f.length)onFiles(f)});
@@ -628,8 +736,8 @@ var pdfFile=null,pdfDocLib=null,pdfJsDoc=null,pageOrder=[];
 function loadPdfFile(file){
   if(!file||!/pdf$/i.test(file.type)&&!/\.pdf$/i.test(file.name)){toast("Selecione um arquivo PDF válido.",true);return}
   pdfFile=file;setP(15,"Lendo o PDF…");
-  file.arrayBuffer().then(function(buf){
-    return PDFLib.PDFDocument.load(buf.slice(0)).then(function(doc){
+  ppReadFile(file).then(function(buf){
+    return PDFLib.PDFDocument.load(buf.slice(0),{ignoreEncryption:true}).then(function(doc){
       pdfDocLib=doc;
       return pdfjsLib.getDocument({data:buf}).promise;
     }).then(function(jsdoc){
@@ -639,7 +747,7 @@ function loadPdfFile(file){
       renderThumbs();hideP();
       var b=$("#btn-process");if(b)b.disabled=false;
     });
-  }).catch(function(e){hideP();toast("Não foi possível ler este PDF agora. Se ele tiver senha de abertura, desbloqueie antes; senão, tente de novo — às vezes o arquivo ainda estava baixando no aparelho.",true)});
+  }).catch(function(e){hideP();ppClearState();toast(ppErrMsg(file,e),true)});
 }
 function renderThumbs(){
   var wrap=$("#thumbs");wrap.innerHTML="";
@@ -685,7 +793,7 @@ $("#btn-process").addEventListener("click",function(){
       pages.forEach(function(p){out.addPage(p)});
       savePdf(out,"pdf-paginas-giradas.pdf",sel.length+" página(s) girada(s) em "+angle+"°, na ordem da grade.");
     });
-  }).catch(function(){hideP();toast("Algo deu errado ao gerar o PDF.",true)});
+  }).catch(function(e){hideP();toast(ppProcMsg(window.pdfFile||window.pdfName||window.fileName||null,e,"Algo deu errado ao gerar o PDF"),true)});
 });
 
 </script>
