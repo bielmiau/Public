@@ -518,6 +518,24 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <script>
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
+function copiarTexto(texto,msgOk){
+  if(texto===null||texto===undefined||texto===""){toast("Nada para copiar ainda.",true);return}
+  function sucesso(){toast(msgOk||"Copiado!")}
+  function falha(){toast("Não foi possível copiar automaticamente \u2014 selecione o texto e copie manualmente (Ctrl+C).",true)}
+  function fallback(){
+    var area=document.createElement("textarea");
+    area.value=texto;area.setAttribute("readonly","");
+    area.style.position="fixed";area.style.top="-9999px";area.style.opacity="0";
+    document.body.appendChild(area);area.select();
+    try{area.setSelectionRange(0,texto.length)}catch(e){}
+    var ok=false;try{ok=document.execCommand("copy")}catch(e){ok=false}
+    document.body.removeChild(area);
+    if(ok)sucesso();else falha();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(sucesso,function(){fallback()});
+  }else fallback();
+}
 function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1).replace(".",",")+" KB";return (b/1048576).toFixed(2).replace(".",",")+" MB"}
 function setP(p,t){var pr=$("#progress");if(pr){pr.classList.add("show");$("#progress-bar").style.width=p+"%"}var st=$("#status");if(st){st.classList.add("show");st.textContent=t||""}}
 function hideP(){var pr=$("#progress");if(pr)pr.classList.remove("show");var st=$("#status");if(st)st.classList.remove("show")}
@@ -560,28 +578,56 @@ function bindDrop(inputId,dzId,onFiles){
 }
 
 
-var mode="txt",fileBuf=null;
+var mode="txt",fileBuf=null,fileName="",fileReading=false;
+var HASH_MAX=100*1024*1024;
+function atualizarBotaoHash(){
+  var btn=$("#btn-calc");
+  btn.disabled=(mode==="file"&&(fileReading||!fileBuf));
+}
 function setMode(m){
   mode=m;
   $("#m-txt").setAttribute("aria-pressed",m==="txt"?"true":"false");
   $("#m-file").setAttribute("aria-pressed",m==="file"?"true":"false");
   $("#mode-txt").style.display=m==="txt"?"block":"none";
   $("#mode-file").style.display=m==="file"?"block":"none";
+  atualizarBotaoHash();
 }
 $("#m-txt").addEventListener("click",function(){setMode("txt")});
 $("#m-file").addEventListener("click",function(){setMode("file")});
 bindDrop("file-input","dz",function(fs){
   var f=fs[0];if(!f)return;
-  $("#file-info").innerHTML='<div class="fi"><span>'+f.name.replace(/</g,"&lt;")+'</span><span class="mono">'+fmtSize(f.size)+'</span></div>';
-  f.arrayBuffer().then(function(b){fileBuf=b});
+  fileBuf=null;fileName=f.name;fileReading=false;
+  if(f.size>HASH_MAX){
+    $("#file-info").innerHTML="";
+    toast("O arquivo \u201c"+f.name+"\u201d tem "+fmtSize(f.size)+" e passa do limite de 100 MB desta ferramenta. Escolha um arquivo menor.",true);
+    atualizarBotaoHash();return;
+  }
+  fileReading=true;atualizarBotaoHash();
+  $("#file-info").innerHTML='<div class="fi"><span>Lendo \u201c'+f.name.replace(/</g,"&lt;")+'\u201d\u2026</span><span class="mono">'+fmtSize(f.size)+'</span></div>';
+  f.arrayBuffer().then(function(b){
+    fileBuf=b;fileReading=false;
+    $("#file-info").innerHTML='<div class="fi"><span>'+f.name.replace(/</g,"&lt;")+'</span><span class="mono">'+fmtSize(f.size)+'</span></div>';
+    atualizarBotaoHash();
+  }).catch(function(e){
+    fileBuf=null;fileReading=false;
+    $("#file-info").innerHTML="";
+    toast("Não foi possível ler o arquivo \u201c"+f.name+"\u201d"+(e&&e.message?": "+e.message:"")+". Tente selecionar o arquivo de novo.",true);
+    atualizarBotaoHash();
+  });
 });
 function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2)}).join("")}
 function gen(){
+  if(!window.crypto||!crypto.subtle||!crypto.subtle.digest){
+    $("#h-out").innerHTML='<div class="out" style="border-color:#B3261E">Este navegador não oferece a criptografia necessária (crypto.subtle) — geralmente por estar em conexão não segura (http) ou navegador muito antigo. Abra a página em https ou em outro navegador.</div>';
+    toast("Criptografia (crypto.subtle) indisponível neste navegador/conexão.",true);
+    return;
+  }
   var data;
   if(mode==="txt"){
     var t=$("#h-text").value;
     data=new TextEncoder().encode(t);
   } else {
+    if(fileReading){toast("Aguarde a leitura do arquivo \u201c"+fileName+"\u201d terminar.",true);return}
     if(!fileBuf){toast("Selecione um arquivo primeiro.",true);return}
     data=fileBuf;
   }
@@ -594,10 +640,13 @@ function gen(){
     document.querySelectorAll("[data-copy]").forEach(function(b){
       b.addEventListener("click",function(){
         var val=b.getAttribute("data-copy");
-        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(val).then(function(){toast("Hash copiado.")});
+        copiarTexto(val,"Hash copiado.");
       });
     });
-  }).catch(function(){toast("Não foi possível calcular os hashes.",true)});
+  }).catch(function(e){
+    $("#h-out").innerHTML='<div class="out" style="border-color:#B3261E">Não foi possível calcular os hashes'+(mode==="file"&&fileName?' do arquivo \u201c'+fileName.replace(/</g,"&lt;")+'\u201d':"")+'. Tente de novo; se persistir, recarregue a página.</div>';
+    toast("Não foi possível calcular os hashes"+(e&&e.message?": "+e.message:"")+".",true);
+  });
 }
 $("#btn-calc").addEventListener("click",gen);
 gen();
