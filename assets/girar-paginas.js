@@ -164,20 +164,40 @@
     if (SEM_APLICAR_NO_CLIQUE.test(location.pathname)) return;
     var doc = window.pdfDocLib;
     if (!doc || !window.PDFLib || typeof doc.getPage !== "function") return;
-    var mudou = false;
+    var falhou = false;
     for (var k in pending) {
       var delta = pending[k] % 360;
-      if (!delta) continue;
+      if (!delta) { delete pending[k]; continue; }
       try {
         var p = doc.getPage(parseInt(k, 10));
         var cur = 0;
         try { cur = p.getRotation().angle || 0; } catch (e) {}
         p.setRotation(window.PDFLib.degrees((cur + delta) % 360));
-        mudou = true;
-      } catch (e) {}
+        delete pending[k];
+      } catch (e) { falhou = true; }
     }
-    if (mudou) pending = {};
+    if (falhou) avisarGiro(window.pdfFile || null, null);
   }, true);
+
+  /* Girar falhou: avisar em vez de devolver o original em silêncio
+     (o usuário precisa saber que a rotação escolhida não entrou). */
+  function avisarGiro(file, err) {
+    var agora = Date.now();
+    if (window.__ppRotWarnAt && agora - window.__ppRotWarnAt < 3000) return;
+    window.__ppRotWarnAt = agora;
+    var nome = file && file.name ? " de \u201c" + file.name + "\u201d" : "";
+    var senha = err && (err.ppTipo === "senha" || /password/i.test(err.message || ""));
+    var msg = "Não foi possível girar as páginas" + nome + (senha
+      ? ": o PDF está protegido por senha de abertura."
+      : " agora.") + " O arquivo será gerado sem a rotação escolhida.";
+    if (typeof window.toast === "function") { window.toast(msg, true); return; }
+    var t = document.getElementById("toast");
+    if (t) {
+      t.textContent = msg;
+      t.className = "toast show err";
+      setTimeout(function () { t.className = "toast"; }, 4200);
+    }
+  }
 
   /* ---------- app principal: rotação do cartão vale no arquivo ---------- */
   function ehPdf(f) {
@@ -189,7 +209,7 @@
 
   function girarPdfArquivo(file, grausPorPagina) {
     /* grausPorPagina: número (todas as páginas) ou mapa página->graus */
-    return file.arrayBuffer().then(function (buf) {
+    return (window.ppReadFile ? window.ppReadFile(file) : file.arrayBuffer()).then(function (buf) {
       var opcoes = { ignoreEncryption: true };
       var campoSenha = document.getElementById("unlock-pass");
       var tentativas = [];
@@ -259,15 +279,15 @@
         if (idx === 0 && tem && ehPdf(f)) {
           return girarPdfArquivo(f, function (i) {
             return ((mapa[i] || 0) + doArquivo) % 360;
-          }).catch(function () { return f; });
+          }).catch(function (e) { avisarGiro(f, e); return f; });
         }
         return Promise.resolve(f);
       }
       var graus = (typeof window.__ppRotGet === "function") ? window.__ppRotGet(f) : 0;
       if (!graus) return Promise.resolve(f);
-      if (ehPdf(f)) return girarPdfArquivo(f, graus).catch(function () { return f; });
+      if (ehPdf(f)) return girarPdfArquivo(f, graus).catch(function (e) { avisarGiro(f, e); return f; });
       if (id === "img2pdf" && ehImagem(f)) {
-        return girarImagemArquivo(f, graus).catch(function () { return f; });
+        return girarImagemArquivo(f, graus).catch(function (e) { avisarGiro(f, e); return f; });
       }
       return Promise.resolve(f);
     });
