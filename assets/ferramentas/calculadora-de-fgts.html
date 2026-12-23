@@ -336,9 +336,9 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <div class="hero-tool" data-num="26"><h1>Calculadora de FGTS</h1><p class="lead">Quanto seu FGTS rende e acumula? Informe salário e tempo de casa: a calculadora projeta os depósitos de 8%, o rendimento estimado e o saldo ano a ano.</p></div>
 <div class="tool-card">
 <div class="grid3">
-<div class="field"><label for="fg-sal">Salário bruto mensal (R$)</label><input type="number" id="fg-sal" min="0" step="0.01" value="3000" /></div>
+<div class="field"><label for="fg-sal">Salário bruto mensal (R$)</label><input type="text" inputmode="decimal" id="fg-sal" value="3000" /></div>
 <div class="field"><label for="fg-meses">Tempo de depósito (meses)</label><input type="number" id="fg-meses" min="1" max="600" value="60" /></div>
-<div class="field"><label for="fg-saldo">Saldo atual (R$) — opcional</label><input type="number" id="fg-saldo" min="0" step="0.01" value="0" /></div>
+<div class="field"><label for="fg-saldo">Saldo atual (R$) — opcional</label><input type="text" inputmode="decimal" id="fg-saldo" value="0" /></div>
 </div>
 <button class="btn" id="btn-calc" type="button">Projetar saldo do FGTS</button>
 <div id="fg-out"></div>
@@ -505,6 +505,44 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
+/* Aceita "1.234,56", "1234,56", "1234.56" e "1.234" (milhar). Vazio/inválido -> null (nunca zero silencioso). */
+function parseNum(v){
+  if(v===null||v===undefined)return null;
+  var s=(""+v).trim().replace(/\s+/g,"").replace(/^R\$/i,"");
+  if(!s)return null;
+  var neg=false;
+  if(s.charAt(0)==="-"){neg=true;s=s.slice(1)}else if(s.charAt(0)==="+")s=s.slice(1);
+  if(!/^[0-9.,]+$/.test(s))return null;
+  var temVirgula=s.indexOf(",")>-1,temPonto=s.indexOf(".")>-1;
+  if(temVirgula&&temPonto){
+    if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
+    else s=s.replace(/,/g,"");
+  }else if(temVirgula){
+    if(s.split(",").length>2)return null;
+    s=s.replace(",",".");
+  }else if(temPonto&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return null;
+  var n=parseFloat(s);
+  return isNaN(n)||!isFinite(n)?null:(neg?-n:n);
+}
+function campoNum(id,rotulo){
+  var e=document.getElementById(id),v=e?parseNum(e.value):null;
+  if(v===null){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número válido (ex.: 1.500,00).",true);if(e)e.focus()}
+  return v;
+}
+function campoNumOpcional(id,rotulo){
+  var e=document.getElementById(id);
+  if(!e||!(""+e.value).trim())return 0;
+  var v=parseNum(e.value);
+  if(v===null){toast("O campo \u201c"+rotulo+"\u201d está inválido \u2014 use um número como 1.500,00 ou deixe vazio.",true);e.focus()}
+  return v;
+}
+function campoInteiro(id,rotulo){
+  var e=document.getElementById(id),s=e?(""+e.value).trim():"";
+  if(!/^[+-]?\d+$/.test(s)){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número inteiro válido.",true);if(e)e.focus();return null}
+  return parseInt(s,10);
+}
+function limparSaida(sel){var e=document.querySelector(sel);if(e)e.innerHTML=""}
 function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1).replace(".",",")+" KB";return (b/1048576).toFixed(2).replace(".",",")+" MB"}
 function setP(p,t){var pr=$("#progress");if(pr){pr.classList.add("show");$("#progress-bar").style.width=p+"%"}var st=$("#status");if(st){st.classList.add("show");st.textContent=t||""}}
 function hideP(){var pr=$("#progress");if(pr)pr.classList.remove("show");var st=$("#status");if(st)st.classList.remove("show")}
@@ -551,7 +589,7 @@ function bindDrop(inputId,dzId,onFiles){
   ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("drag")})});
   dz.addEventListener("drop",function(e){var f=e.dataTransfer.files;if(f.length)onFiles(f)});
 }
-function num(v){ if(v===null||v===undefined)return null; v=(""+v).replace(/\./g,"").replace(",","."); var n=parseFloat(v); return isNaN(n)?null:n; }
+function num(v){return parseNum(v)}
 function fmtBR(n,d){ return n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}); }
 function money(n){ return "R$ "+fmtBR(n,2); }
 function pad(n,l){ n=String(n); while(n.length<(l||2))n="0"+n; return n; }
@@ -570,10 +608,12 @@ function wavEncode(buffer){
 }
 
 $("#btn-calc").addEventListener("click",function(){
-  var sal=num($("#fg-sal").value),meses=parseInt($("#fg-meses").value,10),saldo0=num($("#fg-saldo").value)||0;
-  if(sal===null||sal<=0){toast("Informe um salário válido.",true);return}
-  if(isNaN(meses)||meses<1){toast("Informe o tempo em meses (mínimo 1).",true);return}
-  meses=Math.min(600,meses);
+  var sal=campoNum("fg-sal","Salário bruto mensal (R$)"),meses=campoInteiro("fg-meses","Tempo de depósito (meses)"),saldo0=campoNumOpcional("fg-saldo","Saldo atual (R$)");
+  if(sal===null||meses===null||saldo0===null){limparSaida("#fg-out");return}
+  if(sal<=0){toast("O campo \u201cSalário bruto mensal (R$)\u201d precisa ser maior que zero.",true);limparSaida("#fg-out");return}
+  if(saldo0<0){toast("O campo \u201cSaldo atual (R$)\u201d não pode ser negativo.",true);limparSaida("#fg-out");return}
+  if(meses<1){toast("O campo \u201cTempo de depósito (meses)\u201d precisa ser pelo menos 1.",true);limparSaida("#fg-out");return}
+  if(meses>600){toast("Tempo ajustado para 600 meses (limite da projeção); você pediu "+meses+".");meses=600}
   var dep=sal*0.08,jm=Math.pow(1.03,1/12)-1,saldo=saldo0,depTotal=0,rows="",anoSaldo=saldo0;
   for(var m=1;m<=meses;m++){
     saldo=saldo*(1+jm)+dep;depTotal+=dep;
