@@ -501,6 +501,24 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <script>
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
+function copiarTexto(texto,msgOk){
+  if(texto===null||texto===undefined||texto===""){toast("Nada para copiar ainda.",true);return}
+  function sucesso(){toast(msgOk||"Copiado!")}
+  function falha(){toast("Não foi possível copiar automaticamente \u2014 selecione o texto e copie manualmente (Ctrl+C).",true)}
+  function fallback(){
+    var area=document.createElement("textarea");
+    area.value=texto;area.setAttribute("readonly","");
+    area.style.position="fixed";area.style.top="-9999px";area.style.opacity="0";
+    document.body.appendChild(area);area.select();
+    try{area.setSelectionRange(0,texto.length)}catch(e){}
+    var ok=false;try{ok=document.execCommand("copy")}catch(e){ok=false}
+    document.body.removeChild(area);
+    if(ok)sucesso();else falha();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(sucesso,function(){fallback()});
+  }else fallback();
+}
 function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1).replace(".",",")+" KB";return (b/1048576).toFixed(2).replace(".",",")+" MB"}
 function setP(p,t){var pr=$("#progress");if(pr){pr.classList.add("show");$("#progress-bar").style.width=p+"%"}var st=$("#status");if(st){st.classList.add("show");st.textContent=t||""}}
 function hideP(){var pr=$("#progress");if(pr)pr.classList.remove("show");var st=$("#status");if(st)st.classList.remove("show")}
@@ -584,7 +602,7 @@ function renderColor(rgb){
   $("#c-out").innerHTML=h;
   document.querySelectorAll("[data-copy]").forEach(function(el){el.addEventListener("click",function(){
     var v=el.getAttribute("data-copy");
-    if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){toast("Copiado: "+v)});
+    copiarTexto(v,"Copiado: "+v);
   })});
   $("#c-pick").value=hex;$("#c-hex").value=hex;
 }
