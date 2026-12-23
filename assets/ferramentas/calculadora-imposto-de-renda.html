@@ -336,11 +336,11 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <div class="hero-tool" data-num="48"><h1>Calculadora de imposto de renda</h1><p class="lead">Descubra quanto de imposto de renda sai do seu salário: a calculadora aplica INSS, dependentes, desconto simplificado e o redutor que zera o imposto de quem ganha até R$ 5.000.</p></div>
 <div class="tool-card">
 <div class="grid2">
-<div class="field"><label for="ir-sal">Salário bruto mensal (R$)</label><input type="number" id="ir-sal" min="0" step="0.01" value="5000" /></div>
+<div class="field"><label for="ir-sal">Salário bruto mensal (R$)</label><input type="text" inputmode="decimal" id="ir-sal" value="5000" /></div>
 <div class="field"><label for="ir-dep">Número de dependentes</label><input type="number" id="ir-dep" min="0" max="20" value="0" /></div>
 </div>
 <div class="grid2">
-<div class="field"><label for="ir-out">Outras deduções mensais (R$) — previdência privada, pensão…</label><input type="number" id="ir-out" min="0" step="0.01" value="0" /></div>
+<div class="field"><label for="ir-outras">Outras deduções mensais (R$) — previdência privada, pensão…</label><input type="text" inputmode="decimal" id="ir-outras" value="0" /></div>
 <div class="field"><label for="ir-mode">Base de cálculo</label><select id="ir-mode"><option value="auto">Automática — usa a mais vantajosa</option><option value="legal">Deduções legais (INSS + dependentes)</option><option value="simp">Desconto simplificado mensal</option></select></div>
 </div>
 <button class="btn" id="btn-calc" type="button">Calcular imposto de renda</button>
@@ -511,6 +511,44 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
+/* Aceita "1.234,56", "1234,56", "1234.56" e "1.234" (milhar). Vazio/inválido -> null (nunca zero silencioso). */
+function parseNum(v){
+  if(v===null||v===undefined)return null;
+  var s=(""+v).trim().replace(/\s+/g,"").replace(/^R\$/i,"");
+  if(!s)return null;
+  var neg=false;
+  if(s.charAt(0)==="-"){neg=true;s=s.slice(1)}else if(s.charAt(0)==="+")s=s.slice(1);
+  if(!/^[0-9.,]+$/.test(s))return null;
+  var temVirgula=s.indexOf(",")>-1,temPonto=s.indexOf(".")>-1;
+  if(temVirgula&&temPonto){
+    if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
+    else s=s.replace(/,/g,"");
+  }else if(temVirgula){
+    if(s.split(",").length>2)return null;
+    s=s.replace(",",".");
+  }else if(temPonto&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return null;
+  var n=parseFloat(s);
+  return isNaN(n)||!isFinite(n)?null:(neg?-n:n);
+}
+function campoNum(id,rotulo){
+  var e=document.getElementById(id),v=e?parseNum(e.value):null;
+  if(v===null){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número válido (ex.: 1.500,00).",true);if(e)e.focus()}
+  return v;
+}
+function campoNumOpcional(id,rotulo){
+  var e=document.getElementById(id);
+  if(!e||!(""+e.value).trim())return 0;
+  var v=parseNum(e.value);
+  if(v===null){toast("O campo \u201c"+rotulo+"\u201d está inválido \u2014 use um número como 1.500,00 ou deixe vazio.",true);e.focus()}
+  return v;
+}
+function campoInteiro(id,rotulo){
+  var e=document.getElementById(id),s=e?(""+e.value).trim():"";
+  if(!/^[+-]?\d+$/.test(s)){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número inteiro válido.",true);if(e)e.focus();return null}
+  return parseInt(s,10);
+}
+function limparSaida(sel){var e=document.querySelector(sel);if(e)e.innerHTML=""}
 function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1).replace(".",",")+" KB";return (b/1048576).toFixed(2).replace(".",",")+" MB"}
 function setP(p,t){var pr=$("#progress");if(pr){pr.classList.add("show");$("#progress-bar").style.width=p+"%"}var st=$("#status");if(st){st.classList.add("show");st.textContent=t||""}}
 function hideP(){var pr=$("#progress");if(pr)pr.classList.remove("show");var st=$("#status");if(st)st.classList.remove("show")}
@@ -557,7 +595,7 @@ function bindDrop(inputId,dzId,onFiles){
   ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("drag")})});
   dz.addEventListener("drop",function(e){var f=e.dataTransfer.files;if(f.length)onFiles(f)});
 }
-function num(v){ if(v===null||v===undefined)return null; v=(""+v).replace(/\./g,"").replace(",","."); var n=parseFloat(v); return isNaN(n)?null:n; }
+function num(v){return parseNum(v)}
 function fmtBR(n,d){ return n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}); }
 function money(n){ return "R$ "+fmtBR(n,2); }
 function pad(n,l){ n=String(n); while(n.length<(l||2))n="0"+n; return n; }
@@ -609,10 +647,13 @@ function calcIR(bruto,dep,outras,mode){
   return best;
 }
 $("#btn-calc").addEventListener("click",function(){
-  var bruto=num($("#ir-sal").value);
-  if(bruto===null||bruto<0){toast("Informe um salário bruto válido.",true);return}
-  var dep=Math.max(0,parseInt($("#ir-dep").value,10)||0);
-  var outras=num($("#ir-out").value)||0;
+  var bruto=campoNum("ir-sal","Salário bruto mensal (R$)");
+  if(bruto===null){limparSaida("#ir-out");return}
+  if(bruto<0){toast("O campo \u201cSalário bruto mensal (R$)\u201d não pode ser negativo.",true);limparSaida("#ir-out");return}
+  var dep=campoInteiro("ir-dep","Número de dependentes");
+  if(dep===null||dep<0){if(dep!==null)toast("O campo \u201cNúmero de dependentes\u201d não pode ser negativo.",true);limparSaida("#ir-out");return}
+  var outras=campoNumOpcional("ir-outras","Outras deduções mensais (R$)");
+  if(outras===null||outras<0){if(outras!==null)toast("O campo \u201cOutras deduções mensais (R$)\u201d não pode ser negativo.",true);limparSaida("#ir-out");return}
   var r=calcIR(bruto,dep,outras,$("#ir-mode").value);
   var efetiva=r.bruto>0?(r.ir/r.bruto*100):0;
   $("#ir-out").innerHTML='<div class="result show"><h3>Imposto estimado: '+money(r.ir)+' por mês</h3>'+
