@@ -1570,7 +1570,7 @@ var $ = function(s){ return document.querySelector(s); };
 
 function toast(msg, isErr){
   var t = $("#toast"); t.textContent = msg; t.className = "toast show" + (isErr ? " err" : "");
-  setTimeout(function(){ t.className = "toast"; }, 3600);
+  setTimeout(function(){ t.className = "toast"; }, isErr ? 6500 : 3600);
 }
 function fmtSize(b){
   if (b < 1024) return b + " B";
@@ -2353,7 +2353,50 @@ function deliver(blob, filename, infoText){
   setTimeout(hideProgress, 900);
   $("#result").scrollIntoView({ behavior: "smooth", block: "center" });
 }
-function loadPdf(file){ return file.arrayBuffer().then(function(b){ return PD.load(b, { ignoreEncryption: true }); }); }
+function ppErroPdf(tipo, file, causa){
+  var e = new Error(tipo); e.ppTipo = tipo;
+  e.ppArquivo = (file && file.name) ? file.name : ""; e.ppCausa = causa || null;
+  return e;
+}
+function ppLerArquivo(file, tentativa){
+  tentativa = tentativa || 1;
+  return file.arrayBuffer().then(function(b){
+    /* Leitura parcial (arquivo ainda baixando no aparelho) nao e
+       arquivo corrompido: tenta ler de novo antes de julgar. */
+    if (file.size && b.byteLength < file.size) throw ppErroPdf("leitura", file);
+    return b;
+  }).catch(function(err){
+    if (tentativa < 3) {
+      return new Promise(function(r){ setTimeout(r, 600 * tentativa); })
+        .then(function(){ return ppLerArquivo(file, tentativa + 1); });
+    }
+    throw (err && err.ppTipo) ? err : ppErroPdf("leitura", file, err);
+  });
+}
+function loadPdf(file){
+  var espera = (window.ProntoPDFBibliotecas && !window.PDFLib)
+    ? window.ProntoPDFBibliotecas.carregar(["pdf-lib"]).then(function(){ initLibs(); })
+    : Promise.resolve();
+  return espera.catch(function(err){ throw ppErroPdf("biblioteca", file, err); })
+  .then(function(){
+    if (!initLibs()) throw ppErroPdf("biblioteca", file);
+    return ppLerArquivo(file);
+  }).then(function(b){
+    var cab = new Uint8Array(b.slice(0, Math.min(1024, b.byteLength)));
+    var texto = "";
+    for (var i = 0; i < cab.length; i++) texto += String.fromCharCode(cab[i]);
+    if (texto.indexOf("%PDF-") === -1) throw ppErroPdf("nao-pdf", file);
+    return PD.load(b, { ignoreEncryption: true }).catch(function(err){
+      if (err && err.ppTipo) { err.ppArquivo = err.ppArquivo || file.name; throw err; }
+      return ppLerArquivo(file)
+        .then(function(b2){ return PD.load(b2, { ignoreEncryption: true }); })
+        .catch(function(err2){
+          if (err2 && err2.ppTipo) { err2.ppArquivo = err2.ppArquivo || file.name; throw err2; }
+          throw ppErroPdf("parse", file, err2);
+        });
+    });
+  });
+}
 
 var processors = {
   merge: function(){
@@ -2776,7 +2819,15 @@ document.addEventListener("DOMContentLoaded", function(){
     setProgress(5, "Preparando…");
     processors[t.id]().catch(function(err){
       console.error(err);
-      toast("Algo deu errado ao processar. Verifique se o arquivo não está protegido por senha ou corrompido.", true);
+      var nome = (err && err.ppArquivo) ? "\u201C" + err.ppArquivo + "\u201D" : "o arquivo";
+      var msg;
+      if (err && err.ppTipo === "senha") msg = nome + " está protegido por senha de abertura. Desbloqueie ele antes, na ferramenta Desbloquear PDF, e tente de novo.";
+      else if (err && err.ppTipo === "nao-pdf") msg = nome + " não parece ser um PDF válido. Confira se selecionou o arquivo certo e tente de novo.";
+      else if (err && err.ppTipo === "leitura") msg = "Não consegui ler " + nome + " agora \u2014 ele pode ainda estar baixando no aparelho. Espere um instante e toque para tentar de novo.";
+      else if (err && err.ppTipo === "biblioteca") msg = "A biblioteca da ferramenta não carregou. Verifique sua conexão e toque para tentar de novo.";
+      else if (err && err.ppTipo === "parse") msg = "Não consegui abrir " + nome + " nesta ferramenta. Toque para tentar de novo; se repetir, passe o arquivo pela ferramenta Reparar PDF antes.";
+      else msg = "Algo deu errado ao processar. Toque para tentar de novo; se repetir, confira se o arquivo abre normalmente no seu aparelho.";
+      toast(msg, true);
       hideProgress();
     }).then(function(){ btn.disabled = false; });
   });
