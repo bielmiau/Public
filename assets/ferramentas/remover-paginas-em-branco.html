@@ -588,7 +588,7 @@ function loadPdfFile(file){
       var b=$("#btn-process");if(b)b.disabled=false;
       if(window.onPdfLoaded)window.onPdfLoaded();
     });
-  }).catch(function(e){hideP();toast("Não foi possível ler este PDF. Ele pode estar protegido ou corrompido.",true)});
+  }).catch(function(e){hideP();toast("Não foi possível ler este PDF agora. Se ele tiver senha de abertura, desbloqueie antes; senão, tente de novo — às vezes o arquivo ainda estava baixando no aparelho.",true)});
 }
 function savePdf(doc,name,extra){return doc.save().then(function(bytes){showResult(new Blob([bytes],{type:"application/pdf"}),name,extra||"")})}
 bindDrop("file-input","dz",function(fs){loadPdfFile(fs[0])});
