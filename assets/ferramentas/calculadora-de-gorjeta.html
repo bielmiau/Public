@@ -338,11 +338,11 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <div class="tool-card">
 
 <div class="grid3">
-<div class="field"><label>Valor da conta (R$)</label><input type="number" id="t-bill" min="0" step="0.01" value="200" /></div>
+<div class="field"><label>Valor da conta (R$)</label><input type="text" inputmode="decimal" id="t-bill" value="200" /></div>
 <div class="field"><label>Gorjeta</label><select id="t-pct"><option value="10">10% (padrão no Brasil)</option><option value="13">13%</option><option value="15">15%</option><option value="20">20%</option><option value="custom">Outro valor…</option></select></div>
 <div class="field"><label>Pessoas dividindo</label><input type="number" id="t-people" min="1" step="1" value="4" /></div>
 </div>
-<div class="field" id="t-custom-wrap" style="display:none"><label>Gorjeta personalizada (%)</label><input type="number" id="t-custom" min="0" max="100" step="0.5" value="12" /></div>
+<div class="field" id="t-custom-wrap" style="display:none"><label>Gorjeta personalizada (%)</label><input type="text" inputmode="decimal" id="t-custom" value="12" /></div>
 <button class="btn" id="btn-calc" type="button">Calcular e dividir</button>
 <div id="t-out"></div>
 <p class="kbd-note">No Brasil, a taxa de serviço de 10% é facultativa por lei na maioria dos casos — você decide se paga, e pode ajustar o valor. A calculadora apenas faz a conta.</p>
@@ -519,6 +519,44 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <script>
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
+/* Aceita "1.234,56", "1234,56", "1234.56" e "1.234" (milhar). Vazio/inválido -> null (nunca zero silencioso). */
+function parseNum(v){
+  if(v===null||v===undefined)return null;
+  var s=(""+v).trim().replace(/\s+/g,"").replace(/^R\$/i,"");
+  if(!s)return null;
+  var neg=false;
+  if(s.charAt(0)==="-"){neg=true;s=s.slice(1)}else if(s.charAt(0)==="+")s=s.slice(1);
+  if(!/^[0-9.,]+$/.test(s))return null;
+  var temVirgula=s.indexOf(",")>-1,temPonto=s.indexOf(".")>-1;
+  if(temVirgula&&temPonto){
+    if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
+    else s=s.replace(/,/g,"");
+  }else if(temVirgula){
+    if(s.split(",").length>2)return null;
+    s=s.replace(",",".");
+  }else if(temPonto&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return null;
+  var n=parseFloat(s);
+  return isNaN(n)||!isFinite(n)?null:(neg?-n:n);
+}
+function campoNum(id,rotulo){
+  var e=document.getElementById(id),v=e?parseNum(e.value):null;
+  if(v===null){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número válido (ex.: 1.500,00).",true);if(e)e.focus()}
+  return v;
+}
+function campoNumOpcional(id,rotulo){
+  var e=document.getElementById(id);
+  if(!e||!(""+e.value).trim())return 0;
+  var v=parseNum(e.value);
+  if(v===null){toast("O campo \u201c"+rotulo+"\u201d está inválido \u2014 use um número como 1.500,00 ou deixe vazio.",true);e.focus()}
+  return v;
+}
+function campoInteiro(id,rotulo){
+  var e=document.getElementById(id),s=e?(""+e.value).trim():"";
+  if(!/^[+-]?\d+$/.test(s)){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número inteiro válido.",true);if(e)e.focus();return null}
+  return parseInt(s,10);
+}
+function limparSaida(sel){var e=document.querySelector(sel);if(e)e.innerHTML=""}
 function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1).replace(".",",")+" KB";return (b/1048576).toFixed(2).replace(".",",")+" MB"}
 function setP(p,t){var pr=$("#progress");if(pr){pr.classList.add("show");$("#progress-bar").style.width=p+"%"}var st=$("#status");if(st){st.classList.add("show");st.textContent=t||""}}
 function hideP(){var pr=$("#progress");if(pr)pr.classList.remove("show");var st=$("#status");if(st)st.classList.remove("show")}
@@ -565,10 +603,13 @@ function bindDrop(inputId,dzId,onFiles){
 function BRL(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 $("#t-pct").addEventListener("change",function(){$("#t-custom-wrap").style.display=this.value==="custom"?"block":"none"});
 $("#btn-calc").addEventListener("click",function(){
-  var bill=parseFloat($("#t-bill").value)||0;
-  var people=Math.max(1,parseInt($("#t-people").value,10)||1);
-  var pct=$("#t-pct").value==="custom"?(parseFloat($("#t-custom").value)||0):parseFloat($("#t-pct").value);
-  if(bill<=0){toast("Informe o valor da conta.",true);return}
+  var bill=campoNum("t-bill","Valor da conta (R$)");
+  var people=campoInteiro("t-people","Pessoas dividindo");
+  var pct=$("#t-pct").value==="custom"?campoNum("t-custom","Gorjeta personalizada (%)"):parseFloat($("#t-pct").value);
+  if(bill===null||people===null||pct===null){limparSaida("#t-out");return}
+  if(bill<=0){toast("O campo \u201cValor da conta (R$)\u201d precisa ser maior que zero.",true);limparSaida("#t-out");return}
+  if(people<1){toast("O campo \u201cPessoas dividindo\u201d precisa ser pelo menos 1.",true);limparSaida("#t-out");return}
+  if(pct<0){toast("A gorjeta não pode ser negativa.",true);limparSaida("#t-out");return}
   var tip=bill*pct/100,total=bill+tip,per=total/people;
   $("#t-out").innerHTML='<div class="out" style="white-space:normal"><div class="big-num">'+BRL(per)+' <span style="font-size:1rem">por pessoa</span></div>'+
   '<table class="data"><tbody><tr><td>Conta</td><td>'+BRL(bill)+'</td></tr>'+
