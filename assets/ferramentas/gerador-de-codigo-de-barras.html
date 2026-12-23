@@ -524,9 +524,47 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <script>
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
+/* Aceita "1.234,56", "1234,56", "1234.56" e "1.234" (milhar). Vazio/inválido -> null (nunca zero silencioso). */
+function parseNum(v){
+  if(v===null||v===undefined)return null;
+  var s=(""+v).trim().replace(/\s+/g,"").replace(/^R\$/i,"");
+  if(!s)return null;
+  var neg=false;
+  if(s.charAt(0)==="-"){neg=true;s=s.slice(1)}else if(s.charAt(0)==="+")s=s.slice(1);
+  if(!/^[0-9.,]+$/.test(s))return null;
+  var temVirgula=s.indexOf(",")>-1,temPonto=s.indexOf(".")>-1;
+  if(temVirgula&&temPonto){
+    if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
+    else s=s.replace(/,/g,"");
+  }else if(temVirgula){
+    if(s.split(",").length>2)return null;
+    s=s.replace(",",".");
+  }else if(temPonto&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return null;
+  var n=parseFloat(s);
+  return isNaN(n)||!isFinite(n)?null:(neg?-n:n);
+}
+function campoNum(id,rotulo){
+  var e=document.getElementById(id),v=e?parseNum(e.value):null;
+  if(v===null){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número válido (ex.: 1.500,00).",true);if(e)e.focus()}
+  return v;
+}
+function campoNumOpcional(id,rotulo){
+  var e=document.getElementById(id);
+  if(!e||!(""+e.value).trim())return 0;
+  var v=parseNum(e.value);
+  if(v===null){toast("O campo \u201c"+rotulo+"\u201d está inválido \u2014 use um número como 1.500,00 ou deixe vazio.",true);e.focus()}
+  return v;
+}
+function campoInteiro(id,rotulo){
+  var e=document.getElementById(id),s=e?(""+e.value).trim():"";
+  if(!/^[+-]?\d+$/.test(s)){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número inteiro válido.",true);if(e)e.focus();return null}
+  return parseInt(s,10);
+}
+function limparSaida(sel){var e=document.querySelector(sel);if(e)e.innerHTML=""}
 function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1).replace(".",",")+" KB";return (b/1048576).toFixed(2).replace(".",",")+" MB"}
 function fmtBR(n,d){return n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})}
-function num(v){v=(v||"").toString().replace(/\./g,"").replace(",",".");var n=parseFloat(v);return isNaN(n)?null:n}
+function num(v){return parseNum(v)}
 function setP(p,t){var pr=$("#progress");if(pr){pr.classList.add("show");$("#progress-bar").style.width=p+"%"}var st=$("#status");if(st){st.classList.add("show");st.textContent=t||""}}
 function hideP(){var pr=$("#progress");if(pr)pr.classList.remove("show");var st=$("#status");if(st)st.classList.remove("show")}
 var resultBlob=null,resultName="";
@@ -566,28 +604,65 @@ function bindDrop(inputId,dzId,onFiles){
   dz.addEventListener("drop",function(e){var f=e.dataTransfer.files;if(f.length)onFiles(f)});
 }
 
-function render(){
-  if(!window.JsBarcode)return false;
-  var val=($("#in-code").value||"").trim()||" ";
+function bcMsg(txt){
+  var m=document.getElementById("bc-msg");
+  if(!m){
+    m=document.createElement("p");m.id="bc-msg";m.className="kbd-note";m.setAttribute("role","alert");
+    var svg=$("#barcode");svg.parentNode.parentNode.insertBefore(m,svg.parentNode.nextSibling);
+  }
+  m.textContent=txt||"";
+}
+function bcErroPadrao(fmt){
+  if(fmt==="EAN13")return "Conteúdo inválido para EAN-13: use 12 ou 13 dígitos numéricos (o último é o dígito verificador).";
+  if(fmt==="UPC")return "Conteúdo inválido para UPC: use 11 ou 12 dígitos numéricos.";
+  if(fmt==="CODE39")return "Conteúdo inválido para CODE39: use letras maiúsculas, números e os símbolos - . $ / + % e espaço.";
+  return "Conteúdo inválido para CODE128: use letras, números e símbolos comuns do teclado, sem acentos ou emoji.";
+}
+var bcLibPedida=false;
+function render(mostrarToast){
+  if(!window.JsBarcode){
+    bcMsg("Carregando a biblioteca do código de barras…");
+    if(mostrarToast)toast("A biblioteca do código de barras ainda está carregando — aguarde um instante e tente de novo.",true);
+    if(!bcLibPedida&&window.ProntoPDFBibliotecas){
+      bcLibPedida=true;
+      window.ProntoPDFBibliotecas.carregar(["jsbarcode"]).then(function(){render(false)}).catch(function(){
+        bcLibPedida=false;
+        bcMsg("Não foi possível carregar a biblioteca do código de barras. Verifique sua conexão e recarregue a página.");
+      });
+    }
+    return false;
+  }
+  var val=($("#in-code").value||"").trim();
+  if(!val){
+    $("#barcode").innerHTML="";
+    bcMsg("Digite o conteúdo do código para ver a prévia.");
+    if(mostrarToast)toast("Preencha o campo \u201cConteúdo do código\u201d.",true);
+    return false;
+  }
   try{
     JsBarcode("#barcode",val,{format:$("#opt-fmt").value,width:2,height:80,displayValue:true,fontSize:15,margin:8});
+    bcMsg("");
     return true;
   }catch(e){
-    toast("Conteúdo inválido para este padrão: "+e.message,true); return false;
+    $("#barcode").innerHTML="";
+    var msg=bcErroPadrao($("#opt-fmt").value);
+    bcMsg(msg);
+    if(mostrarToast)toast(msg,true);
+    return false;
   }
 }
-$("#in-code").addEventListener("input",render);
-$("#opt-fmt").addEventListener("change",render);
-document.addEventListener("DOMContentLoaded",render);
+$("#in-code").addEventListener("input",function(){render(false)});
+$("#opt-fmt").addEventListener("change",function(){render(false)});
+document.addEventListener("DOMContentLoaded",function(){render(false)});
 function dl(blob,name){ showResult(blob,name,"Código de barras gerado a partir de “"+($("#in-code").value||"")+"”."); }
 $("#btn-svg").addEventListener("click",function(){
-  if(!render())return;
+  if(!render(true))return;
   var svg=$("#barcode").outerHTML;
   if(svg.indexOf("xmlns")<0)svg=svg.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');
   dl(new Blob([svg],{type:"image/svg+xml"}),"codigo-de-barras.svg");
 });
 $("#btn-png").addEventListener("click",function(){
-  if(!render())return;
+  if(!render(true))return;
   var svg=$("#barcode").outerHTML;
   if(svg.indexOf("xmlns")<0)svg=svg.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');
   var img=new Image();
@@ -595,7 +670,7 @@ $("#btn-png").addEventListener("click",function(){
     var cv=document.createElement("canvas"); cv.width=img.width*3; cv.height=img.height*3;
     var ctx=cv.getContext("2d"); ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,cv.width,cv.height);
     ctx.drawImage(img,0,0,cv.width,cv.height);
-    cv.toBlob(function(b){ dl(b,"codigo-de-barras.png"); },"image/png");
+    cv.toBlob(function(b){ if(!b){toast("Não foi possível gerar o PNG — baixe o SVG.",true);return} dl(b,"codigo-de-barras.png"); },"image/png");
   };
   img.onerror=function(){ toast("Não foi possível gerar o PNG — baixe o SVG.",true); };
   img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
