@@ -42,7 +42,37 @@
   var BIBLIOTECAS = {
     "pdf-lib": {
       url: "https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.4.1/dist/pdf-lib.min.js",
-      pronta: function () { return !!window.PDFLib; }
+      pronta: function () { return !!window.PDFLib; },
+      aoCarregar: function () {
+        /* PDF so com senha de permissoes (abre sem senha em qualquer
+           leitor) precisa ser decifrado de verdade: carregando com
+           ignoreEncryption, as paginas copiadas saiam em branco e o
+           arquivo parecia corrompido. Senha vazia decifra esse caso;
+           senha de abertura vira erro claro, em vez de resultado
+           quebrado ou acusacao generica. */
+        var PD = window.PDFLib && window.PDFLib.PDFDocument;
+        if (!PD || PD.__ppLoadSeguro) return;
+        var loadOriginal = PD.load.bind(PD);
+        PD.__ppLoadSeguro = true;
+        PD.load = function (dados, opcoes) {
+          if (!opcoes || !opcoes.ignoreEncryption || opcoes.password) {
+            return loadOriginal(dados, opcoes);
+          }
+          var copia = (dados && dados.slice) ? dados.slice(0) : dados;
+          var semIgnore = {};
+          for (var k in opcoes) if (k !== "ignoreEncryption") semIgnore[k] = opcoes[k];
+          semIgnore.password = "";
+          return loadOriginal(copia, semIgnore).catch(function (err) {
+            var msg = String((err && err.message) || err || "");
+            if (/NEEDS PASSWORD|Password incorrect/i.test(msg)) {
+              var e = new Error("Este PDF está protegido por senha de abertura. Desbloqueie ele antes, na ferramenta Desbloquear PDF, e tente de novo.");
+              e.ppTipo = "senha";
+              throw e;
+            }
+            return loadOriginal(dados, opcoes);
+          });
+        };
+      }
     },
     "pdfjs": {
       url: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",
@@ -185,7 +215,13 @@
 
   function carregar(nomes) {
     var pedidos = ORDEM.filter(function (nome) { return nomes.indexOf(nome) !== -1; });
-    return Promise.all(pedidos.map(carregarUma));
+    return Promise.all(pedidos.map(carregarUma)).catch(function (err) {
+      /* Nova tentativa automatica antes de julgar: falha passageira
+         de rede nao pode virar erro para o usuario de primeira. */
+      return new Promise(function (r) { setTimeout(r, 900); }).then(function () {
+        return Promise.all(pedidos.map(carregarUma));
+      });
+    });
   }
 
   function preCarregar(nomes) {
@@ -383,8 +419,9 @@
     /* Arrastar interno (reordenar cartões/páginas) não é arquivo
        novo: as bibliotecas já estão prontas nesse ponto. */
     if (t.closest("#thumbs, #thumb-grid")) return;
-    if (modo === "central" && window.state && window.state.files &&
-        window.state.files.length && t.closest("#mc-desk-wrap, #filelist")) return;
+    /* Arquivo externo solto sobre a area de trabalho tambem espera
+       as bibliotecas; arrastar interno nao tem arquivos e ja saiu
+       acima. Com as bibliotecas prontas, segurar() nao interfere. */
     if (!t.closest(SEL_AREA)) return;
 
     var arquivos = Array.prototype.slice.call(evento.dataTransfer.files);
