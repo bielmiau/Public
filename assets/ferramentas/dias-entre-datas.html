@@ -516,6 +516,44 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <script>
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
+/* Aceita "1.234,56", "1234,56", "1234.56" e "1.234" (milhar). Vazio/inválido -> null (nunca zero silencioso). */
+function parseNum(v){
+  if(v===null||v===undefined)return null;
+  var s=(""+v).trim().replace(/\s+/g,"").replace(/^R\$/i,"");
+  if(!s)return null;
+  var neg=false;
+  if(s.charAt(0)==="-"){neg=true;s=s.slice(1)}else if(s.charAt(0)==="+")s=s.slice(1);
+  if(!/^[0-9.,]+$/.test(s))return null;
+  var temVirgula=s.indexOf(",")>-1,temPonto=s.indexOf(".")>-1;
+  if(temVirgula&&temPonto){
+    if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
+    else s=s.replace(/,/g,"");
+  }else if(temVirgula){
+    if(s.split(",").length>2)return null;
+    s=s.replace(",",".");
+  }else if(temPonto&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return null;
+  var n=parseFloat(s);
+  return isNaN(n)||!isFinite(n)?null:(neg?-n:n);
+}
+function campoNum(id,rotulo){
+  var e=document.getElementById(id),v=e?parseNum(e.value):null;
+  if(v===null){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número válido (ex.: 1.500,00).",true);if(e)e.focus()}
+  return v;
+}
+function campoNumOpcional(id,rotulo){
+  var e=document.getElementById(id);
+  if(!e||!(""+e.value).trim())return 0;
+  var v=parseNum(e.value);
+  if(v===null){toast("O campo \u201c"+rotulo+"\u201d está inválido \u2014 use um número como 1.500,00 ou deixe vazio.",true);e.focus()}
+  return v;
+}
+function campoInteiro(id,rotulo){
+  var e=document.getElementById(id),s=e?(""+e.value).trim():"";
+  if(!/^[+-]?\d+$/.test(s)){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número inteiro válido.",true);if(e)e.focus();return null}
+  return parseInt(s,10);
+}
+function limparSaida(sel){var e=document.querySelector(sel);if(e)e.innerHTML=""}
 function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1).replace(".",",")+" KB";return (b/1048576).toFixed(2).replace(".",",")+" MB"}
 function setP(p,t){var pr=$("#progress");if(pr){pr.classList.add("show");$("#progress-bar").style.width=p+"%"}var st=$("#status");if(st){st.classList.add("show");st.textContent=t||""}}
 function hideP(){var pr=$("#progress");if(pr)pr.classList.remove("show");var st=$("#status");if(st)st.classList.remove("show")}
@@ -561,12 +599,14 @@ function bindDrop(inputId,dzId,onFiles){
 
 
 function fmtD(d){return d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}
-function parseD(id){var v=document.getElementById(id).value;if(!v)return null;var p=v.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function parseD(id){var v=document.getElementById(id).value;if(!v)return null;var p=v.split("-");if(p.length!==3)return null;var d=new Date(+p[0],+p[1]-1,+p[2]);if(isNaN(d.getTime())||d.getFullYear()!==+p[0]||d.getMonth()!==+p[1]-1||d.getDate()!==+p[2])return null;return d}
 $("#btn-calc").addEventListener("click",function(){
   var a=parseD("d-start"),b=parseD("d-end");
-  if(!a||!b){toast("Escolha as duas datas.",true);return}
+  if(!a){toast("Preencha o campo \u201cData inicial\u201d com uma data válida.",true);limparSaida("#d-out");return}
+  if(!b){toast("Preencha o campo \u201cData final\u201d com uma data válida.",true);limparSaida("#d-out");return}
   if(b<a){var t=a;a=b;b=t}
   var ms=86400000;var days=Math.round((b-a)/ms);
+  if(days>73000){toast("Período grande demais: o limite é cerca de 200 anos entre as datas.",true);limparSaida("#d-out");return}
   var biz=0;var d=new Date(a);while(d<b){d.setDate(d.getDate()+1);var w=d.getDay();if(w!==0&&w!==6)biz++}
   var months=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());
   var anchor=new Date(a);anchor.setMonth(anchor.getMonth()+months);if(anchor>b){months--;anchor=new Date(a);anchor.setMonth(anchor.getMonth()+months)}
@@ -574,9 +614,13 @@ $("#btn-calc").addEventListener("click",function(){
   $("#d-out").innerHTML='<div class="out" style="white-space:normal"><p class="big-num">'+days+' dias</p><p><strong>'+biz+'</strong> dias úteis (seg–sex, sem feriados) · <strong>'+Math.floor(days/7)+'</strong> semana(s) completa(s) e '+(days%7)+' dia(s) · <strong>'+months+' mês(es) e '+rem+' dia(s)</strong></p><p class="kbd-note">De '+fmtD(a)+' até '+fmtD(b)+'.</p></div>';
 });
 function addCalc(){
-  var base=parseD("d-base");var n=parseInt($("#d-add").value,10);
-  if(!base||isNaN(n)){$("#d-add-out").value="";return}
-  var r=new Date(base);r.setDate(r.getDate()+n);$("#d-add-out").value=fmtD(r);
+  var base=parseD("d-base");var raw=$("#d-add").value.trim();
+  if(!base||!/^[+-]?\d+$/.test(raw)){$("#d-add-out").value="";return}
+  var n=parseInt(raw,10);
+  if(Math.abs(n)>36500){$("#d-add-out").value="limite: 36.500 dias";return}
+  var r=new Date(base);r.setDate(r.getDate()+n);
+  if(isNaN(r.getTime())){$("#d-add-out").value="data fora do alcance";return}
+  $("#d-add-out").value=fmtD(r);
 }
 $("#d-base").addEventListener("change",addCalc);$("#d-add").addEventListener("input",addCalc);
 
