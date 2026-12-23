@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-16",
+  "atualizado_em": "2026-12-23",
   "responsavel": "Gabriel Pires — Pronto PDF",
   "receitas": [
     {
@@ -649,6 +649,56 @@
       "data_publicacao": "2026-12-16",
       "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/arroz-doce-cremoso-simples.html",
       "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/arroz-doce-cremoso-simples.png"
+    },
+    {
+      "slug": "pao-de-queijo-de-frigideira",
+      "titulo": "Pão de queijo de frigideira",
+      "categorias": [
+        "lanches",
+        "poucos-ingredientes",
+        "refeicoes-rapidas"
+      ],
+      "tempo_preparo_minutos": 5,
+      "tempo_cozimento_minutos": 8,
+      "tempo_total_minutos": 13,
+      "rendimento_porcoes": 2,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-23",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/pao-de-queijo-de-frigideira.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/pao-de-queijo-de-frigideira.png"
+    },
+    {
+      "slug": "carne-moida-soltinha-para-marmita",
+      "titulo": "Carne moída soltinha para marmita",
+      "categorias": [
+        "marmita",
+        "refeicoes-rapidas",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 10,
+      "tempo_cozimento_minutos": 20,
+      "tempo_total_minutos": 30,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-23",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/carne-moida-soltinha-para-marmita.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/carne-moida-soltinha-para-marmita.png"
+    },
+    {
+      "slug": "bolo-gelado-de-coco-simples",
+      "titulo": "Bolo gelado de coco simples",
+      "categorias": [
+        "bolos",
+        "sobremesas"
+      ],
+      "tempo_preparo_minutos": 20,
+      "tempo_cozimento_minutos": 35,
+      "tempo_total_minutos": 55,
+      "rendimento_porcoes": 12,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-23",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-gelado-de-coco-simples.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/bolo-gelado-de-coco-simples.png"
     }
   ]
 }
