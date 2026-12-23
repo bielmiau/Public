@@ -623,7 +623,7 @@ bindDrop("file-input","dz",function(fs){
         var si=$("#sum-info");si.classList.add("show");si.textContent="Este PDF não tem marcadores — preencha as entradas manuais abaixo.";
       });
     });
-  }).catch(function(){toast("Não foi possível ler este PDF. Ele pode estar protegido ou corrompido.",true)});
+  }).catch(function(){toast("Não foi possível ler este PDF agora. Se ele tiver senha de abertura, desbloqueie antes; senão, tente de novo — às vezes o arquivo ainda estava baixando no aparelho.",true)});
 });
 function parseManual(){
   var raw=$("#sum-manual").value.trim(); if(!raw)return null;
