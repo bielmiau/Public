@@ -335,7 +335,7 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <nav class="crumb" aria-label="Trilha de navegação"><a href="../../index.html">Início</a> › <a href="../../index.html#ferramentas">Ferramentas</a> › <span aria-current="page">Foto em preto e branco</span></nav>
 <div class="hero-tool" data-num="103"><h1>Foto em preto e branco</h1><p class="lead">Preto e branco de verdade não é só tirar a cor: é decidir onde o cinza vira preto e onde vira branco. Ajuste o limiar e o contraste e veja o resultado ao vivo.</p></div>
 <div class="tool-card">
-<div class="dz" id="dz"><h3>Arraste a imagem aqui</h3><p>ou clique para selecionar — o arquivo é processado no seu navegador e nunca sai do seu dispositivo.</p><button class="btn" id="btn-pick" type="button">Selecionar imagem</button><input type="file" id="file-input" accept="image/*" hidden /></div><div class="file-list" id="file-info"></div>
+<div class="dz" id="dz"><h3>Arraste a imagem aqui</h3><p>ou clique para selecionar — o arquivo é processado no seu navegador e nunca sai do seu dispositivo.</p><button class="btn" id="btn-pick" type="button">Selecionar imagem</button><input type="file" id="file-input" accept=".jpg,.jpeg,.png,.webp,.gif,.bmp" hidden /></div><div class="file-list" id="file-info"></div>
 <div class="grid2">
 <div class="field"><label for="rg-t">Limiar (ponto de corte): <span id="v-t">128</span></label><input type="range" id="rg-t" min="10" max="245" value="128" style="width:100%" /></div>
 <div class="field"><label for="opt-mode">Estilo</label><select id="opt-mode"><option value="bw">Preto e branco puro (2 tons)</option><option value="gray">Escala de cinza suave</option></select></div>
@@ -525,6 +525,8 @@ function setP(p,t){var pr=$("#progress");if(pr){pr.classList.add("show");$("#pro
 function hideP(){var pr=$("#progress");if(pr)pr.classList.remove("show");var st=$("#status");if(st)st.classList.remove("show")}
 var resultBlob=null,resultName="";
 function showResult(blob,name,extra){
+  if(!blob||!blob.size){hideP();toast("A imagem ficou grande demais para este aparelho; reduza o tamanho e tente de novo.",true);return}
+  name=ppFixName(name,blob);
   resultBlob=blob;resultName=name;
   if(window._rurl)URL.revokeObjectURL(window._rurl);
   window._rurl=URL.createObjectURL(blob);
@@ -550,11 +552,102 @@ document.addEventListener("DOMContentLoaded",function(){
     setTimeout(function(){mo.disconnect()},15000);
   });
 });
+
+/* Leitura robusta: extensão conhecida OU tentativa de decodificação (type vazio/octet-stream não recusa),
+   erro nomeando o arquivo com causa provável e 1 releitura antes de julgar. */
+function ppExt(n){var m=/\.([a-z0-9]+)$/i.exec(n||"");return m?m[1].toLowerCase():""}
+function ppMaybeImg(f){if(!f)return false;var t=(f.type||"").toLowerCase();if(t.indexOf("image/")===0)return true;
+  if(/^(jpe?g|png|webp|gif|bmp|svg|avif|heic|heif|tiff?|ico)$/.test(ppExt(f.name)))return true;
+  return !t||t==="application/octet-stream"}
+function ppMaybeAudio(f){if(!f)return false;var t=(f.type||"").toLowerCase();if(t.indexOf("audio/")===0)return true;
+  if(/^(mp3|wav|m4a|ogg|oga|opus|aac|flac|webm)$/.test(ppExt(f.name)))return true;
+  return !t||t==="application/octet-stream"}
+function ppImgErr(f){var n=f?f.name:"arquivo",e=ppExt(n);
+  if(/^(heic|heif|tiff?)$/.test(e)||/heic|heif|tiff/.test((f&&f.type)||""))
+    return "Não foi possível abrir \""+n+"\": o formato "+(e?e.toUpperCase():"HEIC/TIFF")+" não abre neste navegador. Converta para JPG antes ou abra esta página no Safari.";
+  if(f&&!f.size)return "Não foi possível abrir \""+n+"\": o arquivo está vazio ou ainda baixando. Espere o download terminar e tente de novo.";
+  return "Não foi possível abrir \""+n+"\". O arquivo pode estar corrompido, ainda baixando ou truncado: espere o download terminar e tente de novo; se continuar, converta para JPG ou PNG."}
+function ppAudioErr(f){var n=f?f.name:"arquivo",e=ppExt(n);
+  if(f&&!f.size)return "Não foi possível abrir \""+n+"\": o arquivo está vazio ou ainda baixando. Espere o download terminar e tente de novo.";
+  return "Não foi possível decodificar \""+n+"\""+(e?" ("+e.toUpperCase()+")":"")+" neste navegador. O formato pode não ser suportado aqui (ex.: OGG no Safari) ou o arquivo pode estar truncado/ainda baixando. Tente de novo, use MP3, WAV ou M4A, ou abra em outro navegador."}
+function ppNames(list){return list.map(function(f){return "\""+(f&&f.name?f.name:f)+"\""}).join(", ")}
+function ppWarnAnim(f){try{var e=ppExt(f.name),t=(f.type||"").toLowerCase();
+  if(e!=="gif"&&e!=="webp"&&t!=="image/gif"&&t!=="image/webp")return;
+  f.slice(0,2097152).arrayBuffer().then(function(ab){var b=new Uint8Array(ab),anim=false,i;
+    if(e==="gif"||t==="image/gif"){var c=0;for(i=0;i+1<b.length;i++)if(b[i]===0x21&&b[i+1]===0xF9){c++;if(c>1){anim=true;break}}}
+    else{for(i=0;i+3<b.length;i++)if(b[i]===65&&b[i+1]===78&&b[i+2]===73&&b[i+3]===77){anim=true;break}}
+    if(anim)toast("\""+f.name+"\" é animado: será usado só o primeiro quadro (imagem estática).");
+  }).catch(function(){})}catch(e){}}
+function ppTryImg(file,cb,allowZero){var url;try{url=URL.createObjectURL(file)}catch(e){cb(e);return}
+  var im=new Image();
+  im.onload=function(){if(allowZero||im.naturalWidth||im.naturalHeight)cb(null,im,url);
+    else{URL.revokeObjectURL(url);cb(new Error("img"))}};
+  im.onerror=function(){URL.revokeObjectURL(url);cb(new Error("img"))};
+  im.src=url}
+function ppLoadImg(file,onOk,onErr,allowZero){ppWarnAnim(file);
+  ppTryImg(file,function(e,im,url){if(!e){onOk(im,url);return}
+    setTimeout(function(){ppTryImg(file,function(e2,im2,url2){if(!e2)onOk(im2,url2);
+      else if(onErr)onErr(ppImgErr(file));else toast(ppImgErr(file),true)},allowZero)},350)},allowZero)}
+function ppLoadImgP(file){return new Promise(function(res,rej){
+  ppLoadImg(file,function(im,url){res({img:im,url:url})},function(m){rej(new Error(m))})})}
+function ppClearResult(){resultBlob=null;resultName="";var r=$("#result");if(r)r.classList.remove("show");
+  if(window._rurl){URL.revokeObjectURL(window._rurl);window._rurl=null}hideP()}
+function ppResetUI(){ppClearResult();
+  ["imgEl","imgFile","audioBuf","audioFile"].forEach(function(k){if(k in window)window[k]=null});
+  if("imgName" in window)window.imgName="imagem";
+  if("fileName" in window)window.fileName="";
+  if("regions" in window)window.regions=[];
+  if("asciiText" in window)window.asciiText="";
+  ["#btn-process","#btn-download-img","#btn-preview"].forEach(function(s){var b=$(s);if(b)b.disabled=true});
+  var pv=$("#preview");if(pv){pv.removeAttribute("src");pv.style.display="none"}
+  if(window._ppPrevUrl){URL.revokeObjectURL(window._ppPrevUrl);window._ppPrevUrl=null}
+  var fi=$("#file-info");if(fi)fi.innerHTML="";
+  ["#t-out","#exif-out","#fav-out","#m-preview","#s-preview"].forEach(function(s){var el=$(s);if(el)el.innerHTML=""});
+  ["#cv","#g-canvas"].forEach(function(s){var cv=$(s);if(cv&&cv.getContext){try{cv.getContext("2d").clearRect(0,0,cv.width,cv.height)}catch(e){}}});
+  ["#aud-preview","#vid-preview"].forEach(function(s){var v=$(s);if(v){v.removeAttribute("src");v.style.display="none"}})}
+function ppBlobExt(type){var m={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","image/bmp":"bmp",
+  "image/svg+xml":"svg","image/avif":"avif","video/mp4":"mp4","video/webm":"webm","audio/mpeg":"mp3","audio/wav":"wav",
+  "audio/x-wav":"wav","audio/ogg":"ogg","audio/mp4":"m4a","audio/webm":"webm","audio/aac":"aac"};
+  return m[(type||"").split(";")[0].trim().toLowerCase()]||""}
+function ppFixName(name,blob){var e=blob?ppBlobExt(blob.type):"";if(!e||!name)return name;
+  if(/\.[a-z0-9]+$/i.test(name))return name.replace(/\.[a-z0-9]+$/i,"."+e);return name+"."+e}
+function ppUniqueName(name,used){if(!used[name]){used[name]=1;return name}
+  var m=/^(.*)(\.[a-z0-9]+)$/i.exec(name),base=m?m[1]:name,ext=m?m[2]:"",i=2;
+  while(used[base+"-"+i+ext])i++;var n=base+"-"+i+ext;used[n]=1;return n}
+function ppSniffImg(b){if(!b||b.length<4)return null;
+  function s(o,n){var r="";for(var i=0;i<n&&o+i<b.length;i++)r+=String.fromCharCode(b[o+i]);return r}
+  if(b[0]===0x89&&s(1,3)==="PNG")return{mime:"image/png",ext:"png"};
+  if(b[0]===0xFF&&b[1]===0xD8&&b[2]===0xFF)return{mime:"image/jpeg",ext:"jpg"};
+  if(s(0,4)==="GIF8")return{mime:"image/gif",ext:"gif"};
+  if(s(0,4)==="RIFF"&&s(8,4)==="WEBP")return{mime:"image/webp",ext:"webp"};
+  if(s(0,2)==="BM")return{mime:"image/bmp",ext:"bmp"};
+  if(b[0]===0&&b[1]===0&&b[2]===1&&b[3]===0)return{mime:"image/x-icon",ext:"ico"};
+  if((b[0]===0x49&&b[1]===0x49&&b[2]===0x2A&&b[3]===0)||(b[0]===0x4D&&b[1]===0x4D&&b[2]===0&&b[3]===0x2A))return{mime:"image/tiff",ext:"tif"};
+  if(s(4,4)==="ftyp"){var br=s(8,4);
+    if(/^(heic|heix|hevc|mif1|msf1)$/.test(br))return{mime:"image/heic",ext:"heic"};
+    if(/^(avif|avis)$/.test(br))return{mime:"image/avif",ext:"avif"}}
+  var head=s(0,Math.min(1024,b.length));
+  if(/<svg[\s>]/i.test(head))return{mime:"image/svg+xml",ext:"svg"};
+  return null}
+function ppDecodeAudio(file){return new Promise(function(res,rej){var tries=0;
+  function attempt(){tries++;
+    file.arrayBuffer().then(function(ab){
+      var AC=window.AudioContext||window.webkitAudioContext;var ctx=new AC();
+      return ctx.decodeAudioData(ab).then(function(buf){if(ctx.close)ctx.close();res(buf)},
+        function(e){if(ctx.close)ctx.close();throw e});
+    }).catch(function(){if(tries<2)setTimeout(attempt,350);else rej(new Error(ppAudioErr(file)))})}
+  attempt()})}
+function ppAudioPeak(buf){try{var peak=0,step=Math.max(1,Math.floor(buf.length/200000));
+  for(var c=0;c<Math.min(2,buf.numberOfChannels);c++){var d=buf.getChannelData(c);
+    for(var i=0;i<d.length;i+=step){var a=Math.abs(d[i]);if(a>peak)peak=a}}
+  return peak}catch(e){return 1}}
+function ppWarnSilent(file,buf){if(ppAudioPeak(buf)===0){
+  toast("\""+file.name+"\" parece silencioso (pico de volume zero): o resultado também sairá sem som.");return true}return false}
 function bindDrop(inputId,dzId,onFiles){
   var inp=document.getElementById(inputId),dz=document.getElementById(dzId);
   if(!inp||!dz)return;
   dz.addEventListener("click",function(e){if(e.target!==inp)inp.click()});
-  inp.addEventListener("change",function(){if(inp.files.length)onFiles(inp.files)});
+  inp.addEventListener("change",function(){var fs=Array.prototype.slice.call(inp.files);inp.value="";if(fs.length)onFiles(fs)});
   ["dragover","dragenter"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("drag")})});
   ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("drag")})});
   dz.addEventListener("drop",function(e){var f=e.dataTransfer.files;if(f.length)onFiles(f)});
@@ -562,13 +655,16 @@ function bindDrop(inputId,dzId,onFiles){
 
 var imgEl=null,imgName="imagem";
 function loadImg(files){
-  var f=files[0]; if(!f||!/^image\//.test(f.type)){toast("Selecione um arquivo de imagem.",true);return}
-  imgName=f.name.replace(/\.[^.]+$/,"");
-  var url=URL.createObjectURL(f);
-  var im=new Image();
-  im.onload=function(){ imgEl=im; $("#file-info").innerHTML='<div class="fi"><span>'+f.name.replace(/</g,"&lt;")+'</span><span class="mono">'+im.naturalWidth+'×'+im.naturalHeight+' · '+fmtSize(f.size)+'</span></div>'; if(window.onImgReady)window.onImgReady(); };
-  im.onerror=function(){toast("Não foi possível abrir esta imagem.",true)};
-  im.src=url;
+  var file=files&&files[0];
+  if(!file)return;
+  ppResetUI();
+  if(!ppMaybeImg(file)){toast(ppImgErr(file),true);return}
+  ppLoadImg(file,function(im,url){
+    imgEl=im;imgName=file.name.replace(/\.[^.]+$/,"");
+    $("#file-info").innerHTML='<div class="fi"><span>'+file.name.replace(/</g,"&lt;")+'</span><span class="mono">'+im.naturalWidth+' × '+im.naturalHeight+' px · '+fmtSize(file.size)+'</span></div>';
+    var b=$("#btn-process");if(b)b.disabled=false;
+if(window.onImgReady)window.onImgReady();
+  });
 }
 
 bindDrop("file-input","dz",loadImg);
