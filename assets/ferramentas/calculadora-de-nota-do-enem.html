@@ -337,16 +337,16 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <div class="tool-card">
 
 <div class="grid2">
-<div class="field"><label for="n-lin">Linguagens — nota</label><input type="number" id="n-lin" min="0" max="1000" step="0.1" placeholder="Ex.: 620,5" /></div>
-<div class="field"><label for="p-lin">Peso de Linguagens</label><input type="number" id="p-lin" value="1" min="0" step="0.5" /></div>
-<div class="field"><label for="n-hum">Ciências Humanas — nota</label><input type="number" id="n-hum" min="0" max="1000" step="0.1" placeholder="Ex.: 580" /></div>
-<div class="field"><label for="p-hum">Peso de Humanas</label><input type="number" id="p-hum" value="1" min="0" step="0.5" /></div>
-<div class="field"><label for="n-nat">Ciências da Natureza — nota</label><input type="number" id="n-nat" min="0" max="1000" step="0.1" placeholder="Ex.: 540" /></div>
-<div class="field"><label for="p-nat">Peso de Natureza</label><input type="number" id="p-nat" value="1" min="0" step="0.5" /></div>
-<div class="field"><label for="n-mat">Matemática — nota</label><input type="number" id="n-mat" min="0" max="1000" step="0.1" placeholder="Ex.: 700" /></div>
-<div class="field"><label for="p-mat">Peso de Matemática</label><input type="number" id="p-mat" value="1" min="0" step="0.5" /></div>
-<div class="field"><label for="n-red">Redação — nota</label><input type="number" id="n-red" min="0" max="1000" step="20" placeholder="Ex.: 880" /></div>
-<div class="field"><label for="p-red">Peso da Redação</label><input type="number" id="p-red" value="1" min="0" step="0.5" /></div>
+<div class="field"><label for="n-lin">Linguagens — nota</label><input type="text" inputmode="decimal" id="n-lin" placeholder="Ex.: 620,5" /></div>
+<div class="field"><label for="p-lin">Peso de Linguagens</label><input type="text" inputmode="decimal" id="p-lin" value="1" /></div>
+<div class="field"><label for="n-hum">Ciências Humanas — nota</label><input type="text" inputmode="decimal" id="n-hum" placeholder="Ex.: 580" /></div>
+<div class="field"><label for="p-hum">Peso de Humanas</label><input type="text" inputmode="decimal" id="p-hum" value="1" /></div>
+<div class="field"><label for="n-nat">Ciências da Natureza — nota</label><input type="text" inputmode="decimal" id="n-nat" placeholder="Ex.: 540" /></div>
+<div class="field"><label for="p-nat">Peso de Natureza</label><input type="text" inputmode="decimal" id="p-nat" value="1" /></div>
+<div class="field"><label for="n-mat">Matemática — nota</label><input type="text" inputmode="decimal" id="n-mat" placeholder="Ex.: 700" /></div>
+<div class="field"><label for="p-mat">Peso de Matemática</label><input type="text" inputmode="decimal" id="p-mat" value="1" /></div>
+<div class="field"><label for="n-red">Redação — nota</label><input type="text" inputmode="decimal" id="n-red" placeholder="Ex.: 880" /></div>
+<div class="field"><label for="p-red">Peso da Redação</label><input type="text" inputmode="decimal" id="p-red" value="1" /></div>
 </div>
 <button class="btn" id="btn-process" type="button">Calcular minha média</button>
 <p class="kbd-note">Os pesos variam por curso e universidade — consulte o termo de adesão do curso no SiSU. Sem saber os pesos, use 1 em tudo: o resultado é a média simples.</p>
@@ -513,9 +513,47 @@ body.lv-aw1 .tool-about,body.lv-aw1 .tool-faq{max-width:100%}
 <script>
 var $=function(s){return document.querySelector(s)};
 function toast(m,e){var t=$("#toast");t.textContent=m;t.className="toast show"+(e?" err":"");setTimeout(function(){t.className="toast"},3600)}
+/* Aceita "1.234,56", "1234,56", "1234.56" e "1.234" (milhar). Vazio/inválido -> null (nunca zero silencioso). */
+function parseNum(v){
+  if(v===null||v===undefined)return null;
+  var s=(""+v).trim().replace(/\s+/g,"").replace(/^R\$/i,"");
+  if(!s)return null;
+  var neg=false;
+  if(s.charAt(0)==="-"){neg=true;s=s.slice(1)}else if(s.charAt(0)==="+")s=s.slice(1);
+  if(!/^[0-9.,]+$/.test(s))return null;
+  var temVirgula=s.indexOf(",")>-1,temPonto=s.indexOf(".")>-1;
+  if(temVirgula&&temPonto){
+    if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
+    else s=s.replace(/,/g,"");
+  }else if(temVirgula){
+    if(s.split(",").length>2)return null;
+    s=s.replace(",",".");
+  }else if(temPonto&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return null;
+  var n=parseFloat(s);
+  return isNaN(n)||!isFinite(n)?null:(neg?-n:n);
+}
+function campoNum(id,rotulo){
+  var e=document.getElementById(id),v=e?parseNum(e.value):null;
+  if(v===null){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número válido (ex.: 1.500,00).",true);if(e)e.focus()}
+  return v;
+}
+function campoNumOpcional(id,rotulo){
+  var e=document.getElementById(id);
+  if(!e||!(""+e.value).trim())return 0;
+  var v=parseNum(e.value);
+  if(v===null){toast("O campo \u201c"+rotulo+"\u201d está inválido \u2014 use um número como 1.500,00 ou deixe vazio.",true);e.focus()}
+  return v;
+}
+function campoInteiro(id,rotulo){
+  var e=document.getElementById(id),s=e?(""+e.value).trim():"";
+  if(!/^[+-]?\d+$/.test(s)){toast("Preencha o campo \u201c"+rotulo+"\u201d com um número inteiro válido.",true);if(e)e.focus();return null}
+  return parseInt(s,10);
+}
+function limparSaida(sel){var e=document.querySelector(sel);if(e)e.innerHTML=""}
 function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1).replace(".",",")+" KB";return (b/1048576).toFixed(2).replace(".",",")+" MB"}
 function fmtBR(n,d){return n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})}
-function num(v){v=(v||"").toString().replace(/\./g,"").replace(",",".");var n=parseFloat(v);return isNaN(n)?null:n}
+function num(v){return parseNum(v)}
 function setP(p,t){var pr=$("#progress");if(pr){pr.classList.add("show");$("#progress-bar").style.width=p+"%"}var st=$("#status");if(st){st.classList.add("show");st.textContent=t||""}}
 function hideP(){var pr=$("#progress");if(pr)pr.classList.remove("show");var st=$("#status");if(st)st.classList.remove("show")}
 var resultBlob=null,resultName="";
@@ -557,15 +595,17 @@ function bindDrop(inputId,dzId,onFiles){
 
 $("#btn-process").addEventListener("click",function(){
   var areas=[["Linguagens","n-lin","p-lin"],["Ciências Humanas","n-hum","p-hum"],["Ciências da Natureza","n-nat","p-nat"],["Matemática","n-mat","p-mat"],["Redação","n-red","p-red"]];
-  var soma=0,somaP=0,pesos=0,faltam=[];
+  var soma=0,somaP=0,pesos=0,falha=false;
   areas.forEach(function(a){
-    var n=num($("#"+a[1]).value), p=num($("#"+a[2]).value);
-    if(n===null){faltam.push(a[0]);return}
-    if(p===null||p<0)p=0;
+    if(falha)return;
+    var n=campoNum(a[1],"Nota de "+a[0]), p=n===null?null:campoNum(a[2],"Peso de "+a[0]);
+    if(n===null||p===null){falha=true;return}
+    if(n<0||n>1000){toast("A nota de "+a[0]+" precisa estar entre 0 e 1000.",true);falha=true;return}
+    if(p<0){toast("O peso de "+a[0]+" não pode ser negativo.",true);falha=true;return}
     soma+=n; somaP+=n*p; pesos+=p;
   });
-  if(faltam.length){toast("Faltam as notas de: "+faltam.join(", ")+".",true);return}
-  if(pesos===0){toast("Os pesos somam zero — informe ao menos um peso maior que zero.",true);return}
+  if(falha){limparSaida("#gl-out");return}
+  if(pesos===0){toast("Os pesos somam zero — informe ao menos um peso maior que zero.",true);limparSaida("#gl-out");return}
   var simples=soma/5, pond=somaP/pesos;
   $("#gl-out").textContent="Média ponderada (com os pesos do curso): "+fmtBR(pond,2)+"\nMédia simples (todas as áreas com peso igual): "+fmtBR(simples,2)+"\n\nÉ a média ponderada que o SiSU usa para classificar você na maioria dos cursos. Compare com a nota de corte do ano anterior do curso para ter uma noção realista das suas chances.";
 });
