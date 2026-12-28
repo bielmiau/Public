@@ -1851,7 +1851,15 @@ var SEARCH_EXTRA_PAGES = [
   { slug: "orcamento-de-pintor", href: "assets/orcamento-de-pintor.html", cat: "utilidades",
     name: "Orçamento de pintor",
     desc: "Modelo pronto para pintor: pintura por ambiente ou por diária, com tinta, massa e preparo da parede listados à parte.",
-    keywords: "orcamento pintor pintura parede teto massa corrida textura tinta diaria metro quadrado m2 modelo proposta preco servico mao de obra material cliente logo pdf" }
+    keywords: "orcamento pintor pintura parede teto massa corrida textura tinta diaria metro quadrado m2 modelo proposta preco servico mao de obra material cliente logo pdf" },
+  { slug: "orcamento-de-marceneiro", href: "assets/orcamento-de-marceneiro.html", cat: "utilidades",
+    name: "Orçamento de marceneiro",
+    desc: "Modelo pronto para marceneiro: móveis sob medida por módulo, com medidas, material, ferragens, prazo e garantia detalhados.",
+    keywords: "orcamento marceneiro marcenaria moveis sob medida planejados armario guarda roupa cozinha modulo mdf madeira ferragens modelo proposta preco servico mao de obra material cliente logo pdf" },
+  { slug: "orcamento-de-serralheiro", href: "assets/orcamento-de-serralheiro.html", cat: "utilidades",
+    name: "Orçamento de serralheiro",
+    desc: "Modelo pronto para serralheiro: portões, grades, coberturas e estruturas metálicas, com medidas, material, acabamento e instalação detalhados.",
+    keywords: "orcamento serralheiro serralheria portao basculante social grade cobertura escada estrutura metalica ferro aluminio solda modelo proposta preco servico mao de obra material cliente logo pdf" }
 ];
 function normSearch(s){
   return (s || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
