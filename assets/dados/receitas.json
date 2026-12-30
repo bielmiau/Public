@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-23",
+  "atualizado_em": "2026-12-30",
   "responsavel": "Gabriel Pires — Pronto PDF",
   "receitas": [
     {
@@ -699,6 +699,57 @@
       "data_publicacao": "2026-12-23",
       "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-gelado-de-coco-simples.html",
       "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/bolo-gelado-de-coco-simples.png"
+    },
+    {
+      "slug": "bolo-de-milho-verde-de-lata",
+      "titulo": "Bolo de milho verde de lata",
+      "categorias": [
+        "bolos",
+        "poucos-ingredientes",
+        "lanches"
+      ],
+      "tempo_preparo_minutos": 10,
+      "tempo_cozimento_minutos": 40,
+      "tempo_total_minutos": 50,
+      "rendimento_porcoes": 10,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-30",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/bolo-de-milho-verde-de-lata.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/bolo-de-milho-verde-de-lata.png"
+    },
+    {
+      "slug": "torta-de-frango-de-liquidificador",
+      "titulo": "Torta de frango de liquidificador",
+      "categorias": [
+        "lanches",
+        "frango",
+        "marmita"
+      ],
+      "tempo_preparo_minutos": 25,
+      "tempo_cozimento_minutos": 35,
+      "tempo_total_minutos": 60,
+      "rendimento_porcoes": 8,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-30",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/torta-de-frango-de-liquidificador.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/torta-de-frango-de-liquidificador.png"
+    },
+    {
+      "slug": "almondegas-de-carne-moida-ao-molho",
+      "titulo": "Almôndegas de carne moída ao molho de tomate",
+      "categorias": [
+        "marmita",
+        "refeicoes-rapidas",
+        "receitas-baratas"
+      ],
+      "tempo_preparo_minutos": 20,
+      "tempo_cozimento_minutos": 25,
+      "tempo_total_minutos": 45,
+      "rendimento_porcoes": 6,
+      "dificuldade": "Fácil",
+      "data_publicacao": "2026-12-30",
+      "pagina_pronto_pdf": "https://prontopdf.com.br/assets/receitas/almondegas-de-carne-moida-ao-molho.html",
+      "imagem_ilustracao": "https://prontopdf.com.br/assets/receitas/imagens/almondegas-de-carne-moida-ao-molho.png"
     }
   ]
 }
